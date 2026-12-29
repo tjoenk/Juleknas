@@ -801,10 +801,21 @@
   .rules-long .card-rules { font-size: 8.3pt; line-height: 1.28; }
   .rules-long .card-rules td { padding: 0.55mm 1.2mm; }
   .rules-long .card-rules td:first-child { width: 43mm; vertical-align: top; }
-  .rules-long.page-2 { font-size: 8.8pt; line-height: 1.32; }
-  .rules-long.page-2 li { margin-bottom: 0.5mm; }
+  .rules-long.dense { font-size: 8.8pt; line-height: 1.32; }
+  .rules-long.dense li { margin-bottom: 0.5mm; }
+  /* Eksempeltur: tegnede trin med pile */
+  .ex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 3.5mm; }
+  .ex-step { border: 0.3mm solid #cfc4b0; border-radius: 2mm; padding: 2mm 2.5mm; }
+  .ex-step h3 { display: flex; align-items: center; gap: 1.8mm; margin: 0; font-size: 10pt; color: #23533a; text-transform: none; letter-spacing: 0; }
+  .ex-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #23533a; color: #fff; font-size: 9pt; }
+  .ex-step svg.ex-fig { display: block; width: 100%; height: auto; margin: 1.2mm 0; }
+  .ex-step.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; align-items: center; }
+  .ex-step.wide h3 { grid-column: 1 / -1; }
+  .rules-long .ex-end, .rules-read .ex-end { margin-top: 3.5mm; }
+  .ex-end { padding: 2mm 3mm; border-radius: 2mm; background: #e6efe8; font-weight: 700; text-align: center; }
+  .bw-mode .ex-step { border-color: #000; } .bw-mode .ex-step h3 { color: #000; } .bw-mode .ex-num { background: #000; } .bw-mode .ex-end { background: #fff; border: 0.3mm solid #000; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
-  .rules-long.page-2 h2 { margin-top: 2mm; }
+  .rules-long.dense h2 { margin-top: 2mm; }
 
   /* Simulator Styles */
   .sim-kpi-grid {
@@ -1083,6 +1094,13 @@
   .rules-read ol, .rules-read ul { margin: 6px 0; padding-left: 22px; }
   .rules-read li { margin-bottom: 7px; }
   .rules-read .rules-cols { display: block; }
+  .rules-read .ex-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 12px; }
+  .rules-read .ex-step { padding: 10px 12px; border-width: 1px; border-radius: 8px; }
+  .rules-read .ex-step.wide { display: block; }
+  .rules-read .ex-step h3 { gap: 8px; font-size: 15px; }
+  .rules-read .ex-num { width: 23px; height: 23px; font-size: 13px; }
+  .rules-read .ex-step svg.ex-fig { max-width: 420px; margin: 6px auto; }
+  .rules-read .ex-end { padding: 10px 12px; border-radius: 8px; }
   .rules-read .rules-intro { margin-top: 12px; padding: 10px 14px; border-left-width: 4px; font-size: 14.5px; line-height: 1.45; }
   .rules-read .rules-intro .hook { font-size: 19px; }
   .rules-read .mini-rule-table { margin-top: 8px; font-size: 14px; }
@@ -1650,7 +1668,7 @@
           <!-- Portrait Checkboxes -->
           <div id="portrait-filters" class="print-options-grid" style="margin-top:6px;">
             <strong style="font-size:12.5px;">2. Inkluder ark:</strong>
-            <label class="chk-label"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt (2 sider)</label>
+            <label class="chk-label"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-base" checked onchange="renderPrintPreview()"> Kort uden ★</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-exp" checked onchange="renderPrintPreview()"> Kort med ★</label>
             <label class="chk-label" id="lbl-inc-score" data-ed="" hidden><input type="checkbox" id="pr-inc-score" checked onchange="renderPrintPreview()"> Hemmelige sedler</label>
@@ -1871,6 +1889,30 @@ const I18N_ROWS = [
   ["▶ Start {0}", "▶ Starta {0}", "▶ Start {0}", "▶ Aloita {0}", "▶ Start {0}"],
   ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Välj mellan tre versioner: Enkel, Julknas och Extra. Valet gäller hela sidan.", "Velg mellom tre utgaver: Enkel, Juleknas og Ekstra. Valget gjelder hele siden.", "Valitse kolmesta versiosta: Helppo, Meni pipariksi ja Extra. Valinta koskee koko sivua.", "Choose between three versions: Simple, Christmas Crunch and Extra. The choice applies to the whole page."],
   ["Tryk på en overskrift for at folde sektionen sammen eller ud.", "Tryck på en rubrik för att fälla ihop eller ut avsnittet.", "Trykk på en overskrift for å folde seksjonen sammen eller ut.", "Pienennä tai laajenna osio napauttamalla sen otsikkoa.", "Tap a heading to fold or unfold its section."],
+  // Eksempeltur
+  ["Eksempel: Almas tur", "Exempel: Almas tur", "Eksempel: Almas tur", "Esimerkki: Alman vuoro", "Example: Alma's turn"],
+  ["Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".", "Alma, Bo och Freja spelar. Följ pilarna. Siffrorna är stegen från \"Din tur\".", "Alma, Bo og Freja spiller. Følg pilene. Tallene er trinnene fra \"Din tur\".", "Alma, Bo ja Freja pelaavat. Seuraa nuolia. Numerot ovat oman vuorosi vaiheet.", "Alma, Bo and Freja are playing. Follow the arrows. The numbers are the steps from \"Your turn\"."],
+  ["Kalender", "Kalender", "Kalender", "Kalenteri", "Calendar"],
+  ["Tjek ovnen", "Kolla ugnen", "Sjekk ovnen", "Tarkista uuni", "Check the oven"],
+  ["Træk kort", "Dra kort", "Trekk kort", "Nosta kortteja", "Draw cards"],
+  ["Læg ingredienser", "Lägg ingredienser", "Legg ingredienser", "Aseta ainekset", "Place ingredients"],
+  ["Spil kort: dril de andre", "Spela kort: reta de andra", "Spill kort: ert de andre", "Pelaa kortteja: kiusaa muita", "Play cards: tease the others"],
+  ["Bag", "Baka", "Bak", "Leivo", "Bake"],
+  ["Uden for din tur: forsvar", "Utanför din tur: försvar", "Utenfor din tur: forsvar", "Muiden vuorolla: puolustus", "Outside your turn: defence"],
+  ["Alma er første spiller og rykker brikken frem til den {0}. De andre rykker den ikke.", "Alma är första spelaren och flyttar fram pjäsen till den {0}. De andra flyttar den inte.", "Alma er første spiller og flytter brikken fram til den {0}. De andre flytter den ikke.", "Alma on aloittaja ja siirtää nappulan päivään {0}. Muut eivät siirrä sitä.", "Alma is the first player and moves the marker to day {0}. The others do not move it."],
+  ["{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.", "{0} har 1 klocka kvar. Alma tar bort den. Kakan är klar och ger {1} ❤, och raden är ledig igen.", "{0} har 1 klokke igjen. Alma fjerner den. Kaken er ferdig og gir {1} ❤, og raden er ledig igjen.", "{0}: 1 kello jäljellä. Alma poistaa sen. Leivonnainen on valmis ja antaa {1} ❤, ja rivi on taas vapaa.", "{0}: 1 clock left. Alma removes it. The bake is done and gives {1} ❤, and the row is free again."],
+  ["Glemmer Alma det, må de andre råbe <em>\"Røg i køkkenet!\"</em>", "Glömmer Alma det får de andra ropa <em>\"Rök i köket!\"</em>", "Glemmer Alma det, kan de andre rope <em>\"Røyk på kjøkkenet!\"</em>", "Jos Alma unohtaa sen, muut saavat huutaa <em>\"Savua keittiössä!\"</em>", "If Alma forgets, the others may shout <em>\"Smoke in the kitchen!\"</em>"],
+  ["Alma trækker {0} kort fra bunken.", "Alma drar {0} kort från högen.", "Alma trekker {0} kort fra bunken.", "Alma nostaa pakasta kortteja: {0}.", "Alma draws from the deck. Cards: {0}."],
+  ["Der er ikke noget Pakkeleg, så trin 4 springes over.", "Det finns inget Paketlek, så steg 4 hoppas över.", "Det er ingen Pakkelek, så trinn 4 hoppes over.", "Kädessä ei ole korttia Pakettileikki, joten vaihe 4 ohitetaan.", "There is no Pass the parcel card, so step 4 is skipped."],
+  ["Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.", "Socker passar på två ställen, så Alma väljer själv. Nu är raden med {0} full.", "Sukker passer to steder, så Alma velger selv. Nå er raden med {0} full.", "Sokeri sopii kahteen paikkaan, joten Alma saa valita. Nyt tämä rivi on täynnä: {0}.", "Sugar fits in two places, so Alma chooses. Now this row is full: {0}."],
+  ["Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.", "Alma spelar {0} och tar smör från Bo. Smöret passar hos Alma och måste läggas.", "Alma spiller {0} og tar smør fra Bo. Smøret passer hos Alma og må legges.", "Alma pelaa kortin {0} ja ottaa Bolta voin. Voi sopii Alman laudalle, joten se on asetettava.", "Alma plays {0} and takes butter from Bo. The butter fits on Alma's board and must be placed."],
+  ["Rækken er fuld, og Alma kasserer kortene. {0} har ingen ure, så kagen er færdig med det samme og giver {1} ❤.", "Raden är full och Alma kastar korten. {0} har inga klockor, så kakan är klar direkt och ger {1} ❤.", "Raden er full, og Alma kaster kortene. {0} har ingen klokker, så kaken er ferdig med en gang og gir {1} ❤.", "Rivi on täynnä, ja Alma poistaa kortit. {0}: ei kelloja, joten leivonnainen on heti valmis ja antaa {1} ❤.", "The row is full, and Alma discards the cards. {0}: no clocks, so the bake is done at once and gives {1} ❤."],
+  ["Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.", "Raden är full. Alma kastar korten, ställer in {0} i ugnen och lägger på gräddningstid ({1}). Den räknas ned från Almas nästa tur.", "Raden er full. Alma kaster kortene, setter {0} i ovnen og legger på steketid ({1}). Den telles ned fra Almas neste tur.", "Rivi on täynnä. Alma poistaa kortit ja panee leivonnaisen uuniin: {0}. Paistoaika ({1}) alkaa vähentyä Alman seuraavalla vuorolla.", "The row is full. Alma discards the cards, puts the bake in the oven ({0}) and adds baking time ({1}). It counts down from Alma's next turn."],
+  ["Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", "Senare vill Freja stjäla Almas smör. Alma spelar {0}, så tomten stoppas. Båda korten kastas.", "Senere vil Freja stjele Almas smør. Alma spiller {0}, så nissen blir stoppet. Begge kortene kastes.", "Myöhemmin Freja yrittää varastaa Alman voin. Alma pelaa kortin {0}, joten tonttu pysähtyy. Molemmat kortit poistetaan.", "Later Freja tries to steal Alma's butter. Alma plays {0}, so the elf is stopped. Both cards are discarded."],
+  ["Kasseres", "Kastas", "Kastes", "Poistetaan", "Discarded"],
+  ["Almas tur gav {0} ❤. Nu er det Bos tur.", "Almas tur gav {0} ❤. Nu är det Bos tur.", "Almas tur ga {0} ❤. Nå er det Bos tur.", "Alman vuoro antoi {0} ❤. Nyt on Bon vuoro.", "Alma's turn gave {0} ❤. Now it is Bo's turn."],
+  ["Nu er det Bos tur.", "Nu är det Bos tur.", "Nå er det Bos tur.", "Nyt on Bon vuoro.", "Now it is Bo's turn."],
+  ["Reglerne har fået et eksempel på en tur med tegninger og pile.", "Reglerna har fått ett exempel på en tur med bilder och pilar.", "Reglene har fått et eksempel på en tur med tegninger og piler.", "Säännöissä on nyt esimerkkivuoro kuvineen ja nuolineen.", "The rules now include an example turn with drawings and arrows."],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
   ["💡 Ønske", "💡 Önskemål", "💡 Ønske", "💡 Toive", "💡 Feature request"],
@@ -2004,10 +2046,10 @@ const I18N_ROWS = [
   ["Vælg 1 ingrediens, der skal kasseres for at få {0} fri.", "Välj 1 ingrediens som ska slängas för att få loss {0}.", "Velg 1 ingrediens som skal kastes for å få {0} fri.", "Valitse 1 hylättävä ainesosa. Vapautuu: {0}.", "Choose 1 ingredient to discard to free {0}."],
   ["🍯 Du fik {0} fri med 1 {1}.", "🍯 Du fick loss {0} med 1 {1}.", "🍯 Du fikk {0} fri med 1 {1}.", "🍯 Vapautit: {0} (1 {1}).", "🍯 You freed {0} with 1 {1}."],
   ["🍯 {0} fik {1} fri.", "🍯 {0} fick loss {1}.", "🍯 {0} fikk {1} fri.", "🍯 {0} vapautti: {1}.", "🍯 {0} freed {1}."],
-  // Regler på 2 sider
-  ["Regeloversigt (2 sider)","Regler (2 sidor)","Regler (2 sider)","Säännöt (2 sivua)","Rules (2 pages)"],
-  ["Regler – side {0} af 2 (afstemt med dine indstillinger)","Regler – sida {0} av 2 (efter dina inställningar)","Regler – side {0} av 2 (etter innstillingene dine)","Säännöt – sivu {0}/2 (asetustesi mukaan)","Rules – page {0} of 2 (matches your settings)"],
-  ["Side {0} af 2","Sida {0} av 2","Side {0} av 2","Sivu {0}/2","Page {0} of 2"],
+  // Regler
+  ["Regeloversigt","Regler","Regler","Säännöt","Rules"],
+  ["Regler – side {0} af {1} (afstemt med dine indstillinger)","Regler – sida {0} av {1} (efter dina inställningar)","Regler – side {0} av {1} (etter innstillingene dine)","Säännöt – sivu {0}/{1} (asetustesi mukaan)","Rules – page {0} of {1} (matches your settings)"],
+  ["Side {0} af {1}","Sida {0} av {1}","Side {0} av {1}","Sivu {0}/{1}","Page {0} of {1}"],
   ["Målet","Målet","Målet","Tavoite","The goal"],
   
   ["Den, der sidst har bagt småkager, begynder. Turen går til venstre.","Den som senast bakade småkakor börjar. Turen går åt vänster.","Den som sist bakte småkaker, begynner. Turen går til venstre.","Aloittaja on se, joka on viimeksi leiponut pikkuleipiä. Vuoro siirtyy vasemmalle.","Whoever baked cookies most recently starts. Play passes to the left."],
@@ -2242,6 +2284,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.7.0", items: ["Reglerne har fået et eksempel på en tur med tegninger og pile."] },
   { v: "1.6.0", items: ["Vælg en senere startdato under udgaverne, hvis I vil spille et kortere spil."] },
   { v: "1.5.0", items: ["Tryk på en overskrift for at folde sektionen sammen eller ud."] },
   { v: "1.4.1", items: [] },
@@ -3328,7 +3371,7 @@ const CARD_RULES = {
   FORVEKSLEDE: "Byt alle kort på en række med samme række hos en anden, også tomme pladser. Ingen af rækkerne må være i ovnen, klistret eller have Bedste. Låse bliver, hvor de er."
 };
 
-// Reglerne på 2 A4-sider: spillets gang på side 1, kort og præciseringer på side 2
+// Reglerne på A4: spillets gang, en eksempeltur og til sidst kort og præciseringer. Fylder normalt 3 sider
 // Kortets udvidede regler, som de også står på regelarket
 function cardRule(id) {
   if (INGREDIENT_SET.has(id)) return L("Bruges til: {0}.", { list: COOKIE_DEFS.filter(c => c.reqs.includes(id)).map(c => ({ k: c.id })) }) + '<br><br>' + L(RULE_PLACE);
@@ -3336,7 +3379,101 @@ function cardRule(id) {
   return id !== "RISENGRØD" ? txt : txt + ' ' + [state.risenDoor ? L("Returkort kan stoppes med Døren er lukket!") : L("Returkort kan ikke stoppes med Døren er lukket!"),
     state.risenChain ? L("Risengrød kan spilles på Risengrød.") : L("Risengrød kan ikke spilles på Risengrød.")].join(' ');
 }
-function buildRulesSheetsHTML() {
+/* ---- Eksempeltur i reglerne ----
+   Tegnes ud fra den valgte udgave, startdato og kagernes værdier, så den altid passer til reglerne.
+   Hver figur er 300 enheder bred. */
+function exampleArt(bw) {
+  const col = c => bw ? '#000' : c, tint = c => bw ? '#fff' : c;
+  const GREEN = col('#23533a'), RED = col('#a3282b'), GREY = col('#8a7d6b');
+  const art = (id, x, y, size, op) => getCardSVG(id, bw).replace('<svg ', `<svg x="${x}" y="${y}" width="${size}" height="${size}" ${op ? `opacity="${op}"` : ''} `);
+  const text = (x, y, t, o = {}) => {
+    const size = o.size || 12, est = String(t).length * size * 0.56;
+    return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${o.weight || 700}" fill="${o.fill || '#222'}" text-anchor="${o.anchor || 'middle'}" ${o.max && est > o.max ? `textLength="${o.max}" lengthAdjust="spacingAndGlyphs"` : ''}>${t}</text>`;
+  };
+  // Buet pil fra (x1,y1) til (x2,y2) med knæk ved (cx,cy)
+  const arrow = (x1, y1, cx, cy, x2, y2, c = RED, dash) => {
+    const a = Math.atan2(y2 - cy, x2 - cx), h = 10;
+    const pt = (d, side) => `${(x2 - d * Math.cos(a) + side * Math.sin(a)).toFixed(1)},${(y2 - d * Math.sin(a) - side * Math.cos(a)).toFixed(1)}`;
+    return `<path d="M${x1} ${y1} Q${cx} ${cy} ${pt(h - 2, 0).replace(',', ' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" ${dash ? 'stroke-dasharray="5 5"' : ''}/><polygon points="${x2},${y2} ${pt(h, 6)} ${pt(h, -6)}" fill="${c}"/>`;
+  };
+  // Lange kortnavne deles på to linjer
+  const name = (t, x, y) => {
+    const w = t.split(' ');
+    if (t.length <= 8 || w.length < 2) return text(x, y + 3, t, { size: 10, max: 44 });
+    const cut = Math.ceil(w.length / 2);
+    return text(x, y - 2, w.slice(0, cut).join(' '), { size: 9.5, max: 45 }) + text(x, y + 8, w.slice(cut).join(' '), { size: 9.5, max: 45 });
+  };
+  const card = (id, x, y) => {
+    const c = CARD_BY_ID[id];
+    return `<rect x="${x}" y="${y}" width="50" height="66" rx="5" fill="${tint(c.bg)}" stroke="${col(c.color)}" stroke-width="2"/>${art(id, x + 7, y + 3, 36)}${name(SHORT_NAME[id], x + 25, y + 54)}`;
+  };
+  const slot = (id, x, y, full, hot) => `<rect x="${x}" y="${y}" width="32" height="32" rx="4" fill="${full ? '#fff' : tint('#faf6ee')}" stroke="${hot ? RED : full ? col(CARD_BY_ID[id].color) : GREY}" stroke-width="${hot ? 3 : 1.6}" ${full ? '' : 'stroke-dasharray="4 3"'}/>${art(id, x + 4, y + 4, 24, full ? 0 : 0.3)}`;
+  // En opskriftsrække. full: hvilke pladser der har kort, hot: pladsen, pilen peger på
+  const row = (cid, x, y, full, hot) =>
+    COOKIE_BY_ID[cid].reqs.map((id, i) => slot(id, x + i * 36, y, full.includes(i), i === hot)).join('');
+  const clock = (x, y, off) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#222" stroke-width="2"/><polyline points="${x},${y - 6} ${x},${y} ${x + 4},${y + 2}" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>${off ? `<path d="M${x - 11} ${y + 11} L${x + 11} ${y - 11}" stroke="${RED}" stroke-width="3.5" stroke-linecap="round"/>` : ''}`;
+  const oven = (cid, x, y, clocks, off) => `<rect x="${x}" y="${y}" width="86" height="88" rx="7" fill="${tint('#e9e1d4')}" stroke="#222" stroke-width="2.2"/><rect x="${x + 8}" y="${y + 26}" width="70" height="54" rx="5" fill="${tint('#ffe7b0')}" stroke="#222" stroke-width="1.8"/>${art(cid, x + 20, y + 30, 46)}` +
+    Array.from({ length: Math.min(clocks, 4) }, (_, i) => clock(x + 43 + (i - (Math.min(clocks, 4) - 1) / 2) * 21, y + 13, off)).join('');
+  const done = (cid, x, y) => `<rect x="${x}" y="${y}" width="78" height="88" rx="7" fill="${tint('#e6efe8')}" stroke="${GREEN}" stroke-width="2.5"/>${art(cid, x + 14, y + 6, 50)}${text(x + 39, y + 78, `+${COOKIE_BY_ID[cid].hearts} ❤`, { size: 18, fill: RED })}`;
+  const deck = (x, y) => [8, 4, 0].map(d => `<rect x="${x + d}" y="${y - d}" width="50" height="66" rx="5" fill="${tint('#23533a')}" stroke="${bw ? '#000' : '#fff'}" stroke-width="1.6"/>`).join('') + text(x + 25, y + 42, '★', { size: 26, fill: bw ? '#000' : '#ffe8b3' });
+  const cross = (x, y) => `<path d="M${x - 11} ${y - 11} L${x + 11} ${y + 11} M${x + 11} ${y - 11} L${x - 11} ${y + 11}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`;
+  const fig = (label, body, h) => `<svg class="ex-fig" viewBox="0 0 300 ${h}" role="img" aria-label="${label}" font-family="inherit">${body}</svg>`;
+  return { GREEN, RED, GREY, tint, text, arrow, card, slot, row, oven, done, deck, cross, fig };
+}
+// Returnerer eksemplets blokke: indledning, rækker med to trin og afslutning
+function exampleTurnBlocks(rules, has, smoke, bw) {
+  const a = exampleArt(bw);
+  const quick = COOKIE_BY_ID.PEBERNØDDER, slow = COOKIE_DEFS.find(c => c.id !== quick.id && c.clocks > 0), butter = slow || COOKIE_BY_ID.FINSKBRØD;
+  const gift = has("PAKKELEG"), steal = has("NISSEN_STJÆLER"), door = has("DØREN_LUKKET");
+  const place = gift ? 5 : 4, play = place + 1;
+  // En almindelig dag efter startdatoen, uden adventsbonus
+  let from = Math.min(startDay() + 3, 20);
+  if (ADVENT_DAYS.includes(from + 1)) from++;
+  const iS = quick.reqs.indexOf("SUKKER"), jS = butter.reqs.indexOf("SUKKER"), jB = butter.reqs.indexOf("SMØR"), jM = butter.reqs.indexOf("MEL");
+  const all = quick.reqs.map((_, i) => i), rowX = Math.min(100, 298 - butter.reqs.length * 36), butterX = rowX + jB * 36 + 16;
+  const steps = [];
+  const add = (num, title, body, txt, h = 112, wide) => steps.push(`<div class="ex-step ${wide ? 'wide' : ''}"><h3><span class="ex-num">${num}</span>${title}</h3>${a.fig(title, body, h)}<p>${txt}</p></div>`);
+
+  const tile = (d, x, on) => `<rect x="${x}" y="38" width="66" height="66" rx="6" fill="${on ? a.tint('#e6efe8') : '#fff'}" stroke="${on ? a.GREEN : a.GREY}" stroke-width="${on ? 3 : 1.6}"/>${a.text(x + 16, 62, d, { size: 19 })}`;
+  const pawn = (x, ghost) => `<g ${ghost ? 'opacity=".3"' : ''}><circle cx="${x}" cy="74" r="7" fill="${a.RED}"/><path d="M${x - 11} 99 Q${x} 72 ${x + 11} 99 Z" fill="${a.RED}"/></g>`;
+  add(1, L("Kalender"), tile(from, 40) + tile(from + 1, 117, true) + tile(from + 2, 194) + pawn(80, true) + pawn(157) + a.arrow(73, 32, 111, -4, 150, 34),
+    L("Alma er første spiller og rykker brikken frem til den {0}. De andre rykker den ikke.", from + 1));
+
+  if (slow) add(2, L("Tjek ovnen"), a.oven(slow.id, 24, 12, 1, true) + a.arrow(120, 56, 150, 40, 188, 54) + a.done(slow.id, 196, 12),
+    L("{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.", `<strong>${slow.name}</strong>`, slow.hearts) + (smoke ? ' ' + L("Glemmer Alma det, må de andre råbe <em>\"Røg i køkkenet!\"</em>") : ''));
+
+  const n = rules.drawPerTurn;
+  const drawn = ["SUKKER", ...["NISSEN_STJÆLER", "DØREN_LUKKET", "VARMLUFT", "TURBO", "NISSEN_OVN", "RISENGRØD"].filter(has)].slice(0, Math.min(n, 3));
+  add(3, L("Træk kort"), a.deck(14, 28) + a.arrow(80, 58, 98, 44, 118, 56) + drawn.map((id, i) => a.card(id, 126 + i * 56, 24)).join('') + (n > drawn.length ? a.text(126 + drawn.length * 56 + 2, 62, `+${n - drawn.length}`, { anchor: 'start', size: 14 }) : ''),
+    L("Alma trækker {0} kort fra bunken.", `<strong>${n}</strong>`) + (gift ? ' ' + L("Der er ikke noget Pakkeleg, så trin 4 springes over.") : ''));
+
+  add(place, L("Læg ingredienser"), a.card("SUKKER", 6, 30) + a.row(quick.id, 84, 24, all.filter(i => i !== iS), iS) + a.text(84 + quick.reqs.length * 36 + 4, 44, quick.name, { anchor: 'start', max: 100 }) +
+    a.row(butter.id, 84, 74, [], -1) + a.text(84, 120, butter.name, { anchor: 'start' }) +
+    a.arrow(58, 44, 88, -8, 100 + iS * 36, 20) + a.arrow(58, 76, 92, 56, 96 + jS * 36, 71, a.GREY, true),
+    L("Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.", `<strong>${quick.name}</strong>`), 124);
+
+  if (steal) add(play, L("Spil kort: dril de andre"), a.card("NISSEN_STJÆLER", 6, 24) + a.text(rowX - 6, 42, 'Bo', { anchor: 'end' }) + a.row(butter.id, rowX, 22, [jM, jB], jB) +
+    a.text(rowX - 6, 98, 'Alma', { anchor: 'end', max: rowX - 64 }) + a.row(butter.id, rowX, 78, [], jB) +
+    a.arrow(58, 36, 110, -10, butterX - 2, 18) + a.arrow(butterX, 57, butterX, 60, butterX, 75, a.GREEN),
+    L("Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.", `<strong>${CARD_BY_ID.NISSEN_STJÆLER.title}</strong>`));
+
+  const k = quick.clocks;
+  add(play, L("Bag"), a.text(10, 29, quick.name, { anchor: 'start' }) + a.row(quick.id, 10, 34, all) + a.arrow(122, 50, 150, 36, 194, 50) + (k ? a.oven(quick.id, 202, 12, k) : a.done(quick.id, 202, 12)) +
+    a.arrow(62, 70, 62, 84, 62, 92, a.GREY) + a.text(62, 107, L("Kasseres"), { size: 12, fill: a.GREY }),
+    k ? L("Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.", `<strong>${quick.name}</strong>`, k)
+      : L("Rækken er fuld, og Alma kasserer kortene. {0} har ingen ure, så kagen er færdig med det samme og giver {1} ❤.", `<strong>${quick.name}</strong>`, quick.hearts));
+
+  if (steal && door) add('!', L("Uden for din tur: forsvar"), a.text(31, 14, 'Freja') + a.card("NISSEN_STJÆLER", 6, 22) + a.arrow(60, 55, 80, 55, 112, 55) + a.cross(130, 55) + a.text(202, 14, 'Alma') + a.card("DØREN_LUKKET", 154, 22) + a.slot("SMØR", 216, 39, true),
+    L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 92, steps.length % 2 === 0);
+
+  const sum = (slow ? slow.hearts : 0) + (k ? 0 : quick.hearts), blocks = [];
+  blocks.push(`<h2>${L("Eksempel: Almas tur")}</h2><p>${L("Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".")}</p>`);
+  for (let i = 0; i < steps.length; i += 2) blocks.push(`<div class="ex-row">${steps.slice(i, i + 2).join('')}</div>`);
+  blocks.push(`<p class="ex-end">${sum ? L("Almas tur gav {0} ❤. Nu er det Bos tur.", sum) : L("Nu er det Bos tur.")}</p>`);
+  return blocks;
+}
+
+function buildRulesSheetsHTML(bw) {
   const bSum = sumObj(state.baseCounts);
   const eSum = sumObj(state.expCounts);
   const br = state.baseRules;
@@ -3357,18 +3494,18 @@ function buildRulesSheetsHTML() {
     ? (until === 0 ? L("Hver gang en af dine kager er færdig, sætter du 1 kryds ud for den på din hemmelige seddel. Alle må få antallet at vide, men ikke hvilke det er. Brikkerne bliver på START til juleaften.") : until === 24 ? L("Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.") : L("Til og med den {0}. december rykker du din brik 1 felt frem på scoreboardet pr. ❤, hver gang en kage er færdig. Når kalenderen rykker til den {1}., bliver brikkerne stående, og nye kager krydses af på jeres hemmelige sedler.", until, until + 1))
     : L("Tag 1 af kagens opskriftskort for hver færdig kage.") + ' ' + (until === 0 ? L("Læg kortene skjult i din dåse. Alle må få antallet at vide, men ikke hvilke det er.") : until === 24 ? L("Læg kortene åbent foran dig, så alle kan se, hvem der fører.") : L("Til og med den {0}. december ligger kortene åbent foran dig. Når brikken rykker til den {1}., lægger alle deres kort i dåsen, og nye kort lægges skjult oveni.", until, until + 1));
   const li = list => list.filter(Boolean).map(x => `<li>${x}</li>`).join('');
-  const head = page => `<div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:0.5mm solid #23533a; padding-bottom:1.5mm;">
+  const head = (page, total) => `<div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:0.5mm solid #23533a; padding-bottom:1.5mm;">
           <h1>${simple ? L("Juleknas Simpel – Regler") : L("Juleknas – Regler")}</h1>
-          <span style="font-weight:700; font-size:8.5pt;">${simple ? L("2–4 spillere · Fra 7 år") : L("2–4 spillere")} · ${L("Side {0} af 2", page)}</span>
+          <span style="font-weight:700; font-size:8.5pt;">${simple ? L("2–4 spillere · Fra 7 år") : L("2–4 spillere")} · ${L("Side {0} af {1}", page, total)}</span>
         </div>`;
-  const sheet = (page, body) => `<div class="a4-portrait-sheet">
-    <div class="rules-sheet-inner rules-long page-${page}">
+  const sheet = (page, total, dense, body) => `<div class="a4-portrait-sheet">
+    <div class="rules-sheet-inner rules-long ${dense ? 'dense' : ''}">
       <div>
-        ${head(page)}
+        ${head(page, total)}
 ${body}
       </div>
     </div>
-    ${page === 2 ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
+    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
   </div>`;
 
   const page1 = `${simple ? `<div class="rules-intro">
@@ -3427,14 +3564,13 @@ ${body}
           </div>
         </div>`;
 
-  const page2 = `        <h2>${simple ? L("Kortene ({0} kort)", bSum) : L("Kortene ({0} kort)", bSum + eSum)}</h2>
+  const cardBlocks = [`<h2>${simple ? L("Kortene ({0} kort)", bSum) : L("Kortene ({0} kort)", bSum + eSum)}</h2>
         <p>${L("Ingredienser ({0}): {1}.", ingSum, ing.map(c => `${c.title} ${amount(c.id)}`).join(', '))}</p>
         <table class="mini-rule-table card-rules">
           <thead><tr><th>${L("Kort (antal)")}</th><th>${L("Sådan virker det")}</th></tr></thead>
           <tbody>${cardRows}</tbody>
-        </table>
-
-        <div class="rules-cols">
+        </table>`,
+    `<div class="rules-cols">
           <div>
             <h2>${L("Drillekort og forsvar")}</h2>
             <ul>${li([L("Drillekort må spilles fra første tur, og du må ramme den samme spiller flere gange."), L("Et drillekort skal have et gyldigt mål. Ellers bliver det på hånden."), (has("DØREN_LUKKET") || has("RISENGRØD")) && L("Nævn målet, før den anden svarer. Kun den, der bliver ramt, må svare med et reaktionskort."), L("Brugte kort lægges i afkastbunken med det samme, også låse. Brug en brik til at vise, hvad der er spærret."), has("SPRÆNGT_SIKRING") && has("KLISTRET") && L("En opskrift kan ikke være låst og klistret på samme tid."), !smoke && L("Glemmer nogen at tjekke ovnen, må de gøre det, så snart I opdager det.")])}</ul>
@@ -3443,11 +3579,31 @@ ${body}
             ${smoke ? `<h2>🔥 ${L("Røg i køkkenet!")}</h2>
             <ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget. I må gerne grine.")])}</ul>` : ''}
           </div>
-        </div>
-            ${simple || !bSum ? '' : `<h2>${L("Simpel: den børnevenlige udgave")}</h2>
-            <p>${L("Tag alle ★-kort ud, og brug kalenderens side uden ★. Start med <strong>{0} kort</strong>, og træk <strong>{1}</strong> pr. tur. Ekstra kort på adventssøndage: {2}. Røg-reglen gælder ikke.", br.startHand, br.drawPerTurn, adventLeft().map(d => '+' + br.advent[d]).join(', '))}</p>`}`;
+        </div>`,
+    simple || !bSum ? '' : `<h2>${L("Simpel: den børnevenlige udgave")}</h2>
+            <p>${L("Tag alle ★-kort ud, og brug kalenderens side uden ★. Start med <strong>{0} kort</strong>, og træk <strong>{1}</strong> pr. tur. Ekstra kort på adventssøndage: {2}. Røg-reglen gælder ikke.", br.startHand, br.drawPerTurn, adventLeft().map(d => '+' + br.advent[d]).join(', '))}</p>`].filter(Boolean);
 
-  return [sheet(1, page1), sheet(2, page2)];
+  // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én
+  const parts = [{ blocks: [page1] }, { blocks: exampleTurnBlocks(rules, has, smoke, bw) }, { blocks: cardBlocks, dense: true }];
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute; left:0; top:0; visibility:hidden; pointer-events:none;';
+  document.body.append(probe);
+  const fits = (blocks, dense) => {
+    probe.innerHTML = sheet(1, 9, dense, blocks.join(''));
+    const box = probe.querySelector('.rules-sheet-inner');
+    return box.scrollHeight <= box.clientHeight;
+  };
+  const pages = [];
+  parts.forEach(({ blocks, dense }) => {
+    let cur = [];
+    blocks.forEach(b => {
+      if (cur.length && !fits([...cur, b], dense)) { pages.push({ dense, cur }); cur = []; }
+      cur.push(b);
+    });
+    pages.push({ dense, cur });
+  });
+  probe.remove();
+  return pages.map((p, i) => sheet(i + 1, pages.length, p.dense, p.cur.join('')));
 }
 
 // Hemmelige sedler til skjulte point. Tallene er summen af ❤, så man slipper for at gange
@@ -3605,8 +3761,8 @@ function renderPrintPreview() {
     const sepSheets  = document.getElementById('pr-sep-sheets').checked;
 
     if (incRules) {
-      buildRulesSheetsHTML().forEach((html, i) => {
-        captions.push(L("Regler – side {0} af 2 (afstemt med dine indstillinger)", i + 1));
+      buildRulesSheetsHTML(bw).forEach((html, i, all) => {
+        captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, all.length));
         sheets.push(html);
       });
     }
