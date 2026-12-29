@@ -1933,7 +1933,7 @@ const I18N_ROWS = [
   ["❤ for hver pris", "❤ för varje pris", "❤ for hver pris", "❤ palkintoa kohti", "❤ for each prize"],
   ["❤ · slået fra", "❤ · avstängt", "❤ · slått av", "❤ · pois käytöstä", "❤ · turned off"],
   ["Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.", "Årets bagare: Flest pepparnötter, flest finska pinnar och flest vaniljkransar ger var sitt pris när spelet slutar.", "Årets baker: Flest peppernøtter, flest finskbrød og flest vaniljekranser gir hver sin pris når spillet slutter.", "Vuoden leipuri: Eniten leivonnaisia lajeissa piparpähkinät, mantelipuikot ja vaniljakranssit tuo kukin palkinnon pelin päättyessä.", "Baker of the Year: Most peppernuts, most Finnish bread and most vanilla wreaths each win a prize when the game ends."],
-  ["Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.", "Simuleringar ger bäst balans med 5 ❤ i Julknas och 10 ❤ i Extra. Är ni bara 2, välj 3 och 5 ❤.", "Simuleringer gir best balanse med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er dere bare 2, velg 3 og 5 ❤.", "Simulaatioissa paras tasapaino on 5 ❤ pelissä Meni pipariksi ja 10 ❤ versiossa Extra. Kaksin pelatessa valitkaa 3 ja 5 ❤.", "Simulations give the best balance with 5 ❤ in Christmas Crunch and 10 ❤ in Extra. With only 2 players, choose 3 and 5 ❤."],
+  ["Anbefalet i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", "Rekommenderat i {0}: {1} ❤ med 2 spelare, {2} ❤ med 3 och {3} ❤ med 4.", "Anbefalt i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", "Suositus versiossa {0}: {1} ❤ 2 pelaajalla, {2} ❤ 3 pelaajalla ja {3} ❤ 4 pelaajalla.", "Recommended in {0}: {1} ❤ with 2 players, {2} ❤ with 3 and {3} ❤ with 4."],
   ["Den, der kan vinde en pris (Årets bager)", "Den som kan vinna ett pris (Årets bagare)", "Den som kan vinne en pris (Årets baker)", "Se, jolla voi voittaa palkinnon (Vuoden leipuri)", "The one that can win a prize (Baker of the Year)"],
   ["Prisjæger", "Prisjägare", "Prisjeger", "Palkinnonmetsästäjä", "Prize hunter"],
   ["🏅 Årets bager, {0}: {1} (+{2} ❤)", "🏅 Årets bagare, {0}: {1} (+{2} ❤)", "🏅 Årets baker, {0}: {1} (+{2} ❤)", "🏅 Vuoden leipuri, {0}: {1} (+{2} ❤)", "🏅 Baker of the Year, {0}: {1} (+{2} ❤)"],
@@ -2329,6 +2329,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.10.2", items: [] },
   { v: "1.10.1", items: [] },
   { v: "1.10.0", items: ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny strategi: Prisjæger går efter priserne i Årets bager."] },
   { v: "1.9.0", items: ["Færre specialkort og flere ingredienser i Juleknas og Ekstra.", "Ny strategi: Hofbager satser på brunkager med Kgl. Hofleverandør og bremser de andres."] },
@@ -3012,6 +3013,8 @@ function setStartDay(v) {
 const openUntil = () => (state.openUntil || 0) >= startDay() ? state.openUntil : 0;
 // Årets bager: flest af hver af de tre små kager giver ekstra ❤ til slut. 0 = reglen er slået fra
 const AWARD_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE"], AWARD_MAX = 50;
+// Mest lige vinderchancer med 2, 3 og 4 spillere (3,4 mio. simulerede partier med standardkort, v1.10.1). Simpel er ikke testet
+const AWARD_BEST = { optimized: [1, 1, 2], wild: [2, 3, 4] };
 const madeOf = (p, cid) => (p.made || {})[cid] || 0;
 const addMade = (p, cid) => { (p.made = p.made || {})[cid] = madeOf(p, cid) + 1; };
 // De spillere, der har flest af en kage. Står det lige, får alle prisen
@@ -3034,7 +3037,8 @@ function renderScoreSettings() {
         <input type="number" id="cfg-award" min="0" max="${AWARD_MAX}" inputmode="numeric" value="${state.award || 0}" onchange="setAward(this.value)">
         <button type="button" class="step-btn" id="award-more" aria-label="${L("Årets bager")}: ${L("1 mere")}" onclick="setAward((state.award || 0) + 1, this.id)" ${state.award >= AWARD_MAX ? 'disabled' : ''}>+</button>
       </div><span>${state.award > 0 ? L("❤ for hver pris") : L("❤ · slået fra")}</span></div></div>
-    <p class="heart-note">${L("Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.")} ${L("Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.")}</p>
+    <p class="heart-note">${L("Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.")}</p>
+    ${AWARD_BEST[currentPreset()] ? `<p class="heart-note"><strong>${L("Anbefalet i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", [EDITIONS[currentPreset()].short], ...AWARD_BEST[currentPreset()])}</strong></p>` : ''}
     <p class="heart-note">${L("Gælder regler, print, Test og nye spil. Et spil, der er i gang, beholder sin måde at tælle på.")}</p>`;
   document.getElementById('lbl-inc-recipes').hidden = usesSheet();
   document.getElementById('lbl-inc-score').hidden = !usesSheet() || openUntil() === 24;
