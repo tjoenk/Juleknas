@@ -1003,6 +1003,17 @@
   .card-pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .card-pick svg { display: block; width: 100%; height: 100%; }
   #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
+  /* Kort med hjælpetekst: langt tryk eller højreklik */
+  [data-card] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  #card-help { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #card-help::backdrop { background: rgba(0,0,0,.5); }
+  #card-help .help-head { display: flex; align-items: center; gap: 14px; }
+  #card-help .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
+  #card-help h3 { margin: 0; font-size: 18px; line-height: 1.2; }
+  #card-help .help-cat { font-size: 12.5px; color: var(--muted); }
+  #card-help p { margin: 12px 0; font-size: 15px; line-height: 1.45; }
+  #card-help .btn { width: 100%; }
+  .play-hint { flex: 1 0 100%; margin: 0; font-size: 12.5px; color: var(--muted); }
   /* Toggles under Spil */
   .play-toggles { display: flex; flex-wrap: wrap; gap: 8px 22px; flex: 1 0 100%; }
   .switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px !important; height: 24px !important; margin: 0; border-radius: 12px; background: #b7ab98; cursor: pointer; transition: background .15s; }
@@ -1678,6 +1689,14 @@
               <button type="button" id="pref-board-text" onclick="setPref('icons', false)">Tekst</button>
             </span>
           </div>
+          <div class="chk-label" role="group" aria-labelledby="pref-menu-label">
+            <strong id="pref-menu-label">Menuerne viser:</strong>
+            <span class="seg">
+              <button type="button" id="pref-menu-icons" onclick="setPref('menuIcons', true)">Ikoner</button>
+              <button type="button" id="pref-menu-text" onclick="setPref('menuIcons', false)">Tekst</button>
+            </span>
+          </div>
+          <p class="play-hint">Hold et kort nede, eller højreklik på det, for at se dets regler.</p>
         </div>
       </div>
       </details>
@@ -1719,6 +1738,8 @@
   </div>
 </div>
 
+<dialog id="card-help" class="no-print" aria-labelledby="card-help-title"></dialog>
+
 <div id="toast" class="toast no-print" role="status"></div>
 
 <script>
@@ -1734,6 +1755,9 @@ const I18N_ROWS = [
   // Toggles under Spil
   ["⚙️ Indstillinger", "⚙️ Inställningar", "⚙️ Innstillinger", "⚙️ Asetukset", "⚙️ Settings"],
   ["Læg kort automatisk, når de kun passer ét sted", "Lägg kort automatiskt när de bara passar på ett ställe", "Legg kort automatisk når de bare passer ett sted", "Aseta kortit automaattisesti, kun niille on vain yksi paikka", "Place cards automatically when they only fit in one place"],
+  ["Menuerne viser:", "Menyerna visar:", "Menyene viser:", "Valikoissa näkyy:", "Menus show:"],
+  ["Hold et kort nede, eller højreklik på det, for at se dets regler.", "Håll ner ett kort, eller högerklicka på det, för att se dess regler.", "Hold inne et kort, eller høyreklikk på det, for å se reglene.", "Näet kortin säännöt painamalla sitä pitkään tai napsauttamalla hiiren oikealla painikkeella.", "Press and hold a card, or right-click it, to see its rules."],
+  ["Bruges til: {0}.", "Används till: {0}.", "Brukes til: {0}.", "Käytetään: {0}.", "Used for: {0}."],
   ["Spillepladen viser:", "Spelplanen visar:", "Brettet viser:", "Laudalla näkyy:", "Board shows:"],
   ["Ikoner", "Ikoner", "Ikoner", "Kuvakkeet", "Icons"],
   ["Tekst", "Text", "Tekst", "Teksti", "Text"],
@@ -2101,7 +2125,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #toast, script, style';
+    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -3013,6 +3037,7 @@ function chunkCardsToSheets(items, labelPrefix, sheetsOut, captionsOut) {
 }
 
 // Uddybet regeltekst pr. kort (selve kortene har kortere tekst)
+const RULE_PLACE = "<strong>Læg ingredienser.</strong> Ingredienser, der passer på en tom plads, <em>skal</em> lægges. Passer de flere steder, vælger du selv. Der kan ikke lægges kort på en række, mens dens kage er i ovnen. Kort, der ikke passer, bliver på hånden. Får du ingredienser uden for din tur, lægges de først i din egen tur.";
 const CARD_RULES = {
   MORMOR: "Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles, rodes i eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.",
   VARMLUFT: "Fjern 1 bagetid fra en af dine kager i ovnen. Er der 0 tilbage, er kagen færdig med det samme.",
@@ -3032,6 +3057,13 @@ const CARD_RULES = {
 };
 
 // Reglerne på 2 A4-sider: spillets gang på side 1, kort og præciseringer på side 2
+// Kortets udvidede regler, som de også står på regelarket
+function cardRule(id) {
+  if (INGREDIENT_SET.has(id)) return L("Bruges til: {0}.", { list: COOKIE_DEFS.filter(c => c.reqs.includes(id)).map(c => ({ k: c.id })) }) + '<br><br>' + L(RULE_PLACE);
+  const txt = L(CARD_RULES[id]);
+  return id !== "RISENGRØD" ? txt : txt + ' ' + [state.risenDoor ? L("Returkort kan stoppes med Døren er lukket!") : L("Returkort kan ikke stoppes med Døren er lukket!"),
+    state.risenChain ? L("Risengrød kan spilles på Risengrød.") : L("Risengrød kan ikke spilles på Risengrød.")].join(' ');
+}
 function buildRulesSheetsHTML() {
   const bSum = sumObj(state.baseCounts);
   const eSum = sumObj(state.expCounts);
@@ -3046,10 +3078,7 @@ function buildRulesSheetsHTML() {
   const ing = CARD_DEFS.filter(c => INGREDIENT_SET.has(c.id) && has(c.id));
   const ingSum = ing.reduce((n, c) => n + bc(c.id) + ec(c.id), 0);
   const cardRows = CARD_DEFS.filter(c => !INGREDIENT_SET.has(c.id) && has(c.id)).map(c => {
-    let txt = L(CARD_RULES[c.id]);
-    if (c.id === "RISENGRØD") txt += ' ' + [state.risenDoor ? L("Returkort kan stoppes med Døren er lukket!") : L("Returkort kan ikke stoppes med Døren er lukket!"),
-      state.risenChain ? L("Risengrød kan spilles på Risengrød.") : L("Risengrød kan ikke spilles på Risengrød.")].join(' ');
-    return `<tr><td><strong>${c.title}</strong> <span style="white-space:nowrap;">(${amount(c.id)})</span></td><td>${txt}</td></tr>`;
+    return `<tr><td><strong>${c.title}</strong> <span style="white-space:nowrap;">(${amount(c.id)})</span></td><td>${cardRule(c.id)}</td></tr>`;
   }).join('');
   const until = openUntil(), needsTin = !usesSheet() && until < 24;
   const scoreHow = usesSheet()
@@ -3116,7 +3145,7 @@ ${body}
               L("<strong>Tjek ovnen.</strong> Fjern 1 bagetid fra hver af dine kager i ovnen, <em>før</em> du trækker kort. Er der 0 tilbage, er kagen færdig og giver ❤. Rækken er nu fri igen."),
               L("<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). Er bunken tom, så bland afkastbunken til en ny. Er begge tomme, trækker du ikke flere.", rules.drawPerTurn),
               has("PAKKELEG") && L("<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen. Får du det uden for din tur, spilles det i din næste tur."),
-              L("<strong>Læg ingredienser.</strong> Ingredienser, der passer på en tom plads, <em>skal</em> lægges. Passer de flere steder, vælger du selv. Der kan ikke lægges kort på en række, mens dens kage er i ovnen. Kort, der ikke passer, bliver på hånden. Får du ingredienser uden for din tur, lægges de først i din egen tur."),
+              L(RULE_PLACE),
               L("<strong>Spil kort, og bag.</strong> Spil så mange hjælpe- og drillekort, du vil. Er en række fuld, må du sætte kagen i ovnen: Kassér rækkens kort, og læg 1 bagetid på ovnen pr. ur. Du må også vente og bruge rækken som reserve. Får du nye ingredienser undervejs, skal de lægges, hvis de passer.") + ' ' + L("Hver opskrift har sin egen ovn, så du kan bage flere slags på én gang.") + (COOKIE_DEFS.some(c => c.clocks === 0) ? ' ' + L("Kager uden ure er færdige med det samme.") : '')
             ])}</ol>
 
@@ -3800,7 +3829,7 @@ function renderStrategies() {
       <button class="step-btn" ${off || (i === 0 ? 'disabled' : '')} aria-label="${L("{0} op", { k: cid })}" onclick="moveCookie(${i}, -1)">↑</button>
       <button class="step-btn" ${off || (i === 3 ? 'disabled' : '')} aria-label="${L("{0} ned", { k: cid })}" onclick="moveCookie(${i}, 1)">↓</button></li>`).join('')}</ol>`;
   const cards = Object.entries(STRAT_CARDS).map(([group, ids]) => `<h3>${L(group)}</h3>${ids.map(c => `<label class="strat-card">
-      <span class="strat-art">${getCardSVG(c, false)}</span><span>${CARD_BY_ID[c].title}</span>
+      <span class="strat-art" data-card="${c}">${getCardSVG(c, false)}</span><span data-card="${c}">${CARD_BY_ID[c].title}</span>
       <select id="st-card-${c}" ${off} onchange="setStrategyCard('${c}', this.value)">${Object.entries(CARD_MODES).map(([v, t]) => `<option value="${v}" ${x.cards[c] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}`).join('');
   document.getElementById('strat-editor').innerHTML = `
     <div class="card-box">
@@ -4330,7 +4359,7 @@ function renderBaselineInfo() {
 let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
-const prefs = { auto: true, icons: true };
+const prefs = { auto: true, icons: true, menuIcons: true };
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   Object.keys(prefs).forEach(k => { if (typeof saved[k] === 'boolean') prefs[k] = saved[k]; });
@@ -4339,6 +4368,8 @@ function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
   document.getElementById('pref-board-icons').setAttribute('aria-pressed', prefs.icons);
   document.getElementById('pref-board-text').setAttribute('aria-pressed', !prefs.icons);
+  document.getElementById('pref-menu-icons').setAttribute('aria-pressed', prefs.menuIcons);
+  document.getElementById('pref-menu-text').setAttribute('aria-pressed', !prefs.menuIcons);
 }
 function setPref(key, val) {
   prefs[key] = val;
@@ -4583,7 +4614,7 @@ function playPakkeleg(p, done) {
   openModal(L("🎁 Pakkeleg"),
     `<p>${L(p.isAI ? "{0} spillede Pakkeleg. Vælg 1 kort, du giver til <strong>{1}</strong>:" : "Du spillede Pakkeleg. Vælg 1 kort, du giver til <strong>{1}</strong>:", { p }, { p: G.players[1] })}</p>`,
     kinds.map(c => ({
-      card: c, count: human.hand.filter(x => x === c).length, label: CARD_BY_ID[c].title,
+      card: c, count: human.hand.filter(x => x === c).length, label: ["{0}{1}", { c }, countText(human.hand.filter(x => x === c).length)],
       fn: () => { closeModal(); pass(human.hand.indexOf(c)); }
     }))
   );
@@ -4948,7 +4979,7 @@ function humanClickHandCard(handIdx) {
 // Besked med OK-knap. Spillet venter, til der er trykket OK
 function showEvent(cardId, title, html, next) {
   openModal(title,
-    `<div class="event-box"><div class="event-art">${getCardSVG(cardId, false)}</div><div>${html}</div></div>`,
+    `<div class="event-box"><div class="event-art" data-card="${cardId}">${getCardSVG(cardId, false)}</div><div>${html}</div></div>`,
     [{ label: "OK", primary: true, fn: () => { closeModal(); if (next) next(); } }]);
 }
 
@@ -5364,20 +5395,64 @@ function finishWholeGame() {
   openModal(G.sheet || G.openUntil === 24 ? L("🎄 Pointene afsløres – Juleaften!") : L("🎄 Kagedåserne åbnes – Juleaften!"), rows, [{ label: "Luk", fn: closeModal }]);
 }
 
-// Et kort, der kan vælges: kun ikon og evt. antal. Navnet findes som tooltip og til skærmlæsere
+const countText = n => n > 1 ? ` (${n})` : '';
+// Et kort, der kan vælges i en menu: ikon med evt. antal eller tekst (prefs.menuIcons).
+// Som ikon findes navnet som tooltip og til skærmlæsere
 function cardPickHTML(a, onclick) {
   const label = esc(stripTags(L(a.label)));
-  return `<button type="button" class="card-pick" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
+  if (!prefs.menuIcons) return `<button type="button" class="btn" data-card="${a.card}" ${onclick ? `onclick="${onclick}"` : ''}>${label}</button>`;
+  return `<button type="button" class="card-pick" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
 }
+
+/* ---- Hjælpetekst: langt tryk eller højreklik på alt med data-card ---- */
+let pressTimer = null, pressAt = null, swallowClick = false;
+function openCardHelp(id) {
+  clearTimeout(pressTimer);
+  const el = document.getElementById('card-help'), card = CARD_BY_ID[id];
+  if (!card || el.open) return;
+  el.style.setProperty('--c', card.color);
+  el.innerHTML = `<div class="help-head">${getCardSVG(id, false)}<div><h3 id="card-help-title">${card.title}</h3><div class="help-cat">${card.cat}</div></div></div>
+    <p>${cardRule(id)}</p>
+    <button type="button" class="btn btn-green" onclick="document.getElementById('card-help').close()">${L("Luk")}</button>`;
+  el.showModal();
+}
+document.addEventListener('pointerdown', e => {
+  swallowClick = false;
+  clearTimeout(pressTimer);
+  const t = e.target.closest('[data-card]');
+  if (!t || e.button !== 0 || !e.isPrimary) return;
+  pressAt = [e.clientX, e.clientY];
+  pressTimer = setTimeout(() => { swallowClick = true; openCardHelp(t.dataset.card); }, 500);
+}, true);
+document.addEventListener('pointermove', e => {
+  if (pressAt && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) clearTimeout(pressTimer);
+}, true);
+['pointerup', 'pointercancel', 'scroll'].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
+document.addEventListener('contextmenu', e => {
+  const t = e.target.closest('[data-card]');
+  if (!t) return;
+  e.preventDefault();
+  swallowClick = true;
+  openCardHelp(t.dataset.card);
+});
+// Når fingeren løftes efter et langt tryk, må kortet ikke også blive spillet (detail 0 = tastatur)
+document.addEventListener('click', e => {
+  if (swallowClick && e.detail > 0) { e.preventDefault(); e.stopPropagation(); }
+  else if (e.target.id === 'card-help') { // tryk uden for boksen lukker
+    const b = e.target.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) e.target.close();
+  }
+  swallowClick = false;
+}, true);
 
 function openModal(title, bodyHTML, actions) {
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').innerHTML = bodyHTML;
   const actEl = document.getElementById('modal-actions');
-  // Kort vælges med ikoner, øvrige handlinger med almindelige knapper
+  // Kort vælges med ikon eller tekst, øvrige handlinger med almindelige knapper
   const cards = actions.filter(a => a.card);
   actEl.innerHTML = cards.length ? `<div class="card-picks">${cards.map(a => cardPickHTML(a)).join('')}</div>` : '';
-  actEl.querySelectorAll('.card-pick').forEach((b, i) => { b.onclick = cards[i].fn; });
+  actEl.querySelectorAll('[data-card]').forEach((b, i) => { b.onclick = cards[i].fn; });
   actions.filter(a => !a.card).forEach(a => {
     const b = document.createElement('button');
     b.className = a.primary ? 'btn btn-green' : 'btn btn-sm';
@@ -5397,7 +5472,7 @@ function closeModal() {
 function slotHTML(id, cls, style, onclick, label) {
   const tag = onclick ? 'button' : 'div';
   const name = prefs.icons || onclick ? `aria-label="${label}"` : '';
-  return `<${tag} class="ui-slot ${prefs.icons ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : prefs.icons ? 'role="img"' : ''} ${name} title="${label}">${prefs.icons ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : slotName(id)}</${tag}>`;
+  return `<${tag} data-card="${id}" class="ui-slot ${prefs.icons ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : prefs.icons ? 'role="img"' : ''} ${name} title="${label}">${prefs.icons ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : slotName(id)}</${tag}>`;
 }
 function filledSlotHTML(val, cls, onclick) {
   const col = CARD_BY_ID[val].color;
@@ -5464,7 +5539,7 @@ function renderGameUI() {
     const label = val ? CARD_BY_ID[val].title : L("Mangler {0}", { c: req });
     const hit = big && targetAction('slot', pl, ck.id, k);
     const cls = `mini-ing ${val ? 'has' : ''} ${hit ? 'tgt' : ''} ${big && T.picked && T.picked(pl, ck.id, k) ? 'picked' : ''}`;
-    const attrs = `class="${cls}" style="--c:${CARD_BY_ID[val || req].color}" title="${label}"`;
+    const attrs = `data-card="${val || req}" class="${cls}" style="--c:${CARD_BY_ID[val || req].color}" title="${label}"`;
     const art = getCardSVG(val || req, false);
     return hit
       ? `<button type="button" ${attrs} aria-label="${pl.name}, ${ck.name}: ${label}" onclick="hitTarget('slot', ${pl.id}, '${ck.id}', ${k})">${art}</button>`
@@ -5531,7 +5606,7 @@ function renderGameUI() {
       const canHof = h.hand.includes("HOFLEVERANDØR");
       rightBtn = `<span style="margin-left:auto; display:flex; gap:5px;">
         <button class="btn btn-green btn-sm" onclick="humanStartRowOven('${ck.id}', false)">${G.clocks[ck.id] === 0 ? L("🍪 Bag færdig nu") : L("🔥 Sæt i ovn ({0} ur)", G.clocks[ck.id])}</button>
-        ${canHof ? `<button class="btn btn-primary btn-sm" onclick="humanStartRowOven('${ck.id}', true)">${L("👑 + Hofleverandør")}</button>` : ''}
+        ${canHof ? `<button class="btn btn-primary btn-sm" data-card="HOFLEVERANDØR" onclick="humanStartRowOven('${ck.id}', true)">${L("👑 + Hofleverandør")}</button>` : ''}
       </span>`;
     } else {
       rightBtn = `<span style="margin-left:auto; font-size:12px; color:var(--muted);">${ovenText(ck.id)}</span>`;
@@ -5588,7 +5663,7 @@ function renderGameUI() {
     ctrl.innerHTML = `<button class="btn btn-green" onclick="startNewGame()">${L("🎲 Spil igen")}</button>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
-      ${(T.actions || []).some(a => a.card) ? `<div class="card-picks"><span aria-hidden="true">✋</span>${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
+      ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menuIcons ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
       ${(T.actions || []).filter(a => !a.card).map(a => `<button class="btn ${a.primary ? 'btn-green' : ''}" onclick="${a.fn}">${L(a.label)}</button>`).join('')}
       ${T.cancel ? `<button class="btn" onclick="cancelTarget()">${L("Annuller")}</button>` : ''}`;
   } else if (G.turnIdx !== 0) {
@@ -5598,7 +5673,7 @@ function renderGameUI() {
     ctrl.innerHTML = `
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("1. Tjek ovnen (-1 bagetid)")}</button>` : ''}
       ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-primary" onclick="humanDrawCards()">${L("2. Træk kort ({0} stk.)", G.rules.drawPerTurn + advBonus)}</button>` : ''}
-      ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
+      ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
       ${G.placing ? `<span class="place-msg">${L("👆 Tryk på et felt til <strong>{0}</strong>", { c: G.placing.card })}</span>
         <button class="btn" onclick="togglePlacing(${G.placing.idx})">${L("Annuller")}</button>` : ''}
       ${G.phase === 'ACTION' && !firstCard && !G.placing ? `<button class="btn btn-primary" onclick="humanEndTurn()">${L("✔ Afslut din tur")}</button>` : ''}
