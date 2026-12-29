@@ -989,6 +989,7 @@
   .heart-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .heart-item strong { display: block; font-size: 13px; }
   .heart-item label { display: block; margin: 5px 0 3px; font-size: 12px; color: var(--muted); }
+  .award-pick { display: flex; align-items: center; gap: 10px; }
   .award-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .award-status small { color: var(--muted); }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
@@ -1929,8 +1930,8 @@ const I18N_ROWS = [
   ["Reglerne har fået et eksempel på en tur med tegninger og pile.", "Reglerna har fått ett exempel på en tur med bilder och pilar.", "Reglene har fått et eksempel på en tur med tegninger og piler.", "Säännöissä on nyt esimerkkivuoro kuvineen ja nuolineen.", "The rules now include an example turn with drawings and arrows."],
   // Årets bager
   ["Årets bager", "Årets bagare", "Årets baker", "Vuoden leipuri", "Baker of the Year"],
-  ["{0} ❤ for hver pris", "{0} ❤ för varje pris", "{0} ❤ for hver pris", "{0} ❤ palkintoa kohti", "{0} ❤ for each prize"],
-  ["Nej, uden priser", "Nej, utan priser", "Nei, uten priser", "Ei, ilman palkintoja", "No, without prizes"],
+  ["❤ for hver pris", "❤ för varje pris", "❤ for hver pris", "❤ palkintoa kohti", "❤ for each prize"],
+  ["❤ · slået fra", "❤ · avstängt", "❤ · slått av", "❤ · pois käytöstä", "❤ · turned off"],
   ["Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.", "Årets bagare: Flest pepparnötter, flest finska pinnar och flest vaniljkransar ger var sitt pris när spelet slutar.", "Årets baker: Flest peppernøtter, flest finskbrød og flest vaniljekranser gir hver sin pris når spillet slutter.", "Vuoden leipuri: Eniten leivonnaisia lajeissa piparpähkinät, mantelipuikot ja vaniljakranssit tuo kukin palkinnon pelin päättyessä.", "Baker of the Year: Most peppernuts, most Finnish bread and most vanilla wreaths each win a prize when the game ends."],
   ["Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.", "Simuleringar ger bäst balans med 5 ❤ i Julknas och 10 ❤ i Extra. Är ni bara 2, välj 3 och 5 ❤.", "Simuleringer gir best balanse med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er dere bare 2, velg 3 og 5 ❤.", "Simulaatioissa paras tasapaino on 5 ❤ pelissä Meni pipariksi ja 10 ❤ versiossa Extra. Kaksin pelatessa valitkaa 3 ja 5 ❤.", "Simulations give the best balance with 5 ❤ in Christmas Crunch and 10 ❤ in Extra. With only 2 players, choose 3 and 5 ❤."],
   ["Den, der kan vinde en pris (Årets bager)", "Den som kan vinna ett pris (Årets bagare)", "Den som kan vinne en pris (Årets baker)", "Se, jolla voi voittaa palkinnon (Vuoden leipuri)", "The one that can win a prize (Baker of the Year)"],
@@ -2328,6 +2329,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.10.1", items: [] },
   { v: "1.10.0", items: ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny strategi: Prisjæger går efter priserne i Årets bager."] },
   { v: "1.9.0", items: ["Færre specialkort og flere ingredienser i Juleknas og Ekstra.", "Ny strategi: Hofbager satser på brunkager med Kgl. Hofleverandør og bremser de andres."] },
   { v: "1.8.0", items: ["Ny start: Du får 7 kort før første tur og trækker først igen i din anden tur."] },
@@ -3009,7 +3011,7 @@ function setStartDay(v) {
 // Ligger datoen for åbne point før startdatoen, er pointene skjult hele spillet
 const openUntil = () => (state.openUntil || 0) >= startDay() ? state.openUntil : 0;
 // Årets bager: flest af hver af de tre små kager giver ekstra ❤ til slut. 0 = reglen er slået fra
-const AWARD_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE"], AWARD_STEPS = [0, 3, 5, 8, 10, 15];
+const AWARD_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE"], AWARD_MAX = 50;
 const madeOf = (p, cid) => (p.made || {})[cid] || 0;
 const addMade = (p, cid) => { (p.made = p.made || {})[cid] = madeOf(p, cid) + 1; };
 // De spillere, der har flest af en kage. Står det lige, får alle prisen
@@ -3026,13 +3028,21 @@ function renderScoreSettings() {
       <select id="cfg-scoring" onchange="setScoring('scoring', this.value)">${opt('cards', L("Opskriftskort"), state.scoring || 'cards')}${opt('sheet', L("Scoreboard med brikker"), state.scoring)}</select></label>
     <label class="score-row"><span>${L("Åbne point")}</span>
       <select id="cfg-open-until" onchange="setScoring('openUntil', +this.value)">${opt(0, L("Nej, skjult hele spillet"), openUntil())}${opt(24, L("Ja, hele spillet"), openUntil())}${days.map(d => opt(d, L("Til og med {0}. december", d), openUntil())).join('')}</select></label>
-    <label class="score-row"><span>${L("Årets bager")}</span>
-      <select id="cfg-award" onchange="setScoring('award', +this.value)">${AWARD_STEPS.map(v => opt(v, v ? L("{0} ❤ for hver pris", v) : L("Nej, uden priser"), state.award || 0)).join('')}</select></label>
+    <div class="score-row"><label for="cfg-award">${L("Årets bager")}</label>
+      <div class="award-pick"><div class="stepper">
+        <button type="button" class="step-btn" id="award-less" aria-label="${L("Årets bager")}: ${L("1 mindre")}" onclick="setAward((state.award || 0) - 1, this.id)" ${state.award > 0 ? '' : 'disabled'}>-</button>
+        <input type="number" id="cfg-award" min="0" max="${AWARD_MAX}" inputmode="numeric" value="${state.award || 0}" onchange="setAward(this.value)">
+        <button type="button" class="step-btn" id="award-more" aria-label="${L("Årets bager")}: ${L("1 mere")}" onclick="setAward((state.award || 0) + 1, this.id)" ${state.award >= AWARD_MAX ? 'disabled' : ''}>+</button>
+      </div><span>${state.award > 0 ? L("❤ for hver pris") : L("❤ · slået fra")}</span></div></div>
     <p class="heart-note">${L("Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.")} ${L("Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.")}</p>
     <p class="heart-note">${L("Gælder regler, print, Test og nye spil. Et spil, der er i gang, beholder sin måde at tælle på.")}</p>`;
   document.getElementById('lbl-inc-recipes').hidden = usesSheet();
   document.getElementById('lbl-inc-score').hidden = !usesSheet() || openUntil() === 24;
   document.getElementById('lbl-inc-board').hidden = !usesSheet();
+}
+function setAward(val, btn) {
+  setScoring('award', clampInt(val, 0, AWARD_MAX, 0));
+  if (btn) document.getElementById(btn).focus({ preventScroll: true });
 }
 function setScoring(key, val) {
   state[key] = val;
@@ -3237,7 +3247,7 @@ function normalizeState(p) {
   if (Array.isArray(p.simLineup)) d.simLineup = p.simLineup;
   d.scoring = p.scoring === 'sheet' ? 'sheet' : 'cards';
   d.openUntil = clampInt(p.openUntil, 0, 24, 0);
-  d.award = AWARD_STEPS.includes(p.award) ? p.award : 0;
+  d.award = clampInt(p.award, 0, AWARD_MAX, 0);
   d.startDay = clampInt(p.startDay, 1, START_MAX, 1);
   if (typeof p.name === 'string') d.name = p.name;
   if (Object.hasOwn(PRESETS, p.edition)) d.edition = p.edition;
