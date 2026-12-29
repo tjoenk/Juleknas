@@ -778,7 +778,7 @@
   .rules-long .card-rules td:first-child { width: 43mm; vertical-align: top; }
   .rules-long.page-2 { font-size: 8.8pt; line-height: 1.32; }
   .rules-long.page-2 li { margin-bottom: 0.5mm; }
-  .rules-long .sheet-credit { margin: auto 0 0; padding-top: 1.5mm; font-size: 7pt; line-height: 1.2; text-align: center; color: #555; }
+  .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long.page-2 h2 { margin-top: 2mm; }
 
   /* Simulator Styles */
@@ -1803,7 +1803,8 @@
 </main>
 
 <footer class="app-footer no-print"><button type="button" onclick="openWelcome()">Velkomst</button><button type="button" onclick="openRules(isSimple())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
-  <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p></footer>
+  <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
+  <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
 <div id="game-modal" class="modal-backdrop no-print">
@@ -1832,6 +1833,7 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista.", "All rights reserved. May be printed for private use, but not sold or published."],
   ["Idé og koncept:", "Idé och koncept:", "Idé og konsept:", "Idea ja konsepti:", "Idea and concept:"],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
@@ -2205,6 +2207,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.3.2", items: [] },
   { v: "1.3.1", items: [] },
   { v: "1.3.0", items: ["Send ønsker og fejl med knappen Feedback nederst på siden."] },
   { v: "1.2.1", items: [] }, // småting: tom liste giver nyt versionsnummer uden dialog
@@ -3233,8 +3236,8 @@ function buildRulesSheetsHTML() {
         ${head(page)}
 ${body}
       </div>
-      ${page === 2 ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code</p>` : ''}
     </div>
+    ${page === 2 ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
   </div>`;
 
   const page1 = `${simple ? `<div class="rules-intro">
