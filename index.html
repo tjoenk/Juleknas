@@ -187,6 +187,7 @@
     .ed-card { align-content: start; }
     .ed-card .ed-info { display: block; }
   }
+  .score-row.ed-start { max-width: 420px; margin: 10px 0 4px; }
   .ed-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
   .rules-two-col {
@@ -1757,7 +1758,7 @@
           </select>
         </label>
         <div id="play-lineup" class="lineup"></div>
-        <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger den valgte udgave. Spillet, der er i gang, fortsætter uændret.</p>
+        <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger dine nye valg. Spillet, der er i gang, fortsætter uændret.</p>
         <button class="btn btn-green" onclick="startNewGame()">🎲 Start Nyt Spil (med dine indstillinger)</button>
         <div class="play-toggles">
           <label class="chk-label">
@@ -1861,7 +1862,11 @@ const I18N_ROWS = [
   ["Du har ændret i {0}.", "Du har ändrat i {0}.", "Du har endret i {0}.", "Olet muokannut versiota: {0}.", "You have changed {0}."],
   ["Nulstil til standard", "Återställ till standard", "Nullstill til standard", "Palauta oletukset", "Reset to default"],
   ["Tryk igen for at nulstille", "Tryck igen för att återställa", "Trykk igjen for å nullstille", "Palauta napauttamalla uudelleen", "Tap again to reset"],
-  ["Et nyt spil bruger den valgte udgave. Spillet, der er i gang, fortsætter uændret.", "Ett nytt spel använder den valda versionen. Spelet som pågår fortsätter oförändrat.", "Et nytt spill bruker den valgte utgaven. Spillet som er i gang, fortsetter uendret.", "Uusi peli käyttää valittua versiota. Käynnissä oleva peli jatkuu ennallaan.", "A new game uses the chosen version. The game in progress continues unchanged."],
+  ["Et nyt spil bruger dine nye valg. Spillet, der er i gang, fortsætter uændret.", "Ett nytt spel använder dina nya val. Spelet som pågår fortsätter oförändrat.", "Et nytt spill bruker de nye valgene dine. Spillet som er i gang, fortsetter uendret.", "Uusi peli käyttää uusia valintojasi. Käynnissä oleva peli jatkuu ennallaan.", "A new game uses your new choices. The game in progress continues unchanged."],
+  ["Startdato", "Startdatum", "Startdato", "Aloituspäivä", "Start date"],
+  ["1. december · hele spillet, 24 runder", "1 december · hela spelet, 24 rundor", "1. desember · hele spillet, 24 runder", "1.12. · koko peli, 24 kierrosta", "1 December · full game, 24 rounds"],
+  ["{0}. december · {1} runder", "{0} december · {1} rundor", "{0}. desember · {1} runder", "{0}.12. · {1} kierrosta", "{0} December · {1} rounds"],
+  ["Vælg en senere startdato under udgaverne, hvis I vil spille et kortere spil.", "Välj ett senare startdatum under versionerna om ni vill spela ett kortare spel.", "Velg en senere startdato under utgavene hvis dere vil spille et kortere spill.", "Valitse versioiden alta myöhempi aloituspäivä, jos haluatte pelata lyhyemmän pelin.", "Choose a later start date below the versions if you want a shorter game."],
   ["Anbefalet første gang", "Rekommenderas första gången", "Anbefalt første gang", "Suositellaan aluksi", "Recommended first"],
   ["▶ Start {0}", "▶ Starta {0}", "▶ Start {0}", "▶ Aloita {0}", "▶ Start {0}"],
   ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Välj mellan tre versioner: Enkel, Julknas och Extra. Valet gäller hela sidan.", "Velg mellom tre utgaver: Enkel, Juleknas og Ekstra. Valget gjelder hele siden.", "Valitse kolmesta versiosta: Helppo, Meni pipariksi ja Extra. Valinta koskee koko sivua.", "Choose between three versions: Simple, Christmas Crunch and Extra. The choice applies to the whole page."],
@@ -2169,7 +2174,7 @@ const I18N_ROWS = [
   ["Gør klar","Förberedelser","Gjør klart","Valmistelut","Setup"],
   ["Giv hver spiller en spilleplade og en lukket kagedåse.","Ge varje spelare en spelplan och en stängd kakburk.","Gi hver spiller et spillebrett og en lukket kakeboks.","Anna jokaiselle pelaajalle pelilauta ja suljettu keksipurkki.","Give each player a board and a closed cookie tin."],
   ["Læg de 4 slags opskriftskort i 4 bunker på bordet.","Lägg de 4 sorternas receptkort i 4 högar på bordet.","Legg de 4 slagene oppskriftskort i 4 bunker på bordet.","Laita 4 erilaista reseptikorttia 4 pinoon pöydälle.","Place the 4 kinds of recipe cards in 4 piles on the table."],
-  ["Sæt kalenderbrikken på <strong>1. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.","Ställ kalenderpjäsen på <strong>1 december</strong> på adventskalenderns ★-sida och ta fram brickor för gräddningstid.","Sett kalenderbrikken på <strong>1. desember</strong> på ★-siden av adventskalenderen, og finn brikker til steketid.","Aseta kalenterinappula kohtaan <strong>1.12.</strong> kalenterin ★-puolella ja ota esiin paistoaikamerkit.","Put the marker on <strong>1 December</strong> on the ★ side of the calendar. Find baking time tokens."],["Sæt kalenderbrikken på <strong>1. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.","Ställ kalenderpjäsen på <strong>1 december</strong> på adventskalenderns sida utan ★ och ta fram brickor för gräddningstid.","Sett kalenderbrikken på <strong>1. desember</strong> på siden av adventskalenderen uten ★, og finn brikker til steketid.","Aseta kalenterinappula kohtaan <strong>1.12.</strong> kalenterin ★-merkittömällä puolella ja ota esiin paistoaikamerkit.","Put the marker on <strong>1 December</strong> on the calendar side without ★. Find baking time tokens."],
+  ["Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.","Ställ kalenderpjäsen på <strong>{0} december</strong> på adventskalenderns ★-sida och ta fram brickor för gräddningstid.","Sett kalenderbrikken på <strong>{0}. desember</strong> på ★-siden av adventskalenderen, og finn brikker til steketid.","Aseta kalenterinappula kohtaan <strong>{0}.12.</strong> kalenterin ★-puolella ja ota esiin paistoaikamerkit.","Put the marker on <strong>{0} December</strong> on the ★ side of the calendar. Find baking time tokens."],["Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.","Ställ kalenderpjäsen på <strong>{0} december</strong> på adventskalenderns sida utan ★ och ta fram brickor för gräddningstid.","Sett kalenderbrikken på <strong>{0}. desember</strong> på siden av adventskalenderen uten ★, og finn brikker til steketid.","Aseta kalenterinappula kohtaan <strong>{0}.12.</strong> kalenterin ★-merkittömällä puolella ja ota esiin paistoaikamerkit.","Put the marker on <strong>{0} December</strong> on the calendar side without ★. Find baking time tokens."],
   ["Bland alle {0} kort, og giv <strong>{1} kort</strong> til hver.","Blanda alla {0} kort och ge <strong>{1} kort</strong> till var och en.","Stokk alle {0} kort, og gi <strong>{1} kort</strong> til hver.","Sekoita kaikki {0} korttia ja jaa jokaiselle <strong>{1} korttia</strong>.","Shuffle all {0} cards and deal <strong>{1} cards</strong> to each player."],["Bland de {0} kort uden ★, og giv <strong>{1} kort</strong> til hver.","Blanda de {0} korten utan ★ och ge <strong>{1} kort</strong> till var och en.","Stokk de {0} kortene uten ★, og gi <strong>{1} kort</strong> til hver.","Sekoita {0} korttia ilman ★ ja jaa jokaiselle <strong>{1} korttia</strong>.","Shuffle the {0} cards without ★ and deal <strong>{1} cards</strong> to each player."],
   ["Din tur ({0} trin)","Din tur ({0} steg)","Din tur ({0} trinn)","Vuorosi ({0} vaihetta)","Your turn ({0} steps)"],
   ["<strong>Kalender:</strong> Er du første spiller, rykker du brikken 1 dag frem (spring over i allerførste runde).","<strong>Kalender:</strong> Är du första spelaren flyttar du pjäsen 1 dag framåt (hoppa över i allra första rundan).","<strong>Kalender:</strong> Er du første spiller, flytter du brikken 1 dag fram (hopp over i aller første runde).","<strong>Kalenteri:</strong> Jos olet aloittaja, siirrä nappulaa 1 päivä eteenpäin (ei ensimmäisellä kierroksella).","<strong>Calendar:</strong> If you are the first player, move the marker 1 day (skip this in the very first round)."],
@@ -2237,6 +2242,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.6.0", items: ["Vælg en senere startdato under udgaverne, hvis I vil spille et kortere spil."] },
   { v: "1.5.0", items: ["Tryk på en overskrift for at folde sektionen sammen eller ud."] },
   { v: "1.4.1", items: [] },
   { v: "1.4.0", items: ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort."] },
@@ -2871,14 +2877,16 @@ function renderEditions() {
   const cur = currentPreset();
   const html = editionCardsHTML(cur, 'selectEdition', key => editionChanged(key) ? "Tilpasset" : '')
     + (editionChanged(cur) ? `<div class="ed-custom"><span>${L("Du har ændret i {0}.", [EDITIONS[cur].short])}</span>
-      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>` : '');
+      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>` : '')
+    + `<label class="score-row ed-start"><span>${L("Startdato")}</span><select onchange="setStartDay(this.value)">${Array.from({ length: START_MAX }, (_, i) => i + 1).map(d =>
+      `<option value="${d}" ${d === startDay() ? 'selected' : ''}>${d === 1 ? L("1. december · hele spillet, 24 runder") : L("{0}. december · {1} runder", d, 25 - d)}</option>`).join('')}</select></label>`;
   document.querySelectorAll('.editions').forEach(el => {
-    const focus = el.contains(document.activeElement) ? document.activeElement.dataset.edition || 'reset' : null;
+    const focus = el.contains(document.activeElement) ? document.activeElement.dataset.edition || (document.activeElement.tagName === 'SELECT' ? 'start' : 'reset') : null;
     el.innerHTML = html;
-    const back = focus && el.querySelector(focus === 'reset' ? '.ed-custom .btn' : `[data-edition="${focus}"]`);
+    const back = focus && el.querySelector(focus === 'reset' ? '.ed-custom .btn' : focus === 'start' ? 'select' : `[data-edition="${focus}"]`);
     if (back) back.focus({ preventScroll: true });
   });
-  document.getElementById('next-game-note').hidden = !G || G.phase === "GAME_OVER" || G.edition === cur;
+  document.getElementById('next-game-note').hidden = !G || G.phase === "GAME_OVER" || (G.edition === cur && G.startDay === startDay());
 }
 
 // Uden ★-kort er det Simpel: vælg de ark, der hører til
@@ -2891,10 +2899,20 @@ function syncEdition() {
 
 // Point: tæl med opskriftskort eller scoreboard, og hold pointene åbne til og med en dato (0 = skjult, 24 = hele spillet)
 const usesSheet = () => state.scoring === 'sheet';
-const openUntil = () => state.openUntil || 0;
+// Startdato: en senere dato giver et kortere spil. Der spilles én runde pr. dag til og med den 24.
+const START_MAX = 20;
+const startDay = () => state.startDay || 1;
+const ADVENT_DAYS = [2, 9, 16, 23];
+const adventLeft = () => ADVENT_DAYS.filter(d => d >= startDay());
+function setStartDay(v) {
+  state.startDay = clampInt(v, 1, START_MAX, 1);
+  editionUpdated();
+}
+// Ligger datoen for åbne point før startdatoen, er pointene skjult hele spillet
+const openUntil = () => (state.openUntil || 0) >= startDay() ? state.openUntil : 0;
 function renderScoreSettings() {
   const opt = (v, label, sel) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${label}</option>`;
-  const days = Array.from({ length: 23 }, (_, i) => i + 1);
+  const days = Array.from({ length: 23 }, (_, i) => i + 1).filter(d => d >= startDay());
   document.getElementById('score-settings').innerHTML = `
     <label class="score-row"><span>${L("Færdige kager tælles med")}</span>
       <select id="cfg-scoring" onchange="setScoring('scoring', this.value)">${opt('cards', L("Opskriftskort"), state.scoring || 'cards')}${opt('sheet', L("Scoreboard med brikker"), state.scoring)}</select></label>
@@ -3087,7 +3105,7 @@ function normalizeState(p) {
     const adv = src.advent || {};
     d[k].startHand   = num(src.startHand, d[k].startHand, 12);
     d[k].drawPerTurn = Math.max(1, num(src.drawPerTurn, d[k].drawPerTurn, 8));
-    [2, 9, 16, 23].forEach(day => { d[k].advent[day] = num(adv[day], d[k].advent[day], 8); });
+    ADVENT_DAYS.forEach(day => { d[k].advent[day] = num(adv[day], d[k].advent[day], 8); });
     if (typeof src.trade24 === 'boolean') d[k].trade24 = src.trade24;
   });
   ['baseCounts', 'expCounts', 'recipeCounts'].forEach(k => {
@@ -3106,6 +3124,7 @@ function normalizeState(p) {
   if (Array.isArray(p.simLineup)) d.simLineup = p.simLineup;
   d.scoring = p.scoring === 'sheet' ? 'sheet' : 'cards';
   d.openUntil = clampInt(p.openUntil, 0, 24, 0);
+  d.startDay = clampInt(p.startDay, 1, START_MAX, 1);
   if (typeof p.name === 'string') d.name = p.name;
   if (Object.hasOwn(PRESETS, p.edition)) d.edition = p.edition;
   d.editions = {};
@@ -3375,7 +3394,7 @@ ${body}
                 usesSheet() && until > 0 && L("Læg scoreboardet midt på bordet. Alle vælger en brik og stiller den på START."),
                 usesSheet() && until < 24 && L("Klip de hemmelige sedler ud, og giv én til hver spiller.")
               ])}
-              <li>${simple ? L("Sæt kalenderbrikken på <strong>1. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.") : L("Sæt kalenderbrikken på <strong>1. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.")}</li>
+              <li>${simple ? L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.", startDay()) : L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.", startDay())}</li>
               <li>${simple ? L("Bland de {0} kort uden ★, og giv <strong>{1} kort</strong> til hver.", bSum, br.startHand) : L("Bland alle {0} kort, og giv <strong>{1} kort</strong> til hver.", bSum + eSum, er.startHand)}</li>
               <li>${L("Den, der sidst har bagt småkager, begynder. Turen går til venstre.")}</li>
             </ol>
@@ -3388,7 +3407,7 @@ ${body}
             <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
             <table class="mini-rule-table">
               <thead><tr><th>${L("Adventsdag")}</th><th>${L("Ekstra kort (i alt)")}</th></tr></thead>
-              <tbody>${[2, 9, 16, 23].map(d => `<tr><td>${L("{0}. december", d)}</td><td>${L("+{0} kort ({1})", rules.advent[d], rules.drawPerTurn + rules.advent[d])}</td></tr>`).join('')}</tbody>
+              <tbody>${adventLeft().map(d => `<tr><td>${L("{0}. december", d)}</td><td>${L("+{0} kort ({1})", rules.advent[d], rules.drawPerTurn + rules.advent[d])}</td></tr>`).join('')}</tbody>
             </table>
           </div>
 
@@ -3426,7 +3445,7 @@ ${body}
           </div>
         </div>
             ${simple || !bSum ? '' : `<h2>${L("Simpel: den børnevenlige udgave")}</h2>
-            <p>${L("Tag alle ★-kort ud, og brug kalenderens side uden ★. Start med <strong>{0} kort</strong>, og træk <strong>{1}</strong> pr. tur. Ekstra kort på adventssøndage: {2}. Røg-reglen gælder ikke.", br.startHand, br.drawPerTurn, [2, 9, 16, 23].map(d => '+' + br.advent[d]).join(', '))}</p>`}`;
+            <p>${L("Tag alle ★-kort ud, og brug kalenderens side uden ★. Start med <strong>{0} kort</strong>, og træk <strong>{1}</strong> pr. tur. Ekstra kort på adventssøndage: {2}. Røg-reglen gælder ikke.", br.startHand, br.drawPerTurn, adventLeft().map(d => '+' + br.advent[d]).join(', '))}</p>`}`;
 
   return [sheet(1, page1), sheet(2, page2)];
 }
@@ -4234,7 +4253,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
       }
     });
 
-    let day = 1, firstRound = true, turns = 0, dec24Left = null;
+    let day = startDay(), firstRound = true, turns = 0, dec24Left = null;
 
     const ctx = () => ({ day, order: cookieOrder, hearts });
     function getPrio(p) { return cookPriority(p, p.strat, ctx()); }
@@ -4696,7 +4715,7 @@ function startNewGame() {
   G = {
     useExp, edition: currentPreset(), rules, deck, discard: [], supply, players,
     sheet: usesSheet(), openUntil: openUntil(),
-    day: 1, firstRound: true, turnIdx: 0,
+    day: startDay(), startDay: startDay(), firstRound: true, turnIdx: 0,
     phase: "CHECK_OVEN", // CHECK_OVEN -> DRAW -> ACTION -> GAME_OVER
     ovenChecked: false,
     dec24TurnsLeft: null,
