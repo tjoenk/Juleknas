@@ -1925,6 +1925,17 @@ const I18N_ROWS = [
   ["Almas tur gav {0} ❤. Nu er det Bos tur.", "Almas tur gav {0} ❤. Nu är det Bos tur.", "Almas tur ga {0} ❤. Nå er det Bos tur.", "Alman vuoro antoi {0} ❤. Nyt on Bon vuoro.", "Alma's turn gave {0} ❤. Now it is Bo's turn."],
   ["Nu er det Bos tur.", "Nu är det Bos tur.", "Nå er det Bos tur.", "Nyt on Bon vuoro.", "Now it is Bo's turn."],
   ["Reglerne har fået et eksempel på en tur med tegninger og pile.", "Reglerna har fått ett exempel på en tur med bilder och pilar.", "Reglene har fått et eksempel på en tur med tegninger og piler.", "Säännöissä on nyt esimerkkivuoro kuvineen ja nuolineen.", "The rules now include an example turn with drawings and arrows."],
+  // Hofbager og ny fordeling
+  ["Hofbager", "Hovbagare", "Hoffbaker", "Hovileipuri", "Royal Baker"],
+  ["Hvad bruges Kgl. Hofleverandør til?", "Vad används Kgl. hovleverantör till?", "Hva brukes Kgl. hoffleverandør til?", "Mihin Hovihankkijaa käytetään?", "What is Royal Warrant used for?"],
+  ["Alle kager undtagen den billigste", "Alla kakor utom den billigaste", "Alle kaker unntatt den billigste", "Kaikkiin paitsi halvimpaan leivonnaiseen", "All bakes except the cheapest"],
+  ["Kun den mest værdifulde kage", "Bara den mest värdefulla kakan", "Bare den mest verdifulle kaken", "Vain arvokkaimpaan leivonnaiseen", "Only the most valuable bake"],
+  ["Kun den mest værdifulde, og vent på kortet", "Bara den mest värdefulla, och vänta på kortet", "Bare den mest verdifulle, og vent på kortet", "Vain arvokkaimpaan, ja odota korttia", "Only the most valuable, and wait for the card"],
+  ["Hvad går hjælpe- og drillekort efter?", "Vad siktar hjälp- och buskort på?", "Hva går hjelpe- og rampekort etter?", "Mihin apu- ja jekkukortit tähtäävät?", "What do help and mischief cards aim at?"],
+  ["Alle kager", "Alla kakor", "Alle kaker", "Kaikkiin leivonnaisiin", "All bakes"],
+  ["Den mest værdifulde: min egen frem, de andres væk", "Den mest värdefulla: min egen fram, de andras bort", "Den mest verdifulle: min egen frem, de andres vekk", "Arvokkaimpaan: oma valmiiksi, muiden pois", "The most valuable: mine forward, theirs away"],
+  ["Færre specialkort og flere ingredienser i Juleknas og Ekstra.", "Färre specialkort och fler ingredienser i Julknas och Extra.", "Færre spesialkort og flere ingredienser i Juleknas og Ekstra.", "Vähemmän erikoiskortteja ja enemmän ainesosia peleissä Meni pipariksi ja Extra.", "Fewer special cards and more ingredients in Christmas Crunch and Extra."],
+  ["Ny strategi: Hofbager satser på brunkager med Kgl. Hofleverandør og bremser de andres.", "Ny strategi: Hovbagaren satsar på pepparkakor med Kgl. hovleverantör och bromsar de andras.", "Ny strategi: Hoffbakeren satser på pepperkaker med Kgl. hoffleverandør og bremser de andres.", "Uusi strategia: Hovileipuri tavoittelee piparkakkuja Hovihankkijalla ja jarruttaa muita.", "New strategy: Royal Baker goes for gingerbread with Royal Warrant and slows the others' down."],
   // Første tur
   ["▶ Start din tur", "▶ Börja din tur", "▶ Start turen din", "▶ Aloita vuorosi", "▶ Start your turn"],
   ["▶ Du begynder med dine {0} kort.", "▶ Du börjar med dina {0} kort.", "▶ Du begynner med dine {0} kort.", "▶ Aloitat korteillasi ({0}).", "▶ You start with your {0} cards."],
@@ -2300,6 +2311,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.9.0", items: ["Færre specialkort og flere ingredienser i Juleknas og Ekstra.", "Ny strategi: Hofbager satser på brunkager med Kgl. Hofleverandør og bremser de andres."] },
   { v: "1.8.0", items: ["Ny start: Du får 7 kort før første tur og trækker først igen i din anden tur."] },
   { v: "1.7.2", items: [] },
   { v: "1.7.1", items: [] },
@@ -2732,11 +2744,11 @@ const PRESETS = {
       ROD_OPSKRIFT: 0, LOMMETYV: 0, BRÆNDT_PÅ: 0, SPRÆNGT_SIKRING: 0, KLISTRET: 0, FORVEKSLEDE: 0
     },
     expCounts: {
-      MEL: 3, SUKKER: 3, SMØR: 1, MANDLER: 1, KRYDDERI: 2, ÆG: 1,
-      MORMOR: 0, VARMLUFT: 1, DØREN_LUKKET: 0, PAKKELEG: 0,
-      NISSEN_STJÆLER: 1, NISSEN_OVN: 2,
-      TURBO: 2, RISENGRØD: 3, HOFLEVERANDØR: 2,
-      ROD_OPSKRIFT: 2, LOMMETYV: 3, BRÆNDT_PÅ: 0, SPRÆNGT_SIKRING: 2, KLISTRET: 2, FORVEKSLEDE: 2
+      MEL: 5, SUKKER: 5, SMØR: 4, MANDLER: 4, KRYDDERI: 5, ÆG: 2,
+      MORMOR: 0, VARMLUFT: 0, DØREN_LUKKET: 0, PAKKELEG: 0,
+      NISSEN_STJÆLER: 0, NISSEN_OVN: 0,
+      TURBO: 1, RISENGRØD: 2, HOFLEVERANDØR: 2,
+      ROD_OPSKRIFT: 1, LOMMETYV: 2, BRÆNDT_PÅ: 0, SPRÆNGT_SIKRING: 1, KLISTRET: 1, FORVEKSLEDE: 1
     },
     recipeCounts: { PEBERNØDDER: 20, FINSKBRØD: 20, VANILJEKRANSE: 20, BRUNKAGER: 20 }
   },
@@ -2764,11 +2776,14 @@ const PRESETS = {
 };
 
 // Juleknas Ekstra (hedder stadig wild internt, så gemte indstillinger virker):
-// som Juleknas, men store kager er mere værd, og der er 3 Hofleverandører og 2 Brændt på
+// som Juleknas, men store kager er mere værd, og 1 Turbo og 1 Krydderi er byttet til 2 Brændt på
 PRESETS.wild = JSON.parse(JSON.stringify(PRESETS.optimized));
 PRESETS.wild.name = "Juleknas Ekstra";
-PRESETS.wild.expCounts.HOFLEVERANDØR = 3;
-PRESETS.wild.expCounts.BRÆNDT_PÅ = 2;
+Object.assign(PRESETS.wild.expCounts, { KRYDDERI: 4, TURBO: 0, BRÆNDT_PÅ: 2 });
+// Standard før v9. Har man ikke ændret i den, følger man med til den nye
+const OLD_EXP = { MEL: 3, SUKKER: 3, SMØR: 1, MANDLER: 1, KRYDDERI: 2, ÆG: 1, MORMOR: 0, VARMLUFT: 1, DØREN_LUKKET: 0, PAKKELEG: 0,
+  NISSEN_STJÆLER: 1, NISSEN_OVN: 2, TURBO: 2, RISENGRØD: 3, HOFLEVERANDØR: 2, ROD_OPSKRIFT: 2, LOMMETYV: 3, BRÆNDT_PÅ: 0, SPRÆNGT_SIKRING: 2, KLISTRET: 2, FORVEKSLEDE: 2 };
+const isOldExp = (key, c) => key !== 'generous_base' && sameMap(c, key === 'wild' ? { ...OLD_EXP, HOFLEVERANDØR: 3, BRÆNDT_PÅ: 2 } : OLD_EXP);
 PRESETS.wild.recipeHearts = { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 };
 
 let state = JSON.parse(JSON.stringify(PRESETS.optimized));
@@ -3158,7 +3173,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 8 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 9 })); } catch (e) {}
 }
 
 // Udfyld manglende felter, så gamle eller ufuldstændige indstillinger ikke vælter siden
@@ -3214,6 +3229,11 @@ function normalizeState(p) {
   if (!(p.v >= 5) && sumObj(d.expCounts) > 0 && !(p.expCounts && "KLISTRET" in p.expCounts)) d.expCounts.KLISTRET = PRESETS.optimized.expCounts.KLISTRET; // nyt kort
   if (!(p.v >= 6) && d.expCounts.BRÆNDT_PÅ === 3) d.expCounts.BRÆNDT_PÅ = 0; // standard er ændret fra 3 til 0
   if (!(p.v >= 7) && d.edition === 'wild' && d.expCounts.BRÆNDT_PÅ === 0) d.expCounts.BRÆNDT_PÅ = PRESETS.wild.expCounts.BRÆNDT_PÅ; // Juleknas Ekstra har fået 2
+  if (!(p.v >= 9)) { // færre specialkort og flere ingredienser
+    const key = d.edition === 'wild' ? 'wild' : 'optimized';
+    if (isOldExp(key, d.expCounts)) d.expCounts = clone(PRESETS[key].expCounts);
+    Object.keys(d.editions).forEach(k => { if (isOldExp(k, d.editions[k].expCounts)) d.editions[k].expCounts = clone(PRESETS[k].expCounts); });
+  }
   d.risenDoor = p.risenDoor === true;
   d.risenChain = p.risenChain === true;
   return d;
@@ -3234,7 +3254,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 8 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 9 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
@@ -3932,12 +3952,12 @@ function shuffleInPlace(a) {
 }
 
 // Hvilket kort en AI giver væk i Pakkeleg: det, den bedst kan undvære. -1 = tom hånd
-function pickGiftIndex(hand, fits) {
+function pickGiftIndex(hand, fits, st) {
   let best = -1, bestVal = 99;
   hand.forEach((c, i) => {
     let v;
     if (INGREDIENT_SET.has(c)) v = (!fits(c) || hand.indexOf(c) !== i) ? 0 : 3;
-    else if (c === "MORMOR" || c === "RISENGRØD") v = 4;
+    else if (c === "MORMOR" || c === "RISENGRØD" || (c === "HOFLEVERANDØR" && st && st.hof !== "any")) v = 4;
     else v = 2;
     if (v < bestVal) { bestVal = v; best = i; }
   });
@@ -3972,7 +3992,9 @@ const STRAT_OPTIONS = {
   target: { label: "Hvem drilles først?", opts: { leader: "Den, der ser ud til at føre", next: "Næste spiller i rækken", random: "En tilfældig" } },
   steal:  { label: "Hvad tager Nissen stjæler?", opts: { need: "Det, jeg selv mangler", hurt: "Det, der skader mest (fra den mest fyldte række)" } },
   defend: { label: "Hvornår bruges Døren og Risengrød?", opts: { always: "Mod alle drillekort", big: "Kun mod Brændt på, Forvekslede plader og Sprængt sikring", never: "Aldrig" } },
-  mormor: { label: "Hvornår bruges Bedstes hjælp?", opts: { last: "Når kun 1 ingrediens mangler", now: "Så snart det kan lade sig gøre", never: "Aldrig" } }
+  mormor: { label: "Hvornår bruges Bedstes hjælp?", opts: { last: "Når kun 1 ingrediens mangler", now: "Så snart det kan lade sig gøre", never: "Aldrig" } },
+  hof:    { label: "Hvad bruges Kgl. Hofleverandør til?", opts: { any: "Alle kager undtagen den billigste", top: "Kun den mest værdifulde kage", wait: "Kun den mest værdifulde, og vent på kortet" } },
+  focus:  { label: "Hvad går hjælpe- og drillekort efter?", opts: { all: "Alle kager", top: "Den mest værdifulde: min egen frem, de andres væk" } }
 };
 const CARD_MODES = { now: "Straks", late: "Sent", never: "Aldrig" };
 Object.values(STRAT_OPTIONS).forEach(o => { langField(o, "label"); Object.keys(o.opts).forEach(k => langField(o.opts, k)); });
@@ -3982,7 +4004,7 @@ function makeStrat(id, name, extra) {
   const cards = {};
   STRAT_CARD_IDS.forEach(c => { cards[c] = "now"; });
   const base = { id, name, cook: "smart", order: ["BRUNKAGER", "VANILJEKRANSE", "FINSKBRØD", "PEBERNØDDER"],
-    target: "leader", steal: "need", defend: "always", mormor: "last", lateDay: 12, cards };
+    target: "leader", steal: "need", defend: "always", mormor: "last", hof: "any", focus: "all", lateDay: 12, cards };
   return { ...base, ...extra, cards: { ...cards, ...((extra || {}).cards || {}) } };
 }
 const BUILTIN_STRATS = [
@@ -3990,7 +4012,8 @@ const BUILTIN_STRATS = [
   makeStrat("big", "Store kager", { cook: "value" }),
   makeStrat("fast", "Hurtige småkager", { cook: "small" }),
   makeStrat("saboteur", "Sabotør", { steal: "hurt" }),
-  makeStrat("peaceful", "Fredelig", { cards: { NISSEN_STJÆLER: "never", NISSEN_OVN: "never", BRÆNDT_PÅ: "never", FORVEKSLEDE: "never", LOMMETYV: "never", SPRÆNGT_SIKRING: "never", KLISTRET: "never", ROD_OPSKRIFT: "never" } })
+  makeStrat("peaceful", "Fredelig", { cards: { NISSEN_STJÆLER: "never", NISSEN_OVN: "never", BRÆNDT_PÅ: "never", FORVEKSLEDE: "never", LOMMETYV: "never", SPRÆNGT_SIKRING: "never", KLISTRET: "never", ROD_OPSKRIFT: "never" } }),
+  makeStrat("hofbager", "Hofbager", { cook: "value", hof: "top", focus: "top" })
 ];
 BUILTIN_STRATS.forEach(x => langField(x, "name"));
 const TOURNAMENT = ["balanced", "big", "fast", "saboteur"];
@@ -4029,7 +4052,11 @@ function cardAllowed(st, card, day) {
 }
 function wantsHof(p, st, cid, clocks, ctx) {
   return p.hand.includes("HOFLEVERANDØR") && cardAllowed(st, "HOFLEVERANDØR", ctx.day) &&
-    worthDoubling(cid, ctx.hearts) && (24 - ctx.day) >= clocks + 1;
+    (st.hof === "any" ? worthDoubling(cid, ctx.hearts) : cid === ctx.order[0]) && (24 - ctx.day) >= clocks + 1;
+}
+// Lad den fulde række stå, til Hofleverandør kommer, så længe den stadig kan nå at blive færdig
+function waitsForHof(p, st, cid, clocks, ctx) {
+  return st.hof === "wait" && cid === ctx.order[0] && !p.hand.includes("HOFLEVERANDØR") && cardAllowed(st, "HOFLEVERANDØR", ctx.day) && (24 - ctx.day) >= clocks + 1;
 }
 function wantsDefense(st, card) {
   return st.defend === "always" || (st.defend === "big" && BIG_ATTACKS.has(card));
@@ -4050,12 +4077,19 @@ function sortTargets(players, me, st, tinCount) {
 
 // Næste special- eller drillekort, strategien vil spille – eller null
 function decideCard(p, opps, st, ctx) {
-  const { day, order } = ctx;
+  const { day } = ctx;
+  // Med fokus på den mest værdifulde kage bruges kortene kun til den, og den modstander, der er tættest på den, rammes først
+  const top = st.focus === "top", order = top ? ctx.order.slice(0, 1) : ctx.order;
+  if (top) {
+    const near = o => o.oven[order[0]] > 0 ? (o.hof[order[0]] ? 20 : 10) : o.rows[order[0]].filter(Boolean).length;
+    opps = opps.slice().sort((a, b) => near(b) - near(a));
+  }
   const can = card => p.hand.includes(card) && cardAllowed(st, card, day);
   const count = row => row.filter(Boolean).length;
 
   if (p.hand.includes("MORMOR") && st.mormor !== "never") {
     for (const cid of cookPriority(p, st, ctx)) {
+      if (top && cid !== order[0]) continue;
       if (p.oven[cid] > 0 || p.lock[cid] || p.stuck[cid]) continue;
       const miss = p.rows[cid].length - count(p.rows[cid]);
       if (miss === 1 || (miss > 0 && (day >= 16 || st.mormor === "now"))) {
@@ -4076,7 +4110,7 @@ function decideCard(p, opps, st, ctx) {
     const cid = order.find(c => p.oven[c] >= 2 || (p.oven[c] === 1 && p.hof[c]));
     if (cid) {
       const donors = [];
-      order.forEach(rc => { if (rc !== cid) p.rows[rc].forEach((v, si) => { if (INGREDIENT_SET.has(v)) donors.push({ cid: rc, si }); }); });
+      ctx.order.forEach(rc => { if (rc !== cid) p.rows[rc].forEach((v, si) => { if (INGREDIENT_SET.has(v)) donors.push({ cid: rc, si }); }); });
       if (donors.length >= 2) return { card: "TURBO", cid, donors: donors.slice(0, 2) };
     }
   }
@@ -4101,9 +4135,17 @@ function decideCard(p, opps, st, ctx) {
     } else {
       const needed = new Set();
       order.forEach(cid => { if (p.oven[cid] === 0) p.rows[cid].forEach((v, si) => { if (v === null) needed.add(COOKIE_BY_ID[cid].reqs[si]); }); });
-      for (const o of opps) for (const cid of order) {
+      for (const o of opps) for (const cid of ctx.order) {
         if (isProtected(o, cid)) continue;
         const si = o.rows[cid].findIndex(v => needed.has(v));
+        if (si !== -1) return { card: "NISSEN_STJÆLER", o, cid, si };
+      }
+      // Mangler man intet, bremser man en modstander, der er tæt på
+      if (top) for (const o of opps) {
+        const cid = order[0];
+        if (isProtected(o, cid) || count(o.rows[cid]) < 3) continue;
+        let si = -1;
+        o.rows[cid].forEach((v, k) => { if (INGREDIENT_SET.has(v) && (si === -1 || RARE_RANK[v] < RARE_RANK[o.rows[cid][si]])) si = k; });
         if (si !== -1) return { card: "NISSEN_STJÆLER", o, cid, si };
       }
     }
@@ -4291,7 +4333,7 @@ function renderStrategies() {
         ${own ? `<button class="btn btn-sm" onclick="deleteStrategy()">${stratDelete ? L("Tryk igen for at slette") : L("Slet")}</button>` : ''}</span></h2>
       ${own ? `<label class="strat-field"><span>${L("Navn")}</span><input type="text" id="st-name" maxlength="30" value="${esc(x.name)}" onchange="setStrategy('name', this.value)"></label>` : ''}
       <div class="strat-cols">
-        <div>${field('cook')}${order}${field('mormor')}${field('defend')}${field('target')}${field('steal')}</div>
+        <div>${field('cook')}${order}${field('hof')}${field('focus')}${field('mormor')}${field('defend')}${field('target')}${field('steal')}</div>
         <div>${cards}
           <label class="strat-card"><span class="strat-late">${L("\"Sent\" betyder fra den")}</span>
             <span><input type="number" id="st-late" class="num-input" min="1" max="24" value="${x.lateDay}" ${off} onchange="setStrategy('lateDay', this.value)"> ${L("dec.")}</span></label>
@@ -4447,7 +4489,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
         p.hand.splice(idx, 1); discard.push("PAKKELEG"); playedCnt["PAKKELEG"]++;
         const passed = players.map(pl => {
           const gi = pickGiftIndex(pl.hand, c => cookieOrder.some(cid => pl.oven[cid] === 0 && !pl.stuck[cid] &&
-            COOKIE_BY_ID[cid].reqs.some((q, k) => q === c && pl.rows[cid][k] === null)));
+            COOKIE_BY_ID[cid].reqs.some((q, k) => q === c && pl.rows[cid][k] === null)), pl.strat);
           return gi === -1 ? null : pl.hand.splice(gi, 1)[0];
         });
         passed.forEach((card, k) => { if (card) players[(k + 1) % nPlayers].hand.push(card); });
@@ -4511,11 +4553,12 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
       let st = 0;
       for (const cid of getPrio(p)) {
         if (p.oven[cid] === 0 && !p.lock[cid] && p.rows[cid].every(v => v !== null)) {
+          let cl = COOKIE_BY_ID[cid].clocks;
+          if (waitsForHof(p, p.strat, cid, cl, ctx())) continue;
           for (let i = 0; i < p.rows[cid].length; i++) {
             discard.push(p.rows[cid][i]);
             p.rows[cid][i] = null;
           }
-          let cl = COOKIE_BY_ID[cid].clocks;
           if (wantsHof(p, p.strat, cid, cl, ctx())) {
             p.hand.splice(p.hand.indexOf("HOFLEVERANDØR"), 1);
             discard.push("HOFLEVERANDØR");
@@ -4915,7 +4958,7 @@ function startNewGame() {
   });
 
   addLog("🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.", [PRESETS[G.edition].name], players.length, G.deck.length + players.length * rules.startHand,
-    { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : "Fredelig"] : esc(p.strat.name)]) });
+    { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : p.strat.id === "hofbager" ? "Hofbager" : "Fredelig"] : esc(p.strat.name)]) });
   renderEditions(); // skjul beskeden om næste spil
   beginPlayerTurn();
 }
@@ -5084,7 +5127,7 @@ function playPakkeleg(p, done) {
 
   const pass = (humanIdx) => {
     const gifts = G.players.map(pl => {
-      const i = pl.isAI ? pickGiftIndex(pl.hand, c => getFittingRowsForIngredient(pl, c).length > 0) : humanIdx;
+      const i = pl.isAI ? pickGiftIndex(pl.hand, c => getFittingRowsForIngredient(pl, c).length > 0, pl.strat) : humanIdx;
       return i === -1 ? null : pl.hand.splice(i, 1)[0];
     });
     gifts.forEach((c, i) => { if (c) G.players[(i + 1) % G.players.length].hand.push(c); });
@@ -5798,6 +5841,7 @@ function aiPlaceAndBake(ai) {
     again = false;
     cookPriority(ai, ai.strat, gameCtx()).forEach(cid => {
       if (ai.oven[cid] > 0 || ai.lock[cid] || ai.rows[cid].some(v => v === null)) return;
+      if (waitsForHof(ai, ai.strat, cid, G.clocks[cid], gameCtx())) return;
       ai.rows[cid].forEach((c, k) => { G.discard.push(c); ai.rows[cid][k] = null; });
       let cl = G.clocks[cid];
       if (wantsHof(ai, ai.strat, cid, cl, gameCtx())) {
