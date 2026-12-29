@@ -989,6 +989,8 @@
   .heart-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .heart-item strong { display: block; font-size: 13px; }
   .heart-item label { display: block; margin: 5px 0 3px; font-size: 12px; color: var(--muted); }
+  .award-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
+  .award-status small { color: var(--muted); }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
   @media screen and (max-width: 700px) { .heart-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; } }
   .mini-row-pill { gap: 6px; min-height: 28px; }
@@ -1925,6 +1927,21 @@ const I18N_ROWS = [
   ["Almas tur gav {0} ❤. Nu er det Bos tur.", "Almas tur gav {0} ❤. Nu är det Bos tur.", "Almas tur ga {0} ❤. Nå er det Bos tur.", "Alman vuoro antoi {0} ❤. Nyt on Bon vuoro.", "Alma's turn gave {0} ❤. Now it is Bo's turn."],
   ["Nu er det Bos tur.", "Nu är det Bos tur.", "Nå er det Bos tur.", "Nyt on Bon vuoro.", "Now it is Bo's turn."],
   ["Reglerne har fået et eksempel på en tur med tegninger og pile.", "Reglerna har fått ett exempel på en tur med bilder och pilar.", "Reglene har fått et eksempel på en tur med tegninger og piler.", "Säännöissä on nyt esimerkkivuoro kuvineen ja nuolineen.", "The rules now include an example turn with drawings and arrows."],
+  // Årets bager
+  ["Årets bager", "Årets bagare", "Årets baker", "Vuoden leipuri", "Baker of the Year"],
+  ["{0} ❤ for hver pris", "{0} ❤ för varje pris", "{0} ❤ for hver pris", "{0} ❤ palkintoa kohti", "{0} ❤ for each prize"],
+  ["Nej, uden priser", "Nej, utan priser", "Nei, uten priser", "Ei, ilman palkintoja", "No, without prizes"],
+  ["Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.", "Årets bagare: Flest pepparnötter, flest finska pinnar och flest vaniljkransar ger var sitt pris när spelet slutar.", "Årets baker: Flest peppernøtter, flest finskbrød og flest vaniljekranser gir hver sin pris når spillet slutter.", "Vuoden leipuri: Eniten leivonnaisia lajeissa piparpähkinät, mantelipuikot ja vaniljakranssit tuo kukin palkinnon pelin päättyessä.", "Baker of the Year: Most peppernuts, most Finnish bread and most vanilla wreaths each win a prize when the game ends."],
+  ["Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.", "Simuleringar ger bäst balans med 5 ❤ i Julknas och 10 ❤ i Extra. Är ni bara 2, välj 3 och 5 ❤.", "Simuleringer gir best balanse med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er dere bare 2, velg 3 og 5 ❤.", "Simulaatioissa paras tasapaino on 5 ❤ pelissä Meni pipariksi ja 10 ❤ versiossa Extra. Kaksin pelatessa valitkaa 3 ja 5 ❤.", "Simulations give the best balance with 5 ❤ in Christmas Crunch and 10 ❤ in Extra. With only 2 players, choose 3 and 5 ❤."],
+  ["Den, der kan vinde en pris (Årets bager)", "Den som kan vinna ett pris (Årets bagare)", "Den som kan vinne en pris (Årets baker)", "Se, jolla voi voittaa palkinnon (Vuoden leipuri)", "The one that can win a prize (Baker of the Year)"],
+  ["Prisjæger", "Prisjägare", "Prisjeger", "Palkinnonmetsästäjä", "Prize hunter"],
+  ["🏅 Årets bager, {0}: {1} (+{2} ❤)", "🏅 Årets bagare, {0}: {1} (+{2} ❤)", "🏅 Årets baker, {0}: {1} (+{2} ❤)", "🏅 Vuoden leipuri, {0}: {1} (+{2} ❤)", "🏅 Baker of the Year, {0}: {1} (+{2} ❤)"],
+  ["Årets bager: {0}", "Årets bagare: {0}", "Årets baker: {0}", "Vuoden leipuri: {0}", "Baker of the Year: {0}"],
+  ["(bedste modstander: {0})", "(bästa motståndare: {0})", "(beste motstander: {0})", "(paras vastustaja: {0})", "(best opponent: {0})"],
+  ["Den, der har bagt flest pebernødder, får <strong>{0} ❤</strong> ekstra. Det samme gælder finskbrød og vaniljekranse. Står det lige, får alle på førstepladsen prisen.", "Den som har bakat flest pepparnötter får <strong>{0} ❤</strong> extra. Detsamma gäller finska pinnar och vaniljkransar. Vid lika får alla på första plats priset.", "Den som har bakt flest peppernøtter, får <strong>{0} ❤</strong> ekstra. Det samme gjelder finskbrød og vaniljekranser. Står det likt, får alle på førsteplass prisen.", "Se, joka on leiponut eniten lajia piparpähkinät, saa <strong>{0} ❤</strong> lisää. Sama koskee lajeja mantelipuikot ja vaniljakranssit. Tasatilanteessa kaikki ensimmäisellä sijalla saavat palkinnon.", "Whoever has baked the most peppernuts gets <strong>{0} ❤</strong> extra. The same goes for Finnish bread and vanilla wreaths. If tied, everyone in first place gets the prize."],
+  ["En kage med Kgl. Hofleverandør tæller som 2.", "En kaka med Kgl. hovleverantör räknas som 2.", "En kake med Kgl. hoffleverandør teller som 2.", "Hovihankkijalla leivottu lasketaan kahdeksi.", "A bake with Royal Warrant counts as 2."],
+  ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny valfri regel: Årets bagare ger extra ❤ för flest av de små kakorna. Slå på den under Poäng.", "Ny valgfri regel: Årets baker gir ekstra ❤ for flest av de små kakene. Slå den på under Poeng.", "Uusi valinnainen sääntö: Vuoden leipuri antaa lisää ❤ eniten pieniä leivonnaisia leiponeelle. Ota se käyttöön kohdassa Pisteet.", "New optional rule: Baker of the Year gives extra ❤ for the most small bakes. Turn it on under Scoring."],
+  ["Ny strategi: Prisjæger går efter priserne i Årets bager.", "Ny strategi: Prisjägaren går efter priserna i Årets bagare.", "Ny strategi: Prisjegeren går etter prisene i Årets baker.", "Uusi strategia: Palkinnonmetsästäjä tavoittelee Vuoden leipurin palkintoja.", "New strategy: Prize hunter goes for the Baker of the Year prizes."],
   // Hofbager og ny fordeling
   ["Hofbager", "Hovbagare", "Hoffbaker", "Hovileipuri", "Royal Baker"],
   ["Hvad bruges Kgl. Hofleverandør til?", "Vad används Kgl. hovleverantör till?", "Hva brukes Kgl. hoffleverandør til?", "Mihin Hovihankkijaa käytetään?", "What is Royal Warrant used for?"],
@@ -2311,6 +2328,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.10.0", items: ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny strategi: Prisjæger går efter priserne i Årets bager."] },
   { v: "1.9.0", items: ["Færre specialkort og flere ingredienser i Juleknas og Ekstra.", "Ny strategi: Hofbager satser på brunkager med Kgl. Hofleverandør og bremser de andres."] },
   { v: "1.8.0", items: ["Ny start: Du får 7 kort før første tur og trækker først igen i din anden tur."] },
   { v: "1.7.2", items: [] },
@@ -2990,6 +3008,16 @@ function setStartDay(v) {
 }
 // Ligger datoen for åbne point før startdatoen, er pointene skjult hele spillet
 const openUntil = () => (state.openUntil || 0) >= startDay() ? state.openUntil : 0;
+// Årets bager: flest af hver af de tre små kager giver ekstra ❤ til slut. 0 = reglen er slået fra
+const AWARD_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE"], AWARD_STEPS = [0, 3, 5, 8, 10, 15];
+const madeOf = (p, cid) => (p.made || {})[cid] || 0;
+const addMade = (p, cid) => { (p.made = p.made || {})[cid] = madeOf(p, cid) + 1; };
+// De spillere, der har flest af en kage. Står det lige, får alle prisen
+function awardWinners(players, cid) {
+  const most = Math.max(...players.map(p => madeOf(p, cid)));
+  return most > 0 ? players.filter(p => madeOf(p, cid) === most) : [];
+}
+const awardsWon = (players, p) => AWARD_COOKIES.filter(cid => awardWinners(players, cid).includes(p));
 function renderScoreSettings() {
   const opt = (v, label, sel) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${label}</option>`;
   const days = Array.from({ length: 23 }, (_, i) => i + 1).filter(d => d >= startDay());
@@ -2998,6 +3026,9 @@ function renderScoreSettings() {
       <select id="cfg-scoring" onchange="setScoring('scoring', this.value)">${opt('cards', L("Opskriftskort"), state.scoring || 'cards')}${opt('sheet', L("Scoreboard med brikker"), state.scoring)}</select></label>
     <label class="score-row"><span>${L("Åbne point")}</span>
       <select id="cfg-open-until" onchange="setScoring('openUntil', +this.value)">${opt(0, L("Nej, skjult hele spillet"), openUntil())}${opt(24, L("Ja, hele spillet"), openUntil())}${days.map(d => opt(d, L("Til og med {0}. december", d), openUntil())).join('')}</select></label>
+    <label class="score-row"><span>${L("Årets bager")}</span>
+      <select id="cfg-award" onchange="setScoring('award', +this.value)">${AWARD_STEPS.map(v => opt(v, v ? L("{0} ❤ for hver pris", v) : L("Nej, uden priser"), state.award || 0)).join('')}</select></label>
+    <p class="heart-note">${L("Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.")} ${L("Simuleringer giver bedst balance med 5 ❤ i Juleknas og 10 ❤ i Ekstra. Er I kun 2, så vælg 3 og 5 ❤.")}</p>
     <p class="heart-note">${L("Gælder regler, print, Test og nye spil. Et spil, der er i gang, beholder sin måde at tælle på.")}</p>`;
   document.getElementById('lbl-inc-recipes').hidden = usesSheet();
   document.getElementById('lbl-inc-score').hidden = !usesSheet() || openUntil() === 24;
@@ -3206,6 +3237,7 @@ function normalizeState(p) {
   if (Array.isArray(p.simLineup)) d.simLineup = p.simLineup;
   d.scoring = p.scoring === 'sheet' ? 'sheet' : 'cards';
   d.openUntil = clampInt(p.openUntil, 0, 24, 0);
+  d.award = AWARD_STEPS.includes(p.award) ? p.award : 0;
   d.startDay = clampInt(p.startDay, 1, START_MAX, 1);
   if (typeof p.name === 'string') d.name = p.name;
   if (Object.hasOwn(PRESETS, p.edition)) d.edition = p.edition;
@@ -3584,6 +3616,9 @@ ${body}
             <h2>${L("Færdige kager og point")}</h2>
             <p>${scoreHow}</p>
 
+            ${state.award > 0 ? `<h2>${L("Årets bager")}</h2>
+            <p>${L("Den, der har bagt flest pebernødder, får <strong>{0} ❤</strong> ekstra. Det samme gælder finskbrød og vaniljekranse. Står det lige, får alle på førstepladsen prisen.", state.award)}${has("HOFLEVERANDØR") ? ' ' + L("En kage med Kgl. Hofleverandør tæller som 2.") : ''}</p>` : ''}
+
             <h2>${L("Adventsdage")}</h2>
             <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
             <table class="mini-rule-table">
@@ -3640,6 +3675,7 @@ ${body}
   const pages = [];
   parts.forEach(({ blocks, dense }) => {
     let cur = [];
+    dense = dense || blocks.some(b => !fits([b], false)); // en del, der er for lang i sig selv, får tættere skrift
     blocks.forEach(b => {
       if (cur.length && !fits([...cur, b], dense)) { pages.push({ dense, cur }); cur = []; }
       cur.push(b);
@@ -3988,7 +4024,7 @@ const STRAT_CARDS = {
 const STRAT_CARD_IDS = [].concat(...Object.values(STRAT_CARDS));
 const BIG_ATTACKS = new Set(["BRÆNDT_PÅ", "FORVEKSLEDE", "SPRÆNGT_SIKRING"]);
 const STRAT_OPTIONS = {
-  cook:   { label: "Hvilken kage samles først?", opts: { smart: "Bedste chance lige nu (flest ❤ pr. manglende kort)", value: "Den, der er mest værd", small: "Den mindste opskrift", custom: "Min egen rækkefølge" } },
+  cook:   { label: "Hvilken kage samles først?", opts: { smart: "Bedste chance lige nu (flest ❤ pr. manglende kort)", value: "Den, der er mest værd", small: "Den mindste opskrift", award: "Den, der kan vinde en pris (Årets bager)", custom: "Min egen rækkefølge" } },
   target: { label: "Hvem drilles først?", opts: { leader: "Den, der ser ud til at føre", next: "Næste spiller i rækken", random: "En tilfældig" } },
   steal:  { label: "Hvad tager Nissen stjæler?", opts: { need: "Det, jeg selv mangler", hurt: "Det, der skader mest (fra den mest fyldte række)" } },
   defend: { label: "Hvornår bruges Døren og Risengrød?", opts: { always: "Mod alle drillekort", big: "Kun mod Brændt på, Forvekslede plader og Sprængt sikring", never: "Aldrig" } },
@@ -4013,7 +4049,8 @@ const BUILTIN_STRATS = [
   makeStrat("fast", "Hurtige småkager", { cook: "small" }),
   makeStrat("saboteur", "Sabotør", { steal: "hurt" }),
   makeStrat("peaceful", "Fredelig", { cards: { NISSEN_STJÆLER: "never", NISSEN_OVN: "never", BRÆNDT_PÅ: "never", FORVEKSLEDE: "never", LOMMETYV: "never", SPRÆNGT_SIKRING: "never", KLISTRET: "never", ROD_OPSKRIFT: "never" } }),
-  makeStrat("hofbager", "Hofbager", { cook: "value", hof: "top", focus: "top" })
+  makeStrat("hofbager", "Hofbager", { cook: "value", hof: "top", focus: "top" }),
+  makeStrat("prisjaeger", "Prisjæger", { cook: "award" })
 ];
 BUILTIN_STRATS.forEach(x => langField(x, "name"));
 const TOURNAMENT = ["balanced", "big", "fast", "saboteur"];
@@ -4038,11 +4075,17 @@ function cookPriority(p, st, ctx) {
   if (st.cook === "small") return ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER"];
   if (st.cook === "custom") return st.order.slice();
   const dl = 24 - ctx.day;
+  // Prisjæger: en kage er mere værd, når prisen for den er inden for rækkevidde. Uden priser spiller den som Balanceret
+  const prize = cid => {
+    if (st.cook !== "award" || !ctx.award || !AWARD_COOKIES.includes(cid)) return 0;
+    const lead = madeOf(p, cid) - Math.max(0, ...ctx.players.filter(o => o !== p).map(o => madeOf(o, cid)));
+    return ctx.award * (lead > 2 ? 0.1 : lead >= -1 ? 0.4 : lead >= -3 ? 0.2 : 0);
+  };
   const scoreRow = cid => {
     if (p.oven[cid] > 0) return -999;
     const m = p.rows[cid].filter(v => v === null).length;
     if (m === 0) return 999;
-    return ctx.hearts[cid] / (m + 0.6) - (p.lock[cid] || p.stuck[cid] ? 2.5 : 0) - (dl <= 1 && m > 2 ? 1.5 : 0);
+    return (ctx.hearts[cid] + prize(cid)) / (m + 0.6) - (p.lock[cid] || p.stuck[cid] ? 2.5 : 0) - (dl <= 1 && m > 2 ? 1.5 : 0);
   };
   return ctx.order.slice().sort((a, b) => scoreRow(b) - scoreRow(a));
 }
@@ -4477,7 +4520,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
 
     let day = startDay(), firstRound = true, turns = 0, dec24Left = null;
 
-    const ctx = () => ({ day, order: cookieOrder, hearts });
+    const ctx = () => ({ day, order: cookieOrder, hearts, players, award: state.award });
     function getPrio(p) { return cookPriority(p, p.strat, ctx()); }
 
     // Pakkeleg er obligatorisk og spilles før alle andre kort
@@ -4541,7 +4584,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
       for (let k = 0; k < cnt; k++) {
         if (supply[cid] > 0) {
           supply[cid]--;
-          p.tin++;
+          p.tin++; addMade(p, cid);
           if (day <= openUntil()) { p.openN++; p.openScore += COOKIE_BY_ID[cid].hearts; }
           p.score += COOKIE_BY_ID[cid].hearts;
           bakedByCookie[cid]++;
@@ -4669,6 +4712,10 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
       if (rules.trade24) mandatoryPlace(p);
       tryStartOven(p); // fulde rækker tæller, hvis ovnen ikke er låst
       cookieOrder.forEach(cid => { if (p.oven[cid] > 0) finishBake(p, cid, true); });
+    });
+    const prizes = players.map(p => state.award ? awardsWon(players, p).length : 0);
+    players.forEach((p, k) => {
+      p.score += prizes[k] * (state.award || 0);
       totalScore += p.score;
       totalScoreSq += p.score * p.score;
       totalCookies += p.tin;
@@ -4937,7 +4984,7 @@ function startNewGame() {
 
   G = {
     useExp, edition: currentPreset(), rules, deck, discard: [], supply, players,
-    sheet: usesSheet(), openUntil: openUntil(),
+    sheet: usesSheet(), openUntil: openUntil(), award: state.award || 0,
     day: startDay(), startDay: startDay(), firstRound: true, opening: true, turnIdx: 0, // opening: første runde, hvor ingen trækker kort
    
     phase: "CHECK_OVEN", // CHECK_OVEN -> DRAW -> ACTION -> GAME_OVER
@@ -4958,7 +5005,7 @@ function startNewGame() {
   });
 
   addLog("🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.", [PRESETS[G.edition].name], players.length, G.deck.length + players.length * rules.startHand,
-    { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : p.strat.id === "hofbager" ? "Hofbager" : "Fredelig"] : esc(p.strat.name)]) });
+    { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : p.strat.id === "hofbager" ? "Hofbager" : p.strat.id === "prisjaeger" ? "Prisjæger" : "Fredelig"] : esc(p.strat.name)]) });
   renderEditions(); // skjul beskeden om næste spil
   beginPlayerTurn();
 }
@@ -5044,7 +5091,7 @@ function completeCookieInGame(p, cid, isEnd24) {
   for (let i = 0; i < cnt; i++) {
     if (G.supply[cid] > 0) {
       G.supply[cid]--;
-      p.tin.push(cid);
+      p.tin.push(cid); addMade(p, cid);
       if (G.day <= G.openUntil) p.open.push(cid); // åbne point kan ses af alle
     }
   }
@@ -5730,7 +5777,7 @@ function advanceTurn() {
   beginPlayerTurn();
 }
 
-function gameCtx() { return { day: G.day, order: cookiesByValue(G.hearts), hearts: G.hearts }; }
+function gameCtx() { return { day: G.day, order: cookiesByValue(G.hearts), hearts: G.hearts, players: G.players, award: G.award }; }
 
 function aiAutoPlace(ai) {
   if (mandatoryCard(ai)) return; // obligatoriske kort først
@@ -5891,6 +5938,7 @@ function playAICard(ai, a, next) {
   launchAttack(ai, a, false, next);
 }
 
+const finalHearts = p => heartSum(p.tin) + (p.prizes || []).length * G.award;
 function finishWholeGame() {
   G.phase = "GAME_OVER";
   G.smokeOpportunity = null;
@@ -5905,10 +5953,17 @@ function finishWholeGame() {
     });
   });
 
+  G.players.forEach(p => { p.prizes = G.award ? awardsWon(G.players, p) : []; });
+  if (G.award) AWARD_COOKIES.forEach(cid => {
+    const w = awardWinners(G.players, cid);
+    if (w.length) addLog("🏅 Årets bager, {0}: {1} (+{2} ❤)", { k: cid }, w.map(p => p.name).join(' & '), G.award);
+  });
+
   const ranked = G.players.map(p => ({
     name: p.name,
     cookies: p.tin.length,
-    hearts: p.tin.reduce((s, cid) => s + G.hearts[cid], 0),
+    hearts: finalHearts(p),
+    prizes: p.prizes.map(cid => COOKIE_BY_ID[cid].name).join(', '), prizeHearts: p.prizes.length * G.award,
     list: p.tin.map(cid => COOKIE_BY_ID[cid].name).join(', ') || L("Ingen kager")
   })).sort((a, b) => (b.hearts - a.hearts) || (b.cookies - a.cookies));
 
@@ -5919,7 +5974,7 @@ function finishWholeGame() {
   const rows = ranked.map((r, idx) =>
     `<div style="padding:8px; border-bottom:1px solid #eee;">
       <strong>#${ranked.findIndex(x => sameRank(x, r)) + 1} ${r.name}: ${r.hearts} ❤</strong> ${L("({0} kager)", r.cookies)}<br>
-      <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>
+      <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>${r.prizes ? `<br><span style="font-size:12px; font-weight:700;">🏅 ${L("Årets bager: {0}", r.prizes)} (+${r.prizeHearts} ❤)</span>` : ''}
     </div>`
   ).join('');
   openModal(G.sheet || G.openUntil === 24 ? L("🎄 Pointene afsløres – Juleaften!") : L("🎄 Kagedåserne åbnes – Juleaften!"), rows, [{ label: "Luk", fn: closeModal }]);
@@ -6174,7 +6229,7 @@ function renderScoreTrack() {
   const el = document.getElementById('score-track');
   el.hidden = !G.sheet;
   if (!G.sheet) { el.innerHTML = ''; return; }
-  const pos = G.players.map(p => heartSum(G.phase === "GAME_OVER" ? p.tin : p.open));
+  const pos = G.players.map(p => G.phase === "GAME_OVER" ? finalHearts(p) : heartSum(p.open));
   const max = Math.max(50, Math.ceil((Math.max(...pos) + 1) / 25) * 25);
   const ticks = Array.from({ length: max / 10 + 1 | 0 }, (_, i) => i * 10);
   if (!el.firstChild) el.innerHTML = '<div class="track-line"></div><div class="track-tokens"></div>';
@@ -6190,9 +6245,18 @@ function renderScoreTrack() {
     t.setAttribute('aria-label', t.title);
   });
 }
+// Årets bager: dine egne kager, og det højeste antal hos de andre, når pointene er åbne
+function awardStatusHTML() {
+  if (!G.award) return '';
+  const me = G.players[0], open = G.openUntil === 24 || G.phase === "GAME_OVER";
+  return `<div class="award-status">🏅 <strong>${L("Årets bager")}</strong> ${AWARD_COOKIES.map(cid => {
+    const best = Math.max(...G.players.slice(1).map(p => madeOf(p, cid)));
+    return `<span>${COOKIE_BY_ID[cid].name} <strong>${madeOf(me, cid)}</strong>${open ? ` <small>${L("(bedste modstander: {0})", best)}</small>` : ''}</span>`;
+  }).join('')}</div>`;
+}
 // Det, alle må se om en spillers færdige kager
 function scoreBadge(o) {
-  if (G.phase === "GAME_OVER") return `❤ ${heartSum(o.tin)}`;
+  if (G.phase === "GAME_OVER") return `❤ ${finalHearts(o)}`;
   const hidden = o.tin.length - o.open.length;
   if (G.openUntil > 0) return `❤ ${heartSum(o.open)}${G.day > G.openUntil ? ` + ${L("{0} skjulte", hidden)}` : ''}`;
   return G.sheet ? `📋 ${L("{0} kager", o.tin.length)}`
@@ -6330,8 +6394,9 @@ function renderGameUI() {
   document.getElementById('human-board-area').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
-      ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? '(' + h.tin.reduce((s,c)=>s+G.hearts[c],0) + ' ❤)' : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
+      ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? '(' + finalHearts(h) + ' ❤)' : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
     </div>
+    ${awardStatusHTML()}
     ${hRows}
   `;
   const oldHand = document.querySelector('#hand-area .hand-cards');
