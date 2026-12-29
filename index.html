@@ -973,6 +973,31 @@
     border-style: solid;
     color: #fff;
   }
+  /* Ikoner på spillepladen (skiftes med toggle under Spil) */
+  .slot-art { display: block; height: 36px; }
+  .slot-art svg { display: block; width: 36px; height: 36px; margin: 0 auto; }
+  .ui-slot.icon { padding: 3px 6px; }
+  .ui-slot:not(.filled) .slot-art { opacity: .38; filter: grayscale(1); }
+  .ui-slot.clickable-slot .slot-art { opacity: 1; filter: none; }
+  .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; }
+  /* Kortvalg med ikoner */
+  .card-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .card-pick { position: relative; flex: none; width: 64px; height: 64px; padding: 4px; border: 2px solid var(--c, #444); border-radius: 8px; background: #fdfaf3; color: var(--ink); cursor: pointer; }
+  .card-pick:hover { box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .card-pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .card-pick svg { display: block; width: 100%; height: 100%; }
+  #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
+  /* Toggles under Spil */
+  .play-toggles { display: flex; flex-wrap: wrap; gap: 8px 22px; flex: 1 0 100%; }
+  .switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px !important; height: 24px !important; margin: 0; border-radius: 12px; background: #b7ab98; cursor: pointer; transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch:checked { background: var(--green); }
+  .switch:checked::after { left: 21px; }
+  .switch:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: #e6dccb; }
+  .seg button { min-height: 30px; padding: 4px 12px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
+  .seg button:focus-visible { outline: 3px solid var(--gold); }
   .ui-slot.clickable-slot {
     cursor: pointer;
     outline: 2px solid var(--accent);
@@ -1156,7 +1181,7 @@
     #opponents-area { order: 3; margin: 0; }
     #game-log-box { order: 4; }
   }
-  .sm, .slot-art, .view-switch, #last-events, #game-setup > summary { display: none; }
+  .sm, .view-switch, #last-events, #game-setup > summary { display: none; }
   .row-name { width: 130px; }
   button, select, input, summary { touch-action: manipulation; }
   #game-dock {
@@ -1258,10 +1283,8 @@
     .ui-cookie-row > :last-child { order: 1; font-size: 12px !important; flex-wrap: wrap; justify-content: flex-end; }
     .ui-cookie-row::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
     .ui-slot { order: 3; flex: 1 1 0; min-width: 0; max-width: 64px; padding: 2px 0; font-size: 9px; line-height: 1.2; letter-spacing: -.1px; overflow: hidden; }
-    .slot-art { display: block; height: 24px; }
-    .slot-art svg { width: 24px; height: 24px; }
-    .ui-slot:not(.filled) .slot-art { opacity: .38; filter: grayscale(1); }
-    .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; margin: 0 3px; }
+    .seg button { min-height: 40px; }
+    .play-toggles .chk-label { flex-wrap: nowrap; }
 
     .opponents-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; }
     .opp-panel { flex: 0 0 min(82%, 290px); scroll-snap-align: start; padding: 8px; }
@@ -1278,13 +1301,16 @@
     #turn-controls-area .place-msg { flex: 1; }
     #turn-controls-area .place-msg + .btn { flex: 0 0 auto; }
     .ui-slot.clickable-slot { outline-width: 1px; }
-    .ui-slot.clickable-slot .slot-art { opacity: 1 !important; filter: none !important; }
     /* Mens du vælger et mål, skjules hånden, så pladerne får pladsen */
     #tab-play.aiming #hand-area { display: none; }
     #tab-play.aiming #turn-controls-area { margin-bottom: 0; }
     #turn-controls-area .place-msg ~ .btn { flex: 0 0 auto; }
     #tab-play.aiming #turn-controls-area:has(.btn:nth-of-type(2)) { flex-wrap: wrap; gap: 6px; }
     #tab-play.aiming #turn-controls-area:has(.btn:nth-of-type(2)) .place-msg { flex: 1 0 100%; }
+    #turn-controls-area:has(.card-picks) { flex-wrap: wrap; gap: 6px; }
+    #tab-play.aiming #turn-controls-area:has(.card-picks) .place-msg { flex: 1 0 100%; }
+    #turn-controls-area .card-picks { flex: 1; }
+    #turn-controls-area .card-pick { width: 50px; height: 50px; }
     .place-msg { font-size: 13.5px; line-height: 1.25; }
     .place-msg small { font-size: 11px; }
     .opp-panel.aimed { flex-basis: 88%; }
@@ -1310,9 +1336,10 @@
     #human-board-area > div:first-child strong { font-size: 13px !important; }
     .ui-cookie-row { padding: 3px 5px; margin-bottom: 3px; row-gap: 1px; }
     .ui-cookie-row .btn { min-height: 34px; padding: 4px 10px; }
-    .ui-slot { padding: 1px 0; }
-    .slot-art { height: 21px; }
-    .slot-art svg { width: 21px; height: 21px; vertical-align: top; }
+    .ui-slot, .ui-slot.icon { min-height: 34px; padding: 1px 3px; }
+    .ui-slot:not(.icon) { display: flex; align-items: center; justify-content: center; padding: 1px 0; }
+    .slot-art { height: 30px; }
+    .slot-art svg { width: 30px; height: 30px; }
 
     /* Valg vises som panel fra bunden */
     .modal-backdrop { align-items: flex-end; padding: 0; }
@@ -1614,7 +1641,7 @@
        =================================================================== -->
   <section id="tab-play" class="tab-panel no-print">
     <div class="game-top-bar">
-      <details id="game-setup" open><summary>⚙️ Nyt spil</summary>
+      <details id="game-setup" open><summary>⚙️ Indstillinger</summary>
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
         <label class="chk-label">
           <strong>Spiltype:</strong>
@@ -1633,6 +1660,19 @@
         </label>
         <div id="play-lineup" class="lineup"></div>
         <button class="btn btn-green" onclick="startNewGame()">🎲 Start Nyt Spil (med dine indstillinger)</button>
+        <div class="play-toggles">
+          <label class="chk-label">
+            <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
+            <strong>Læg kort automatisk, når de kun passer ét sted</strong>
+          </label>
+          <div class="chk-label" role="group" aria-labelledby="pref-board-label">
+            <strong id="pref-board-label">Spillepladen viser:</strong>
+            <span class="seg">
+              <button type="button" id="pref-board-icons" onclick="setPref('icons', true)">Ikoner</button>
+              <button type="button" id="pref-board-text" onclick="setPref('icons', false)">Tekst</button>
+            </span>
+          </div>
+        </div>
       </div>
       </details>
       <div id="play-status-badges" style="display:flex; gap:12px; font-weight:700; font-size:13.5px;"></div>
@@ -1685,6 +1725,12 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Toggles under Spil
+  ["⚙️ Indstillinger", "⚙️ Inställningar", "⚙️ Innstillinger", "⚙️ Asetukset", "⚙️ Settings"],
+  ["Læg kort automatisk, når de kun passer ét sted", "Lägg kort automatiskt när de bara passar på ett ställe", "Legg kort automatisk når de bare passer ett sted", "Aseta kortit automaattisesti, kun niille on vain yksi paikka", "Place cards automatically when they only fit in one place"],
+  ["Spillepladen viser:", "Spelplanen visar:", "Brettet viser:", "Laudalla näkyy:", "Board shows:"],
+  ["Ikoner", "Ikoner", "Ikoner", "Kuvakkeet", "Icons"],
+  ["Tekst", "Text", "Tekst", "Teksti", "Text"],
   // Fælles scoreboard med brikker
   ["Scoreboard med brikker", "Poängtavla med brickor", "Poengtavle med brikker", "Pistetaulu ja nappulat", "Score board with tokens"],
   ["Scoreboard", "Poängtavla", "Poengtavle", "Pistetaulu", "Score board"],
@@ -1975,7 +2021,7 @@ const I18N_ROWS = [
   ["Monte Carlo Test Engine – Test dine aktuelle indstillinger","Monte Carlo-test – Testa dina inställningar","Monte Carlo-test – Test innstillingene dine","Monte Carlo -testi – Testaa asetuksesi","Monte Carlo test – Test your current settings"],["Tilstand:","Läge:","Modus:","Tila:","Mode:"],["Spillere:","Spelare:","Spillere:","Pelaajat:","Players:"],["2 spillere","2 spelare","2 spillere","2 pelaajaa","2 players"],["3 spillere","3 spelare","3 spillere","3 pelaajaa","3 players"],["4 spillere","4 spelare","4 spillere","4 pelaajaa","4 players"],["AI-profiler:","AI-profiler:","AI-profiler:","Tekoälyprofiilit:","AI profiles:"],["Alle Balancerede","Alla balanserade","Alle balanserte","Kaikki tasapainoisia","All balanced"],["Strategi-turnering (Balanceret / Store / Hurtige / Sabotør)","Strategiturnering (4 standardstrategier)","Strategiturnering (4 standardstrategier)","Strategiaturnaus (4 vakiostrategiaa)","Strategy tournament (4 standard strategies)"],["Vælg selv strategi for hver spiller","Välj själv strategi för varje spelare","Velg selv strategi for hver spiller","Valitse itse jokaisen strategia","Choose a strategy for each player"],["Antal spil:","Antal spel:","Antall spill:","Pelien määrä:","Number of games:"],["500 partier","500 partier","500 partier","500 peliä","500 games"],["1.000 partier","1 000 partier","1000 partier","1 000 peliä","1,000 games"],["2.500 partier","2 500 partier","2500 partier","2 500 peliä","2,500 games"],["▶ Kør Simulering","▶ Kör simulering","▶ Kjør simulering","▶ Aja simulaatio","▶ Run simulation"],["📌 Lås nuværende som Baseline","📌 Lås som referens","📌 Lås som referanse","📌 Lukitse vertailukohdaksi","📌 Lock as baseline"],["Klik på <strong>\"Kør Simulering\"</strong> ovenfor for at teste dine nuværende kortantal og træk-indstillinger.","Tryck på <strong>”Kör simulering”</strong> ovan för att testa dina nuvarande inställningar.","Trykk på <strong>«Kjør simulering»</strong> over for å teste innstillingene dine.","Testaa nykyiset asetuksesi painamalla yltä <strong>”Aja simulaatio”</strong>.","Press <strong>“Run simulation”</strong> above to test your current settings."],
   ["Spiller {0}","Spelare {0}","Spiller {0}","Pelaaja {0}","Player {0}"],["Gns. Score pr. spiller","Snittpoäng per spelare","Snittpoeng per spiller","Pisteet/pelaaja (keskiarvo)","Avg. score per player"],["Spredning (SD): ±{0} ❤","Spridning (SD): ±{0} ❤","Spredning (SD): ±{0} ❤","Hajonta (SD): ±{0} ❤","Spread (SD): ±{0} ❤"],["Bagte kager pr. spiller","Bakade kakor per spelare","Bakte kaker per spiller","Leivotut/pelaaja","Bakes per player"],["{0} stk.","{0} st.","{0} stk.","{0} kpl","{0}"],["kager","kakor","kaker","kpl","bakes"],["Runder & Bunkeskift","Rundor och omblandningar","Runder og omstokkinger","Kierrokset ja sekoitukset","Rounds & reshuffles"],["{0} runder","{0} rundor","{0} runder","{0} kierrosta","{0} rounds"],["Omblandinger: {0}x ({1} kort)","Omblandningar: {0}x ({1} kort)","Omstokkinger: {0}x ({1} kort)","Sekoituksia: {0}x ({1} korttia)","Reshuffles: {0}x ({1} cards)"],["ombl.","omb.","omst.","sek.","resh."],["Døde ture (0 fremdrift)","Döda turer (inget framsteg)","Døde turer (ingen fremgang)","Tyhjät vuorot (ei edistystä)","Dead turns (no progress)"],["%-point","%-enheter","%-poeng","%-yks.","% points"],["{0} vs. baseline","{0} mot referens","{0} mot referanse","{0} vs. vertailu","{0} vs. baseline"],["Sæde-balance & Bagte kagesorter","Startplats och bakade sorter","Startplass og bakte sorter","Aloituspaikka ja leivotut lajit","Seat balance & bake types"],["Vinderrate pr. startplads:","Vinstandel per startplats:","Vinnerandel per startplass:","Voitto-osuus paikoittain:","Win rate by seat:"],["Bagt pr. spiller:","Bakat per spelare:","Bakt per spiller:","Leivottu/pelaaja:","Baked per player:"],["Flaskehals-diagnose (Ingredienser ved slut)","Flaskhalsar (ingredienser vid slutet)","Flaskehalser (ingredienser ved slutt)","Pullonkaulat (ainekset lopussa)","Bottlenecks (ingredients at the end)"],["Mangler på pladen","Saknas på planen","Mangler på brettet","Puuttuu laudalta","Missing on board"],["Brændt inde på hånd","Kvar på handen","Igjen på hånden","Jäi käteen","Stuck in hand"],["Udnyttelsesgrad for Specialkort","Användning av specialkort","Bruk av spesialkort","Erikoiskorttien käyttö","Special card usage"],["Specialkort","Specialkort","Spesialkort","Erikoiskortti","Special card"],["Trukket","Draget","Trukket","Nostettu","Drawn"],["Spillet","Spelat","Spilt","Pelattu","Played"],["Udnyttelse","Användning","Bruk","Käyttöaste","Usage"],["({0} stk.)","({0} st.)","({0} stk.)","({0} kpl)","({0})"],["{0} / spil","{0} / spel","{0} / spill","{0} / peli","{0} / game"],["{0} felter/spiller","{0} fält/spelare","{0} felt/spiller","{0} ruutua/pelaaja","{0} spaces/player"],["{0} kort/spiller","{0} kort/spelare","{0} kort/spiller","{0} korttia/pelaaja","{0} cards/player"],["📌 <strong>Baseline låst:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Justér kort i fane 1 og kør igen for at se forskellen!","📌 <strong>Referens låst:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra korten i flik 1 och kör igen för att se skillnaden!","📌 <strong>Referanse låst:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Juster kort i fane 1 og kjør igjen for å se forskjellen!","📌 <strong>Vertailukohta lukittu:</strong> {0} ❤ · {1} leivottua · {2} korttia ({3} pelaajaa). Muuta kortteja välilehdellä 1 ja aja uudelleen!","📌 <strong>Baseline locked:</strong> {0} ❤ · {1} bakes · {2} cards ({3} players). Adjust cards in tab 1 and run again to see the difference!"],
   // Spil: opsætning og knapper
-  ["⚙️ Nyt spil","⚙️ Nytt spel","⚙️ Nytt spill","⚙️ Uusi peli","⚙️ New game"],["Spiltype:","Speltyp:","Spilltype:","Pelityyppi:","Game type:"],["Modstandere (AI):","Motståndare (AI):","Motstandere (AI):","Vastustajat (AI):","Opponents (AI):"],["1 computer (2 spillere)","1 dator (2 spelare)","1 datamaskin (2 spillere)","1 tietokone (2 pelaajaa)","1 computer (2 players)"],["2 computere (3 spillere)","2 datorer (3 spelare)","2 datamaskiner (3 spillere)","2 tietokonetta (3 pelaajaa)","2 computers (3 players)"],["3 computere (4 spillere)","3 datorer (4 spelare)","3 datamaskiner (4 spillere)","3 tietokonetta (4 pelaajaa)","3 computers (4 players)"],["🎲 Start Nyt Spil (med dine indstillinger)","🎲 Starta nytt spel (med dina inställningar)","🎲 Start nytt spill (med innstillingene dine)","🎲 Aloita uusi peli (omilla asetuksilla)","🎲 Start new game (with your settings)"],["Røg i køkkenet hos en modstander!","Rök i köket hos en motståndare!","Røyk på kjøkkenet hos en motstander!","Savua vastustajan keittiössä!","Smoke in an opponent's kitchen!"],["🔥 Råb \"RØG I KØKKENET!\"","🔥 Ropa ”RÖK I KÖKET!”","🔥 Rop «RØYK PÅ KJØKKENET!»","🔥 Huuda ”SAVUA KEITTIÖSSÄ!”","🔥 Shout “SMOKE IN THE KITCHEN!”"],["Din Tur & Handlinger","Din tur","Din tur","Vuorosi","Your turn"],["Vælg mål","Välj mål","Velg mål","Valitse kohde","Choose a target"],
+  ["Spiltype:","Speltyp:","Spilltype:","Pelityyppi:","Game type:"],["Modstandere (AI):","Motståndare (AI):","Motstandere (AI):","Vastustajat (AI):","Opponents (AI):"],["1 computer (2 spillere)","1 dator (2 spelare)","1 datamaskin (2 spillere)","1 tietokone (2 pelaajaa)","1 computer (2 players)"],["2 computere (3 spillere)","2 datorer (3 spelare)","2 datamaskiner (3 spillere)","2 tietokonetta (3 pelaajaa)","2 computers (3 players)"],["3 computere (4 spillere)","3 datorer (4 spelare)","3 datamaskiner (4 spillere)","3 tietokonetta (4 pelaajaa)","3 computers (4 players)"],["🎲 Start Nyt Spil (med dine indstillinger)","🎲 Starta nytt spel (med dina inställningar)","🎲 Start nytt spill (med innstillingene dine)","🎲 Aloita uusi peli (omilla asetuksilla)","🎲 Start new game (with your settings)"],["Røg i køkkenet hos en modstander!","Rök i köket hos en motståndare!","Røyk på kjøkkenet hos en motstander!","Savua vastustajan keittiössä!","Smoke in an opponent's kitchen!"],["🔥 Råb \"RØG I KØKKENET!\"","🔥 Ropa ”RÖK I KÖKET!”","🔥 Rop «RØYK PÅ KJØKKENET!»","🔥 Huuda ”SAVUA KEITTIÖSSÄ!”","🔥 Shout “SMOKE IN THE KITCHEN!”"],["Din Tur & Handlinger","Din tur","Din tur","Vuorosi","Your turn"],["Vælg mål","Välj mål","Velg mål","Valitse kohde","Choose a target"],
   ["Dig","Du","Du","Sinä","You"],["{0}. dec","{0} dec","{0}. des","{0}.12.","{0} Dec"],
   ["Dag:","Dag:","Dag:","Päivä:","Day:"],["(Advent +{0} kort)","(advent +{0} kort)","(advent +{0} kort)","(adventti +{0} korttia)","(Advent +{0} cards)"],["Trækbunke: {0}","Kortlek: {0}","Trekkbunke: {0}","Nostopakka: {0}","Draw pile: {0}"],["Afkast: {0}","Slänghög: {0}","Kastebunke: {0}","Poistopakka: {0}","Discard: {0}"],
   ["Lukket dåse ({0} kort)","Stängd burk ({0} kort)","Lukket boks ({0} kort)","Purkki ({0} korttia)","Closed tin ({0} cards)"],["Ovnen er låst","Ugnen är låst","Ovnen er låst","Uuni on lukossa","The oven is locked"],["Ovn: {0} ur","Ugn: {0} ⏲","Ovn: {0} ⏲","Uuni: {0} ⏲","Oven: {0} ⏲"],["Mangler {0}","Saknar {0}","Mangler {0}","Puuttuu: {0}","Missing {0}"],["Dine:","Dina:","Dine:","Omasi:","Yours:"],
@@ -4277,6 +4323,30 @@ function renderBaselineInfo() {
    ========================================================================= */
 let G = null;
 
+// Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
+const prefs = { auto: true, icons: true };
+try {
+  const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
+  Object.keys(prefs).forEach(k => { if (typeof saved[k] === 'boolean') prefs[k] = saved[k]; });
+} catch (e) {}
+function renderPrefs() {
+  document.getElementById('pref-auto').checked = prefs.auto;
+  document.getElementById('pref-board-icons').setAttribute('aria-pressed', prefs.icons);
+  document.getElementById('pref-board-text').setAttribute('aria-pressed', !prefs.icons);
+}
+function setPref(key, val) {
+  prefs[key] = val;
+  try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
+  renderPrefs();
+  if (!G) return;
+  // Slås autoplacering til midt i din tur, lægges kortene med det samme (men ikke midt i et målvalg)
+  if (key === 'auto' && val && G.turnIdx === 0 && G.phase === "ACTION" && !G.target) {
+    G.placing = null;
+    autoPlaceUnambiguousHuman();
+  }
+  renderGameUI();
+}
+
 // Udskudte handlinger gælder kun det spil, de blev startet i
 function later(fn, ms) {
   const game = G;
@@ -4507,7 +4577,7 @@ function playPakkeleg(p, done) {
   openModal(L("🎁 Pakkeleg"),
     `<p>${L(p.isAI ? "{0} spillede Pakkeleg. Vælg 1 kort, du giver til <strong>{1}</strong>:" : "Du spillede Pakkeleg. Vælg 1 kort, du giver til <strong>{1}</strong>:", { p }, { p: G.players[1] })}</p>`,
     kinds.map(c => ({
-      label: CARD_BY_ID[c].title,
+      card: c, count: human.hand.filter(x => x === c).length, label: CARD_BY_ID[c].title,
       fn: () => { closeModal(); pass(human.hand.indexOf(c)); }
     }))
   );
@@ -4518,7 +4588,9 @@ function humanPlayMandatory() {
   playMandatoryCard(G.players[0], () => { autoPlaceUnambiguousHuman(); renderGameUI(); });
 }
 
-function autoPlaceUnambiguousHuman() {
+// Læg ingredienser, der kun passer ét sted. force: også når spilleren har slået autoplacering fra
+function autoPlaceUnambiguousHuman(force) {
+  if (!prefs.auto && !force) return;
   const p = G.players[0];
   if (mandatoryCard(p)) return; // obligatoriske kort først
   let moved = true;
@@ -4541,9 +4613,10 @@ function autoPlaceUnambiguousHuman() {
   }
 }
 
-function getAmbiguousIngredientsHuman() {
+// Ingredienser på hånden, som skal lægges på pladen, før turen kan slutte
+function getUnplacedIngredientsHuman() {
   const p = G.players[0];
-  return p.hand.filter(c => INGREDIENT_SET.has(c) && getFittingRowsForIngredient(p, c).length > 1);
+  return p.hand.filter(c => INGREDIENT_SET.has(c) && getFittingRowsForIngredient(p, c).length > 0);
 }
 
 function humanStartRowOven(cid, useHof) {
@@ -4605,7 +4678,7 @@ function humanFreeRecipe(cid) {
   };
   startTarget({
     own: true, cancel: true, msg: ["Vælg 1 ingrediens, der skal kasseres for at få {0} fri.", { k: cid }],
-    actions: kinds.map(c => ({ label: ["{0} fra hånden ({1})", { c }, p.hand.filter(x => x === c).length], fn: `G.target.fromHand('${c}')` })),
+    actions: kinds.map(c => ({ card: c, count: p.hand.filter(x => x === c).length, label: ["{0} fra hånden ({1})", { c }, p.hand.filter(x => x === c).length], fn: `G.target.fromHand('${c}')` })),
     fromHand: c => pay(c),
     slot: (o, c, k) => o === p && uses.includes(o.rows[c][k]) ? () => pay(o.rows[c][k], { cid: c, si: k }) : null
   });
@@ -4633,7 +4706,7 @@ function chooseUnlockCards(cid, picks) {
   };
   const actions = [...new Set(p.hand)].filter(ing => INGREDIENT_SET.has(ing) && usable(ing)).map(ing => ({
     ing, left: p.hand.filter(x => x === ing).length - picks.filter(x => !x.cid && x.ing === ing).length
-  })).filter(x => x.left > 0).map(x => ({ label: ["{0} fra hånden ({1})", { c: x.ing }, x.left], fn: `G.target.fromHand('${x.ing}')` }));
+  })).filter(x => x.left > 0).map(x => ({ card: x.ing, count: x.left, label: ["{0} fra hånden ({1})", { c: x.ing }, x.left], fn: `G.target.fromHand('${x.ing}')` }));
   startTarget({
     own: true, cancel: true, actions,
     msg: picks.length ? ["Vælg 1 <strong>{0}</strong> mere til at låse ovnen til {1} op.", { c: picks[0].ing }, { k: cid }]
@@ -5068,9 +5141,11 @@ function aiDefendCheck(ai, cardId, returned) {
 function humanEndTurn() {
   if (!G || G.turnIdx !== 0 || G.phase !== "ACTION") return;
   if (mandatoryCard(G.players[0])) { notify("{0} er obligatorisk – spil det, før du slutter din tur.", { c: mandatoryCard(G.players[0]) }); return; }
-  const amb = getAmbiguousIngredientsHuman();
-  if (amb.length > 0) {
-    notify("Tvangsplacering: Du har stadig {0} på hånden, som passer på din plade. Tryk på kortet og derefter på et felt.", { c: amb[0] });
+  autoPlaceUnambiguousHuman();
+  const left = getUnplacedIngredientsHuman();
+  if (left.length > 0) {
+    renderGameUI();
+    notify("Tvangsplacering: Du har stadig {0} på hånden, som passer på din plade. Tryk på kortet og derefter på et felt.", { c: left[0] });
     return;
   }
   advanceTurn();
@@ -5155,7 +5230,7 @@ function promptHumanDefense(attackDesc, returned, onResult) {
   const btns = [];
   if (hasRis) {
     btns.push({
-      label: "🥣 Spil Risengrød på loftet (Send tilbage!)",
+      card: "RISENGRØD", label: "🥣 Spil Risengrød på loftet (Send tilbage!)",
       fn: () => {
         human.hand.splice(human.hand.indexOf("RISENGRØD"), 1); G.discard.push("RISENGRØD");
         closeModal(); onResult("reflected");
@@ -5164,7 +5239,7 @@ function promptHumanDefense(attackDesc, returned, onResult) {
   }
   if (hasDor) {
     btns.push({
-      label: "🚪 Spil Døren er lukket! (Stop kortet)",
+      card: "DØREN_LUKKET", label: "🚪 Spil Døren er lukket! (Stop kortet)",
       fn: () => {
         human.hand.splice(human.hand.indexOf("DØREN_LUKKET"), 1); G.discard.push("DØREN_LUKKET");
         closeModal(); onResult("blocked");
@@ -5254,7 +5329,7 @@ function finishWholeGame() {
   G.smokeOpportunity = null;
   document.getElementById('smoke-alert-bar').style.display = 'none';
   G.players.forEach(p => {
-    if (G.rules.trade24) { if (p.isAI) aiAutoPlace(p); else autoPlaceUnambiguousHuman(); }
+    if (G.rules.trade24) { if (p.isAI) aiAutoPlace(p); else autoPlaceUnambiguousHuman(true); }
     COOKIE_DEFS.forEach(ck => {
       if (p.oven[ck.id] === 0 && !p.lock[ck.id] && p.rows[ck.id].every(v => v !== null)) {
         p.rows[ck.id].fill(null);
@@ -5283,12 +5358,21 @@ function finishWholeGame() {
   openModal(G.sheet || G.openUntil === 24 ? L("🎄 Pointene afsløres – Juleaften!") : L("🎄 Kagedåserne åbnes – Juleaften!"), rows, [{ label: "Luk", fn: closeModal }]);
 }
 
+// Et kort, der kan vælges: kun ikon og evt. antal. Navnet findes som tooltip og til skærmlæsere
+function cardPickHTML(a, onclick) {
+  const label = esc(stripTags(L(a.label)));
+  return `<button type="button" class="card-pick" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
+}
+
 function openModal(title, bodyHTML, actions) {
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').innerHTML = bodyHTML;
   const actEl = document.getElementById('modal-actions');
-  actEl.innerHTML = '';
-  actions.forEach(a => {
+  // Kort vælges med ikoner, øvrige handlinger med almindelige knapper
+  const cards = actions.filter(a => a.card);
+  actEl.innerHTML = cards.length ? `<div class="card-picks">${cards.map(a => cardPickHTML(a)).join('')}</div>` : '';
+  actEl.querySelectorAll('.card-pick').forEach((b, i) => { b.onclick = cards[i].fn; });
+  actions.filter(a => !a.card).forEach(a => {
     const b = document.createElement('button');
     b.className = a.primary ? 'btn btn-green' : 'btn btn-sm';
     b.textContent = L(a.label);
@@ -5303,14 +5387,18 @@ function closeModal() {
 }
 
 // Fælles design for din egen plade og en modspillers plade
+// Feltet viser enten ikon eller tekst (prefs.icons)
+function slotHTML(id, cls, style, onclick, label) {
+  const tag = onclick ? 'button' : 'div';
+  const name = prefs.icons || onclick ? `aria-label="${label}"` : '';
+  return `<${tag} class="ui-slot ${prefs.icons ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : prefs.icons ? 'role="img"' : ''} ${name} title="${label}">${prefs.icons ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : slotName(id)}</${tag}>`;
+}
 function filledSlotHTML(val, cls, onclick) {
   const col = CARD_BY_ID[val].color;
-  const tag = onclick ? 'button' : 'div';
-  return `<${tag} class="ui-slot filled ${cls || ''}" style="background:${col}; border-color:${col};" ${onclick ? `type="button" onclick="${onclick}"` : ''}><span class="slot-art">${getCardSVG(val, false)}</span>${slotName(val)}</${tag}>`;
+  return slotHTML(val, `filled ${cls || ''}`, `style="background:${col}; border-color:${col};"`, onclick, CARD_BY_ID[val].title);
 }
 function emptySlotHTML(req, cls, onclick, label) {
-  const tag = onclick ? 'button' : 'div';
-  return `<${tag} class="ui-slot ${cls || ''}" ${onclick ? `type="button" onclick="${onclick}"` : ''} ${label ? `aria-label="${label}"` : ''}><span class="slot-art">${getCardSVG(req, false)}</span>${slotName(req)}</${tag}>`;
+  return slotHTML(req, cls, '', onclick, label || L("Mangler {0}", { c: req }));
 }
 function ovenText(cid) { return G.clocks[cid] === 0 ? L("Færdig straks") : L("Ovn ({0} ur)", G.clocks[cid]); }
 function logText(l) { return `[${L("{0}. dec", l.day)}] ${L(l.key, ...l.args)}`; }
@@ -5494,7 +5582,8 @@ function renderGameUI() {
     ctrl.innerHTML = `<button class="btn btn-green" onclick="startNewGame()">${L("🎲 Spil igen")}</button>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
-      ${(T.actions || []).map(a => `<button class="btn ${a.primary ? 'btn-green' : ''}" onclick="${a.fn}">${L(a.label)}</button>`).join('')}
+      ${(T.actions || []).some(a => a.card) ? `<div class="card-picks"><span aria-hidden="true">✋</span>${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
+      ${(T.actions || []).filter(a => !a.card).map(a => `<button class="btn ${a.primary ? 'btn-green' : ''}" onclick="${a.fn}">${L(a.label)}</button>`).join('')}
       ${T.cancel ? `<button class="btn" onclick="cancelTarget()">${L("Annuller")}</button>` : ''}`;
   } else if (G.turnIdx !== 0) {
     ctrl.innerHTML = `<div style="color:var(--muted); font-weight:600;">${L("⏳ {0} tager sin tur...", { p: G.players[G.turnIdx] })}</div>`;
@@ -5518,6 +5607,7 @@ function renderGameUI() {
    ========================================================================= */
 window.addEventListener('DOMContentLoaded', () => {
   renderLangBar();
+  renderPrefs();
   layoutForScreen();
   mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); });
   if (window.ResizeObserver) new ResizeObserver(measureDock).observe(document.getElementById('game-dock'));
