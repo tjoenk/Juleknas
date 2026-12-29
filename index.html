@@ -563,6 +563,20 @@
     flex-shrink: 0;
   }
   .bw-mode .p-card-hearts { color: #000000 !important; }
+  .p-card-hearts.split { font-size: 6.4pt; line-height: 1.2; letter-spacing: 0; }
+  .p-card-hearts small { font-size: 5pt; font-weight: 700; color: #333; }
+  .star-badge small { margin-left: 0.4mm; font-size: 5pt; font-weight: 800; color: #111; text-shadow: none; vertical-align: 0.4mm; }
+  .order-tag { font-size: 4.8pt; font-weight: 800; letter-spacing: 0.3px; color: #444; }
+  .order-art { flex: 1; min-height: 0; display: grid; align-content: center; gap: 0.8mm; padding: 0 1mm; }
+  .order-art > div { display: grid; grid-template-columns: 9mm 1fr; column-gap: 1mm; align-items: center; }
+  .order-art svg { grid-row: 1 / 3; width: 9mm; height: 9mm; }
+  .order-art b { align-self: end; font-size: 9pt; line-height: 1; }
+  .order-art span { align-self: start; font-size: 5.2pt; line-height: 1.1; font-weight: 700; }
+  .order-art.four { gap: 0.3mm; }
+  .order-art.four > div { grid-template-columns: 5.2mm 5mm 1fr; }
+  .order-art.four svg { grid-row: auto; width: 5.2mm; height: 5.2mm; }
+  .order-art.four b { align-self: center; font-size: 6.6pt; }
+  .order-art.four span { align-self: center; font-size: 4.8pt; }
   .p-card-bot {
     height: 2.6mm;
     display: flex;
@@ -823,6 +837,11 @@
   .bw-mode .ex-step { border-color: #000; } .bw-mode .ex-step h3 { color: #000; } .bw-mode .ex-num { background: #000; } .bw-mode .ex-end { background: #fff; border: 0.3mm solid #000; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long.dense h2 { margin-top: 2mm; }
+  .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 9.2pt; color: #23533a; text-transform: none; letter-spacing: 0; }
+  .bw-mode .rules-long h3 { color: #000; }
+  .rules-long .mini-rule-table { font-size: 8.3pt; }
+  .rules-long .order-list { gap: 3mm; align-items: start; } .rules-long .order-list table { font-size: 7.6pt; line-height: 1.2; }
+  .cmp-table th[scope] { width: 32mm; } .cmp-table td { width: 48mm; vertical-align: top; }
 
   /* Simulator Styles */
   .sim-kpi-grid {
@@ -992,6 +1011,16 @@
   .award-pick { display: flex; align-items: center; gap: 10px; }
   .award-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .award-status small { color: var(--muted); }
+  .best-settings { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 12.5px; }
+  .best-settings th, .best-settings td { padding: 5px 6px; border: 1px solid var(--border); text-align: left; }
+  @media screen and (max-width: 480px) { .rules-read table.best-table { font-size: 12.5px; } .rules-read table.best-table th, .rules-read table.best-table td { padding: 5px 4px; } }
+  .best-table thead th[colspan], .best-table thead tr + tr th { text-align: center; } .best-table td + td { white-space: nowrap; text-align: center; }
+  .best-settings thead th { background: #f0ebe1; }
+  #turn-controls-area:has(.order-picks) { flex-wrap: wrap; }
+  #turn-controls-area:has(.order-picks) .place-msg { flex: 1 0 100%; }
+  .order-picks { display: flex; flex: 1 1 260px; gap: 8px; min-width: 0; }
+  .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; text-align: left; }
+  .order-pick small { font-weight: 500; }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
   @media screen and (max-width: 700px) { .heart-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; } }
   .mini-row-pill { gap: 6px; min-height: 28px; }
@@ -1662,6 +1691,10 @@
           </div>
 
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
+            <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Alle tre udgaver samlet</strong></label>
+            <span style="font-size:12.5px; color:var(--muted);">Ét regelsæt og alle kort til Simpel, Juleknas og Ekstra. Print både stående og liggende A4.</span>
+          </div>
+          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <strong style="font-size:12.5px;">1. Vælg A4-format:</strong>
             <label class="chk-label">
               <input type="radio" name="print-orient" value="portrait" checked onchange="onPrintFilterChange()">
@@ -1686,6 +1719,7 @@
             <label class="chk-label"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-base" checked onchange="renderPrintPreview()"> Kort uden ★</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-exp" checked onchange="renderPrintPreview()"> Kort med ★</label>
+            <label class="chk-label" id="lbl-inc-orders" data-ed="" hidden><input type="checkbox" id="pr-inc-orders" checked onchange="renderPrintPreview()"> Bestillinger</label>
             <label class="chk-label" id="lbl-inc-score" data-ed="" hidden><input type="checkbox" id="pr-inc-score" checked onchange="renderPrintPreview()"> Hemmelige sedler</label>
             <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
             <label class="chk-label" style="color:var(--muted);"><input type="checkbox" id="pr-sep-sheets" checked onchange="renderPrintPreview()"> Start hver kortgruppe på nyt A4-ark</label>
@@ -1880,6 +1914,68 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Hemmelige bestillinger, anbefalinger og samlet print
+  ["Hemmelige bestillinger", "Hemliga beställningar", "Hemmelige bestillinger", "Salaiset tilaukset", "Secret orders"],
+  ["Bestillinger", "Beställningar", "Bestillinger", "Tilaukset", "Orders"],
+  ["BESTILLING", "BESTÄLLNING", "BESTILLING", "TILAUS", "ORDER"],
+  ["Bedstes kagefad", "Mormors kakfat", "Bestemors kakefat", "Mummon kakkuvati", "Grandma's platter"],
+  ["Slottet", "Slottet", "Slottet", "Linna", "The palace"],
+  ["Julefrokosten", "Julbordet", "Julebordet", "Pikkujoulut", "The Christmas party"],
+  ["Borgmesteren", "Borgmästaren", "Ordføreren", "Pormestari", "The mayor"],
+  ["Nissens natmad", "Tomtens nattmat", "Nissens nattmat", "Tontun yöpala", "The elf's snack"],
+  ["Kirkebasaren", "Kyrkbasaren", "Kirkebasaren", "Kirkon myyjäiset", "The church fair"],
+  ["Luciaoptoget", "Luciatåget", "Luciatoget", "Lucia-kulkue", "The Lucia parade"],
+  ["Naboens kaffebord", "Grannens fika", "Naboens kaffebord", "Naapurin kahvit", "The neighbour's tea"],
+  ["Farfars favorit", "Farfars favorit", "Farfars favoritt", "Vaarin suosikki", "Grandpa's favourite"],
+  ["Skoleklassen", "Skolklassen", "Skoleklassen", "Koululuokka", "The school class"],
+  ["{0} af hver slags kage", "{0} av varje sorts kaka", "{0} av hvert kakeslag", "{0} kutakin lajia", "{0} of each kind"],
+  ["Nej", "Nej", "Nei", "Ei", "No"],
+  ["Ja", "Ja", "Ja", "Kyllä", "Yes"],
+  ["Ja, 1 hemmelig bestilling til hver", "Ja, 1 hemlig beställning till var och en", "Ja, 1 hemmelig bestilling til hver", "Kyllä, 1 salainen tilaus kullekin", "Yes, 1 secret order each"],
+  ["Hemmelige bestillinger kræver, at spillet starter 1. december.", "Hemliga beställningar kräver att spelet börjar 1 december.", "Hemmelige bestillinger krever at spillet starter 1. desember.", "Salaiset tilaukset vaativat, että peli alkaa 1. joulukuuta.", "Secret orders need the game to start on 1 December."],
+  ["Du får 2 bestillinger, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.", "Du får 2 beställningar innan spelet börjar och behåller 1. Bakar du alla kakor på den före jul får du dess ❤.", "Du får 2 bestillinger før spillet starter, og beholder 1. Baker du alle kakene på den før jul, får du dens ❤.", "Saat 2 tilausta ennen pelin alkua ja pidät 1. Jos leivot kaikki sen leivonnaiset ennen joulua, saat sen ❤.", "You get 2 orders before the game starts and keep 1. Bake everything on it before Christmas and you get its ❤."],
+  ["Anbefalet: mest lige vinderchancer", "Rekommenderat: jämnast vinstchanser", "Anbefalt: jevnest vinnersjanser", "Suositus: tasaisimmat voittomahdollisuudet", "Recommended: most even chances of winning"],
+  ["Fundet med computerspillere og standardkort. Simpel er ikke testet.", "Framtaget med datorspelare och standardkort. Enkel är inte testad.", "Funnet med datamaskinspillere og standardkort. Enkel er ikke testet.", "Laskettu tietokonepelaajilla ja vakiokorteilla. Helppoa ei ole testattu.", "Found with computer players and standard cards. Simple has not been tested."],
+  ["Udgave", "Version", "Utgave", "Versio", "Edition"],
+  ["Regel", "Regel", "Regel", "Sääntö", "Rule"],
+  ["Antal spillere", "Antal spelare", "Antall spillere", "Pelaajia", "Players"],
+  ["Vælg din hemmelige bestilling", "Välj din hemliga beställning", "Velg din hemmelige bestilling", "Valitse salainen tilauksesi", "Choose your secret order"],
+  ["📜 {0} klarede sin bestilling: {1} (+{2} ❤)", "📜 {0} klarade sin beställning: {1} (+{2} ❤)", "📜 {0} klarte bestillingen sin: {1} (+{2} ❤)", "📜 {0} täytti tilauksensa: {1} (+{2} ❤)", "📜 {0} completed their order: {1} (+{2} ❤)"],
+  ["📜 {0} klarede ikke sin bestilling: {1}", "📜 {0} klarade inte sin beställning: {1}", "📜 {0} klarte ikke bestillingen sin: {1}", "📜 {0} ei täyttänyt tilaustaan: {1}", "📜 {0} did not complete their order: {1}"],
+  ["ikke klaret", "inte klarad", "ikke klart", "ei täyttynyt", "not completed"],
+  ["Alle tre udgaver samlet", "Alla tre versioner samlade", "Alle tre utgaver samlet", "Kaikki kolme versiota yhdessä", "All three editions together"],
+  ["Ét regelsæt og alle kort til Simpel, Juleknas og Ekstra. Print både stående og liggende A4.", "En regeluppsättning och alla kort till Enkel, Julknas och Extra. Skriv ut både stående och liggande A4.", "Ett regelsett og alle kort til Enkel, Juleknas og Ekstra. Skriv ut både stående og liggende A4.", "Yhdet säännöt ja kaikki kortit versioihin Helppo, Meni pipariksi ja Extra. Tulosta sekä pysty- että vaaka-A4.", "One set of rules and all cards for Simple, Christmas Crunch and Extra. Print both portrait and landscape A4."],
+  ["Juleknas – Kort med ★ og bestillinger", "Julknas – Kort med ★ och beställningar", "Juleknas – Kort med ★ og bestillinger", "Meni pipariksi – ★-kortit ja tilaukset", "Christmas Crunch – Cards with ★ and orders"],
+  ["Juleknas – Bestillinger", "Julknas – Beställningar", "Juleknas – Bestillinger", "Meni pipariksi – Tilaukset", "Christmas Crunch – Orders"],
+  ["{0} ★ kun i {1}", "{0} ★ bara i {1}", "{0} ★ bare i {1}", "{0} ★ vain versiossa {1}", "{0} ★ only in {1}"],
+  ["Juleknas – Regler til alle tre udgaver", "Julknas – Regler för alla tre versioner", "Juleknas – Regler for alle tre utgaver", "Meni pipariksi – Kaikkien versioiden säännöt", "Christmas Crunch – Rules for all three editions"],
+  ["Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid. Simpel bruger kalenderens side uden ★, de andre bruger ★-siden.", "Ställ kalenderbrickan på <strong>{0} december</strong> och ta fram brickor för gräddningstid. Enkel använder kalenderns sida utan ★, de andra använder ★-sidan.", "Sett kalenderbrikken på <strong>{0}. desember</strong>, og finn brikker til steketid. Enkel bruker kalenderens side uten ★, de andre bruker ★-siden.", "Aseta kalenterinappula kohtaan <strong>{0}. joulukuuta</strong> ja ota esiin paistoaikanappulat. Helppo käyttää kalenterin puolta ilman ★, muut ★-puolta.", "Put the calendar piece on <strong>{0} December</strong> and find tokens for baking time. Simple uses the calendar side without ★, the others use the ★ side."],
+  ["Tag de kort fra, der ikke er med i jeres udgave (se \"De tre udgaver\"). Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort de kort som inte är med i er version (se \"De tre versionerna\"). Blanda resten och ge <strong>{0} kort</strong> till var och en.", "Ta bort kortene som ikke er med i utgaven deres (se \"De tre utgavene\"). Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poista kortit, jotka eivät kuulu versioonne (katso \"Kolme versiota\"). Sekoita loput ja jaa jokaiselle <strong>{0} korttia</strong>.", "Take out the cards that are not in your edition (see \"The three editions\"). Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
+  ["Spiller I med Årets bager eller hemmelige bestillinger, så se \"Valgfrie regler\".", "Spelar ni med Årets bagare eller hemliga beställningar, se \"Valfria regler\".", "Spiller dere med Årets baker eller hemmelige bestillinger, se \"Valgfrie regler\".", "Jos pelaatte säännöillä Vuoden leipuri tai Salaiset tilaukset, katso \"Valinnaiset säännöt\".", "If you play with Baker of the Year or secret orders, see \"Optional rules\"."],
+  ["Læg ❤ for priser og klarede bestillinger til, hvis I spiller med dem.", "Lägg till ❤ för priser och klarade beställningar om ni spelar med dem.", "Legg til ❤ for priser og klarte bestillinger hvis dere spiller med dem.", "Lisätkää palkintojen ja täytettyjen tilausten ❤, jos pelaatte niillä.", "Add ❤ for prizes and completed orders if you play with them."],
+  ["ikke i Simpel", "inte i Enkel", "ikke i Enkel", "ei Helpossa", "not in Simple"],
+  ["De tre udgaver", "De tre versionerna", "De tre utgavene", "Kolme versiota", "The three editions"],
+  ["Alle kort med ★", "Alla kort med ★", "Alle kort med ★", "Kaikki ★-kortit", "All cards with ★"],
+  ["Bedst til", "Passar bäst", "Passer best", "Sopii parhaiten", "Best for"],
+  ["Tag disse kort fra", "Ta bort dessa kort", "Ta bort disse kortene", "Poista nämä kortit", "Take out these cards"],
+  ["Kort i spillet", "Kort i spelet", "Kort i spillet", "Kortteja pelissä", "Cards in the game"],
+  ["Kagernes ❤", "Kakornas ❤", "Kakenes ❤", "Leivonnaisten ❤", "❤ per bake"],
+  ["Kort før første tur", "Kort före första turen", "Kort før første tur", "Kortit ennen ensimmäistä vuoroa", "Cards before the first turn"],
+  ["Kort pr. tur", "Kort per tur", "Kort per tur", "Kortit vuorossa", "Cards per turn"],
+  ["Kalenderens side", "Kalenderns sida", "Kalenderens side", "Kalenterin puoli", "Calendar side"],
+  ["Byt kort juleaften", "Byta kort på julafton", "Bytte kort julaften", "Korttien vaihto jouluaattona", "Trade cards on Christmas Eve"],
+  ["Kort, der kun er med i én af udgaverne, har udgavens navn øverst.", "Kort som bara är med i en av versionerna har versionens namn överst.", "Kort som bare er med i én av utgavene, har utgavens navn øverst.", "Vain yhteen versioon kuuluvissa korteissa on version nimi ylhäällä.", "Cards that are only in one edition have its name at the top."],
+  ["Valgfrie regler", "Valfria regler", "Valgfrie regler", "Valinnaiset säännöt", "Optional rules"],
+  ["I spiller med:", "Ni spelar med:", "Dere spiller med:", "Pelissänne on:", "You are playing with:"],
+  ["Årets bager, {0} ❤ pr. pris", "Årets bagare, {0} ❤ per pris", "Årets baker, {0} ❤ per pris", "Vuoden leipuri, {0} ❤ palkintoa kohti", "Baker of the Year, {0} ❤ per prize"],
+  ["ingen af dem", "ingen av dem", "ingen av dem", "ei kumpaakaan", "neither of them"],
+  ["Den, der har bagt flest pebernødder, får en pris i ❤. Det samme gælder finskbrød og vaniljekranse. Aftal prisen, før I begynder. Står det lige, får alle på førstepladsen prisen.", "Den som har bakat flest pepparnötter får ett pris i ❤. Detsamma gäller finska pinnar och vaniljkransar. Kom överens om priset innan ni börjar. Vid lika får alla på första plats priset.", "Den som har bakt flest peppernøtter, får en pris i ❤. Det samme gjelder finskbrød og vaniljekranser. Avtal prisen før dere begynner. Står det likt, får alle på førsteplass prisen.", "Se, joka on leiponut eniten lajia piparpähkinät, saa palkinnon (❤). Sama koskee lajeja mantelipuikot ja vaniljakranssit. Sopikaa palkinnosta ennen alkua. Tasatilanteessa kaikki ensimmäisellä sijalla saavat palkinnon.", "Whoever has baked the most peppernuts gets a prize in ❤. The same goes for Finnish bread and vanilla wreaths. Agree on the prize before you begin. If tied, everyone in first place gets the prize."],
+  ["Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget. Brug den kun, når I starter 1. december.", "Ge varje spelare 2 beställningar innan ni börjar. Behåll 1 i hemlighet och lägg tillbaka den andra utan att visa den. På julafton visar alla sin beställning. Har du bakat alla kakor på den får du dess ❤. Annars händer ingenting. Använd regeln bara när ni börjar 1 december.", "Gi hver spiller 2 bestillinger før dere begynner. Behold 1 i hemmelighet, og legg den andre tilbake uten å vise den. Julaften viser alle bestillingen sin. Har du bakt alle kakene på den, får du dens ❤. Ellers skjer det ingenting. Bruk regelen bare når dere starter 1. desember.", "Jakakaa jokaiselle 2 tilausta ennen alkua. Pidä 1 salassa ja palauta toinen näyttämättä sitä. Jouluaattona kaikki näyttävät tilauksensa. Jos olet leiponut kaikki sen leivonnaiset, saat sen ❤. Muuten mitään ei tapahdu. Käyttäkää sääntöä vain, kun aloitatte 1. joulukuuta.", "Give each player 2 orders before you begin. Keep 1 secret and put the other back without showing it. On Christmas Eve everyone shows their order. If you have baked everything on it, you get its ❤. Otherwise nothing happens. Only use this rule when you start on 1 December."],
+  ["De 10 bestillinger", "De 10 beställningarna", "De 10 bestillingene", "10 tilausta", "The 10 orders"],
+  ["Eksemplet bruger kort og ❤ fra Juleknas.", "Exemplet använder kort och ❤ från Julknas.", "Eksempelet bruker kort og ❤ fra Juleknas.", "Esimerkissä käytetään version Meni pipariksi kortteja ja ❤.", "The example uses cards and ❤ from Christmas Crunch."],
+  ["Ny valgfri regel: Hemmelige bestillinger giver ekstra ❤, når du bager de rigtige kager. Slå den til under Point.", "Ny valfri regel: Hemliga beställningar ger extra ❤ när du bakar rätt kakor. Slå på den under Poäng.", "Ny valgfri regel: Hemmelige bestillinger gir ekstra ❤ når du baker de riktige kakene. Slå den på under Poeng.", "Uusi valinnainen sääntö: Salaiset tilaukset tuovat lisää ❤, kun leivot oikeat leivonnaiset. Ota se käyttöön kohdassa Pisteet.", "New optional rule: Secret orders give extra ❤ when you bake the right things. Turn it on under Scoring."],
+  ["Print alle tre udgaver samlet: ét regelsæt og alle kort på én gang.", "Skriv ut alla tre versioner samlade: en regeluppsättning och alla kort på en gång.", "Skriv ut alle tre utgaver samlet: ett regelsett og alle kort på én gang.", "Tulosta kaikki kolme versiota yhdessä: yhdet säännöt ja kaikki kortit kerralla.", "Print all three editions together: one set of rules and all cards at once."],
+  ["Anbefalinger for 2, 3 og 4 spillere står nu i en tabel under Point og i reglerne.", "Rekommendationer för 2, 3 och 4 spelare finns nu i en tabell under Poäng och i reglerna.", "Anbefalinger for 2, 3 og 4 spillere står nå i en tabell under Poeng og i reglene.", "Suositukset 2, 3 ja 4 pelaajalle ovat nyt taulukossa kohdassa Pisteet ja säännöissä.", "Recommendations for 2, 3 and 4 players are now in a table under Scoring and in the rules."],
   ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista.", "All rights reserved. May be printed for private use, but not sold or published."],
   ["Idé og koncept:", "Idé och koncept:", "Idé og konsept:", "Idea ja konsepti:", "Idea and concept:"],
   ["Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort.", "Versionen Vild heter nu Julknas Extra och har 2 Vidbränt!-kort.", "Utgaven Vill heter nå Juleknas Ekstra og har 2 Svidd!-kort.", "Versio Hurja on nyt nimeltään Meni pipariksi Extra, ja siinä on 2 Paloi pohjaan!-korttia.", "The Wild version is now called Christmas Crunch Extra and has 2 Burnt! cards."],
@@ -1933,13 +2029,11 @@ const I18N_ROWS = [
   ["❤ for hver pris", "❤ för varje pris", "❤ for hver pris", "❤ palkintoa kohti", "❤ for each prize"],
   ["❤ · slået fra", "❤ · avstängt", "❤ · slått av", "❤ · pois käytöstä", "❤ · turned off"],
   ["Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.", "Årets bagare: Flest pepparnötter, flest finska pinnar och flest vaniljkransar ger var sitt pris när spelet slutar.", "Årets baker: Flest peppernøtter, flest finskbrød og flest vaniljekranser gir hver sin pris når spillet slutter.", "Vuoden leipuri: Eniten leivonnaisia lajeissa piparpähkinät, mantelipuikot ja vaniljakranssit tuo kukin palkinnon pelin päättyessä.", "Baker of the Year: Most peppernuts, most Finnish bread and most vanilla wreaths each win a prize when the game ends."],
-  ["Anbefalet i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", "Rekommenderat i {0}: {1} ❤ med 2 spelare, {2} ❤ med 3 och {3} ❤ med 4.", "Anbefalt i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", "Suositus versiossa {0}: {1} ❤ 2 pelaajalla, {2} ❤ 3 pelaajalla ja {3} ❤ 4 pelaajalla.", "Recommended in {0}: {1} ❤ with 2 players, {2} ❤ with 3 and {3} ❤ with 4."],
   ["Den, der kan vinde en pris (Årets bager)", "Den som kan vinna ett pris (Årets bagare)", "Den som kan vinne en pris (Årets baker)", "Se, jolla voi voittaa palkinnon (Vuoden leipuri)", "The one that can win a prize (Baker of the Year)"],
   ["Prisjæger", "Prisjägare", "Prisjeger", "Palkinnonmetsästäjä", "Prize hunter"],
   ["🏅 Årets bager, {0}: {1} (+{2} ❤)", "🏅 Årets bagare, {0}: {1} (+{2} ❤)", "🏅 Årets baker, {0}: {1} (+{2} ❤)", "🏅 Vuoden leipuri, {0}: {1} (+{2} ❤)", "🏅 Baker of the Year, {0}: {1} (+{2} ❤)"],
   ["Årets bager: {0}", "Årets bagare: {0}", "Årets baker: {0}", "Vuoden leipuri: {0}", "Baker of the Year: {0}"],
   ["(bedste modstander: {0})", "(bästa motståndare: {0})", "(beste motstander: {0})", "(paras vastustaja: {0})", "(best opponent: {0})"],
-  ["Den, der har bagt flest pebernødder, får <strong>{0} ❤</strong> ekstra. Det samme gælder finskbrød og vaniljekranse. Står det lige, får alle på førstepladsen prisen.", "Den som har bakat flest pepparnötter får <strong>{0} ❤</strong> extra. Detsamma gäller finska pinnar och vaniljkransar. Vid lika får alla på första plats priset.", "Den som har bakt flest peppernøtter, får <strong>{0} ❤</strong> ekstra. Det samme gjelder finskbrød og vaniljekranser. Står det likt, får alle på førsteplass prisen.", "Se, joka on leiponut eniten lajia piparpähkinät, saa <strong>{0} ❤</strong> lisää. Sama koskee lajeja mantelipuikot ja vaniljakranssit. Tasatilanteessa kaikki ensimmäisellä sijalla saavat palkinnon.", "Whoever has baked the most peppernuts gets <strong>{0} ❤</strong> extra. The same goes for Finnish bread and vanilla wreaths. If tied, everyone in first place gets the prize."],
   ["En kage med Kgl. Hofleverandør tæller som 2.", "En kaka med Kgl. hovleverantör räknas som 2.", "En kake med Kgl. hoffleverandør teller som 2.", "Hovihankkijalla leivottu lasketaan kahdeksi.", "A bake with Royal Warrant counts as 2."],
   ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny valfri regel: Årets bagare ger extra ❤ för flest av de små kakorna. Slå på den under Poäng.", "Ny valgfri regel: Årets baker gir ekstra ❤ for flest av de små kakene. Slå den på under Poeng.", "Uusi valinnainen sääntö: Vuoden leipuri antaa lisää ❤ eniten pieniä leivonnaisia leiponeelle. Ota se käyttöön kohdassa Pisteet.", "New optional rule: Baker of the Year gives extra ❤ for the most small bakes. Turn it on under Scoring."],
   ["Ny strategi: Prisjæger går efter priserne i Årets bager.", "Ny strategi: Prisjägaren går efter priserna i Årets bagare.", "Ny strategi: Prisjegeren går etter prisene i Årets baker.", "Uusi strategia: Palkinnonmetsästäjä tavoittelee Vuoden leipurin palkintoja.", "New strategy: Prize hunter goes for the Baker of the Year prizes."],
@@ -2329,6 +2423,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.11.0", items: ["Ny valgfri regel: Hemmelige bestillinger giver ekstra ❤, når du bager de rigtige kager. Slå den til under Point.", "Print alle tre udgaver samlet: ét regelsæt og alle kort på én gang.", "Anbefalinger for 2, 3 og 4 spillere står nu i en tabel under Point og i reglerne."] },
   { v: "1.10.2", items: [] },
   { v: "1.10.1", items: [] },
   { v: "1.10.0", items: ["Ny valgfri regel: Årets bager giver ekstra ❤ for flest af de små kager. Slå den til under Point.", "Ny strategi: Prisjæger går efter priserne i Årets bager."] },
@@ -2962,6 +3057,38 @@ function editionUpdated() {
     setup.open = open;
   }
 }
+// Alle tre udgaver på én gang, til det samlede print. union: så mange af hvert kort, at hver udgave kan spilles.
+// extra: ★-kort, der kun er med i én udgave
+function allEditions() {
+  const keys = Object.keys(EDITIONS), decks = Object.fromEntries(keys.map(k => [k, clone(editionDeck(k))])), union = {};
+  ["baseCounts", "expCounts", "recipeCounts"].forEach(m => {
+    union[m] = {};
+    Object.keys(decks.optimized[m]).forEach(id => { union[m][id] = Math.max(...keys.map(k => decks[k][m][id] || 0)); });
+  });
+  const star = (k, id) => decks[k].expCounts[id] || 0;
+  // Udgaver med samme værdi samles: [{ keys, val }]
+  const groups = fn => keys.reduce((list, k) => {
+    const val = fn(decks[k], k), hit = list.find(g => g.val === val);
+    if (hit) hit.keys.push(k); else list.push({ keys: [k], val });
+    return list;
+  }, []);
+  return { keys, decks, union, star, groups };
+}
+const editionNames = keys => keys.map(k => L(EDITIONS[k].short)).join(' + ');
+// "7" eller "7 (Ekstra: 10)"
+const perEdition = groups => groups.map((g, i) => i ? `${editionNames(g.keys)}: ${g.val}` : g.val).reduce((a, b, i) => i === 1 ? `${a} (${b}` : `${a}, ${b}`) + (groups.length > 1 ? ')' : '');
+// Vis noget, som om en anden udgave var valgt
+function withEdition(key, fn) {
+  const own = state, recipes = COOKIE_DEFS.map(c => [c.hearts, c.clocks]), deck = editionDeck(key);
+  try {
+    state = { ...own, ...deck, edition: key };
+    COOKIE_DEFS.forEach(c => { c.hearts = deck.recipeHearts[c.id]; c.clocks = deck.recipeClocks[c.id]; });
+    return fn();
+  } finally {
+    state = own;
+    COOKIE_DEFS.forEach((c, i) => { [c.hearts, c.clocks] = recipes[i]; });
+  }
+}
 function editionCardsHTML(selected, onPick, badge) {
   return `<div class="ed-grid" role="group" aria-label="${L("Vælg udgave")}">${Object.keys(EDITIONS).map(key => {
     const e = EDITIONS[key], d = editionDeck(key), mark = badge(key);
@@ -2995,7 +3122,7 @@ const isSimple = () => sumObj(state.expCounts) === 0;
 const currentPreset = () => isSimple() ? 'generous_base' : state.edition === 'wild' ? 'wild' : 'optimized';
 function syncEdition() {
   const simple = isSimple();
-  document.getElementById('pr-inc-cal-exp').checked = !simple;
+  document.getElementById('pr-inc-cal-exp').checked = !simple || document.getElementById('pr-all').checked;
 }
 
 // Point: tæl med opskriftskort eller scoreboard, og hold pointene åbne til og med en dato (0 = skjult, 24 = hele spillet)
@@ -3013,14 +3140,62 @@ function setStartDay(v) {
 const openUntil = () => (state.openUntil || 0) >= startDay() ? state.openUntil : 0;
 // Årets bager: flest af hver af de tre små kager giver ekstra ❤ til slut. 0 = reglen er slået fra
 const AWARD_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE"], AWARD_MAX = 50;
-// Mest lige vinderchancer med 2, 3 og 4 spillere (3,4 mio. simulerede partier med standardkort, v1.10.1). Simpel er ikke testet
-const AWARD_BEST = { optimized: [1, 1, 2], wild: [2, 3, 4] };
+// Mest lige vinderchancer med 2, 3 og 4 spillere (simulerede partier med standardkort, v1.11.0). Simpel er ikke testet
+const BEST = {
+  optimized: { award: [0, 0, 1], orders: [true, true, true] },
+  wild: { award: [2, 2, 3], orders: [true, true, true] }
+};
 const madeOf = (p, cid) => (p.made || {})[cid] || 0;
 const addMade = (p, cid) => { (p.made = p.made || {})[cid] = madeOf(p, cid) + 1; };
 // De spillere, der har flest af en kage. Står det lige, får alle prisen
 function awardWinners(players, cid) {
   const most = Math.max(...players.map(p => madeOf(p, cid)));
   return most > 0 ? players.filter(p => madeOf(p, cid) === most) : [];
+}
+/* ---- Hemmelige bestillinger: få 2 ved start, behold 1. Er alt på den bagt til jul, giver den ❤ ----
+   need følger ORDER_COOKIES. hearts: i Simpel og Juleknas / i Ekstra. ease: hvor tit bestillingen bliver klaret i %,
+   når man satser på den mest værdifulde kage / ellers. Computeren vælger efter det. Alt er fundet med simuleringer */
+const ORDER_COOKIES = ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER"];
+const ORDER_CARDS = [
+  { name: "Bedstes kagefad",   need: [2, 2, 2, 2], hearts: [10, 16], ease: [86, 94] },
+  { name: "Slottet",           need: [0, 0, 4, 3], hearts: [11, 16], ease: [18, 62] },
+  { name: "Julefrokosten",     need: [0, 4, 3, 0], hearts: [13, 20], ease: [47, 68] },
+  { name: "Borgmesteren",      need: [0, 4, 0, 3], hearts: [11, 16], ease: [75, 60] },
+  { name: "Nissens natmad",    need: [4, 0, 3, 0], hearts: [12, 22], ease: [75, 84] },
+  { name: "Kirkebasaren",      need: [4, 0, 0, 3], hearts: [11, 20], ease: [83, 67] },
+  { name: "Luciaoptoget",      need: [4, 3, 0, 0], hearts: [15, 25], ease: [95, 90] },
+  { name: "Naboens kaffebord", need: [0, 0, 5, 0], hearts: [13, 20], ease: [10, 57] },
+  { name: "Farfars favorit",   need: [0, 6, 0, 0], hearts: [16, 24], ease: [57, 62] },
+  { name: "Skoleklassen",      need: [6, 0, 0, 0], hearts: [16, 30], ease: [90, 69] }
+];
+ORDER_CARDS.forEach(o => langField(o, "name"));
+const orderValues = key => ORDER_CARDS.map(o => o.hearts[key === 'wild' ? 1 : 0]);
+// Bestillingerne passer til et helt spil, så de er kun med, når der startes 1. december
+const ordersOn = () => !!state.orders && startDay() === 1;
+const orderItems = o => ORDER_COOKIES.map((cid, i) => ({ cid, n: o.need[i] })).filter(x => x.n);
+const orderText = o => o.need.every(n => n === o.need[0]) ? L("{0} af hver slags kage", o.need[0]) : orderItems(o).map(x => `${x.n} × ${COOKIE_BY_ID[x.cid].name}`).join(' + ');
+const orderLeft = (p, cid) => Math.max(0, ORDER_CARDS[p.order].need[ORDER_COOKIES.indexOf(cid)] - madeOf(p, cid));
+const orderDone = p => p.order !== undefined && ORDER_COOKIES.every(cid => orderLeft(p, cid) === 0);
+function dealOrders(players, values) {
+  const pile = shuffleInPlace(ORDER_CARDS.map((_, i) => i));
+  players.forEach(p => {
+    p.offer = pile.splice(0, 2);
+    const worth = i => values[i] * ORDER_CARDS[i].ease[p.strat && p.strat.cook === 'value' ? 0 : 1];
+    if (p.strat) p.order = worth(p.offer[1]) > worth(p.offer[0]) ? p.offer[1] : p.offer[0];
+  });
+}
+// Computeren: så meget ekstra er en kage værd, når den mangler til bestillingen. Kan den ikke nås, bliver den opgivet
+function orderBonus(p, cid, ctx) {
+  if (!ctx.orders || p.order === undefined || !orderLeft(p, cid)) return 0;
+  const left = ORDER_COOKIES.reduce((n, c) => n + orderLeft(p, c), 0), baking = ORDER_COOKIES.filter(c => p.oven[c] > 0).length;
+  if (left > (24 - ctx.day) * 0.65 + baking + 1) return 0;
+  return (p.strat.cook === 'value' ? 3 : 0.7) * ctx.orders[p.order] / left;
+}
+// Anbefalinger med 2, 3 og 4 spillere som tabel til indstillinger og regler
+function bestTableHTML(cls) {
+  const cells = (rule, vals) => `<td>${L(rule)}</td>${vals.map(v => `<td><strong>${v}</strong></td>`).join('')}`;
+  return `<table class="${cls} best-table"><thead><tr><th rowspan="2">${L("Udgave")}</th><th rowspan="2">${L("Regel")}</th><th colspan="3">${L("Antal spillere")}</th></tr><tr><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+    ${Object.keys(BEST).map(k => `<tr><th scope="rowgroup" rowspan="2">${L(EDITIONS[k].short)}</th>${cells("Årets bager", BEST[k].award.map(n => n ? `${n} ❤` : L("Nej")))}</tr><tr>${cells("Hemmelige bestillinger", BEST[k].orders.map(x => L(x ? "Ja" : "Nej")))}</tr>`).join('')}</tbody></table>`;
 }
 const awardsWon = (players, p) => AWARD_COOKIES.filter(cid => awardWinners(players, cid).includes(p));
 function renderScoreSettings() {
@@ -3038,11 +3213,17 @@ function renderScoreSettings() {
         <button type="button" class="step-btn" id="award-more" aria-label="${L("Årets bager")}: ${L("1 mere")}" onclick="setAward((state.award || 0) + 1, this.id)" ${state.award >= AWARD_MAX ? 'disabled' : ''}>+</button>
       </div><span>${state.award > 0 ? L("❤ for hver pris") : L("❤ · slået fra")}</span></div></div>
     <p class="heart-note">${L("Årets bager: Flest pebernødder, flest finskbrød og flest vaniljekranse giver hver en pris, når spillet slutter.")}</p>
-    ${AWARD_BEST[currentPreset()] ? `<p class="heart-note"><strong>${L("Anbefalet i {0}: {1} ❤ med 2 spillere, {2} ❤ med 3 og {3} ❤ med 4.", [EDITIONS[currentPreset()].short], ...AWARD_BEST[currentPreset()])}</strong></p>` : ''}
+    <label class="score-row" style="margin-top:12px;"><span>${L("Hemmelige bestillinger")}</span>
+      <select id="cfg-orders" onchange="setScoring('orders', this.value === '1')" ${startDay() > 1 ? 'disabled' : ''}>${opt('0', L("Nej"), ordersOn() ? '1' : '0')}${opt('1', L("Ja, 1 hemmelig bestilling til hver"), ordersOn() ? '1' : '0')}</select></label>
+    <p class="heart-note">${startDay() > 1 ? L("Hemmelige bestillinger kræver, at spillet starter 1. december.") : L("Du får 2 bestillinger, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.")}</p>
+    <p class="heart-note"><strong>${L("Anbefalet: mest lige vinderchancer")}</strong></p>
+    ${bestTableHTML('best-settings')}
+    <p class="heart-note">${L("Fundet med computerspillere og standardkort. Simpel er ikke testet.")}</p>
     <p class="heart-note">${L("Gælder regler, print, Test og nye spil. Et spil, der er i gang, beholder sin måde at tælle på.")}</p>`;
   document.getElementById('lbl-inc-recipes').hidden = usesSheet();
   document.getElementById('lbl-inc-score').hidden = !usesSheet() || openUntil() === 24;
   document.getElementById('lbl-inc-board').hidden = !usesSheet();
+  document.getElementById('lbl-inc-orders').hidden = !ordersOn() && !document.getElementById('pr-all').checked;
 }
 function setAward(val, btn) {
   setScoring('award', clampInt(val, 0, AWARD_MAX, 0));
@@ -3252,6 +3433,7 @@ function normalizeState(p) {
   d.scoring = p.scoring === 'sheet' ? 'sheet' : 'cards';
   d.openUntil = clampInt(p.openUntil, 0, 24, 0);
   d.award = clampInt(p.award, 0, AWARD_MAX, 0);
+  d.orders = p.orders === true;
   d.startDay = clampInt(p.startDay, 1, START_MAX, 1);
   if (typeof p.name === 'string') d.name = p.name;
   if (Object.hasOwn(PRESETS, p.edition)) d.edition = p.edition;
@@ -3352,7 +3534,8 @@ function onPrintFilterChange() {
   renderPrintPreview();
 }
 
-function renderCardHTML(cardDef, isStar, bw) {
+// only: navnet på den eneste udgave, kortet er med i (samlet print)
+function renderCardHTML(cardDef, isStar, bw, only) {
   const desc = cardText(cardDef.id) || "";
   const hasText = desc.length > 0;
   const longTitle = cardDef.title.length >= 16;
@@ -3361,7 +3544,7 @@ function renderCardHTML(cardDef, isStar, bw) {
     <div class="p-card-frame" style="--c-frame:${cardDef.color}; --c-bg:${cardDef.bg}; --c-orn:${cardDef.color};">
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
-        <span class="star-badge">${isStar ? '★' : ''}</span>
+        <span class="star-badge">${isStar ? '★' : ''}${only ? `<small>${only}</small>` : ''}</span>
         <span class="corner-orn">♥</span>
       </div>
       <div class="p-card-title ${longTitle ? 'long-title' : ''}">${cardDef.title}</div>
@@ -3384,7 +3567,9 @@ function renderHeartsRows(n) {
   return '❤'.repeat(top) + '<br>' + '❤'.repeat(n - top);
 }
 
-function renderRecipeCardHTML(cookieDef, bw) {
+const heartLines = groups => groups.map(g => `<small>${editionNames(g.keys)}</small> ${g.val} ❤`).join('<br>');
+function renderRecipeCardHTML(cookieDef, bw, all) {
+  const groups = all ? all.groups(d => d.recipeHearts[cookieDef.id]) : [];
   return `<div class="p-card">
     <div class="p-card-frame" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">
       <div class="p-card-top">
@@ -3394,7 +3579,7 @@ function renderRecipeCardHTML(cookieDef, bw) {
       </div>
       <div class="p-card-title ${cookieDef.name.length >= 13 ? 'long-title' : ''}">${cookieDef.name.toUpperCase()}</div>
       <div class="p-card-art">${getCardSVG(cookieDef.id, bw)}</div>
-      <div class="p-card-hearts">${renderHeartsRows(cookieDef.hearts)}</div>
+      <div class="p-card-hearts ${groups.length > 1 ? 'split' : ''}">${groups.length > 1 ? heartLines(groups) : renderHeartsRows(cookieDef.hearts)}</div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
         <span class="corner-orn">♥</span>
@@ -3403,13 +3588,34 @@ function renderRecipeCardHTML(cookieDef, bw) {
   </div>`;
 }
 
-function renderOvenSlotHTML(clocks, bw) {
+function renderOrderCardHTML(o, bw, all) {
+  const items = orderItems(o), i = ORDER_CARDS.indexOf(o);
+  const groups = all ? all.groups((d, k) => orderValues(k)[i]) : [];
+  return `<div class="p-card">
+    <div class="p-card-frame" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">
+      <div class="p-card-top">
+        <span class="corner-orn">♥</span>
+        <span class="order-tag">${L("BESTILLING")}</span>
+        <span class="corner-orn">♥</span>
+      </div>
+      <div class="p-card-title ${o.name.length >= 13 ? 'long-title' : ''}">${o.name}</div>
+      <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<b>${x.n} ×</b><span>${COOKIE_BY_ID[x.cid].name}</span></div>`).join('')}</div>
+      <div class="p-card-hearts ${groups.length > 1 ? 'split' : ''}">${groups.length > 1 ? heartLines(groups) : `${orderValues(currentPreset())[i]} ❤`}</div>
+      <div class="p-card-bot">
+        <span class="corner-orn">♥</span>
+        <span class="corner-orn">♥</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderOvenSlotHTML(clocks, bw, note) {
   const svgId = `OVN_${clocks}`;
   return `<div class="p-card">
     <div class="p-card-frame" style="--c-frame:#6e4726; --c-bg:#fbf6ec; --c-orn:#6e4726;">
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
-        <span style="font-size:5.5pt; font-weight:800; color:#444;">${clocks === 0 ? L("FÆRDIG STRAKS") : clocks === 1 ? L("OVN (1 UR)") : L("OVN ({0} URE)", clocks)}</span>
+        <span style="font-size:5.5pt; font-weight:800; color:#444;">${clocks === 0 ? L("FÆRDIG STRAKS") : clocks === 1 ? L("OVN (1 UR)") : L("OVN ({0} URE)", clocks)}${note ? `<br><span style="font-size:4.5pt;">${note}</span>` : ''}</span>
         <span class="corner-orn">♥</span>
       </div>
       <div class="p-card-art" style="padding:1mm;">${getCardSVG(svgId, bw)}</div>
@@ -3511,7 +3717,7 @@ function exampleArt(bw) {
   return { GREEN, RED, GREY, tint, text, arrow, card, slot, row, oven, done, deck, cross, fig };
 }
 // Returnerer eksemplets blokke: indledning, rækker med to trin og afslutning
-function exampleTurnBlocks(rules, has, smoke, bw) {
+function exampleTurnBlocks(rules, has, smoke, bw, joint) {
   const a = exampleArt(bw);
   const quick = COOKIE_BY_ID.PEBERNØDDER, slow = COOKIE_DEFS.find(c => c.id !== quick.id && c.clocks > 0), butter = slow || COOKIE_BY_ID.FINSKBRØD;
   const gift = has("PAKKELEG"), steal = has("NISSEN_STJÆLER"), door = has("DØREN_LUKKET");
@@ -3557,23 +3763,31 @@ function exampleTurnBlocks(rules, has, smoke, bw) {
     L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 92, steps.length % 2 === 0);
 
   const sum = (slow ? slow.hearts : 0) + (k ? 0 : quick.hearts), blocks = [];
-  blocks.push(`<h2>${L("Eksempel: Almas tur")}</h2><p>${L("Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".")}</p>`);
+  blocks.push(`<h2>${L("Eksempel: Almas tur")}</h2><p>${L("Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".")}${joint ? ' ' + L("Eksemplet bruger kort og ❤ fra Juleknas.") : ''}</p>`);
   for (let i = 0; i < steps.length; i += 2) blocks.push(`<div class="ex-row">${steps.slice(i, i + 2).join('')}</div>`);
   blocks.push(`<p class="ex-end">${sum ? L("Almas tur gav {0} ❤. Nu er det Bos tur.", sum) : L("Nu er det Bos tur.")}</p>`);
   return blocks;
 }
 
-function buildRulesSheetsHTML(bw) {
-  const bSum = sumObj(state.baseCounts);
-  const eSum = sumObj(state.expCounts);
+// all (fra allEditions): ét regelsæt til alle tre udgaver. Kaldes med Juleknas valgt
+function buildRulesSheetsHTML(bw, all) {
+  const src = all ? all.union : state;
+  const bSum = sumObj(src.baseCounts);
+  const eSum = sumObj(src.expCounts);
   const br = state.baseRules;
   const er = state.expRules;
   const simple = isSimple();
   const rules = simple ? br : er; // reglerne følger den valgte udgave
   const smoke = !simple && state.smokeRule;
-  const bc = id => state.baseCounts[id] || 0, ec = id => state.expCounts[id] || 0;
+  const bc = id => src.baseCounts[id] || 0, ec = id => src.expCounts[id] || 0;
   const has = id => bc(id) + ec(id) > 0;
-  const amount = id => [bc(id) || '', ec(id) ? ec(id) + ' ★' : ''].filter(Boolean).join(' + ');
+  // I det samlede regelsæt kan antallet af ★-kort være forskelligt i Juleknas og Ekstra
+  const starAmount = id => {
+    const [a, b] = all ? [all.star('optimized', id), all.star('wild', id)] : [ec(id), ec(id)];
+    return a === b ? `${a} ★` : a && b ? `${a} ★, ${L("Ekstra")}: ${b} ★` : L("{0} ★ kun i {1}", a || b, [EDITIONS[a ? 'optimized' : 'wild'].short]);
+  };
+  const both = (a, b) => all && a !== b ? `${a} (${L("Simpel")}: ${b})` : a; // Juleknas og Ekstra / Simpel
+  const amount = id => [bc(id) || '', ec(id) ? starAmount(id) : ''].filter(Boolean).join(' + ');
   const ing = CARD_DEFS.filter(c => INGREDIENT_SET.has(c.id) && has(c.id));
   const ingSum = ing.reduce((n, c) => n + bc(c.id) + ec(c.id), 0);
   const cardRows = CARD_DEFS.filter(c => !INGREDIENT_SET.has(c.id) && has(c.id)).map(c => {
@@ -3583,9 +3797,10 @@ function buildRulesSheetsHTML(bw) {
   const scoreHow = usesSheet()
     ? (until === 0 ? L("Hver gang en af dine kager er færdig, sætter du 1 kryds ud for den på din hemmelige seddel. Alle må få antallet at vide, men ikke hvilke det er. Brikkerne bliver på START til juleaften.") : until === 24 ? L("Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.") : L("Til og med den {0}. december rykker du din brik 1 felt frem på scoreboardet pr. ❤, hver gang en kage er færdig. Når kalenderen rykker til den {1}., bliver brikkerne stående, og nye kager krydses af på jeres hemmelige sedler.", until, until + 1))
     : L("Tag 1 af kagens opskriftskort for hver færdig kage.") + ' ' + (until === 0 ? L("Læg kortene skjult i din dåse. Alle må få antallet at vide, men ikke hvilke det er.") : until === 24 ? L("Læg kortene åbent foran dig, så alle kan se, hvem der fører.") : L("Til og med den {0}. december ligger kortene åbent foran dig. Når brikken rykker til den {1}., lægger alle deres kort i dåsen, og nye kort lægges skjult oveni.", until, until + 1));
+  const trade = x => x.trade24 ? L("Derefter må I bytte ingredienser fra hånden, hvis begge siger ja, og lægge dem på pladen.") : L("Der byttes ikke kort, og kort på hånden kan ikke længere lægges.");
   const li = list => list.filter(Boolean).map(x => `<li>${x}</li>`).join('');
   const head = (page, total) => `<div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:0.5mm solid #23533a; padding-bottom:1.5mm;">
-          <h1>${simple ? L("Juleknas Simpel – Regler") : L("Juleknas – Regler")}</h1>
+          <h1>${all ? L("Juleknas – Regler til alle tre udgaver") : simple ? L("Juleknas Simpel – Regler") : L("Juleknas – Regler")}</h1>
           <span style="font-weight:700; font-size:8.5pt;">${simple ? L("2–4 spillere · Fra 7 år") : L("2–4 spillere")} · ${L("Side {0} af {1}", page, total)}</span>
         </div>`;
   const sheet = (page, total, dense, body) => `<div class="a4-portrait-sheet">
@@ -3598,7 +3813,7 @@ ${body}
     ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
   </div>`;
 
-  const page1 = `${simple ? `<div class="rules-intro">
+  const intro = `${simple ? `<div class="rules-intro">
           <p class="hook">${L("Nissen er sulten. Og han har set dine småkager.")}</p>
           <p>${L("Saml ingredienser, bag julekager, og få dem i dåsen, før nissen når at drille. Smæk døren i for næsen af ham, og få Bedste til at hjælpe. Juleaften vinder den med flest ❤.")}</p>
           <p class="tagline"><strong>${L("Det er ikke slut, før det er i dåsen.")}</strong></p>
@@ -3607,11 +3822,12 @@ ${body}
           <p>${L("I Juleknas kæmper I om at bage de bedste julekager inden juleaften, mens I stjæler hinandens smør, låser hinandens ovne og kalder det hygge.")} ${L("Bag småt og sikkert, eller gå efter de store kager, der står så længe i ovnen, at de når at få fjender. Smæk døren i. Slå igen med risengrød. Tilkald Bedste.")}</p>
           <p>${L("Og glem aldrig ovnen. Ellers rejser en voksen person sig og brøler <strong>\"RØG I KØKKENET!\"</strong> med alt for stor glæde.")}</p>
           <p class="tagline"><strong>${L("Det er ikke slut, før det er i dåsen.")}</strong> <em>${L("Ingen nisser kom til skade under udviklingen. De er stadig derude. De har dit smør.")}</em></p>
-        </div>`}
-        <div class="rules-cols">
+        </div>`}`;
+  const optional = !!all || state.award > 0 || ordersOn();
+  const main = `<div class="rules-cols">
           <div>
             <h2>${L("Målet")}</h2>
-            <p>${L("Bag så mange gode julekager, du kan. Hver færdig kage er ❤ værd: {0}. Flest ❤ juleaften vinder.", COOKIE_DEFS.map(c => `${c.name} ${c.hearts}`).join(', '))}</p>
+            <p>${L("Bag så mange gode julekager, du kan. Hver færdig kage er ❤ værd: {0}. Flest ❤ juleaften vinder.", COOKIE_DEFS.map(c => `${c.name} ${all ? perEdition(all.groups(d => d.recipeHearts[c.id])) : c.hearts}`).join(', '))}</p>
 
             <h2>${L("Gør klar")}</h2>
             <ol>
@@ -3621,8 +3837,9 @@ ${body}
                 usesSheet() && until > 0 && L("Læg scoreboardet midt på bordet. Alle vælger en brik og stiller den på START."),
                 usesSheet() && until < 24 && L("Klip de hemmelige sedler ud, og giv én til hver spiller.")
               ])}
-              <li>${simple ? L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.", startDay()) : L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.", startDay())}</li>
-              <li>${simple ? L("Bland de {0} kort uden ★, og giv <strong>{1} kort</strong> til hver.", bSum, br.startHand) : L("Bland alle {0} kort, og giv <strong>{1} kort</strong> til hver.", bSum + eSum, er.startHand)}</li>
+              <li>${all ? L("Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid. Simpel bruger kalenderens side uden ★, de andre bruger ★-siden.", startDay()) : simple ? L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens side uden ★, og find brikker til bagetid.", startDay()) : L("Sæt kalenderbrikken på <strong>{0}. december</strong> på adventskalenderens ★-side, og find brikker til bagetid.", startDay())}</li>
+              <li>${all ? L("Tag de kort fra, der ikke er med i jeres udgave (se \"De tre udgaver\"). Bland resten, og giv <strong>{0} kort</strong> til hver.", both(er.startHand, br.startHand)) : simple ? L("Bland de {0} kort uden ★, og giv <strong>{1} kort</strong> til hver.", bSum, br.startHand) : L("Bland alle {0} kort, og giv <strong>{1} kort</strong> til hver.", bSum + eSum, er.startHand)}</li>
+              ${li([optional && L("Spiller I med Årets bager eller hemmelige bestillinger, så se \"Valgfrie regler\".")])}
               <li>${L("Den, der sidst har bagt småkager, begynder. Turen går til venstre.")}</li>
             </ol>
             <p>${L("Alle må se pladerne, og hvor mange kort andre har på hånden. Selve kortene er hemmelige. Du må have så mange kort på hånden, du vil.")}</p>
@@ -3630,14 +3847,11 @@ ${body}
             <h2>${L("Færdige kager og point")}</h2>
             <p>${scoreHow}</p>
 
-            ${state.award > 0 ? `<h2>${L("Årets bager")}</h2>
-            <p>${L("Den, der har bagt flest pebernødder, får <strong>{0} ❤</strong> ekstra. Det samme gælder finskbrød og vaniljekranse. Står det lige, får alle på førstepladsen prisen.", state.award)}${has("HOFLEVERANDØR") ? ' ' + L("En kage med Kgl. Hofleverandør tæller som 2.") : ''}</p>` : ''}
-
             <h2>${L("Adventsdage")}</h2>
             <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
             <table class="mini-rule-table">
-              <thead><tr><th>${L("Adventsdag")}</th><th>${L("Ekstra kort (i alt)")}</th></tr></thead>
-              <tbody>${adventLeft().map(d => `<tr><td>${L("{0}. december", d)}</td><td>${L("+{0} kort ({1})", rules.advent[d], rules.drawPerTurn + rules.advent[d])}</td></tr>`).join('')}</tbody>
+              <thead><tr><th>${L("Adventsdag")}</th>${all ? `<th>${editionNames(['optimized', 'wild'])}</th><th>${L("Simpel")}</th>` : `<th>${L("Ekstra kort (i alt)")}</th>`}</tr></thead>
+              <tbody>${adventLeft().map(d => `<tr><td>${L("{0}. december", d)}</td>${(all ? [er, br] : [rules]).map(x => `<td>${L("+{0} kort ({1})", x.advent[d], x.drawPerTurn + x.advent[d])}</td>`).join('')}</tr>`).join('')}</tbody>
             </table>
           </div>
 
@@ -3646,14 +3860,14 @@ ${body}
             <ol>${li([
               L("<strong>Kalender.</strong> Kun første spiller rykker brikken 1 dag frem, dog ikke i allerførste runde. Den rykkes aldrig længere end den 24."),
               L("<strong>Tjek ovnen.</strong> Fjern 1 bagetid fra hver af dine kager i ovnen, <em>før</em> du trækker kort. Er der 0 tilbage, er kagen færdig og giver ❤. Rækken er nu fri igen."),
-              L("<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). I din første tur trækker du ikke, for du har allerede fået dine kort. Er bunken tom, så bland afkastbunken til en ny.", rules.drawPerTurn),
+              L("<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). I din første tur trækker du ikke, for du har allerede fået dine kort. Er bunken tom, så bland afkastbunken til en ny.", both(rules.drawPerTurn, br.drawPerTurn)),
               has("PAKKELEG") && L("<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen."),
               L(RULE_PLACE),
               L("<strong>Spil kort, og bag.</strong> Spil så mange hjælpe- og drillekort, du vil. Er en række fuld, må du sætte kagen i ovnen: Kassér rækkens kort, og læg 1 bagetid på ovnen pr. ur. Du må også vente og bruge rækken som reserve. Får du nye ingredienser undervejs, skal de lægges, hvis de passer.") + ' ' + L("Hver opskrift har sin egen ovn, så du kan bage flere slags på én gang.") + (COOKIE_DEFS.some(c => c.clocks === 0) ? ' ' + L("Kager uden ure er færdige med det samme.") : '')
             ])}</ol>
 
             <h2>${L("Juleaften: sådan slutter spillet")}</h2>
-            <ol>${li([L("Når brikken når den 24., får alle én sidste tur, første spiller først."), rules.trade24 ? L("Derefter må I bytte ingredienser fra hånden, hvis begge siger ja, og lægge dem på pladen.") : L("Der byttes ikke kort, og kort på hånden kan ikke længere lægges."), L("Kager, der stadig er i ovnen, tæller med som 1 kage. Det samme gør en fuld række, medmindre dens ovn er låst."), usesSheet() ? (until < 24 ? L("Ryk brikkerne frem efter de hemmelige sedler, én spiller ad gangen. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.") : L("Ryk brikkerne en sidste gang. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.")) : L("Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.")])}</ol>
+            <ol>${li([L("Når brikken når den 24., får alle én sidste tur, første spiller først."), all && er.trade24 !== br.trade24 ? `<strong>${L("Simpel")}:</strong> ${trade(br)} <strong>${editionNames(['optimized', 'wild'])}:</strong> ${trade(er)}` : trade(rules), L("Kager, der stadig er i ovnen, tæller med som 1 kage. Det samme gør en fuld række, medmindre dens ovn er låst."), optional && L("Læg ❤ for priser og klarede bestillinger til, hvis I spiller med dem."), usesSheet() ? (until < 24 ? L("Ryk brikkerne frem efter de hemmelige sedler, én spiller ad gangen. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.") : L("Ryk brikkerne en sidste gang. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.")) : L("Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.")])}</ol>
           </div>
         </div>`;
 
@@ -3669,15 +3883,54 @@ ${body}
             <ul>${li([L("Drillekort må spilles fra første tur, og du må ramme den samme spiller flere gange."), L("Et drillekort skal have et gyldigt mål. Ellers bliver det på hånden."), (has("DØREN_LUKKET") || has("RISENGRØD")) && L("Nævn målet, før den anden svarer. Kun den, der bliver ramt, må svare med et reaktionskort."), L("Brugte kort lægges i afkastbunken med det samme, også låse. Brug en brik til at vise, hvad der er spærret."), has("SPRÆNGT_SIKRING") && has("KLISTRET") && L("En opskrift kan ikke være låst og klistret på samme tid."), !smoke && L("Glemmer nogen at tjekke ovnen, må de gøre det, så snart I opdager det.")])}</ul>
           </div>
           <div>
-            ${smoke ? `<h2>🔥 ${L("Røg i køkkenet!")}</h2>
+            ${smoke ? `<h2>🔥 ${L("Røg i køkkenet!")}${all ? ` (${L("ikke i Simpel")})` : ''}</h2>
             <ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget. I må gerne grine.")])}</ul>` : ''}
           </div>
         </div>`,
-    simple || !bSum ? '' : `<h2>${L("Simpel: den børnevenlige udgave")}</h2>
+    all || simple || !bSum ? '' : `<h2>${L("Simpel: den børnevenlige udgave")}</h2>
             <p>${L("Tag alle ★-kort ud, og brug kalenderens side uden ★. Start med <strong>{0} kort</strong>, og træk <strong>{1}</strong> pr. tur. Ekstra kort på adventssøndage: {2}. Røg-reglen gælder ikke.", br.startHand, br.drawPerTurn, adventLeft().map(d => '+' + br.advent[d]).join(', '))}</p>`].filter(Boolean);
 
+  // De tre udgaver side om side
+  const cell = v => `<td>${v}</td>`, yes = x => L(x ? "Ja" : "Nej");
+  const takeOut = k => {
+    const d = all.decks[k], list = CARD_DEFS.map(c => [(src.baseCounts[c.id] || 0) - (d.baseCounts[c.id] || 0), c.title]).filter(x => x[0] > 0).map(x => `${x[0]} × ${x[1]}`);
+    if (!sumObj(d.expCounts)) list.unshift(L("Alle kort med ★"));
+    else CARD_DEFS.forEach(c => { const n = ec(c.id) - all.star(k, c.id); if (n > 0) list.push(`${n} × ${c.title} ★`); });
+    return list.join('<br>') || '–';
+  };
+  const editionsBlock = all && `<h2>${L("De tre udgaver")}</h2>
+        <table class="mini-rule-table cmp-table"><thead><tr><th></th>${all.keys.map(k => `<th>${L(EDITIONS[k].short)}</th>`).join('')}</tr></thead><tbody>
+          ${[["Bedst til", k => L(EDITIONS[k].who)],
+             ["Tag disse kort fra", takeOut],
+             ["Kort i spillet", k => sumObj(all.decks[k].baseCounts) + sumObj(all.decks[k].expCounts)],
+             ["Kagernes ❤", k => COOKIE_DEFS.map(c => `${c.name} ${all.decks[k].recipeHearts[c.id]}`).join('<br>')],
+             ["Kort før første tur", (k, x) => x.startHand],
+             ["Kort pr. tur", (k, x) => x.drawPerTurn],
+             ["Kalenderens side", k => L(k === 'generous_base' ? "Uden ★" : "Med ★")],
+             ["Røg i køkkenet!", k => yes(k !== 'generous_base' && state.smokeRule)],
+             ["Byt kort juleaften", (k, x) => yes(x.trade24)]
+            ].map(([t, fn]) => `<tr><th scope="row">${L(t)}</th>${all.keys.map(k => cell(fn(k, k === 'generous_base' ? br : er))).join('')}</tr>`).join('')}
+        </tbody></table>
+        <p>${L("Kort, der kun er med i én af udgaverne, har udgavens navn øverst.")}</p>`;
+  const values = all ? all.groups((d, k) => orderValues(k).join()) : [{ keys: [], val: orderValues(currentPreset()).join() }];
+  const optionalBlocks = [`<h2>${L("Valgfrie regler")}</h2>
+        ${all ? '' : `<p><strong>${L("I spiller med:")}</strong> ${[state.award > 0 && L("Årets bager, {0} ❤ pr. pris", state.award), ordersOn() && L("Hemmelige bestillinger")].filter(Boolean).join(' · ') || L("ingen af dem")}</p>`}
+        <div class="rules-cols"><div><h3>${L("Årets bager")}</h3>
+          <p>${L("Den, der har bagt flest pebernødder, får en pris i ❤. Det samme gælder finskbrød og vaniljekranse. Aftal prisen, før I begynder. Står det lige, får alle på førstepladsen prisen.")}${has("HOFLEVERANDØR") ? ' ' + L("En kage med Kgl. Hofleverandør tæller som 2.") : ''}</p></div>
+          <div><h3>${L("Hemmelige bestillinger")}</h3>
+          <p>${L("Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget. Brug den kun, når I starter 1. december.")}</p></div></div>
+        <h3>${L("Anbefalet: mest lige vinderchancer")}</h3>
+        ${bestTableHTML('mini-rule-table')}
+        <p>${L("Fundet med computerspillere og standardkort. Simpel er ikke testet.")}</p>`,
+    all || ordersOn() ? `<h3>${L("De 10 bestillinger")}${values.length > 1 ? ` (❤: ${values.map(g => editionNames(g.keys)).join(' / ')})` : ''}</h3>
+        <div class="rules-cols order-list">${[0, 5].map(from => `<table class="mini-rule-table"><tbody>
+        ${ORDER_CARDS.slice(from, from + 5).map((o, i) => `<tr><td><strong>${o.name}:</strong> ${orderText(o)}</td><td style="white-space:nowrap;">${values.map(g => g.val.split(',')[from + i]).join(' / ')} ❤</td></tr>`).join('')}</tbody></table>`).join('')}</div>` : ''].filter(Boolean);
+
   // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én
-  const parts = [{ blocks: [page1] }, { blocks: exampleTurnBlocks(rules, has, smoke, bw) }, { blocks: cardBlocks, dense: true }];
+  const own = id => (state.baseCounts[id] || 0) + (state.expCounts[id] || 0) > 0;
+  const example = exampleTurnBlocks(rules, own, smoke, bw, all);
+  const parts = all ? [{ blocks: [intro, editionsBlock, optionalBlocks[0]] }, { blocks: [main, optionalBlocks[1]], dense: true }, { blocks: example }, { blocks: cardBlocks, dense: true }]
+    : [{ blocks: [intro + main] }, { blocks: example }, { blocks: simple && !optional ? cardBlocks : [...cardBlocks, ...optionalBlocks], dense: true }];
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute; left:0; top:0; visibility:hidden; pointer-events:none;';
   document.body.append(probe);
@@ -3701,25 +3954,28 @@ ${body}
 }
 
 // Hemmelige sedler til skjulte point. Tallene er summen af ❤, så man slipper for at gange
-function buildSecretSlipsHTML() {
-  const block = `<div class="score-block">
-      <div class="score-name">${L("Spiller:")}<span></span></div>
-      ${COOKIE_DEFS.map(c => `<div class="score-line"><strong>${c.name}</strong>${Array.from({ length: 10 }, (_, i) => `<i>${c.hearts * (i + 1)}</i>`).join('')}</div>`).join('')}
+function buildSecretSlipsHTML(all) {
+  const block = (hearts, label) => `<div class="score-block">
+      <div class="score-name">${L("Spiller:")}<span></span>${label}</div>
+      ${COOKIE_DEFS.map(c => `<div class="score-line"><strong>${c.name}</strong>${Array.from({ length: 10 }, (_, i) => `<i>${hearts[c.id] * (i + 1)}</i>`).join('')}</div>`).join('')}
       <div class="score-name score-total">${L("❤ i alt:")}<span></span></div>
     </div>`;
+  // Samlet print: 4 sedler til hver af de udgaver, hvor kagerne er forskellige værd
+  const slips = all ? all.groups(d => JSON.stringify(d.recipeHearts)).map(g => block(JSON.parse(g.val), editionNames(g.keys)).repeat(4)).join('')
+    : block(Object.fromEntries(COOKIE_DEFS.map(c => [c.id, c.hearts])), '').repeat(8);
   return `<div class="a4-portrait-sheet">
     <div class="rules-sheet-inner rules-long score-sheet">
       <div>
         <h1>✂ ${L("Hemmelige sedler")}</h1>
         <p>${L("Hemmelige sedler: klip ud, og giv én til hver spiller")}. ${L("Sæt 1 kryds pr. færdig kage, fra venstre. Det sidste tal, du krydser af, er dine ❤ for den slags.")} ${L("Juleaften rykker I brikkerne på scoreboardet efter sedlerne.")}</p>
-        <div class="score-grid cut">${block.repeat(8)}</div>
+        <div class="score-grid cut">${slips}</div>
       </div>
     </div>
   </div>`;
 }
 
 // Fælles scoreboard (liggende): 100 felter med 10 i hver række, så +10 er én række ned
-function buildScoreBoardHTML() {
+function buildScoreBoardHTML(all) {
   const cells = Array.from({ length: 100 }, (_, i) => {
     const n = i + 1;
     return `<div class="sb-cell ${n % 10 === 0 ? 'ten' : n % 5 === 0 ? 'five' : ''}"><b>${n}</b>${n % 10 === 0 ? '<em>♥</em>' : ''}</div>`;
@@ -3729,20 +3985,21 @@ function buildScoreBoardHTML() {
       <div class="sb-head">
         <div class="sb-start">${L("START")}</div>
         <h2>${L("Juleknas")}</h2>
-        <div class="sb-help"><strong>${L("Ryk din brik 1 felt frem pr. ❤")}:</strong> ${COOKIE_DEFS.map(c => `${c.name} ${c.hearts}`).join(' · ')}<br>${L("Forbi 100? Begynd forfra, og læg 100 til.")}</div>
+        <div class="sb-help"><strong>${L("Ryk din brik 1 felt frem pr. ❤")}:</strong> ${COOKIE_DEFS.map(c => `${c.name} ${all ? perEdition(all.groups(d => d.recipeHearts[c.id])) : c.hearts}`).join(' · ')}<br>${L("Forbi 100? Begynd forfra, og læg 100 til.")}</div>
       </div>
       <div class="sb-grid">${cells}</div>
     </div>
   </div>`;
 }
 
-function buildPlayerBoardSheetHTML(playerNum, bw) {
+function buildPlayerBoardSheetHTML(playerNum, bw, all) {
   const rowsHTML = COOKIE_DEFS.map(ck => {
-    const recHTML = renderRecipeCardHTML(ck, bw);
+    const recHTML = renderRecipeCardHTML(ck, bw, all);
     const ingHTML = ck.reqs.map(reqId =>
       `<div class="board-slot-gray">${renderCardHTML(CARD_BY_ID[reqId], false, bw)}</div>`
     ).join('');
-    const ovnHTML = renderOvenSlotHTML(ck.clocks, bw);
+    const clocks = all ? all.groups(d => d.recipeClocks[ck.id]) : [];
+    const ovnHTML = renderOvenSlotHTML(ck.clocks, bw, clocks.length > 1 ? clocks.map(g => `${editionNames(g.keys)}: ${g.val}`).join(' · ') : '');
     return `<div class="board-row">${recHTML}${ingHTML}${ovnHTML}</div>`;
   }).join('');
 
@@ -3838,7 +4095,22 @@ function buildCalendarSheetHTML(isExpansion, bw) {
   </div>`;
 }
 
+// Samlet print af alle tre udgaver: tag alt med, og husk valgene, til det slås fra igen
+let printBefore = null;
+function togglePrintAll(on) {
+  const boxes = ['pr-inc-rules', 'pr-inc-base', 'pr-inc-exp', 'pr-inc-orders', 'pr-inc-score', 'pr-inc-recipes', 'pr-inc-boards', 'pr-inc-board', 'pr-inc-cal-exp', 'pr-inc-cal-base'].map(id => document.getElementById(id));
+  if (on) { printBefore = boxes.map(b => b.checked); boxes.forEach(b => { b.checked = true; }); }
+  else if (printBefore) { boxes.forEach((b, i) => { b.checked = printBefore[i]; }); printBefore = null; syncEdition(); }
+  renderScoreSettings();
+  renderPrintPreview();
+}
 function renderPrintPreview() {
+  // Det samlede print tager udgangspunkt i Juleknas
+  if (document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
+  else renderPrintSheets(null);
+}
+function renderPrintSheets(all) {
+  const src = all ? all.union : state;
   const stage = document.getElementById('print-preview-stage');
   const bw = document.getElementById('print-color-mode').value === 'bw';
   stage.classList.toggle('bw-mode', bw);
@@ -3855,21 +4127,21 @@ function renderPrintPreview() {
     const sepSheets  = document.getElementById('pr-sep-sheets').checked;
 
     if (incRules) {
-      buildRulesSheetsHTML(bw).forEach((html, i, all) => {
-        captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, all.length));
+      buildRulesSheetsHTML(bw, all).forEach((html, i, pages) => {
+        captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, pages.length));
         sheets.push(html);
       });
     }
 
     if (usesSheet() && openUntil() < 24 && document.getElementById('pr-inc-score').checked) {
       captions.push(L("Hemmelige sedler (1 ark til 2 spil)"));
-      sheets.push(buildSecretSlipsHTML());
+      sheets.push(buildSecretSlipsHTML(all));
     }
 
     const baseCards = [];
     if (incBase) {
       CARD_DEFS.forEach(c => {
-        const cnt = state.baseCounts[c.id] || 0;
+        const cnt = src.baseCounts[c.id] || 0;
         for (let i = 0; i < cnt; i++) baseCards.push(renderCardHTML(c, false, bw));
       });
     }
@@ -3877,25 +4149,31 @@ function renderPrintPreview() {
     const expCards = [];
     if (incExp) {
       CARD_DEFS.forEach(c => {
-        const cnt = state.expCounts[c.id] || 0;
-        for (let i = 0; i < cnt; i++) expCards.push(renderCardHTML(c, true, bw));
+        const cnt = src.expCounts[c.id] || 0, both = all ? Math.min(all.star('optimized', c.id), all.star('wild', c.id)) : cnt;
+        for (let i = 0; i < cnt; i++) expCards.push(renderCardHTML(c, true, bw, i < both ? '' : L(EDITIONS[all.star('wild', c.id) > both ? 'wild' : 'optimized'].short)));
       });
     }
+
+    const orderCards = (all || ordersOn()) && document.getElementById('pr-inc-orders').checked ? ORDER_CARDS.map(o => renderOrderCardHTML(o, bw, all)) : [];
 
     const recCards = [];
     if (incRecipes) {
       COOKIE_DEFS.forEach(ck => {
-        const cnt = state.recipeCounts[ck.id] || 0;
-        for (let i = 0; i < cnt; i++) recCards.push(renderRecipeCardHTML(ck, bw));
+        const cnt = src.recipeCounts[ck.id] || 0;
+        for (let i = 0; i < cnt; i++) recCards.push(renderRecipeCardHTML(ck, bw, all));
       });
     }
 
     if (sepSheets) {
       if (baseCards.length) chunkCardsToSheets(baseCards, L("Juleknas – Kort uden ★"), sheets, captions);
-      if (expCards.length)  chunkCardsToSheets(expCards,  L("Juleknas – Kort med ★"), sheets, captions);
+      if (all && expCards.length && orderCards.length) chunkCardsToSheets(expCards.concat(orderCards), L("Juleknas – Kort med ★ og bestillinger"), sheets, captions); // sparer et ark
+      else {
+        if (expCards.length)  chunkCardsToSheets(expCards,  L("Juleknas – Kort med ★"), sheets, captions);
+        if (orderCards.length) chunkCardsToSheets(orderCards, L("Juleknas – Bestillinger"), sheets, captions);
+      }
       if (recCards.length)  chunkCardsToSheets(recCards,  L("Juleknas – Opskriftskort"), sheets, captions);
     } else {
-      const combined = baseCards.concat(expCards, recCards);
+      const combined = baseCards.concat(expCards, orderCards, recCards);
       if (combined.length) chunkCardsToSheets(combined, L("Juleknas – Samlede Kortark"), sheets, captions);
     }
   } else {
@@ -3907,12 +4185,12 @@ function renderPrintPreview() {
     if (incBoards) {
       for (let b = 1; b <= boardCount; b++) {
         captions.push(L("Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)", b, boardCount));
-        sheets.push(buildPlayerBoardSheetHTML(b, bw));
+        sheets.push(buildPlayerBoardSheetHTML(b, bw, all));
       }
     }
     if (usesSheet() && document.getElementById('pr-inc-board').checked) {
       captions.push(L("Scoreboard (1 pr. spil)"));
-      sheets.push(buildScoreBoardHTML());
+      sheets.push(buildScoreBoardHTML(all));
     }
     if (incCalExp) {
       captions.push(L("Adventskalender – Juleknas ★ (Side 1)"));
@@ -4085,7 +4363,9 @@ function cleanStrat(x, i) {
 
 // ---- Beslutninger. ctx = { day, order (kager efter værdi), hearts } ----
 function cookPriority(p, st, ctx) {
-  if (st.cook === "value") return ctx.order.slice();
+  const need = {};
+  ctx.order.forEach(cid => { need[cid] = orderBonus(p, cid, ctx); });
+  if (st.cook === "value") return ctx.order.slice().sort((a, b) => ctx.hearts[b] + need[b] - ctx.hearts[a] - need[a]);
   if (st.cook === "small") return ["PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER"];
   if (st.cook === "custom") return st.order.slice();
   const dl = 24 - ctx.day;
@@ -4099,7 +4379,7 @@ function cookPriority(p, st, ctx) {
     if (p.oven[cid] > 0) return -999;
     const m = p.rows[cid].filter(v => v === null).length;
     if (m === 0) return 999;
-    return (ctx.hearts[cid] + prize(cid)) / (m + 0.6) - (p.lock[cid] || p.stuck[cid] ? 2.5 : 0) - (dl <= 1 && m > 2 ? 1.5 : 0);
+    return (ctx.hearts[cid] + prize(cid) + need[cid]) / (m + 0.6) - (p.lock[cid] || p.stuck[cid] ? 2.5 : 0) - (dl <= 1 && m > 2 ? 1.5 : 0);
   };
   return ctx.order.slice().sort((a, b) => scoreRow(b) - scoreRow(a));
 }
@@ -4491,7 +4771,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
   INGREDIENT_SET.forEach(id => { stuckCnt[id] = 0; missingCnt[id] = 0; });
   COOKIE_DEFS.forEach(ck => { bakedByCookie[ck.id] = 0; });
 
-  const cookieOrder = cookiesByValue();
+  const cookieOrder = cookiesByValue(), orders = ordersOn() ? orderValues(currentPreset()) : null;
 
   for (let gi = 0; gi < numGames; gi++) {
     let deck = shuffleInPlace(templateDeck.slice());
@@ -4532,9 +4812,11 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
       }
     });
 
+    if (orders) dealOrders(players, orders);
+
     let day = startDay(), firstRound = true, turns = 0, dec24Left = null;
 
-    const ctx = () => ({ day, order: cookieOrder, hearts, players, award: state.award });
+    const ctx = () => ({ day, order: cookieOrder, hearts, players, award: state.award, orders });
     function getPrio(p) { return cookPriority(p, p.strat, ctx()); }
 
     // Pakkeleg er obligatorisk og spilles før alle andre kort
@@ -4729,7 +5011,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
     });
     const prizes = players.map(p => state.award ? awardsWon(players, p).length : 0);
     players.forEach((p, k) => {
-      p.score += prizes[k] * (state.award || 0);
+      p.score += prizes[k] * (state.award || 0) + (orders && orderDone(p) ? orders[p.order] : 0);
       totalScore += p.score;
       totalScoreSq += p.score * p.score;
       totalCookies += p.tin;
@@ -4998,7 +5280,7 @@ function startNewGame() {
 
   G = {
     useExp, edition: currentPreset(), rules, deck, discard: [], supply, players,
-    sheet: usesSheet(), openUntil: openUntil(), award: state.award || 0,
+    sheet: usesSheet(), openUntil: openUntil(), award: state.award || 0, orders: ordersOn() ? orderValues(currentPreset()) : null,
     day: startDay(), startDay: startDay(), firstRound: true, opening: true, turnIdx: 0, // opening: første runde, hvor ingen trækker kort
    
     phase: "CHECK_OVEN", // CHECK_OVEN -> DRAW -> ACTION -> GAME_OVER
@@ -5018,12 +5300,20 @@ function startNewGame() {
     }
   });
 
+  if (G.orders) dealOrders(players, G.orders); // computeren vælger selv, du vælger i pickOrder
   addLog("🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.", [PRESETS[G.edition].name], players.length, G.deck.length + players.length * rules.startHand,
     { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : p.strat.id === "hofbager" ? "Hofbager" : p.strat.id === "prisjaeger" ? "Prisjæger" : "Fredelig"] : esc(p.strat.name)]) });
   renderEditions(); // skjul beskeden om næste spil
   beginPlayerTurn();
 }
 
+// Du mangler at vælge mellem dine 2 bestillinger
+const mustPickOrder = () => !!G.orders && G.players[0].order === undefined;
+function pickOrder(i) {
+  if (!mustPickOrder() || !G.players[0].offer.includes(i)) return;
+  G.players[0].order = i;
+  renderGameUI();
+}
 function drawFromG() {
   if (!G.deck.length) {
     if (!G.discard.length) return null;
@@ -5124,6 +5414,7 @@ function humanCheckOven() {
 const adventBonus = () => G.opening ? 0 : G.rules.advent[G.day] || 0;
 const cardsToDraw = () => G.opening ? 0 : G.rules.drawPerTurn + adventBonus();
 function humanDrawCards() {
+  if (G && mustPickOrder()) return;
   if (!G || G.turnIdx !== 0 || (G.phase !== "CHECK_OVEN" && G.phase !== "DRAW")) return;
   const p = G.players[0];
 
@@ -5791,7 +6082,7 @@ function advanceTurn() {
   beginPlayerTurn();
 }
 
-function gameCtx() { return { day: G.day, order: cookiesByValue(G.hearts), hearts: G.hearts, players: G.players, award: G.award }; }
+function gameCtx() { return { day: G.day, order: cookiesByValue(G.hearts), hearts: G.hearts, players: G.players, award: G.award, orders: G.orders }; }
 
 function aiAutoPlace(ai) {
   if (mandatoryCard(ai)) return; // obligatoriske kort først
@@ -5952,7 +6243,8 @@ function playAICard(ai, a, next) {
   launchAttack(ai, a, false, next);
 }
 
-const finalHearts = p => heartSum(p.tin) + (p.prizes || []).length * G.award;
+const orderHearts = p => G.orders && orderDone(p) ? G.orders[p.order] : 0;
+const finalHearts = p => heartSum(p.tin) + (p.prizes || []).length * G.award + orderHearts(p);
 function finishWholeGame() {
   G.phase = "GAME_OVER";
   G.smokeOpportunity = null;
@@ -5973,7 +6265,10 @@ function finishWholeGame() {
     if (w.length) addLog("🏅 Årets bager, {0}: {1} (+{2} ❤)", { k: cid }, w.map(p => p.name).join(' & '), G.award);
   });
 
+  if (G.orders) G.players.forEach(p => addLog(orderDone(p) ? "📜 {0} klarede sin bestilling: {1} (+{2} ❤)" : "📜 {0} klarede ikke sin bestilling: {1}", { p }, ORDER_CARDS[p.order].name, orderHearts(p)));
+
   const ranked = G.players.map(p => ({
+    order: G.orders ? `${ORDER_CARDS[p.order].name}, ${orderText(ORDER_CARDS[p.order])} ${orderDone(p) ? `✓ (+${orderHearts(p)} ❤)` : `✗ (${L("ikke klaret")})`}` : '',
     name: p.name,
     cookies: p.tin.length,
     hearts: finalHearts(p),
@@ -5988,7 +6283,7 @@ function finishWholeGame() {
   const rows = ranked.map((r, idx) =>
     `<div style="padding:8px; border-bottom:1px solid #eee;">
       <strong>#${ranked.findIndex(x => sameRank(x, r)) + 1} ${r.name}: ${r.hearts} ❤</strong> ${L("({0} kager)", r.cookies)}<br>
-      <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>${r.prizes ? `<br><span style="font-size:12px; font-weight:700;">🏅 ${L("Årets bager: {0}", r.prizes)} (+${r.prizeHearts} ❤)</span>` : ''}
+      <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>${r.prizes ? `<br><span style="font-size:12px; font-weight:700;">🏅 ${L("Årets bager: {0}", r.prizes)} (+${r.prizeHearts} ❤)</span>` : ''}${r.order ? `<br><span style="font-size:12px; font-weight:700;">📜 ${r.order}</span>` : ''}
     </div>`
   ).join('');
   openModal(G.sheet || G.openUntil === 24 ? L("🎄 Pointene afsløres – Juleaften!") : L("🎄 Kagedåserne åbnes – Juleaften!"), rows, [{ label: "Luk", fn: closeModal }]);
@@ -6042,16 +6337,7 @@ function startWelcomeGame() {
 }
 // Samme tekst som regelarket, for en hvilken som helst udgave
 function openRules(key) {
-  const own = state, recipes = COOKIE_DEFS.map(c => [c.hearts, c.clocks]), deck = editionDeck(key);
-  let sheets;
-  try {
-    state = { ...own, ...deck, edition: key };
-    COOKIE_DEFS.forEach(c => { c.hearts = deck.recipeHearts[c.id]; c.clocks = deck.recipeClocks[c.id]; });
-    sheets = buildRulesSheetsHTML();
-  } finally {
-    state = own;
-    COOKIE_DEFS.forEach((c, i) => { [c.hearts, c.clocks] = recipes[i]; });
-  }
+  const sheets = withEdition(key, () => buildRulesSheetsHTML());
   const box = document.createElement('div');
   box.innerHTML = sheets.join('');
   const body = [...box.querySelectorAll('.rules-sheet-inner > div')].map(page => {
@@ -6268,6 +6554,13 @@ function awardStatusHTML() {
     return `<span>${COOKIE_BY_ID[cid].name} <strong>${madeOf(me, cid)}</strong>${open ? ` <small>${L("(bedste modstander: {0})", best)}</small>` : ''}</span>`;
   }).join('')}</div>`;
 }
+// Din hemmelige bestilling, og hvor langt du er. De andres er skjult til juleaften
+function orderStatusHTML() {
+  const me = G.players[0];
+  if (!G.orders || mustPickOrder()) return '';
+  const o = ORDER_CARDS[me.order];
+  return `<div class="award-status">📜 <strong>${o.name}</strong> ${orderItems(o).map(x => `<span>${COOKIE_BY_ID[x.cid].name} <strong>${Math.min(madeOf(me, x.cid), x.n)}/${x.n}</strong></span>`).join('')}<span>${orderDone(me) ? '✓ ' : ''}+${G.orders[me.order]} ❤</span></div>`;
+}
 // Det, alle må se om en spillers færdige kager
 function scoreBadge(o) {
   if (G.phase === "GAME_OVER") return `❤ ${finalHearts(o)}`;
@@ -6410,7 +6703,7 @@ function renderGameUI() {
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
       ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? '(' + finalHearts(h) + ' ❤)' : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
     </div>
-    ${awardStatusHTML()}
+    ${awardStatusHTML()}${orderStatusHTML()}
     ${hRows}
   `;
   const oldHand = document.querySelector('#hand-area .hand-cards');
@@ -6426,6 +6719,8 @@ function renderGameUI() {
   const ctrl = document.getElementById('turn-controls-area');
   if (G.phase === "GAME_OVER") {
     ctrl.innerHTML = `<button class="btn btn-green" onclick="startNewGame()">${L("🎲 Spil igen")}</button>`;
+  } else if (mustPickOrder()) {
+    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="btn order-pick" onclick="pickOrder(${i})"><strong>${ORDER_CARDS[i].name} · ${G.orders[i]} ❤</strong><small>${orderText(ORDER_CARDS[i])}</small></button>`).join('')}</div>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
       ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
