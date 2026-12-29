@@ -121,6 +121,15 @@
     align-items: center;
     justify-content: space-between;
   }
+  /* Foldbare sektioner: hele overskriften er knap, pilen står til venstre */
+  .fold-btn { display: flex; align-items: center; gap: 9px; flex: 1 1 150px; min-width: 0; margin: -6px 0; padding: 6px 0; border: 0; background: none; color: var(--green); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .fold-btn::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 0 2px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+  .folded .fold-btn::before { transform: translateX(-1px) rotate(-45deg); }
+  .fold-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+  .card-box.folded > :not(h2), .card-box.folded > h2 > :not(.fold-btn),
+  .print-toolbar.folded > .print-options-grid, .print-toolbar.folded > .print-notice { display: none !important; }
+  .card-box.folded > h2 { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .fold-btn::before { transition: none; } }
   .card-box h3 {
     margin: 12px 0 6px 0;
     font-size: 13px;
@@ -1326,6 +1335,8 @@
     .step-btn { width: 32px; height: 40px; font-size: 17px; }
     .stepper input { width: 34px; height: 40px; padding: 0; appearance: textfield; -moz-appearance: textfield; }
     .stepper input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+    .fold-btn { min-height: 40px; }
+    .card-box > h2 { flex-wrap: wrap; }
     .print-toolbar { padding: 12px; }
     .print-toolbar .btn { width: 100%; }
     .print-options-grid { gap: 6px 14px; }
@@ -1340,7 +1351,7 @@
     #tab-sim .btn { width: 100%; }
     .sim-kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
     .kpi-card { padding: 10px; }
-    .data-table { font-size: 12.5px; }
+    .data-table { font-size: 12.5px; overflow-wrap: anywhere; }
     .data-table th, .data-table td { padding: 6px 4px; }
     .data-table th { font-size: 10.5px; text-transform: none; }
     .data-table td[style*="180px"] { width: auto !important; }
@@ -1360,7 +1371,9 @@
     #tab-play { padding-bottom: 4px; } /* .app-footer giver plads til den faste bjælke */
     .game-top-bar { display: block; padding: 6px 10px; margin-bottom: 6px; }
     #game-setup > summary { display: block; float: right; padding: 6px 0 6px 10px; font-size: 13px; font-weight: 700; color: var(--green); cursor: pointer; }
-    #game-setup[open] > summary { float: none; text-align: right; }
+    #game-setup > summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(-45deg); }
+    #game-setup[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
+    #game-setup[open] > summary { float: none; text-align: left; }
     #game-setup[open] > div { padding-bottom: 10px; }
     #game-setup .btn { width: 100%; }
     #play-status-badges { gap: 10px !important; font-size: 12.5px !important; min-height: 32px; align-items: center; flex-wrap: wrap; }
@@ -1488,8 +1501,8 @@
       <!-- LEFT COLUMN: SETTINGS & CARD DISTRIBUTION -->
       <div class="workshop-left no-print">
 
-        <div class="card-box">
-          <h2>Vælg udgave</h2>
+        <div class="card-box" data-fold="edition">
+          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Vælg udgave</button></h2>
           <div class="editions"></div>
           <div style="display:flex; gap:6px; margin-top:8px; justify-content:space-between;">
             <button class="btn btn-sm" onclick="exportSettingsJSON()">Eksporter JSON</button>
@@ -1498,22 +1511,22 @@
           </div>
         </div>
 
-        <div class="card-box" id="recipe-values">
+        <div class="card-box" id="recipe-values" data-fold="recipes">
           <h2>
-            <span>Kagernes værdi og bagetid</span>
+            <button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Kagernes værdi og bagetid</span></button>
             <button class="btn btn-sm" onclick="resetRecipes()">Nulstil</button>
           </h2>
           <div class="heart-grid" id="heart-grid"></div>
           <p class="heart-note">Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
         </div>
 
-        <div class="card-box">
-          <h2>Point</h2>
+        <div class="card-box" data-fold="score">
+          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Point</button></h2>
           <div id="score-settings"></div>
         </div>
 
-        <div class="card-box">
-          <h2>Tur- &amp; Korttræk-indstillinger</h2>
+        <div class="card-box" data-fold="rules">
+          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Tur- &amp; Korttræk-indstillinger</button></h2>
           <div class="rules-one-col">
             <div class="rule-mode-card" data-ed="full">
               <h4>Juleknas</h4>
@@ -1576,9 +1589,9 @@
           </div>
         </div>
 
-        <div class="card-box">
+        <div class="card-box" data-fold="deck">
           <h2>
-            <span>Kortfordeling (3,0 × 4,5 cm)</span>
+            <button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Kortfordeling (3,0 × 4,5 cm)</span></button>
             <span style="font-size:11.5px; font-weight:600; color:var(--muted);">36 kort = 1 A4-ark</span>
           </h2>
           <div class="sheet-summary" id="sheet-summary-pills"></div>
@@ -1602,10 +1615,10 @@
       <!-- RIGHT COLUMN: PRINT CONTROLS & LIVE A4 PREVIEW -->
       <div class="workshop-right">
 
-        <div class="print-toolbar no-print">
+        <div class="print-toolbar no-print" data-fold="print">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <strong style="font-size:16px; color:var(--green);">Playtest A4 Print-Generator</strong>
+              <button type="button" class="fold-btn" onclick="toggleFold(this)">Playtest A4 Print-Generator</button>
               <div style="font-size:12.5px; color:var(--muted);">Opdaterer øjeblikkeligt kortark, regler og kalendere ud fra dine indstillinger</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1676,8 +1689,8 @@
        TAB 2: TEST ENGINE (MONTE CARLO SIMULATOR)
        =================================================================== -->
   <section id="tab-strat" class="tab-panel no-print">
-    <div class="card-box">
-      <h2><span>Strategier</span><button class="btn btn-green btn-sm" onclick="newStrategy()">+ Ny strategi</button></h2>
+    <div class="card-box" data-fold="strats">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Strategier</span></button><button class="btn btn-green btn-sm" onclick="newStrategy()">+ Ny strategi</button></h2>
       <div id="strat-list" class="strat-list"></div>
       <p class="heart-note">Vælg, hvem der bruger hvilken strategi, under Spil (Nyt spil) og under Test (AI-profiler: Vælg selv).</p>
     </div>
@@ -1685,8 +1698,8 @@
   </section>
 
   <section id="tab-sim" class="tab-panel no-print">
-    <div class="card-box">
-      <h2>Monte Carlo Test Engine – Test dine aktuelle indstillinger</h2>
+    <div class="card-box" data-fold="sim">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Monte Carlo Test Engine – Test dine aktuelle indstillinger</button></h2>
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
         <div class="editions"></div>
         <label class="chk-label">
@@ -1852,6 +1865,7 @@ const I18N_ROWS = [
   ["Anbefalet første gang", "Rekommenderas första gången", "Anbefalt første gang", "Suositellaan aluksi", "Recommended first"],
   ["▶ Start {0}", "▶ Starta {0}", "▶ Start {0}", "▶ Aloita {0}", "▶ Start {0}"],
   ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Välj mellan tre versioner: Enkel, Julknas och Extra. Valet gäller hela sidan.", "Velg mellom tre utgaver: Enkel, Juleknas og Ekstra. Valget gjelder hele siden.", "Valitse kolmesta versiosta: Helppo, Meni pipariksi ja Extra. Valinta koskee koko sivua.", "Choose between three versions: Simple, Christmas Crunch and Extra. The choice applies to the whole page."],
+  ["Tryk på en overskrift for at folde sektionen sammen eller ud.", "Tryck på en rubrik för att fälla ihop eller ut avsnittet.", "Trykk på en overskrift for å folde seksjonen sammen eller ut.", "Pienennä tai laajenna osio napauttamalla sen otsikkoa.", "Tap a heading to fold or unfold its section."],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
   ["💡 Ønske", "💡 Önskemål", "💡 Ønske", "💡 Toive", "💡 Feature request"],
@@ -2223,6 +2237,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.5.0", items: ["Tryk på en overskrift for at folde sektionen sammen eller ud."] },
   { v: "1.4.1", items: [] },
   { v: "1.4.0", items: ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort."] },
   { v: "1.3.2", items: [] },
@@ -4071,8 +4086,8 @@ function renderStrategies() {
       <span class="strat-art" data-card="${c}">${getCardSVG(c, false)}</span><span data-card="${c}">${CARD_BY_ID[c].title}</span>
       <select id="st-card-${c}" ${off} onchange="setStrategyCard('${c}', this.value)">${Object.entries(CARD_MODES).map(([v, t]) => `<option value="${v}" ${x.cards[c] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}`).join('');
   document.getElementById('strat-editor').innerHTML = `
-    <div class="card-box">
-      <h2><span>${own ? L("Ret strategi") : esc(x.name)}</span>
+    <div class="card-box" data-fold="strat-edit">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)"><span>${own ? L("Ret strategi") : esc(x.name)}</span></button>
         <span class="strat-actions"><button class="btn btn-sm" onclick="copyStrategy()">${own ? L("Kopiér") : L("Lav en kopi, du kan ændre")}</button>
         ${own ? `<button class="btn btn-sm" onclick="deleteStrategy()">${stratDelete ? L("Tryk igen for at slette") : L("Slet")}</button>` : ''}</span></h2>
       ${own ? `<label class="strat-field"><span>${L("Navn")}</span><input type="text" id="st-name" maxlength="30" value="${esc(x.name)}" onchange="setStrategy('name', this.value)"></label>` : ''}
@@ -4085,19 +4100,21 @@ function renderStrategies() {
       </div>
       <p class="heart-note">${L("Pakkeleg er obligatorisk og spilles altid først. Ingredienser, der passer, skal altid lægges.")}</p>
     </div>
-    <div class="card-box">
-      <h2><span>${L("Prøv strategien")}</span></h2>
+    <div class="card-box" data-fold="strat-try">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)"><span>${L("Prøv strategien")}</span></button></h2>
       <button class="btn btn-primary" onclick="tryStrategy()">${L("▶ Spil 2.000 partier mod standardstrategierne")}</button>
       <div id="strat-result"></div>
     </div>`;
+  applyFolds();
 }
 function strategiesChanged() { renderStrategies(); renderLineups(); saveToStorage(); }
-function selectStrategy(id) { stratSel = id; stratDelete = false; renderStrategies(); }
+function selectStrategy(id) { setFold('strat-edit', false); stratSel = id; stratDelete = false; renderStrategies(); }
 function addStrategy(from, name) {
   const x = cleanStrat({ ...from, id: null, name }, 0);
   while (allStrats().some(y => y.id === x.id)) x.id = 'my' + (+x.id.slice(2) + 1);
   state.strategies.push(x);
   stratSel = x.id; stratDelete = false;
+  setFold('strat-edit', false);
   strategiesChanged();
 }
 function newStrategy() { addStrategy(BUILTIN_STRATS[0], L("Min strategi {0}", state.strategies.length + 1)); }
@@ -4548,8 +4565,8 @@ function renderSimResults() {
       </div>
     </div>
 
-    <div class="card-box">
-      <h2>${L("Sæde-balance & Bagte kagesorter")}</h2>
+    <div class="card-box" data-fold="sim-seats">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">${L("Sæde-balance & Bagte kagesorter")}</button></h2>
       <div style="font-size:13.5px;"><strong>${L("Vinderrate pr. startplads:")}</strong> ${seatHTML}</div>
       ${stratHTML}
       <div style="margin-top:8px; font-size:13px; color:var(--muted);">
@@ -4562,15 +4579,15 @@ function renderSimResults() {
     </div>
 
     <div class="workshop-grid">
-      <div class="card-box">
-        <h2>${L("Flaskehals-diagnose (Ingredienser ved slut)")}</h2>
+      <div class="card-box" data-fold="sim-stuck">
+        <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">${L("Flaskehals-diagnose (Ingredienser ved slut)")}</button></h2>
         <table class="data-table">
           <thead><tr><th>${L("Ingrediens")}</th><th>${L("Mangler på pladen")}</th><th>${L("Brændt inde på hånd")}</th></tr></thead>
           <tbody>${ingRows}</tbody>
         </table>
       </div>
-      <div class="card-box">
-        <h2>${L("Udnyttelsesgrad for Specialkort")}</h2>
+      <div class="card-box" data-fold="sim-cards">
+        <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">${L("Udnyttelsesgrad for Specialkort")}</button></h2>
         <table class="data-table">
           <thead><tr><th>${L("Specialkort")}</th><th>${L("Trukket")}</th><th>${L("Spillet")}</th><th>${L("Udnyttelse")}</th></tr></thead>
           <tbody>${specialRows}</tbody>
@@ -4578,6 +4595,7 @@ function renderSimResults() {
       </div>
     </div>
   `;
+  applyFolds();
 }
 
 function lockSimBaseline() {
@@ -4610,6 +4628,25 @@ try {
     else if (saved[old] === false) prefs[k] = 'text';
   });
 } catch (e) {}
+// Foldede sektioner (data-fold) huskes i browseren
+let folded = new Set();
+try { folded = new Set(JSON.parse(localStorage.getItem('juleknas_folded')) || []); } catch (e) {}
+function applyFolds() {
+  document.querySelectorAll('[data-fold]').forEach(el => {
+    const shut = folded.has(el.dataset.fold);
+    el.classList.toggle('folded', shut);
+    el.querySelector('.fold-btn').setAttribute('aria-expanded', !shut);
+  });
+}
+function setFold(key, shut) {
+  folded[shut ? 'add' : 'delete'](key);
+  try { localStorage.setItem('juleknas_folded', JSON.stringify([...folded])); } catch (e) {}
+  applyFolds();
+}
+function toggleFold(btn) {
+  const key = btn.closest('[data-fold]').dataset.fold;
+  setFold(key, !folded.has(key));
+}
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
@@ -6091,6 +6128,7 @@ window.addEventListener('DOMContentLoaded', () => {
   try { returning = ['juleknas_playtest_v2', 'juleknas_prefs', 'juleknas_lang'].some(k => localStorage.getItem(k) !== null); } catch (e) {}
   renderLangBar();
   renderPrefs();
+  applyFolds();
   layoutForScreen();
   mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); });
   if (window.ResizeObserver) new ResizeObserver(measureDock).observe(document.getElementById('game-dock'));
