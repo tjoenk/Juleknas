@@ -1562,11 +1562,11 @@
             <div class="rule-mode-card" data-ed="full">
               <h4>Juleknas</h4>
               <div class="field-row">
-                <span>Starthånd:</span>
-                <input type="number" id="cfg-exp-start" class="num-input" min="0" max="12" onchange="onSettingsChange()">
+                <span>Kort før første tur:</span>
+                <input type="number" id="cfg-exp-start" class="num-input" min="1" max="15" onchange="onSettingsChange()">
               </div>
               <div class="field-row">
-                <span>Træk kort pr. tur:</span>
+                <span>Kort i de følgende ture:</span>
                 <input type="number" id="cfg-exp-draw" class="num-input" min="1" max="8" onchange="onSettingsChange()">
               </div>
               <div style="font-size:11.5px; font-weight:600; margin-top:4px;">Adventsbonus (+kort):</div>
@@ -1584,11 +1584,11 @@
             <div class="rule-mode-card" data-ed="simple">
               <h4>Simpel (børnevenlig)</h4>
               <div class="field-row">
-                <span>Starthånd:</span>
-                <input type="number" id="cfg-base-start" class="num-input" min="0" max="12" onchange="onSettingsChange()">
+                <span>Kort før første tur:</span>
+                <input type="number" id="cfg-base-start" class="num-input" min="1" max="15" onchange="onSettingsChange()">
               </div>
               <div class="field-row">
-                <span>Træk kort pr. tur:</span>
+                <span>Kort i de følgende ture:</span>
                 <input type="number" id="cfg-base-draw" class="num-input" min="1" max="8" onchange="onSettingsChange()">
               </div>
               <div style="font-size:11.5px; font-weight:600; margin-top:4px;">Adventsbonus (+kort):</div>
@@ -1925,6 +1925,10 @@ const I18N_ROWS = [
   ["Almas tur gav {0} ❤. Nu er det Bos tur.", "Almas tur gav {0} ❤. Nu är det Bos tur.", "Almas tur ga {0} ❤. Nå er det Bos tur.", "Alman vuoro antoi {0} ❤. Nyt on Bon vuoro.", "Alma's turn gave {0} ❤. Now it is Bo's turn."],
   ["Nu er det Bos tur.", "Nu är det Bos tur.", "Nå er det Bos tur.", "Nyt on Bon vuoro.", "Now it is Bo's turn."],
   ["Reglerne har fået et eksempel på en tur med tegninger og pile.", "Reglerna har fått ett exempel på en tur med bilder och pilar.", "Reglene har fått et eksempel på en tur med tegninger og piler.", "Säännöissä on nyt esimerkkivuoro kuvineen ja nuolineen.", "The rules now include an example turn with drawings and arrows."],
+  // Første tur
+  ["▶ Start din tur", "▶ Börja din tur", "▶ Start turen din", "▶ Aloita vuorosi", "▶ Start your turn"],
+  ["▶ Du begynder med dine {0} kort.", "▶ Du börjar med dina {0} kort.", "▶ Du begynner med dine {0} kort.", "▶ Aloitat korteillasi ({0}).", "▶ You start with your {0} cards."],
+  ["Ny start: Du får 7 kort før første tur og trækker først igen i din anden tur.", "Ny start: Du får 7 kort före första turen och drar först igen i din andra tur.", "Ny start: Du får 7 kort før første tur og trekker først igjen i din andre tur.", "Uusi aloitus: saat 7 korttia ennen ensimmäistä vuoroa ja nostat seuraavan kerran vasta toisella vuorollasi.", "New start: You get 7 cards before your first turn and draw again only on your second turn."],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
   ["💡 Ønske", "💡 Önskemål", "💡 Ønske", "💡 Toive", "💡 Feature request"],
@@ -2068,8 +2072,8 @@ const I18N_ROWS = [
   
   ["<strong>Kalender.</strong> Kun første spiller rykker brikken 1 dag frem, dog ikke i allerførste runde. Den rykkes aldrig længere end den 24.","<strong>Kalender.</strong> Bara första spelaren flyttar pjäsen 1 dag framåt, men inte i allra första rundan. Den flyttas aldrig längre än till den 24.","<strong>Kalender.</strong> Bare første spiller flytter brikken 1 dag fram, men ikke i aller første runde. Den flyttes aldri lenger enn til den 24.","<strong>Kalenteri.</strong> Vain aloittaja siirtää nappulaa 1 päivän eteenpäin, ei kuitenkaan ensimmäisellä kierroksella. Se ei siirry 24. päivän yli.","<strong>Calendar.</strong> Only the first player moves the marker 1 day, but not in the very first round. It never moves past the 24th."],
   
-  ["<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). Er bunken tom, så bland afkastbunken til en ny.","<strong>Dra kort.</strong> Dra <strong>{0} kort</strong>, och fler på adventsdagar (se tabellen). Är leken tom blandar ni slänghögen till en ny.","<strong>Trekk kort.</strong> Trekk <strong>{0} kort</strong>, og flere på adventsdager (se tabellen). Er bunken tom, stokkes kastebunken til en ny.","<strong>Nosta kortteja.</strong> Nosta <strong>{0} korttia</strong>, adventtina enemmän (katso taulukko). Jos pakka on tyhjä, sekoita poistopakasta uusi.","<strong>Draw cards.</strong> Draw <strong>{0} cards</strong>, and more on Advent days (see the table). If the deck is empty, shuffle the discard pile into a new one."],
-  ["<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen. Får du det uden for din tur, spilles det i din næste tur.","<strong>Spela Paketlek.</strong> Har du kortet <em>måste</em> det spelas nu, före allt annat. Har du flera spelas de ett i taget. Får du det utanför din tur spelas det i din nästa tur.","<strong>Spill Pakkelek.</strong> Har du kortet, <em>må</em> det spilles nå, før alt annet. Har du flere, spilles de ett om gangen. Får du det utenfor tur, spilles det i neste tur.","<strong>Pelaa Pakettileikki.</strong> Jos sinulla on kortti, se on <em>pakko</em> pelata nyt ennen kaikkea muuta. Useammat pelataan yksi kerrallaan. Muiden vuorolla saatu pelataan seuraavalla vuorollasi.","<strong>Play Pass the Parcel.</strong> If you have it, it <em>must</em> be played now, before anything else. If you have several, play them one at a time. If you get it out of turn, play it on your next turn."],
+  ["<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). I din første tur trækker du ikke, for du har allerede fået dine kort. Er bunken tom, så bland afkastbunken til en ny.", "<strong>Dra kort.</strong> Dra <strong>{0} kort</strong>, och fler på adventsdagar (se tabellen). I din första tur drar du inte, för du har redan fått dina kort. Är leken tom blandar ni slänghögen till en ny.", "<strong>Trekk kort.</strong> Trekk <strong>{0} kort</strong>, og flere på adventsdager (se tabellen). I din første tur trekker du ikke, for du har allerede fått kortene dine. Er bunken tom, stokkes kastebunken til en ny.", "<strong>Nosta kortteja.</strong> Nosta <strong>{0} korttia</strong>, adventtina enemmän (katso taulukko). Ensimmäisellä vuorollasi et nosta, koska olet jo saanut korttisi. Jos pakka on tyhjä, sekoita poistopakasta uusi.", "<strong>Draw cards.</strong> Draw <strong>{0} cards</strong>, and more on Advent days (see the table). On your first turn you do not draw, because you already have your cards. If the deck is empty, shuffle the discard pile into a new one."],
+  ["<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen.", "<strong>Spela Paketlek.</strong> Har du kortet <em>måste</em> det spelas nu, före allt annat. Har du flera spelas de ett i taget.", "<strong>Spill Pakkelek.</strong> Har du kortet, <em>må</em> det spilles nå, før alt annet. Har du flere, spilles de ett om gangen.", "<strong>Pelaa Pakettileikki.</strong> Jos sinulla on kortti, se on <em>pakko</em> pelata nyt ennen kaikkea muuta. Useammat pelataan yksi kerrallaan.", "<strong>Play Pass the Parcel.</strong> If you have it, it <em>must</em> be played now, before anything else. If you have several, play them one at a time."],
   ["<strong>Læg ingredienser.</strong> Ingredienser, der passer på en tom plads, <em>skal</em> lægges. Passer de flere steder, vælger du selv. Der kan ikke lægges kort på en række, mens dens kage er i ovnen. Kort, der ikke passer, bliver på hånden. Får du ingredienser uden for din tur, lægges de først i din egen tur.","<strong>Lägg ingredienser.</strong> Ingredienser som passar på en tom plats <em>måste</em> läggas. Passar de på flera ställen väljer du själv. Man kan inte lägga kort på en rad medan dess kaka är i ugnen. Kort som inte passar stannar på handen. Får du ingredienser utanför din tur läggs de först i din egen tur.","<strong>Legg ingredienser.</strong> Ingredienser som passer på en tom plass, <em>må</em> legges. Passer de flere steder, velger du selv. Det kan ikke legges kort på en rad mens kaken er i ovnen. Kort som ikke passer, blir på hånden. Får du ingredienser utenfor tur, legges de først i din egen tur.","<strong>Aseta ainekset.</strong> Tyhjään ruutuun sopivat ainekset on <em>pakko</em> asettaa. Jos paikkoja on useita, valitset itse. Riville ei voi asettaa kortteja, kun sen leivonnainen on uunissa. Sopimattomat kortit jäävät käteen. Muiden vuorolla saadut ainekset asetetaan vasta omalla vuorollasi.","<strong>Place ingredients.</strong> Ingredients that fit an empty space <em>must</em> be placed. If they fit in several places, you choose. No cards can be placed on a row while its bake is in the oven. Cards that don't fit stay in hand. Ingredients you get out of turn are not placed until your own turn."],
   ["<strong>Spil kort, og bag.</strong> Spil så mange hjælpe- og drillekort, du vil. Er en række fuld, må du sætte kagen i ovnen: Kassér rækkens kort, og læg 1 bagetid på ovnen pr. ur. Du må også vente og bruge rækken som reserve. Får du nye ingredienser undervejs, skal de lægges, hvis de passer.","<strong>Spela kort och grädda.</strong> Spela så många hjälp- och busekort du vill. Är en rad full får du sätta kakan i ugnen: Släng radens kort och lägg 1 gräddningstid på ugnen per klocka. Du får också vänta och använda raden som reserv. Får du nya ingredienser under tiden måste de läggas om de passar.","<strong>Spill kort, og stek.</strong> Spill så mange hjelpe- og rampekort du vil. Er en rad full, kan du sette kaken i ovnen: Kast kortene på raden, og legg 1 steketid på ovnen per klokke. Du kan også vente og bruke raden som reserve. Får du nye ingredienser underveis, må de legges hvis de passer.","<strong>Pelaa kortteja ja paista.</strong> Pelaa niin monta apu- ja jekkukorttia kuin haluat. Kun rivi on täynnä, saat laittaa sen uuniin: hylkää rivin kortit ja lisää uunille 1 paistoaika kelloa kohti. Saat myös odottaa ja käyttää riviä varastona. Uudet sopivat ainekset on asetettava heti.","<strong>Play cards and bake.</strong> Play as many help and mischief cards as you like. If a row is full, you may put it in the oven: discard its cards and put 1 baking time on the oven per clock. You may also wait and keep the row as a reserve. New ingredients you get along the way must be placed if they fit."],
   ["Kager uden ure er færdige med det samme.","Kakor utan klockor är klara direkt.","Kaker uten klokker er ferdige med en gang.","Ilman kelloja olevat ovat heti valmiita.","Bakes without clocks are done at once."],
@@ -2183,7 +2187,7 @@ const I18N_ROWS = [
   ["1 mindre","1 mindre","1 mindre","1 vähemmän","1 less"],["1 mere","1 mer","1 mer","1 enemmän","1 more"],
   ["Tur- & Korttræk-indstillinger","Regler för tur och kort","Regler for tur og kort","Vuoron ja nostamisen säännöt","Turn & draw rules"],
   ["Simpel (børnevenlig)","Enkel (barnvänlig)","Enkel (barnevennlig)","Helppo (lapsille)","Simple (child-friendly)"],
-  ["Starthånd:","Starthand:","Starthånd:","Aloituskäsi:","Starting hand:"],["Træk kort pr. tur:","Dra kort per tur:","Trekk kort per tur:","Nosta kortteja/vuoro:","Cards drawn per turn:"],
+  ["Kort før første tur:", "Kort före första turen:", "Kort før første tur:", "Kortit ennen 1. vuoroa:", "Cards before first turn:"],["Kort i de følgende ture:", "Kort i följande turer:", "Kort i de neste turene:", "Kortit muilla vuoroilla:", "Cards on later turns:"],
   ["Adventsbonus (+kort):","Adventsbonus (+kort):","Adventsbonus (+kort):","Adventtibonus (+korttia):","Advent bonus (+cards):"],
   ["2. dec","2 dec","2. des","2.12.","2 Dec"],["9. dec","9 dec","9. des","9.12.","9 Dec"],["16. dec","16 dec","16. des","16.12.","16 Dec"],["23. dec","23 dec","23. des","23.12.","23 Dec"],
   ["Kortbytning 24. dec.","Kortbyte 24 dec","Kortbytte 24. des.","Korttien vaihto 24.12.","Card trading on 24 Dec"],
@@ -2296,6 +2300,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.8.0", items: ["Ny start: Du får 7 kort før første tur og trækker først igen i din anden tur."] },
   { v: "1.7.2", items: [] },
   { v: "1.7.1", items: [] },
   { v: "1.7.0", items: ["Reglerne har fået et eksempel på en tur med tegninger og pile."] },
@@ -2716,8 +2721,8 @@ function getCardSVG(id, bw) {
 const PRESETS = {
   optimized: {
     name: "Juleknas",
-    baseRules: { startHand: 5, drawPerTurn: 2, advent: {2:2, 9:3, 16:4, 23:5}, trade24: true },
-    expRules:  { startHand: 4, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4}, trade24: false },
+    baseRules: { startHand: 7, drawPerTurn: 2, advent: {2:2, 9:3, 16:4, 23:5}, trade24: true },
+    expRules:  { startHand: 7, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4}, trade24: false },
     smokeRule: true,
     baseCounts: {
       MEL: 12, SUKKER: 12, SMØR: 9, MANDLER: 9, KRYDDERI: 9, ÆG: 3,
@@ -2737,8 +2742,8 @@ const PRESETS = {
   },
   generous_base: {
     name: "Simpel",
-    baseRules: { startHand: 5, drawPerTurn: 2, advent: {2:2, 9:3, 16:4, 23:5}, trade24: true },
-    expRules:  { startHand: 4, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4}, trade24: false },
+    baseRules: { startHand: 7, drawPerTurn: 2, advent: {2:2, 9:3, 16:4, 23:5}, trade24: true },
+    expRules:  { startHand: 7, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4}, trade24: false },
     smokeRule: true,
     baseCounts: {
       MEL: 12, SUKKER: 12, SMØR: 9, MANDLER: 9, KRYDDERI: 9, ÆG: 3,
@@ -2963,7 +2968,7 @@ const usesSheet = () => state.scoring === 'sheet';
 const START_MAX = 20;
 const startDay = () => state.startDay || 1;
 const ADVENT_DAYS = [2, 9, 16, 23];
-const adventLeft = () => ADVENT_DAYS.filter(d => d >= startDay());
+const adventLeft = () => ADVENT_DAYS.filter(d => d > startDay()); // i første runde trækkes der ikke
 function setStartDay(v) {
   state.startDay = clampInt(v, 1, START_MAX, 1);
   editionUpdated();
@@ -3025,7 +3030,7 @@ function clampInt(val, min, max, fallback) {
 }
 
 function onSettingsChange() {
-  state.baseRules.startHand   = clampInt(document.getElementById('cfg-base-start').value, 0, 12, 5);
+  state.baseRules.startHand   = clampInt(document.getElementById('cfg-base-start').value, 1, 15, 7);
   state.baseRules.drawPerTurn = clampInt(document.getElementById('cfg-base-draw').value, 1, 8, 2);
   state.baseRules.advent[2]   = clampInt(document.getElementById('cfg-base-adv2').value, 0, 8, 2);
   state.baseRules.advent[9]   = clampInt(document.getElementById('cfg-base-adv9').value, 0, 8, 3);
@@ -3033,7 +3038,7 @@ function onSettingsChange() {
   state.baseRules.advent[23]  = clampInt(document.getElementById('cfg-base-adv23').value, 0, 8, 5);
   state.baseRules.trade24     = document.getElementById('cfg-base-trade24').checked;
 
-  state.expRules.startHand   = clampInt(document.getElementById('cfg-exp-start').value, 0, 12, 4);
+  state.expRules.startHand   = clampInt(document.getElementById('cfg-exp-start').value, 1, 15, 7);
   state.expRules.drawPerTurn = clampInt(document.getElementById('cfg-exp-draw').value, 1, 8, 3);
   state.expRules.advent[2]   = clampInt(document.getElementById('cfg-exp-adv2').value, 0, 8, 1);
   state.expRules.advent[9]   = clampInt(document.getElementById('cfg-exp-adv9').value, 0, 8, 2);
@@ -3153,7 +3158,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 7 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 8 })); } catch (e) {}
 }
 
 // Udfyld manglende felter, så gamle eller ufuldstændige indstillinger ikke vælter siden
@@ -3163,7 +3168,9 @@ function normalizeState(p) {
   ['baseRules', 'expRules'].forEach(k => {
     const src = p[k] || {};
     const adv = src.advent || {};
-    d[k].startHand   = num(src.startHand, d[k].startHand, 12);
+    // Før trak man også kort i første tur. Nu får man dem alle på én gang (v8)
+    const extra = p.v >= 8 || src.startHand === undefined ? 0 : num(src.drawPerTurn, d[k].drawPerTurn, 8);
+    d[k].startHand   = clampInt(num(src.startHand, d[k].startHand, 15) + extra, 1, 15, d[k].startHand);
     d[k].drawPerTurn = Math.max(1, num(src.drawPerTurn, d[k].drawPerTurn, 8));
     ADVENT_DAYS.forEach(day => { d[k].advent[day] = num(adv[day], d[k].advent[day], 8); });
     if (typeof src.trade24 === 'boolean') d[k].trade24 = src.trade24;
@@ -3227,7 +3234,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 7 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 8 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
@@ -3570,8 +3577,8 @@ ${body}
             <ol>${li([
               L("<strong>Kalender.</strong> Kun første spiller rykker brikken 1 dag frem, dog ikke i allerførste runde. Den rykkes aldrig længere end den 24."),
               L("<strong>Tjek ovnen.</strong> Fjern 1 bagetid fra hver af dine kager i ovnen, <em>før</em> du trækker kort. Er der 0 tilbage, er kagen færdig og giver ❤. Rækken er nu fri igen."),
-              L("<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). Er bunken tom, så bland afkastbunken til en ny.", rules.drawPerTurn),
-              has("PAKKELEG") && L("<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen. Får du det uden for din tur, spilles det i din næste tur."),
+              L("<strong>Træk kort.</strong> Træk <strong>{0} kort</strong>, og flere på adventsdage (se tabellen). I din første tur trækker du ikke, for du har allerede fået dine kort. Er bunken tom, så bland afkastbunken til en ny.", rules.drawPerTurn),
+              has("PAKKELEG") && L("<strong>Spil Pakkeleg.</strong> Har du kortet, <em>skal</em> det spilles nu, før alt andet. Har du flere, spilles de ét ad gangen."),
               L(RULE_PLACE),
               L("<strong>Spil kort, og bag.</strong> Spil så mange hjælpe- og drillekort, du vil. Er en række fuld, må du sætte kagen i ovnen: Kassér rækkens kort, og læg 1 bagetid på ovnen pr. ur. Du må også vente og bruge rækken som reserve. Får du nye ingredienser undervejs, skal de lægges, hvis de passer.") + ' ' + L("Hver opskrift har sin egen ovn, så du kan bage flere slags på én gang.") + (COOKIE_DEFS.some(c => c.clocks === 0) ? ' ' + L("Kager uden ure er færdige med det samme.") : '')
             ])}</ol>
@@ -4570,7 +4577,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
         });
 
         const bonus = rules.advent[day] || 0;
-        for (let d = 0; d < rules.drawPerTurn + bonus; d++) {
+        for (let d = 0; turns > nPlayers && d < rules.drawPerTurn + bonus; d++) { // ingen trækker i første runde
           const c = drawCard();
           if (c) p.hand.push(c);
         }
@@ -4888,7 +4895,8 @@ function startNewGame() {
   G = {
     useExp, edition: currentPreset(), rules, deck, discard: [], supply, players,
     sheet: usesSheet(), openUntil: openUntil(),
-    day: startDay(), startDay: startDay(), firstRound: true, turnIdx: 0,
+    day: startDay(), startDay: startDay(), firstRound: true, opening: true, turnIdx: 0, // opening: første runde, hvor ingen trækker kort
+   
     phase: "CHECK_OVEN", // CHECK_OVEN -> DRAW -> ACTION -> GAME_OVER
     ovenChecked: false,
     dec24TurnsLeft: null,
@@ -4941,7 +4949,10 @@ function beginPlayerTurn() {
   if (G.turnIdx === 0) {
     if (G.firstRound) {
       G.firstRound = false;
-    } else if (G.day < 24) {
+    } else {
+      G.opening = false;
+    }
+    if (!G.opening && G.day < 24) {
       G.day++;
       addLog("📅 Kalenderen rykker til {0}. december.", G.day);
       if (G.openUntil > 0 && G.day === G.openUntil + 1) addLog("🙈 Fra nu af er nye point skjulte.");
@@ -5005,6 +5016,9 @@ function humanCheckOven() {
   renderGameUI();
 }
 
+// Kortene til første tur er delt ud før spillet, så dér trækkes der ikke
+const adventBonus = () => G.opening ? 0 : G.rules.advent[G.day] || 0;
+const cardsToDraw = () => G.opening ? 0 : G.rules.drawPerTurn + adventBonus();
 function humanDrawCards() {
   if (!G || G.turnIdx !== 0 || (G.phase !== "CHECK_OVEN" && G.phase !== "DRAW")) return;
   const p = G.players[0];
@@ -5022,13 +5036,13 @@ function humanDrawCards() {
     G.ovenChecked = true;
   }
 
-  const bonus = G.rules.advent[G.day] || 0;
-  const cnt = G.rules.drawPerTurn + bonus;
+  const bonus = adventBonus(), cnt = cardsToDraw();
   for (let i = 0; i < cnt; i++) {
     const c = drawFromG();
     if (c) p.hand.push(c);
   }
-  addLog(bonus > 0 ? "🃏 Du trak {0} kort (inkl. +{1} adventsbonus)." : "🃏 Du trak {0} kort.", cnt, bonus);
+  if (G.opening) addLog("▶ Du begynder med dine {0} kort.", p.hand.length);
+  else addLog(bonus > 0 ? "🃏 Du trak {0} kort (inkl. +{1} adventsbonus)." : "🃏 Du trak {0} kort.", cnt, bonus);
   G.phase = "ACTION";
   autoPlaceUnambiguousHuman();
   renderGameUI();
@@ -5762,8 +5776,7 @@ function promptHumanDefense(attackDesc, returned, onResult) {
 
 function continueAITurnAfterDraw(ai, skippedOven) {
   if (!G || G.phase === "GAME_OVER") return;
-  const bonus = G.rules.advent[G.day] || 0;
-  const cnt = G.rules.drawPerTurn + bonus;
+  const bonus = adventBonus(), cnt = cardsToDraw();
   for (let i = 0; i < cnt; i++) {
     const c = drawFromG();
     if (c) ai.hand.push(c);
@@ -6151,7 +6164,7 @@ function boardRowHTML(ck, slots, right, stuck) {
 
 function renderGameUI() {
   if (!G) return;
-  const advBonus = G.rules.advent[G.day] || 0;
+  const advBonus = adventBonus();
   document.getElementById('play-status-badges').innerHTML = `
     <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
     <span title="${L("Trækbunke: {0}", G.deck.length)}">🃏 <span class="lg">${L("Trækbunke: {0}", G.deck.length)}</span><span class="sm">${G.deck.length}</span></span>
@@ -6301,7 +6314,7 @@ function renderGameUI() {
     const needOvenBtn = !G.ovenChecked && hasActiveOvens(h);
     ctrl.innerHTML = `
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("Tjek ovnen (-1 bagetid)")}</button>` : ''}
-      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-primary" onclick="humanDrawCards()">${L("Træk kort ({0} stk.)", G.rules.drawPerTurn + advBonus)}</button>` : ''}
+      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-primary" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
       ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
       ${G.placing ? `<span class="place-msg">${L("👆 Tryk på et felt til <strong>{0}</strong>", { c: G.placing.card })}</span>
         <button class="btn" onclick="togglePlacing(${G.placing.idx})">${L("Annuller")}</button>` : ''}
