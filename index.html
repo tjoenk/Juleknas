@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juleknas – Playtest Kort-Generator, Test Engine &amp; Spil</title>
 <style>
+  /* iPhone må ikke selv gøre teksten større. Det ødelægger arkenes mål */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root {
     --bg: #f6f1e7;
     --panel: #ffffff;
@@ -794,7 +796,7 @@
   .score-line { display: grid; grid-template-columns: 23mm repeat(10, 1fr); align-items: center; margin-bottom: 0.8mm; font-size: 7.6pt; }
   .score-line i { font-style: normal; border: 0.25mm solid #666; margin-left: -0.25mm; height: 6mm; display: flex; align-items: center; justify-content: center; color: #666; font-size: 7.4pt; }
   .bw-mode .score-block { border-color: #000; }
-  .rules-long { font-size: 9pt; line-height: 1.34; justify-content: flex-start; }
+  .rules-long { display: block; font-size: 9pt; line-height: 1.34; } /* ikke flex: så deler Safari arket over to sider ved print */
   .rules-long p { margin: 1mm 0; }
   .rules-long ol, .rules-long ul { margin: 1mm 0; padding-left: 4.5mm; }
   .rules-long li { margin-bottom: 0.9mm; }
@@ -1267,6 +1269,8 @@
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
+    /* Hvert ark er én fast blok. Ellers skubber Safari indholdet ned og laver ekstra, næsten tomme sider */
+    .a4-portrait-sheet, .a4-landscape-sheet { contain: size layout; }
     .a4-portrait-sheet:last-child,
     .a4-landscape-sheet:last-child {
       page-break-after: auto !important;
@@ -1288,8 +1292,11 @@
   /* Skærmtilpasning: A4-arkene skaleres kun i forhåndsvisningen, aldrig i print */
   .workshop-grid > *, .game-layout > *, .rules-two-col > * { min-width: 0; }
   @media screen {
-    .preview-stage .a4-portrait-sheet  { zoom: var(--zoom-portrait, 1); }
-    .preview-stage .a4-landscape-sheet { zoom: var(--zoom-landscape, 1); }
+    /* Arkene skaleres med transform og ikke zoom: Safari gør små skrifter større ved zoom, så teksten løber ud af arket.
+       Negative margener fjerner den plads, det uskalerede ark ellers ville optage */
+    .preview-stage .a4-portrait-sheet  { --z: var(--zoom-portrait, 1);  align-self: flex-start; margin: 0 calc(210mm * (var(--z) - 1)) calc(296.5mm * (var(--z) - 1)) var(--sheet-x-portrait, 0); }
+    .preview-stage .a4-landscape-sheet { --z: var(--zoom-landscape, 1); align-self: flex-start; margin: 0 calc(297mm * (var(--z) - 1)) calc(209.5mm * (var(--z) - 1)) var(--sheet-x-landscape, 0); }
+    .preview-stage .a4-portrait-sheet, .preview-stage .a4-landscape-sheet { transform: scale(var(--z)); transform-origin: 0 0; }
   }
   @media screen and (max-width: 1080px) {
     .workshop-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2284,6 +2291,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.7.1", items: [] },
   { v: "1.7.0", items: ["Reglerne har fået et eksempel på en tur med tegninger og pile."] },
   { v: "1.6.0", items: ["Vælg en senere startdato under udgaverne, hvis I vil spille et kortere spil."] },
   { v: "1.5.0", items: ["Tryk på en overskrift for at folde sektionen sammen eller ud."] },
@@ -2775,8 +2783,11 @@ function fitPreview() {
   const avail = w - (window.innerWidth <= 700 ? 20 : 40);
   const mm = 96 / 25.4;
   const root = document.documentElement.style;
-  root.setProperty('--zoom-portrait',  Math.min(1, avail / (210 * mm)).toFixed(4));
-  root.setProperty('--zoom-landscape', Math.min(1, avail / (297 * mm)).toFixed(4));
+  [['portrait', 210 * mm], ['landscape', 297 * mm]].forEach(([k, width]) => {
+    const z = Math.min(1, avail / width);
+    root.setProperty('--zoom-' + k, z.toFixed(4));
+    root.setProperty('--sheet-x-' + k, Math.max(0, (avail - width * z) / 2).toFixed(1) + 'px'); // midt på fladen
+  });
 }
 window.addEventListener('resize', fitPreview);
 
