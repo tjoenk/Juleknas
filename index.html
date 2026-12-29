@@ -1333,8 +1333,8 @@
 
     #tab-play { margin-top: -5px; }
     .game-top-bar { padding: 2px 10px; }
-    #play-status-badges { flex-wrap: nowrap; white-space: nowrap; }
-    #play-status-badges span:nth-child(3) { display: none; }
+    #play-status-badges { gap: 0 10px !important; white-space: nowrap; } /* ombryder hellere end at gå ind over Indstillinger */
+    #play-status-badges > span:nth-child(3) { display: none; }
     #last-events { height: 36px; line-height: 16px; padding: 2px 10px; font-size: 11.5px; }
     .player-board-ui { padding: 5px 6px; }
     #human-board-area > div:first-child { margin-bottom: 3px !important; font-size: 12px; white-space: nowrap; }
@@ -5449,8 +5449,8 @@ function renderGameUI() {
   if (!G) return;
   const advBonus = G.rules.advent[G.day] || 0;
   document.getElementById('play-status-badges').innerHTML = `
-    <span>📅 ${L("Dag:")} <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
-    <span>🃏 ${L("Trækbunke: {0}", G.deck.length)}</span>
+    <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
+    <span title="${L("Trækbunke: {0}", G.deck.length)}">🃏 <span class="lg">${L("Trækbunke: {0}", G.deck.length)}</span><span class="sm">${G.deck.length}</span></span>
     <span>♻️ ${L("Afkast: {0}", G.discard.length)}</span>
   `;
 
