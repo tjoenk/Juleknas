@@ -778,6 +778,7 @@
   .rules-long .card-rules td:first-child { width: 43mm; vertical-align: top; }
   .rules-long.page-2 { font-size: 8.8pt; line-height: 1.32; }
   .rules-long.page-2 li { margin-bottom: 0.5mm; }
+  .rules-long .sheet-credit { margin: auto 0 0; padding-top: 1.5mm; font-size: 7pt; line-height: 1.2; text-align: center; color: #555; }
   .rules-long.page-2 h2 { margin-top: 2mm; }
 
   /* Simulator Styles */
@@ -3232,6 +3233,7 @@ function buildRulesSheetsHTML() {
         ${head(page)}
 ${body}
       </div>
+      ${page === 2 ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code</p>` : ''}
     </div>
   </div>`;
 
