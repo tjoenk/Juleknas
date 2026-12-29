@@ -1476,10 +1476,10 @@
           <h2>Vælg udgave</h2>
           <div class="preset-bar">
             <button class="btn btn-sm" id="preset-optimized" onclick="applyPreset('optimized')">Juleknas</button>
-            <button class="btn btn-sm" id="preset-wild" onclick="applyPreset('wild')">Vild</button>
+            <button class="btn btn-sm" id="preset-wild" onclick="applyPreset('wild')">Juleknas Ekstra</button>
             <button class="btn btn-sm" id="preset-generous_base" onclick="applyPreset('generous_base')">Simpel</button>
           </div>
-          <p class="heart-note" data-h><strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Vild</strong> giver flere ❤ for de store kager og større forskel på point. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.</p>
+          <p class="heart-note" data-h><strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Juleknas Ekstra</strong> giver flere ❤ for de store kager, større forskel på point og 2 Brændt på!-kort. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.</p>
           <div style="display:flex; gap:6px; margin-top:8px; justify-content:space-between;">
             <button class="btn btn-sm" onclick="exportSettingsJSON()">Eksporter JSON</button>
             <button class="btn btn-sm" onclick="document.getElementById('json-file-in').click()">Importer JSON</button>
@@ -1493,7 +1493,7 @@
             <button class="btn btn-sm" onclick="resetRecipes()">Nulstil</button>
           </h2>
           <div class="heart-grid" id="heart-grid"></div>
-          <p class="heart-note">Standard er 2, 3, 5 og 7 ❤ (Vild: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
+          <p class="heart-note">Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
         </div>
 
         <div class="card-box">
@@ -1835,6 +1835,7 @@ const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no"
 const I18N_ROWS = [
   ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista.", "All rights reserved. May be printed for private use, but not sold or published."],
   ["Idé og koncept:", "Idé och koncept:", "Idé og konsept:", "Idea ja konsepti:", "Idea and concept:"],
+  ["Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort.", "Versionen Vild heter nu Julknas Extra och har 2 Vidbränt!-kort.", "Utgaven Vill heter nå Juleknas Ekstra og har 2 Svidd!-kort.", "Versio Hurja on nyt nimeltään Meni pipariksi Extra, ja siinä on 2 Paloi pohjaan!-korttia.", "The Wild version is now called Christmas Crunch Extra and has 2 Burnt! cards."],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
   ["💡 Ønske", "💡 Önskemål", "💡 Ønske", "💡 Toive", "💡 Feature request"],
@@ -1947,7 +1948,7 @@ const I18N_ROWS = [
   ["🙈 Fra nu af er nye point skjulte.", "🙈 Från och med nu är nya poäng dolda.", "🙈 Fra nå av er nye poeng skjulte.", "🙈 Tästä lähtien uudet pisteet ovat salaisia.", "🙈 From now on, new scores are hidden."],
   ["🎄 Pointene afsløres – Juleaften!", "🎄 Poängen avslöjas – julafton!", "🎄 Poengene avsløres – julaften!", "🎄 Pisteet paljastuvat – jouluaatto!", "🎄 The scores are revealed – Christmas Eve!"],
   ["Bagt: {0}", "Bakat: {0}", "Bakt: {0}", "Leivottu: {0}", "Baked: {0}"],
-  ["Vild","Vild","Vill","Hurja","Wild"],
+  ["Juleknas Ekstra","Julknas Extra","Juleknas Ekstra","Meni pipariksi Extra","Christmas Crunch Extra"],
   // Klistrede sider
   ["KLISTREDE SIDER", "KLADDIGA SIDOR", "KLISSETE SIDER", "TAHMEAT SIVUT", "STICKY PAGES"],
   ["Klistrede sider", "Kladdiga sidor", "Klissete sider", "Tahmeat sivut", "Sticky pages"],
@@ -2083,13 +2084,13 @@ const I18N_ROWS = [
   ["4. Spil Juleknas (1–3 AI)","4. Spela Julknas (1–3 AI)","4. Spill Juleknas (1–3 AI)","4. Pelaa: Meni pipariksi (1–3 tekoälyä)","4. Play Christmas Crunch (1–3 AI)"],["Spil","Spela","Spill","Pelaa","Play"],
   // Indstillinger
   ["Indstillinger","Inställningar","Innstillinger","Asetukset","Settings"],["Ark og udskrift","Ark och utskrift","Ark og utskrift","Arkit ja tulostus","Sheets & print"],
-  ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],["<strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Vild</strong> giver flere ❤ for de store kager og større forskel på point. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.","<strong>Julknas</strong> är hela spelet med ★-kort. <strong>Vild</strong> ger fler ❤ för de stora kakorna och större poängskillnader. <strong>Enkel</strong> är den barnvänliga versionen utan ★-kort.","<strong>Juleknas</strong> er hele spillet med ★-kort. <strong>Vill</strong> gir flere ❤ for de store kakene og større poengforskjeller. <strong>Enkel</strong> er den barnevennlige utgaven uten ★-kort.","<strong>Meni pipariksi</strong> on koko peli ★-korteilla. <strong>Hurja</strong> antaa isoista leivonnaisista enemmän ❤, ja piste-erot kasvavat. <strong>Helppo</strong> on lapsille sopiva versio ilman ★-kortteja.","<strong>Christmas Crunch</strong> is the full game with ★ cards. <strong>Wild</strong> gives more ❤ for the big bakes and bigger score gaps. <strong>Simple</strong> is the child-friendly version without ★ cards."],
+  ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],["<strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Juleknas Ekstra</strong> giver flere ❤ for de store kager, større forskel på point og 2 Brændt på!-kort. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.","<strong>Julknas</strong> är hela spelet med ★-kort. <strong>Julknas Extra</strong> ger fler ❤ för de stora kakorna, större poängskillnader och 2 Vidbränt!-kort. <strong>Enkel</strong> är den barnvänliga versionen utan ★-kort.","<strong>Juleknas</strong> er hele spillet med ★-kort. <strong>Juleknas Ekstra</strong> gir flere ❤ for de store kakene, større poengforskjeller og 2 Svidd!-kort. <strong>Enkel</strong> er den barnevennlige utgaven uten ★-kort.","<strong>Meni pipariksi</strong> on koko peli ★-korteilla. <strong>Meni pipariksi Extra</strong> antaa isoista leivonnaisista enemmän ❤, piste-erot kasvavat ja mukana on 2 Paloi pohjaan!-korttia. <strong>Helppo</strong> on lapsille sopiva versio ilman ★-kortteja.","<strong>Christmas Crunch</strong> is the full game with ★ cards. <strong>Christmas Crunch Extra</strong> gives more ❤ for the big bakes, bigger score gaps and 2 Burnt! cards. <strong>Simple</strong> is the child-friendly version without ★ cards."],
   ["Simpel","Enkel","Enkel","Helppo","Simple"],
   
   
   ["Eksporter JSON","Exportera JSON","Eksporter JSON","Vie JSON","Export JSON"],["Importer JSON","Importera JSON","Importer JSON","Tuo JSON","Import JSON"],
   ["Kagernes værdi og bagetid","Kakornas värde och gräddningstid","Kakenes verdi og steketid","Leivonnaisten arvo ja paistoaika","Value and baking time"],["Nulstil","Återställ","Nullstill","Palauta","Reset"],
-  ["Standard er 2, 3, 5 og 7 ❤ (Vild: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.","Standard är 2, 3, 5 och 7 ❤ (Vild: 1, 3, 6 och 10) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.","Standard er 2, 3, 5 og 7 ❤ (Vill: 1, 3, 6 og 10) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.","Oletus on 2, 3, 5 ja 7 ❤ (Hurja: 1, 3, 6 ja 10) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.","Default is 2, 3, 5 and 7 ❤ (Wild: 1, 3, 6 and 10) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
+  ["Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.","Standard är 2, 3, 5 och 7 ❤ (Julknas Extra: 1, 3, 6 och 10) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.","Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.","Oletus on 2, 3, 5 ja 7 ❤ (Meni pipariksi Extra: 1, 3, 6 ja 10) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.","Default is 2, 3, 5 and 7 ❤ (Christmas Crunch Extra: 1, 3, 6 and 10) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
   ["Værdi (❤)","Värde (❤)","Verdi (❤)","Arvo (❤)","Value (❤)"],["Bagetid (ure)","Gräddningstid (klockor)","Steketid (klokker)","Paistoaika (kelloa)","Baking time (clocks)"],
   ["1 mindre","1 mindre","1 mindre","1 vähemmän","1 less"],["1 mere","1 mer","1 mer","1 enemmän","1 more"],
   ["Tur- & Korttræk-indstillinger","Regler för tur och kort","Regler for tur og kort","Vuoron ja nostamisen säännöt","Turn & draw rules"],
@@ -2207,6 +2208,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.4.0", items: ["Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort."] },
   { v: "1.3.2", items: [] },
   { v: "1.3.1", items: [] },
   { v: "1.3.0", items: ["Send ønsker og fejl med knappen Feedback nederst på siden."] },
@@ -2662,10 +2664,12 @@ const PRESETS = {
   }
 };
 
-// Vild: som Juleknas, men store kager er mere værd, og der er 3 Hofleverandører
+// Juleknas Ekstra (hedder stadig wild internt, så gemte indstillinger virker):
+// som Juleknas, men store kager er mere værd, og der er 3 Hofleverandører og 2 Brændt på
 PRESETS.wild = JSON.parse(JSON.stringify(PRESETS.optimized));
-PRESETS.wild.name = "Vild";
+PRESETS.wild.name = "Juleknas Ekstra";
 PRESETS.wild.expCounts.HOFLEVERANDØR = 3;
+PRESETS.wild.expCounts.BRÆNDT_PÅ = 2;
 PRESETS.wild.recipeHearts = { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 };
 
 let state = JSON.parse(JSON.stringify(PRESETS.optimized));
@@ -2769,7 +2773,7 @@ function applyPreset(key) {
   const { scoring, openUntil, recipeHearts, recipeClocks, strategies, playLineup, simLineup, risenDoor, risenChain } = state; // egne valg bevares, når man skifter kortfordeling
   state = JSON.parse(JSON.stringify(PRESETS[key]));
   Object.assign(state, { scoring, openUntil, recipeHearts, recipeClocks, strategies, playLineup, simLineup, risenDoor, risenChain, edition: key });
-  // Vild har sine egne kageværdier. De følger ikke med tilbage til de andre udgaver
+  // Juleknas Ekstra har sine egne kageværdier. De følger ikke med tilbage til de andre udgaver
   const wild = PRESETS.wild.recipeHearts;
   if (key === 'wild') state.recipeHearts = { ...wild };
   else if (!state.recipeHearts || COOKIE_DEFS.every(c => state.recipeHearts[c.id] === wild[c.id])) state.recipeHearts = { ...DEFAULT_HEARTS };
@@ -2976,7 +2980,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 6 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 7 })); } catch (e) {}
 }
 
 // Udfyld manglende felter, så gamle eller ufuldstændige indstillinger ikke vælter siden
@@ -3016,6 +3020,7 @@ function normalizeState(p) {
   }
   if (!(p.v >= 5) && sumObj(d.expCounts) > 0 && !(p.expCounts && "KLISTRET" in p.expCounts)) d.expCounts.KLISTRET = PRESETS.optimized.expCounts.KLISTRET; // nyt kort
   if (!(p.v >= 6) && d.expCounts.BRÆNDT_PÅ === 3) d.expCounts.BRÆNDT_PÅ = 0; // standard er ændret fra 3 til 0
+  if (!(p.v >= 7) && d.edition === 'wild' && d.expCounts.BRÆNDT_PÅ === 0) d.expCounts.BRÆNDT_PÅ = PRESETS.wild.expCounts.BRÆNDT_PÅ; // Juleknas Ekstra har fået 2
   d.risenDoor = p.risenDoor === true;
   d.risenChain = p.risenChain === true;
   return d;
@@ -3036,7 +3041,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 6 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 7 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
