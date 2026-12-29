@@ -1002,17 +1002,33 @@
   .card-pick:hover { box-shadow: 0 3px 8px rgba(0,0,0,.18); }
   .card-pick:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .card-pick svg { display: block; width: 100%; height: 100%; }
+  .card-pick.both { display: flex; flex-direction: column; align-items: center; width: 82px; height: 88px; padding: 4px 2px 2px; font-family: inherit; }
+  .card-pick.both svg { flex: none; width: 46px; height: 46px; }
+  .ui-slot.icon .slot-text { display: block; margin-top: 2px; font-size: 11px; line-height: 1.1; }
   #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
   /* Kort med hjælpetekst: langt tryk eller højreklik */
   [data-card] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-  #card-help { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-  #card-help::backdrop { background: rgba(0,0,0,.5); }
+  .info-dlg { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .info-dlg::backdrop { background: rgba(0,0,0,.5); }
   #card-help .help-head { display: flex; align-items: center; gap: 14px; }
   #card-help .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
-  #card-help h3 { margin: 0; font-size: 18px; line-height: 1.2; }
+  .info-dlg h3 { margin: 0; font-size: 18px; line-height: 1.2; }
   #card-help .help-cat { font-size: 12.5px; color: var(--muted); }
   #card-help p { margin: 12px 0; font-size: 15px; line-height: 1.45; }
-  #card-help .btn { width: 100%; }
+  .info-dlg .btn { width: 100%; }
+  #whats-new { --c: var(--gold); }
+  #whats-new h4 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
+  #whats-new ul { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.4; }
+  #whats-new li { margin-bottom: 6px; }
+  .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
+  .app-footer button { padding: 6px 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
+  .app-footer button:hover { text-decoration: underline; }
+  .app-footer button:focus-visible { outline: 2px solid var(--gold); }
+  /* Visningsvalg under hinanden: etiketter i én kolonne, knapper i en anden */
+  .view-prefs { flex: 1 0 100%; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 8px 14px; font-size: 13px; }
+  .view-prefs > div { display: contents; }
+  .view-prefs .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 350px) { .view-prefs { grid-template-columns: auto; row-gap: 4px; } }
   .play-hint { flex: 1 0 100%; margin: 0; font-size: 12.5px; color: var(--muted); }
   /* Toggles under Spil */
   .play-toggles { display: flex; flex-wrap: wrap; gap: 8px 22px; flex: 1 0 100%; }
@@ -1280,7 +1296,7 @@
     .lineup .chk-label select, #tab-sim .lineup .chk-label select { flex: 1; }
 
     /* Spil */
-    #tab-play { padding-bottom: calc(var(--dock, 200px) + 4px); }
+    #tab-play { padding-bottom: 4px; } /* .app-footer giver plads til den faste bjælke */
     .game-top-bar { display: block; padding: 6px 10px; margin-bottom: 6px; }
     #game-setup > summary { display: block; float: right; padding: 6px 0 6px 10px; font-size: 13px; font-weight: 700; color: var(--green); cursor: pointer; }
     #game-setup[open] > summary { float: none; text-align: right; }
@@ -1301,7 +1317,9 @@
     .ui-cookie-row::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
     .ui-slot { order: 3; flex: 1 1 0; min-width: 0; max-width: 64px; padding: 2px 0; font-size: 9px; line-height: 1.2; letter-spacing: -.1px; overflow: hidden; }
     .seg button { min-height: 40px; }
-    .play-toggles .chk-label { flex-wrap: nowrap; }
+    .view-prefs { font-size: 14px; column-gap: 10px; }
+    .view-prefs .seg button { padding: 4px 7px; }
+    .play-toggles label.chk-label { flex-wrap: nowrap; }
 
     .opponents-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; }
     .opp-panel { flex: 0 0 min(82%, 290px); scroll-snap-align: start; padding: 8px; }
@@ -1327,6 +1345,8 @@
     #tab-play.aiming #turn-controls-area:has(.card-picks) .place-msg { flex: 1 0 100%; }
     #turn-controls-area .card-picks { flex: 1; }
     #turn-controls-area .card-pick { width: 50px; height: 50px; }
+    #turn-controls-area .card-pick.both { width: 60px; height: 60px; padding: 2px 0 1px; }
+    #turn-controls-area .card-pick.both svg { width: 32px; height: 32px; }
     .place-msg { font-size: 13.5px; line-height: 1.25; }
     .place-msg small { font-size: 11px; }
     .opp-panel.aimed { flex-basis: 88%; }
@@ -1357,6 +1377,10 @@
     .ui-slot:not(.icon) { display: flex; align-items: center; justify-content: center; padding: 1px 0; }
     .slot-art { height: 30px; }
     .slot-art svg { width: 30px; height: 30px; }
+    .ui-slot.icon:has(.slot-text) { padding: 1px 0; }
+    .ui-slot.icon:has(.slot-text) .slot-art { height: 24px; margin: 0 3px; }
+    .ui-slot.icon:has(.slot-text) .slot-art svg { width: 24px; height: 24px; }
+    .ui-slot.icon .slot-text { margin-top: 1px; font-size: 9px; letter-spacing: -.2px; }
 
     /* Valg vises som panel fra bunden */
     .modal-backdrop { align-items: flex-end; padding: 0; }
@@ -1682,19 +1706,23 @@
             <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
             <strong>Læg kort automatisk, når de kun passer ét sted</strong>
           </label>
-          <div class="chk-label" role="group" aria-labelledby="pref-board-label">
+          <div class="view-prefs">
+          <div role="group" aria-labelledby="pref-board-label">
             <strong id="pref-board-label">Spillepladen viser:</strong>
             <span class="seg">
-              <button type="button" id="pref-board-icons" onclick="setPref('icons', true)">Ikoner</button>
-              <button type="button" id="pref-board-text" onclick="setPref('icons', false)">Tekst</button>
+              <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
+              <button type="button" data-pref="board" data-val="text" onclick="setPref('board', 'text')">Tekst</button>
+              <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
             </span>
           </div>
-          <div class="chk-label" role="group" aria-labelledby="pref-menu-label">
+          <div role="group" aria-labelledby="pref-menu-label">
             <strong id="pref-menu-label">Menuerne viser:</strong>
             <span class="seg">
-              <button type="button" id="pref-menu-icons" onclick="setPref('menuIcons', true)">Ikoner</button>
-              <button type="button" id="pref-menu-text" onclick="setPref('menuIcons', false)">Tekst</button>
+              <button type="button" data-pref="menu" data-val="icons" onclick="setPref('menu', 'icons')">Ikoner</button>
+              <button type="button" data-pref="menu" data-val="text" onclick="setPref('menu', 'text')">Tekst</button>
+              <button type="button" data-pref="menu" data-val="both" onclick="setPref('menu', 'both')">Begge</button>
             </span>
+          </div>
           </div>
           <p class="play-hint">Hold et kort nede, eller højreklik på det, for at se dets regler.</p>
         </div>
@@ -1729,6 +1757,8 @@
 
 </main>
 
+<footer class="app-footer no-print"><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG)"></button></footer>
+
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
 <div id="game-modal" class="modal-backdrop no-print">
   <div class="modal-card">
@@ -1738,7 +1768,8 @@
   </div>
 </div>
 
-<dialog id="card-help" class="no-print" aria-labelledby="card-help-title"></dialog>
+<dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
+<dialog id="card-help" class="info-dlg no-print" aria-labelledby="card-help-title"></dialog>
 
 <div id="toast" class="toast no-print" role="status"></div>
 
@@ -1752,6 +1783,13 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Nyheder
+  ["Nyheder", "Nyheter", "Nyheter", "Uutta", "What's new"],
+  ["Version {0}", "Version {0}", "Versjon {0}", "Versio {0}", "Version {0}"],
+  ["Versionsnummer nederst på siden. Tryk på det for at se nyhederne igen.", "Versionsnummer längst ner på sidan. Tryck på det för att se nyheterna igen.", "Versjonsnummer nederst på siden. Trykk på det for å se nyhetene igjen.", "Versionumero sivun alareunassa. Napauta sitä, niin näet uutuudet uudelleen.", "Version number at the bottom of the page. Tap it to see the news again."],
+  ["Pladen og menuerne kan vise ikoner, tekst eller begge dele.", "Spelplanen och menyerna kan visa ikoner, text eller båda.", "Brettet og menyene kan vise ikoner, tekst eller begge deler.", "Laudalla ja valikoissa voi näkyä kuvakkeet, tekstit tai molemmat.", "The board and menus can show icons, text or both."],
+  ["Du kan slå automatisk placering af kort til og fra.", "Du kan slå på och av automatisk placering av kort.", "Du kan slå automatisk plassering av kort av og på.", "Voit ottaa korttien automaattisen asettamisen käyttöön tai pois käytöstä.", "You can turn automatic card placement on and off."],
+  ["Felter og plader, du kan vælge, har en grøn kant, der pulserer.", "Fält och spelplaner som du kan välja har en grön, pulserande kant.", "Felter og brett du kan velge, har en grønn kant som pulserer.", "Valittavissa olevilla ruuduilla ja laudoilla on sykkivä vihreä reuna.", "Spaces and boards you can choose have a pulsing green border."],
   // Toggles under Spil
   ["⚙️ Indstillinger", "⚙️ Inställningar", "⚙️ Innstillinger", "⚙️ Asetukset", "⚙️ Settings"],
   ["Læg kort automatisk, når de kun passer ét sted", "Lägg kort automatiskt när de bara passar på ett ställe", "Legg kort automatisk når de bare passer ett sted", "Aseta kortit automaattisesti, kun niille on vain yksi paikka", "Place cards automatically when they only fit in one place"],
@@ -1761,6 +1799,7 @@ const I18N_ROWS = [
   ["Spillepladen viser:", "Spelplanen visar:", "Brettet viser:", "Laudalla näkyy:", "Board shows:"],
   ["Ikoner", "Ikoner", "Ikoner", "Kuvakkeet", "Icons"],
   ["Tekst", "Text", "Tekst", "Teksti", "Text"],
+  ["Begge", "Båda", "Begge", "Molemmat", "Both"],
   // Fælles scoreboard med brikker
   ["Scoreboard med brikker", "Poängtavla med brickor", "Poengtavle med brikker", "Pistetaulu ja nappulat", "Score board with tokens"],
   ["Scoreboard", "Poängtavla", "Poengtavle", "Pistetaulu", "Score board"],
@@ -2082,6 +2121,20 @@ const I18N_ROWS = [
   ["{0} er obligatorisk – spil det, før du slutter din tur.","{0} är obligatoriskt – spela det innan du avslutar din tur.","{0} er obligatorisk – spill det før du avslutter turen.","{0} on pakollinen – pelaa se ennen vuorosi lopettamista.","{0} is mandatory – play it before you end your turn."],["Tvangsplacering: Du har stadig {0} på hånden, som passer på din plade. Tryk på kortet og derefter på et felt.","Tvångsplacering: Du har fortfarande {0} på handen som passar på din spelplan. Tryck på kortet och sedan på ett fält.","Tvangsplassering: Du har fortsatt {0} på hånden som passer på brettet ditt. Trykk på kortet og deretter på et felt.","Pakkoasetus: Kädessäsi on vielä {0}, joka sopii laudallesi. Valitse kortti ja sitten ruutu.","Forced placement: You still have {0} in hand that fits your board. Tap the card and then a space."],["🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!","🔥 DU ROPADE RÖK I KÖKET! {0}s {1} brändes vid och slängdes!","🔥 DU ROPTE RØYK PÅ KJØKKENET! {0}s {1} ble svidd og kastet!","🔥 HUUSIT SAVUA KEITTIÖSSÄ! Paloi ja hylättiin: {1} ({0})!","🔥 YOU SHOUTED SMOKE IN THE KITCHEN! {0}'s {1} burned and was discarded!"],["🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!","🔥 Rök i köket hos {0}! Gräddningstiderna på {1} låg kvar!","🔥 Røyk på kjøkkenet hos {0}! Steketidene på {1} ble liggende!","🔥 Savua keittiössä ({0})! Paistoajat jäivät: {1}!","🔥 Smoke in {0}'s kitchen! The baking times on {1} stay!"],["💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!","💨 {0} sträckte sig efter kortleken utan att kolla sin ugn!","💨 {0} strakte seg etter trekkbunken uten å sjekke ovnen sin!","💨 {0} kurotti nostopakkaa tarkistamatta uuniaan!","💨 {0} reached for the draw pile without checking the oven!"],["🥣 Spil Risengrød på loftet (Send tilbage!)","🥣 Spela Gröt på loftet (skicka tillbaka!)","🥣 Spill Grøt på loftet (send tilbake!)","🥣 Pelaa Puuro ullakolla (palauta!)","🥣 Play Attic Porridge (send it back!)"],["🚪 Spil Døren er lukket! (Stop kortet)","🚪 Spela Dörren är stängd! (stoppa kortet)","🚪 Spill Døren er stengt! (stopp kortet)","🚪 Pelaa Ovi on kiinni! (pysäytä kortti)","🚪 Play The Door Is Shut! (stop the card)"],["Tag imod drillekortet","Ta emot busekortet","Ta imot rampekortet","Ota jekkukortti vastaan","Accept the mischief card"],["Drillekort mod dig!","Busekort mot dig!","Rampekort mot deg!","Jekku sinua vastaan!","Mischief against you!"],["🔓 {0} låste sin ovn til {1} op.","🔓 {0} låste upp sin ugn för {1}.","🔓 {0} låste opp ovnen sin til {1}.","🔓 {0} avasi uuninsa: {1}.","🔓 {0} unlocked the oven for {1}."],["👵 {0} brugte Bedstes hjælp på {1}.","👵 {0} använde Mormors hjälp på {1}.","👵 {0} brukte Bestemors hjelp på {1}.","👵 {0} käytti Mummon apua: {1}.","👵 {0} used Grandma's Help on {1}."],["⚡ {0} brugte Turbo-bagning på {1}.","⚡ {0} använde Turbobakning på {1}.","⚡ {0} brukte Turbobaking på {1}.","⚡ {0} käytti Turbopaistoa: {1}.","⚡ {0} used Turbo Baking on {1}."],["💨 {0} brugte Varmluft på {1}.","💨 {0} använde Varmluft på {1}.","💨 {0} brukte Varmluft på {1}.","💨 {0} käytti Kiertoilmaa: {1}.","💨 {0} used Hot Air on {1}."],
   ["Ingen kager","Inga kakor","Ingen kaker","Ei mitään","Nothing"],["🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!","🏆 JULAFTON ÄR SLUT! Vinnare: {0} med {1} ❤ ({2} kakor)!","🏆 JULAFTEN ER OVER! Vinner: {0} med {1} ❤ ({2} kaker)!","🏆 JOULUAATTO PÄÄTTYI! Voittaja: {0}, {1} ❤ ({2} leivottua)!","🏆 CHRISTMAS EVE IS OVER! Winner: {0} with {1} ❤ ({2} bakes)!"],["({0} kager)","({0} kakor)","({0} kaker)","({0} leivottua)","({0} bakes)"],["I kagedåsen: {0}","I kakburken: {0}","I kakeboksen: {0}","Keksipurkissa: {0}","In the cookie tin: {0}"],["🎄 Kagedåserne åbnes – Juleaften!","🎄 Kakburkarna öppnas – julafton!","🎄 Kakeboksene åpnes – julaften!","🎄 Keksipurkit avataan – jouluaatto!","🎄 The tins are opened – Christmas Eve!"],["Juleknas – Playtest Kort-Generator, Test Engine & Spil","Julknas – Kortgenerator, test och spel","Juleknas – Kortgenerator, test og spill","Meni pipariksi – Korttigeneraattori, testi ja peli","Christmas Crunch – Card generator, test & game"],["Luk","Stäng","Lukk","Sulje","Close"],["OK","OK","OK","OK","OK"],["Juleknas","Julknas","Juleknas","Meni pipariksi","Christmas Crunch"],
 ];
+// Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
+// Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
+const CHANGELOG = [
+  { v: "1.1.0", items: [
+    "Pladen og menuerne kan vise ikoner, tekst eller begge dele.",
+    "Versionsnummer nederst på siden. Tryk på det for at se nyhederne igen."
+  ] },
+  { v: "1.0.0", items: [
+    "Hold et kort nede, eller højreklik på det, for at se dets regler.",
+    "Du kan slå automatisk placering af kort til og fra.",
+    "Felter og plader, du kan vælge, har en grøn kant, der pulserer."
+  ] }
+];
+const VERSION = CHANGELOG[0].v;
 const I18N = new Map(I18N_ROWS.map(r => [r[0], r]));
 let lang = "da";
 try { const l = localStorage.getItem('juleknas_lang'); if (LANGS.some(x => x[0] === l)) lang = l; } catch (e) {}
@@ -2125,7 +2178,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #toast, script, style';
+    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #app-version, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -4359,17 +4412,20 @@ function renderBaselineInfo() {
 let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
-const prefs = { auto: true, icons: true, menuIcons: true };
+// board og menu: 'icons', 'text' eller 'both'
+const prefs = { auto: true, board: 'icons', menu: 'icons' };
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
-  Object.keys(prefs).forEach(k => { if (typeof saved[k] === 'boolean') prefs[k] = saved[k]; });
+  if (typeof saved.auto === 'boolean') prefs.auto = saved.auto;
+  // Før var valget kun ikoner til/fra (icons og menuIcons)
+  [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
+    if (['icons', 'text', 'both'].includes(saved[k])) prefs[k] = saved[k];
+    else if (saved[old] === false) prefs[k] = 'text';
+  });
 } catch (e) {}
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
-  document.getElementById('pref-board-icons').setAttribute('aria-pressed', prefs.icons);
-  document.getElementById('pref-board-text').setAttribute('aria-pressed', !prefs.icons);
-  document.getElementById('pref-menu-icons').setAttribute('aria-pressed', prefs.menuIcons);
-  document.getElementById('pref-menu-text').setAttribute('aria-pressed', !prefs.menuIcons);
+  document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
 function setPref(key, val) {
   prefs[key] = val;
@@ -5396,12 +5452,33 @@ function finishWholeGame() {
 }
 
 const countText = n => n > 1 ? ` (${n})` : '';
-// Et kort, der kan vælges i en menu: ikon med evt. antal eller tekst (prefs.menuIcons).
+// Et kort, der kan vælges i en menu: ikon med evt. antal, tekst eller begge dele (prefs.menu).
 // Som ikon findes navnet som tooltip og til skærmlæsere
 function cardPickHTML(a, onclick) {
   const label = esc(stripTags(L(a.label)));
-  if (!prefs.menuIcons) return `<button type="button" class="btn" data-card="${a.card}" ${onclick ? `onclick="${onclick}"` : ''}>${label}</button>`;
-  return `<button type="button" class="card-pick" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
+  if (prefs.menu === 'text') return `<button type="button" class="btn" data-card="${a.card}" ${onclick ? `onclick="${onclick}"` : ''}>${label}</button>`;
+  return `<button type="button" class="card-pick ${prefs.menu === 'both' ? 'both' : ''}" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${prefs.menu === 'both' ? `<span class="hand-name">${SHORT_NAME[a.card]}</span>` : ''}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
+}
+
+/* ---- Versionsnummer og nyheder ---- */
+function openWhatsNew(list) {
+  const el = document.getElementById('whats-new');
+  el.innerHTML = `<h3 id="whats-new-title">🎄 ${L("Nyheder")}</h3>
+    ${list.map(x => `<h4>${L("Version {0}", x.v)}</h4><ul>${x.items.map(t => `<li>${L(t)}</li>`).join('')}</ul>`).join('')}
+    <button type="button" class="btn btn-green" onclick="document.getElementById('whats-new').close()">${L("Luk")}</button>`;
+  el.showModal();
+}
+// Vis det, der er nyt siden sidste besøg. Helt nye besøgende får ikke dialogen
+function checkVersion(returning) {
+  document.getElementById('app-version').textContent = 'v' + VERSION;
+  try {
+    const seen = localStorage.getItem('juleknas_version');
+    if (seen === VERSION) return;
+    localStorage.setItem('juleknas_version', VERSION);
+    if (!seen && !returning) return;
+    const at = CHANGELOG.findIndex(x => x.v === seen);
+    openWhatsNew(at === -1 ? CHANGELOG : CHANGELOG.slice(0, at));
+  } catch (e) {}
 }
 
 /* ---- Hjælpetekst: langt tryk eller højreklik på alt med data-card ---- */
@@ -5438,7 +5515,7 @@ document.addEventListener('contextmenu', e => {
 // Når fingeren løftes efter et langt tryk, må kortet ikke også blive spillet (detail 0 = tastatur)
 document.addEventListener('click', e => {
   if (swallowClick && e.detail > 0) { e.preventDefault(); e.stopPropagation(); }
-  else if (e.target.id === 'card-help') { // tryk uden for boksen lukker
+  else if (e.target.matches('dialog.info-dlg')) { // tryk uden for boksen lukker
     const b = e.target.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) e.target.close();
   }
@@ -5468,11 +5545,11 @@ function closeModal() {
 }
 
 // Fælles design for din egen plade og en modspillers plade
-// Feltet viser enten ikon eller tekst (prefs.icons)
+// Feltet viser ikon, tekst eller begge dele (prefs.board)
 function slotHTML(id, cls, style, onclick, label) {
   const tag = onclick ? 'button' : 'div';
-  const name = prefs.icons || onclick ? `aria-label="${label}"` : '';
-  return `<${tag} data-card="${id}" class="ui-slot ${prefs.icons ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : prefs.icons ? 'role="img"' : ''} ${name} title="${label}">${prefs.icons ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : slotName(id)}</${tag}>`;
+  const icon = prefs.board !== 'text', text = prefs.board !== 'icons';
+  return `<${tag} data-card="${id}" class="ui-slot ${icon ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : text ? '' : 'role="img"'} ${onclick || !text ? `aria-label="${label}"` : ''} title="${label}">${icon ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : ''}${text ? `<span class="slot-text">${slotName(id)}</span>` : ''}</${tag}>`;
 }
 function filledSlotHTML(val, cls, onclick) {
   const col = CARD_BY_ID[val].color;
@@ -5663,7 +5740,7 @@ function renderGameUI() {
     ctrl.innerHTML = `<button class="btn btn-green" onclick="startNewGame()">${L("🎲 Spil igen")}</button>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
-      ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menuIcons ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
+      ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
       ${(T.actions || []).filter(a => !a.card).map(a => `<button class="btn ${a.primary ? 'btn-green' : ''}" onclick="${a.fn}">${L(a.label)}</button>`).join('')}
       ${T.cancel ? `<button class="btn" onclick="cancelTarget()">${L("Annuller")}</button>` : ''}`;
   } else if (G.turnIdx !== 0) {
@@ -5687,6 +5764,8 @@ function renderGameUI() {
    6. INITIALIZATION ON PAGE LOAD
    ========================================================================= */
 window.addEventListener('DOMContentLoaded', () => {
+  let returning = false; // har siden været brugt før? Tjekkes, før der gemmes noget
+  try { returning = ['juleknas_playtest_v2', 'juleknas_prefs', 'juleknas_lang'].some(k => localStorage.getItem(k) !== null); } catch (e) {}
   renderLangBar();
   renderPrefs();
   layoutForScreen();
@@ -5699,6 +5778,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderPrintPreview();
   startNewGame();
   applyLang();
+  checkVersion(returning);
 });
 </script>
 </body>
