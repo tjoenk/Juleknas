@@ -1020,6 +1020,37 @@
   #whats-new h4 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
   #whats-new ul { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.4; }
   #whats-new li { margin-bottom: 6px; }
+  .info-dlg h3:focus { outline: none; }
+  /* Velkomst */
+  #welcome { max-height: 94vh; --c: var(--accent); width: min(94vw, 500px); }
+  #welcome h3 { font-family: Georgia, serif; font-size: 23px; color: var(--green); }
+  #welcome p, #welcome ul { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
+  #welcome h4 { margin: 14px 0 0; font-size: 14px; }
+  #welcome ul { margin-top: 4px; padding-left: 20px; }
+  #welcome .first-time { padding: 9px 12px; border-left: 4px solid var(--green); background: var(--pick-bg); }
+  .welcome-langs { display: flex; gap: 4px; margin: 0 0 12px; }
+  .welcome-langs button { flex: 1; height: 34px; border: 2px solid transparent; border-radius: 7px; background: var(--cream); font-size: 19px; line-height: 1; cursor: pointer; }
+  .welcome-langs button[aria-pressed="true"] { border-color: var(--gold); background: #ffe7b0; }
+  /* Knapperne kan altid ses, også når teksten skal rulles */
+  .welcome-actions { position: sticky; bottom: -18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px -18px -18px; padding: 10px 18px 18px; background: #fff; border-top: 1px solid var(--border); }
+  .welcome-actions .btn-green { grid-column: 1 / -1; }
+  /* Regler til skærmlæsning (samme tekst som regelarket) */
+  #rules-dlg { --c: var(--green); width: min(96vw, 720px); max-height: 92vh; padding: 0; }
+  .rules-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--border); }
+  .rules-top h3 { flex: 1; }
+  #rules-dlg .rules-top .btn { width: auto; min-width: 44px; }
+  .rules-read { padding: 4px 16px 18px; font-size: 15px; line-height: 1.5; }
+  .rules-read h2 { margin: 20px 0 6px; font-size: 17px; color: var(--accent); }
+  .rules-read p { margin: 8px 0; }
+  .rules-read ol, .rules-read ul { margin: 6px 0; padding-left: 22px; }
+  .rules-read li { margin-bottom: 7px; }
+  .rules-read .rules-cols { display: block; }
+  .rules-read .rules-intro { margin-top: 12px; padding: 10px 14px; border-left-width: 4px; font-size: 14.5px; line-height: 1.45; }
+  .rules-read .rules-intro .hook { font-size: 19px; }
+  .rules-read .mini-rule-table { margin-top: 8px; font-size: 14px; }
+  .rules-read .mini-rule-table th, .rules-read .mini-rule-table td { padding: 7px 9px; border-width: 1px; vertical-align: top; }
+  .rules-read .card-rules td:first-child { width: 34%; overflow-wrap: anywhere; }
+  @media (max-width: 350px) { .rules-top { gap: 6px; padding: 10px; } .rules-top .seg button { padding: 4px 7px; } }
   .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
   .app-footer button { padding: 6px 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
   .app-footer button:hover { text-decoration: underline; }
@@ -1757,7 +1788,7 @@
 
 </main>
 
-<footer class="app-footer no-print"><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG)"></button></footer>
+<footer class="app-footer no-print"><button type="button" onclick="openWelcome()">Velkomst</button><button type="button" onclick="openRules(isSimple())">Regler</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG)"></button></footer>
 
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
 <div id="game-modal" class="modal-backdrop no-print">
@@ -1768,6 +1799,8 @@
   </div>
 </div>
 
+<dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
+<dialog id="rules-dlg" class="info-dlg no-print" aria-labelledby="rules-title"></dialog>
 <dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
 <dialog id="card-help" class="info-dlg no-print" aria-labelledby="card-help-title"></dialog>
 
@@ -1783,6 +1816,21 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Velkomst og regler på skærmen
+  ["Velkomst", "Välkommen", "Velkomst", "Tervetuloa", "Welcome"],
+  ["Regler", "Regler", "Regler", "Säännöt", "Rules"],
+  ["Velkommen til Juleknas!", "Välkommen till Julknas!", "Velkommen til Juleknas!", "Tervetuloa peliin Meni pipariksi!", "Welcome to Christmas Crunch!"],
+  ["Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.", "Tomten är hungrig, och han har sett dina småkakor. Julknas är ett kortspel för 2–4 spelare där ni samlar ingredienser, bakar julkakor och retas med varandra fram till julafton. Den med flest ❤ vinner.", "Nissen er sulten, og han har sett småkakene dine. Juleknas er et kortspill for 2–4 spillere der dere samler ingredienser, baker julekaker og erter hverandre frem til julaften. Den med flest ❤ vinner.", "Tontulla on nälkä, ja se on nähnyt pikkuleipäsi. Meni pipariksi on 2–4 pelaajan korttipeli, jossa keräätte aineksia, leivotte joululeivonnaisia ja kiusoittelette toisianne jouluaattoon asti. Eniten ❤ kerännyt voittaa.", "The elf is hungry, and he has seen your cookies. Christmas Crunch is a card game for 2–4 players. Collect ingredients, bake Christmas cookies and tease each other until Christmas Eve. Most ❤ wins."],
+  ["Det kan du her på siden", "Det här kan du göra på sidan", "Dette kan du gjøre på siden", "Tällä sivulla voit", "What you can do here"],
+  ["Spil mod 1–3 computerspillere.", "Spela mot 1–3 datorspelare.", "Spill mot 1–3 datamaskinspillere.", "Pelaa 1–3 tietokonepelaajaa vastaan.", "Play against 1–3 computer players."],
+  ["Print hele spillet på A4, og spil det ved bordet.", "Skriv ut hela spelet på A4 och spela det vid bordet.", "Skriv ut hele spillet på A4, og spill det ved bordet.", "Tulosta koko peli A4-arkeille ja pelaa pöydän ääressä.", "Print the whole game on A4 and play it at the table."],
+  ["Bestem, hvordan computerspillerne spiller.", "Bestäm hur datorspelarna spelar.", "Bestem hvordan datamaskinspillerne spiller.", "Päätä, miten tietokonepelaajat pelaavat.", "Decide how the computer players play."],
+  ["Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.", "Låt datorn spela hundratals partier och se om dina regler är i balans.", "La datamaskinen spille hundrevis av partier, og se om reglene dine er i balanse.", "Anna tietokoneen pelata satoja pelejä ja katso, ovatko sääntösi tasapainossa.", "Let the computer play hundreds of games and see if your rules are balanced."],
+  ["<strong>Første gang?</strong> Start med et simpelt spil. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.", "<strong>Första gången?</strong> Börja med ett enkelt spel. Det har färre sorters kort och ingen rök i köket, så du lär dig snabbt att baka. Sedan är du redo för hela Julknas.", "<strong>Første gang?</strong> Start med et enkelt spill. Det har færre slags kort og ingen røyk på kjøkkenet, så du lærer fort å bake. Etterpå er du klar for hele Juleknas.", "<strong>Ensimmäinen kerta?</strong> Aloita helposta pelistä. Siinä on vähemmän erilaisia kortteja eikä savua keittiössä, joten opit leipomaan nopeasti. Sen jälkeen olet valmis koko peliin.", "<strong>First time?</strong> Start with a simple game. It has fewer kinds of cards and no smoke in the kitchen, so you learn to bake quickly. Then you are ready for the full Christmas Crunch."],
+  ["▶ Start et simpelt spil", "▶ Starta ett enkelt spel", "▶ Start et enkelt spill", "▶ Aloita helppo peli", "▶ Start a simple game"],
+  ["📖 Læs reglerne", "📖 Läs reglerna", "📖 Les reglene", "📖 Lue säännöt", "📖 Read the rules"],
+  ["Se dig omkring først", "Titta runt först", "Se deg rundt først", "Katsele ensin ympärillesi", "Look around first"],
+  ["Velkomst og regler kan læses på skærmen. Find dem nederst på siden.", "Välkomsttext och regler kan läsas på skärmen. Du hittar dem längst ner på sidan.", "Velkomst og regler kan leses på skjermen. Du finner dem nederst på siden.", "Tervetuloteksti ja säännöt voi lukea näytöltä. Löydät ne sivun alareunasta.", "The welcome text and rules can be read on screen. Find them at the bottom of the page."],
   // Nyheder
   ["Nyheder", "Nyheter", "Nyheter", "Uutta", "What's new"],
   ["Version {0}", "Version {0}", "Versjon {0}", "Versio {0}", "Version {0}"],
@@ -2124,6 +2172,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.2.0", items: ["Velkomst og regler kan læses på skærmen. Find dem nederst på siden."] },
   { v: "1.1.0", items: [
     "Pladen og menuerne kan vise ikoner, tekst eller begge dele.",
     "Versionsnummer nederst på siden. Tryk på det for at se nyhederne igen."
@@ -2178,7 +2227,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #app-version, #toast, script, style';
+    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #app-version, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -5460,6 +5509,61 @@ function cardPickHTML(a, onclick) {
   return `<button type="button" class="card-pick ${prefs.menu === 'both' ? 'both' : ''}" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${prefs.menu === 'both' ? `<span class="hand-name">${SHORT_NAME[a.card]}</span>` : ''}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
 }
 
+/* ---- Velkomst og regler på skærmen ---- */
+function openWelcome() {
+  const el = document.getElementById('welcome');
+  el.innerHTML = `
+    <div class="welcome-langs" role="group" aria-label="Language">${LANGS.map(([id, flag, name]) =>
+      `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
+    <h3 id="welcome-title" tabindex="-1" autofocus>🎄 ${L("Velkommen til Juleknas!")}</h3>
+    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")}</p>
+    <p class="first-time">${L("<strong>Første gang?</strong> Start med et simpelt spil. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
+    <h4>${L("Det kan du her på siden")}</h4>
+    <ul>
+      <li><strong>${L("Spil")}:</strong> ${L("Spil mod 1–3 computerspillere.")}</li>
+      <li><strong>${L("Kort og print")}:</strong> ${L("Print hele spillet på A4, og spil det ved bordet.")}</li>
+      <li><strong>${L("Strategi")}:</strong> ${L("Bestem, hvordan computerspillerne spiller.")}</li>
+      <li><strong>${L("Test")}:</strong> ${L("Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.")}</li>
+    </ul>
+    <div class="welcome-actions">
+      <button type="button" class="btn btn-green" onclick="startSimpleGame()">${L("▶ Start et simpelt spil")}</button>
+      <button type="button" class="btn" onclick="openRules(true)">${L("📖 Læs reglerne")}</button>
+      <button type="button" class="btn" onclick="document.getElementById('welcome').close()">${L("Se dig omkring først")}</button>
+    </div>`;
+  if (!el.open) el.showModal();
+}
+function startSimpleGame() {
+  document.getElementById('welcome').close();
+  document.getElementById('play-mode-sel').value = 'base';
+  switchTab('play', document.querySelector('.tab-btn[onclick*="play"]'));
+  startNewGame();
+  window.scrollTo(0, 0);
+}
+// Samme tekst som regelarket, for Simpel eller Juleknas, uanset hvilken udgave der er valgt til print
+function openRules(simple) {
+  const own = state;
+  let sheets;
+  try {
+    if (simple) state = { ...own, expCounts: PRESETS.generous_base.expCounts };
+    else if (isSimple()) state = { ...own, expCounts: PRESETS.optimized.expCounts };
+    sheets = buildRulesSheetsHTML();
+  } finally { state = own; }
+  const box = document.createElement('div');
+  box.innerHTML = sheets.join('');
+  const body = [...box.querySelectorAll('.rules-sheet-inner > div')].map(page => {
+    page.firstElementChild.remove(); // arkets overskrift og sidetal
+    return page.innerHTML;
+  }).join('');
+  const el = document.getElementById('rules-dlg');
+  const tab = (val, name) => `<button type="button" aria-pressed="${simple === val}" onclick="openRules(${val})">${L(name)}</button>`;
+  el.innerHTML = `<div class="rules-top"><h3 id="rules-title" tabindex="-1" autofocus>${L("Regler")}</h3>
+      <span class="seg">${tab(true, "Simpel")}${tab(false, "Juleknas")}</span>
+      <button type="button" class="btn" aria-label="${L("Luk")}" onclick="document.getElementById('rules-dlg').close()">✕</button></div>
+    <div class="rules-read">${body}</div>`;
+  if (!el.open) el.showModal();
+  el.scrollTop = 0;
+}
+
 /* ---- Versionsnummer og nyheder ---- */
 function openWhatsNew(list) {
   const el = document.getElementById('whats-new');
@@ -5468,14 +5572,14 @@ function openWhatsNew(list) {
     <button type="button" class="btn btn-green" onclick="document.getElementById('whats-new').close()">${L("Luk")}</button>`;
   el.showModal();
 }
-// Vis det, der er nyt siden sidste besøg. Helt nye besøgende får ikke dialogen
+// Vis det, der er nyt siden sidste besøg. Helt nye besøgende får velkomsten i stedet
 function checkVersion(returning) {
   document.getElementById('app-version').textContent = 'v' + VERSION;
   try {
     const seen = localStorage.getItem('juleknas_version');
     if (seen === VERSION) return;
     localStorage.setItem('juleknas_version', VERSION);
-    if (!seen && !returning) return;
+    if (!seen && !returning) { openWelcome(); return; }
     const at = CHANGELOG.findIndex(x => x.v === seen);
     openWhatsNew(at === -1 ? CHANGELOG : CHANGELOG.slice(0, at));
   } catch (e) {}
