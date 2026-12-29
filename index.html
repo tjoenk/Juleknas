@@ -159,11 +159,26 @@
   .btn-green:hover { background: #193d2a; }
   .btn-sm { padding: 4px 9px; font-size: 12px; }
 
-  .preset-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+  /* Udgavekort: liste på smal plads (den valgte er foldet ud), tre ved siden af hinanden på bred */
+  .editions { container-type: inline-size; flex: 1 0 100%; min-width: 0; }
+  .ed-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ed-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; padding: 9px 12px; border: 2px solid var(--border); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .ed-card:hover { border-color: rgb(var(--pick)); }
+  .ed-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .ed-card[aria-pressed="true"] { border-color: var(--green); background: var(--pick-bg); }
+  .ed-icon { grid-row: span 2; font-size: 24px; line-height: 1; }
+  .ed-name { font-size: 15px; font-weight: 800; color: var(--green); }
+  .ed-badge { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 9px; background: #ffe7b0; color: #5c4308; font-size: 11px; font-weight: 700; }
+  .ed-count { grid-row: 1; grid-column: 3; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .ed-who { grid-column: 2 / -1; font-size: 13px; color: var(--muted); }
+  .ed-info { grid-column: 2 / -1; display: none; margin-top: 4px; font-size: 13px; line-height: 1.4; }
+  .ed-card[aria-pressed="true"] .ed-info { display: block; }
+  @container (min-width: 560px) {
+    .ed-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ed-card { align-content: start; }
+    .ed-card .ed-info { display: block; }
   }
+  .ed-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
   .rules-two-col {
     display: grid;
@@ -1033,6 +1048,7 @@
   .welcome-langs button { flex: 1; height: 34px; border: 2px solid transparent; border-radius: 7px; background: var(--cream); font-size: 19px; line-height: 1; cursor: pointer; }
   .welcome-langs button[aria-pressed="true"] { border-color: var(--gold); background: #ffe7b0; }
   /* Knapperne kan altid ses, også når teksten skal rulles */
+  #welcome .ed-card { padding: 7px 10px; }
   .welcome-actions { position: sticky; bottom: -18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px -18px -18px; padding: 10px 18px 18px; background: #fff; border-top: 1px solid var(--border); }
   .welcome-actions .btn-green { grid-column: 1 / -1; }
   /* Feedback */
@@ -1048,7 +1064,7 @@
   #feedback .fb-actions .btn-green { grid-column: 1 / -1; }
   /* Regler til skærmlæsning (samme tekst som regelarket) */
   #rules-dlg { --c: var(--green); width: min(96vw, 720px); max-height: 92vh; padding: 0; }
-  .rules-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--border); }
+  .rules-top { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--border); }
   .rules-top h3 { flex: 1; }
   #rules-dlg .rules-top .btn { width: auto; min-width: 44px; }
   .rules-read { padding: 4px 16px 18px; font-size: 15px; line-height: 1.5; }
@@ -1062,7 +1078,7 @@
   .rules-read .mini-rule-table { margin-top: 8px; font-size: 14px; }
   .rules-read .mini-rule-table th, .rules-read .mini-rule-table td { padding: 7px 9px; border-width: 1px; vertical-align: top; }
   .rules-read .card-rules td:first-child { width: 34%; overflow-wrap: anywhere; }
-  @media (max-width: 350px) { .rules-top { gap: 6px; padding: 10px; } .rules-top .seg button { padding: 4px 7px; } }
+  @media (max-width: 480px) { .rules-top .seg { order: 1; flex: 1 0 100%; } .rules-top .seg button { flex: 1; } }
   .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
   .app-footer p { margin: 0; padding: 0 12px 4px; font-size: 11px; line-height: 1.5; color: var(--muted); }
   .app-footer p span { white-space: nowrap; }
@@ -1290,7 +1306,7 @@
     .view-switch button.active { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
     #workshop-main .workshop-right, #workshop-main.show-preview .workshop-left { display: none; }
     #workshop-main.show-preview .workshop-right { display: block; }
-    .preset-bar, .rules-two-col { grid-template-columns: minmax(0, 1fr); }
+    .rules-two-col { grid-template-columns: minmax(0, 1fr); }
     .field-row { font-size: 14px; }
     .num-input { width: 72px; height: 42px; }
     .advent-inputs label { font-size: 12px; }
@@ -1474,12 +1490,7 @@
 
         <div class="card-box">
           <h2>Vælg udgave</h2>
-          <div class="preset-bar">
-            <button class="btn btn-sm" id="preset-optimized" onclick="applyPreset('optimized')">Juleknas</button>
-            <button class="btn btn-sm" id="preset-wild" onclick="applyPreset('wild')">Vild</button>
-            <button class="btn btn-sm" id="preset-generous_base" onclick="applyPreset('generous_base')">Simpel</button>
-          </div>
-          <p class="heart-note" data-h><strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Vild</strong> giver flere ❤ for de store kager og større forskel på point. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.</p>
+          <div class="editions"></div>
           <div style="display:flex; gap:6px; margin-top:8px; justify-content:space-between;">
             <button class="btn btn-sm" onclick="exportSettingsJSON()">Eksporter JSON</button>
             <button class="btn btn-sm" onclick="document.getElementById('json-file-in').click()">Importer JSON</button>
@@ -1493,7 +1504,7 @@
             <button class="btn btn-sm" onclick="resetRecipes()">Nulstil</button>
           </h2>
           <div class="heart-grid" id="heart-grid"></div>
-          <p class="heart-note">Standard er 2, 3, 5 og 7 ❤ (Vild: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
+          <p class="heart-note">Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
         </div>
 
         <div class="card-box">
@@ -1677,13 +1688,7 @@
     <div class="card-box">
       <h2>Monte Carlo Test Engine – Test dine aktuelle indstillinger</h2>
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <label class="chk-label">
-          <strong>Tilstand:</strong>
-          <select id="sim-mode" style="padding:6px 10px; border-radius:6px; font-weight:600;">
-            <option value="exp">Juleknas</option>
-            <option value="base">Simpel (børnevenlig)</option>
-          </select>
-        </label>
+        <div class="editions"></div>
         <label class="chk-label">
           <strong>Spillere:</strong>
           <select id="sim-players" onchange="renderLineups()" style="padding:6px 10px; border-radius:6px; font-weight:600;">
@@ -1729,13 +1734,7 @@
     <div class="game-top-bar">
       <details id="game-setup" open><summary>⚙️ Indstillinger</summary>
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-        <label class="chk-label">
-          <strong>Spiltype:</strong>
-          <select id="play-mode-sel" style="padding:6px 10px; border-radius:6px; font-weight:600;">
-            <option value="exp" selected>Juleknas</option>
-            <option value="base">Simpel (børnevenlig)</option>
-          </select>
-        </label>
+        <div class="editions"></div>
         <label class="chk-label">
           <strong>Modstandere (AI):</strong>
           <select id="play-ai-cnt" onchange="renderLineups()" style="padding:6px 10px; border-radius:6px; font-weight:600;">
@@ -1745,6 +1744,7 @@
           </select>
         </label>
         <div id="play-lineup" class="lineup"></div>
+        <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger den valgte udgave. Spillet, der er i gang, fortsætter uændret.</p>
         <button class="btn btn-green" onclick="startNewGame()">🎲 Start Nyt Spil (med dine indstillinger)</button>
         <div class="play-toggles">
           <label class="chk-label">
@@ -1802,7 +1802,7 @@
 
 </main>
 
-<footer class="app-footer no-print"><button type="button" onclick="openWelcome()">Velkomst</button><button type="button" onclick="openRules(isSimple())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
+<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -1835,6 +1835,23 @@ const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no"
 const I18N_ROWS = [
   ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista.", "All rights reserved. May be printed for private use, but not sold or published."],
   ["Idé og koncept:", "Idé och koncept:", "Idé og konsept:", "Idea ja konsepti:", "Idea and concept:"],
+  ["Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort.", "Versionen Vild heter nu Julknas Extra och har 2 Vidbränt!-kort.", "Utgaven Vill heter nå Juleknas Ekstra og har 2 Svidd!-kort.", "Versio Hurja on nyt nimeltään Meni pipariksi Extra, ja siinä on 2 Paloi pohjaan!-korttia.", "The Wild version is now called Christmas Crunch Extra and has 2 Burnt! cards."],
+  // Udgaver
+  ["Ekstra", "Extra", "Ekstra", "Extra", "Extra"],
+  ["Med børn eller første gang", "Med barn eller första gången", "Med barn eller første gang", "Lasten kanssa tai ensimmäisellä kerralla", "With children or for the first time"],
+  ["Når I kender spillet", "När ni kan spelet", "Når dere kan spillet", "Kun peli on tuttu", "When you know the game"],
+  ["Når I vil drille endnu mere", "När ni vill retas ännu mer", "Når dere vil erte enda mer", "Kun haluatte kiusoitella vielä enemmän", "When you want even more mischief"],
+  ["Få drillekort og ingen røg i køkkenet.", "Få busekort och ingen rök i köket.", "Få rampekort og ingen røyk på kjøkkenet.", "Vain vähän jekkukortteja eikä savua keittiössä.", "Few mischief cards and no smoke in the kitchen."],
+  ["8 nye slags kort og røg i køkkenet.", "8 nya sorters kort och rök i köket.", "8 nye slags kort og røyk på kjøkkenet.", "8 uutta korttityyppiä ja savua keittiössä.", "8 new kinds of cards and smoke in the kitchen."],
+  ["Som Juleknas, men store kager giver op til 10 ❤, og I kan brænde hinandens kager på.", "Som Julknas, men stora kakor ger upp till 10 ❤ och ni kan bränna varandras kakor.", "Som Juleknas, men store kaker gir opptil 10 ❤, og dere kan svi hverandres kaker.", "Kuten Meni pipariksi, mutta isot leivonnaiset antavat jopa 10 ❤ ja voitte polttaa toistenne leivonnaiset.", "Like Christmas Crunch, but big bakes give up to 10 ❤, and you can burn each other's bakes."],
+  ["Tilpasset", "Anpassad", "Tilpasset", "Muokattu", "Customised"],
+  ["Du har ændret i {0}.", "Du har ändrat i {0}.", "Du har endret i {0}.", "Olet muokannut versiota: {0}.", "You have changed {0}."],
+  ["Nulstil til standard", "Återställ till standard", "Nullstill til standard", "Palauta oletukset", "Reset to default"],
+  ["Tryk igen for at nulstille", "Tryck igen för att återställa", "Trykk igjen for å nullstille", "Palauta napauttamalla uudelleen", "Tap again to reset"],
+  ["Et nyt spil bruger den valgte udgave. Spillet, der er i gang, fortsætter uændret.", "Ett nytt spel använder den valda versionen. Spelet som pågår fortsätter oförändrat.", "Et nytt spill bruker den valgte utgaven. Spillet som er i gang, fortsetter uendret.", "Uusi peli käyttää valittua versiota. Käynnissä oleva peli jatkuu ennallaan.", "A new game uses the chosen version. The game in progress continues unchanged."],
+  ["Anbefalet første gang", "Rekommenderas första gången", "Anbefalt første gang", "Suositellaan aluksi", "Recommended first"],
+  ["▶ Start {0}", "▶ Starta {0}", "▶ Start {0}", "▶ Aloita {0}", "▶ Start {0}"],
+  ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Välj mellan tre versioner: Enkel, Julknas och Extra. Valet gäller hela sidan.", "Velg mellom tre utgaver: Enkel, Juleknas og Ekstra. Valget gjelder hele siden.", "Valitse kolmesta versiosta: Helppo, Meni pipariksi ja Extra. Valinta koskee koko sivua.", "Choose between three versions: Simple, Christmas Crunch and Extra. The choice applies to the whole page."],
   // Feedback
   ["Feedback", "Feedback", "Tilbakemelding", "Palaute", "Feedback"],
   ["💡 Ønske", "💡 Önskemål", "💡 Ønske", "💡 Toive", "💡 Feature request"],
@@ -1862,7 +1879,6 @@ const I18N_ROWS = [
   ["Bestem, hvordan computerspillerne spiller.", "Bestäm hur datorspelarna spelar.", "Bestem hvordan datamaskinspillerne spiller.", "Päätä, miten tietokonepelaajat pelaavat.", "Decide how the computer players play."],
   ["Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.", "Låt datorn spela hundratals partier och se om dina regler är i balans.", "La datamaskinen spille hundrevis av partier, og se om reglene dine er i balanse.", "Anna tietokoneen pelata satoja pelejä ja katso, ovatko sääntösi tasapainossa.", "Let the computer play hundreds of games and see if your rules are balanced."],
   ["<strong>Første gang?</strong> Start med et simpelt spil. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.", "<strong>Första gången?</strong> Börja med ett enkelt spel. Det har färre sorters kort och ingen rök i köket, så du lär dig snabbt att baka. Sedan är du redo för hela Julknas.", "<strong>Første gang?</strong> Start med et enkelt spill. Det har færre slags kort og ingen røyk på kjøkkenet, så du lærer fort å bake. Etterpå er du klar for hele Juleknas.", "<strong>Ensimmäinen kerta?</strong> Aloita helposta pelistä. Siinä on vähemmän erilaisia kortteja eikä savua keittiössä, joten opit leipomaan nopeasti. Sen jälkeen olet valmis koko peliin.", "<strong>First time?</strong> Start with a simple game. It has fewer kinds of cards and no smoke in the kitchen, so you learn to bake quickly. Then you are ready for the full Christmas Crunch."],
-  ["▶ Start et simpelt spil", "▶ Starta ett enkelt spel", "▶ Start et enkelt spill", "▶ Aloita helppo peli", "▶ Start a simple game"],
   ["📖 Læs reglerne", "📖 Läs reglerna", "📖 Les reglene", "📖 Lue säännöt", "📖 Read the rules"],
   ["Se dig omkring først", "Titta runt först", "Se deg rundt først", "Katsele ensin ympärillesi", "Look around first"],
   ["Velkomst og regler kan læses på skærmen. Find dem nederst på siden.", "Välkomsttext och regler kan läsas på skärmen. Du hittar dem längst ner på sidan.", "Velkomst og regler kan leses på skjermen. Du finner dem nederst på siden.", "Tervetuloteksti ja säännöt voi lukea näytöltä. Löydät ne sivun alareunasta.", "The welcome text and rules can be read on screen. Find them at the bottom of the page."],
@@ -1947,7 +1963,7 @@ const I18N_ROWS = [
   ["🙈 Fra nu af er nye point skjulte.", "🙈 Från och med nu är nya poäng dolda.", "🙈 Fra nå av er nye poeng skjulte.", "🙈 Tästä lähtien uudet pisteet ovat salaisia.", "🙈 From now on, new scores are hidden."],
   ["🎄 Pointene afsløres – Juleaften!", "🎄 Poängen avslöjas – julafton!", "🎄 Poengene avsløres – julaften!", "🎄 Pisteet paljastuvat – jouluaatto!", "🎄 The scores are revealed – Christmas Eve!"],
   ["Bagt: {0}", "Bakat: {0}", "Bakt: {0}", "Leivottu: {0}", "Baked: {0}"],
-  ["Vild","Vild","Vill","Hurja","Wild"],
+  ["Juleknas Ekstra","Julknas Extra","Juleknas Ekstra","Meni pipariksi Extra","Christmas Crunch Extra"],
   // Klistrede sider
   ["KLISTREDE SIDER", "KLADDIGA SIDOR", "KLISSETE SIDER", "TAHMEAT SIVUT", "STICKY PAGES"],
   ["Klistrede sider", "Kladdiga sidor", "Klissete sider", "Tahmeat sivut", "Sticky pages"],
@@ -2083,13 +2099,13 @@ const I18N_ROWS = [
   ["4. Spil Juleknas (1–3 AI)","4. Spela Julknas (1–3 AI)","4. Spill Juleknas (1–3 AI)","4. Pelaa: Meni pipariksi (1–3 tekoälyä)","4. Play Christmas Crunch (1–3 AI)"],["Spil","Spela","Spill","Pelaa","Play"],
   // Indstillinger
   ["Indstillinger","Inställningar","Innstillinger","Asetukset","Settings"],["Ark og udskrift","Ark och utskrift","Ark og utskrift","Arkit ja tulostus","Sheets & print"],
-  ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],["<strong>Juleknas</strong> er det fulde spil med ★-kort. <strong>Vild</strong> giver flere ❤ for de store kager og større forskel på point. <strong>Simpel</strong> er den børnevenlige udgave uden ★-kort.","<strong>Julknas</strong> är hela spelet med ★-kort. <strong>Vild</strong> ger fler ❤ för de stora kakorna och större poängskillnader. <strong>Enkel</strong> är den barnvänliga versionen utan ★-kort.","<strong>Juleknas</strong> er hele spillet med ★-kort. <strong>Vill</strong> gir flere ❤ for de store kakene og større poengforskjeller. <strong>Enkel</strong> er den barnevennlige utgaven uten ★-kort.","<strong>Meni pipariksi</strong> on koko peli ★-korteilla. <strong>Hurja</strong> antaa isoista leivonnaisista enemmän ❤, ja piste-erot kasvavat. <strong>Helppo</strong> on lapsille sopiva versio ilman ★-kortteja.","<strong>Christmas Crunch</strong> is the full game with ★ cards. <strong>Wild</strong> gives more ❤ for the big bakes and bigger score gaps. <strong>Simple</strong> is the child-friendly version without ★ cards."],
+  ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],
   ["Simpel","Enkel","Enkel","Helppo","Simple"],
   
   
   ["Eksporter JSON","Exportera JSON","Eksporter JSON","Vie JSON","Export JSON"],["Importer JSON","Importera JSON","Importer JSON","Tuo JSON","Import JSON"],
   ["Kagernes værdi og bagetid","Kakornas värde och gräddningstid","Kakenes verdi og steketid","Leivonnaisten arvo ja paistoaika","Value and baking time"],["Nulstil","Återställ","Nullstill","Palauta","Reset"],
-  ["Standard er 2, 3, 5 og 7 ❤ (Vild: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.","Standard är 2, 3, 5 och 7 ❤ (Vild: 1, 3, 6 och 10) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.","Standard er 2, 3, 5 og 7 ❤ (Vill: 1, 3, 6 og 10) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.","Oletus on 2, 3, 5 ja 7 ❤ (Hurja: 1, 3, 6 ja 10) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.","Default is 2, 3, 5 and 7 ❤ (Wild: 1, 3, 6 and 10) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
+  ["Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.","Standard är 2, 3, 5 och 7 ❤ (Julknas Extra: 1, 3, 6 och 10) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.","Standard er 2, 3, 5 og 7 ❤ (Juleknas Ekstra: 1, 3, 6 og 10) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.","Oletus on 2, 3, 5 ja 7 ❤ (Meni pipariksi Extra: 1, 3, 6 ja 10) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.","Default is 2, 3, 5 and 7 ❤ (Christmas Crunch Extra: 1, 3, 6 and 10) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
   ["Værdi (❤)","Värde (❤)","Verdi (❤)","Arvo (❤)","Value (❤)"],["Bagetid (ure)","Gräddningstid (klockor)","Steketid (klokker)","Paistoaika (kelloa)","Baking time (clocks)"],
   ["1 mindre","1 mindre","1 mindre","1 vähemmän","1 less"],["1 mere","1 mer","1 mer","1 enemmän","1 more"],
   ["Tur- & Korttræk-indstillinger","Regler för tur och kort","Regler for tur og kort","Vuoron ja nostamisen säännöt","Turn & draw rules"],
@@ -2207,6 +2223,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "1.4.0", items: ["Vælg mellem tre udgaver: Simpel, Juleknas og Ekstra. Valget gælder hele siden.", "Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort."] },
   { v: "1.3.2", items: [] },
   { v: "1.3.1", items: [] },
   { v: "1.3.0", items: ["Send ønsker og fejl med knappen Feedback nederst på siden."] },
@@ -2266,7 +2283,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
+    const dynamic = '.editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -2662,10 +2679,12 @@ const PRESETS = {
   }
 };
 
-// Vild: som Juleknas, men store kager er mere værd, og der er 3 Hofleverandører
+// Juleknas Ekstra (hedder stadig wild internt, så gemte indstillinger virker):
+// som Juleknas, men store kager er mere værd, og der er 3 Hofleverandører og 2 Brændt på
 PRESETS.wild = JSON.parse(JSON.stringify(PRESETS.optimized));
-PRESETS.wild.name = "Vild";
+PRESETS.wild.name = "Juleknas Ekstra";
 PRESETS.wild.expCounts.HOFLEVERANDØR = 3;
+PRESETS.wild.expCounts.BRÆNDT_PÅ = 2;
 PRESETS.wild.recipeHearts = { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 };
 
 let state = JSON.parse(JSON.stringify(PRESETS.optimized));
@@ -2761,32 +2780,96 @@ function resetRecipes() {
   recipesChanged();
 }
 
-function applyPreset(key) {
-  if (!PRESETS[key]) return;
-  // Skift af udgave bevarer dine turregler; tryk på den udgave, der allerede er valgt, sætter dem tilbage til standard
-  const switching = key !== currentPreset();
-  const { baseRules, expRules, smokeRule } = state;
-  const { scoring, openUntil, recipeHearts, recipeClocks, strategies, playLineup, simLineup, risenDoor, risenChain } = state; // egne valg bevares, når man skifter kortfordeling
-  state = JSON.parse(JSON.stringify(PRESETS[key]));
-  Object.assign(state, { scoring, openUntil, recipeHearts, recipeClocks, strategies, playLineup, simLineup, risenDoor, risenChain, edition: key });
-  // Vild har sine egne kageværdier. De følger ikke med tilbage til de andre udgaver
-  const wild = PRESETS.wild.recipeHearts;
-  if (key === 'wild') state.recipeHearts = { ...wild };
-  else if (!state.recipeHearts || COOKIE_DEFS.every(c => state.recipeHearts[c.id] === wild[c.id])) state.recipeHearts = { ...DEFAULT_HEARTS };
-  if (switching) Object.assign(state, { baseRules, expRules, smokeRule });
+/* ---- Udgaver: ét fælles valg for print, Test, Spil og regler ---- */
+const EDITIONS = {
+  generous_base: { icon: "🍪", short: "Simpel", who: "Med børn eller første gang", info: "Få drillekort og ingen røg i køkkenet." },
+  optimized: { icon: "🎄", short: "Juleknas", who: "Når I kender spillet", info: "8 nye slags kort og røg i køkkenet." },
+  wild: { icon: "🔥", short: "Ekstra", who: "Når I vil drille endnu mere", info: "Som Juleknas, men store kager giver op til 10 ❤, og I kan brænde hinandens kager på." }
+};
+const DECK_KEYS = ["baseCounts", "expCounts", "recipeCounts", "recipeHearts", "recipeClocks"];
+const clone = x => JSON.parse(JSON.stringify(x));
+const sameMap = (a, b) => Object.keys(b).every(k => a[k] === b[k]);
+function presetDeck(key) {
+  const p = PRESETS[key];
+  return clone({ baseCounts: p.baseCounts, expCounts: p.expCounts, recipeCounts: p.recipeCounts, recipeHearts: p.recipeHearts || DEFAULT_HEARTS, recipeClocks: DEFAULT_CLOCKS });
+}
+// Kort og kageværdier for en udgave. Egne ændringer i de udgaver, der ikke er valgt, ligger i state.editions
+function editionDeck(key) {
+  if (key === currentPreset()) return Object.fromEntries(DECK_KEYS.map(k => [k, state[k]]));
+  return (state.editions || {})[key] || presetDeck(key);
+}
+function deckChanged(key) {
+  const deck = editionDeck(key), std = presetDeck(key);
+  return DECK_KEYS.some(k => !sameMap(deck[k], std[k]));
+}
+function editionChanged(key) {
+  const rk = key === 'generous_base' ? 'baseRules' : 'expRules', a = state[rk], b = PRESETS[key][rk];
+  return deckChanged(key) || a.startHand !== b.startHand || a.drawPerTurn !== b.drawPerTurn || a.trade24 !== b.trade24 || !sameMap(a.advent, b.advent)
+    || (rk === 'expRules' && (!state.smokeRule || !!state.risenDoor || !!state.risenChain));
+}
+function selectEdition(key) {
+  const cur = currentPreset();
+  if (!PRESETS[key] || key === cur) return;
+  const kept = { ...state.editions }, next = clone(editionDeck(key));
+  if (deckChanged(cur)) kept[cur] = clone(editionDeck(cur)); else delete kept[cur];
+  delete kept[key];
+  Object.assign(state, next, { editions: kept, edition: key, name: PRESETS[key].name });
+  editionUpdated();
+}
+// Sæt den valgte udgave tilbage til standard. Kræver to tryk, da egne ændringer forsvinder
+let resetArmed = false;
+function resetEdition() {
+  if (!resetArmed) { resetArmed = true; renderEditions(); return; }
+  const key = currentPreset(), p = clone(PRESETS[key]);
+  Object.assign(state, presetDeck(key), key === 'generous_base' ? { baseRules: p.baseRules }
+    : { expRules: p.expRules, smokeRule: true, risenDoor: false, risenChain: false });
+  editionUpdated();
+}
+function editionUpdated() {
+  resetArmed = false;
   syncInputsFromState();
   syncEdition();
   buildDistTable();
   renderPrintPreview();
   saveToStorage();
+  // Er der ikke trukket kort endnu, skifter spillet med
+  if (G && G.logs.length === 1 && G.turnIdx === 0 && G.phase !== "GAME_OVER") {
+    const setup = document.getElementById('game-setup'), open = setup.open;
+    startNewGame();
+    setup.open = open;
+  }
+}
+function editionCardsHTML(selected, onPick, badge) {
+  return `<div class="ed-grid" role="group" aria-label="${L("Vælg udgave")}">${Object.keys(EDITIONS).map(key => {
+    const e = EDITIONS[key], d = editionDeck(key), mark = badge(key);
+    return `<button type="button" class="ed-card" data-edition="${key}" aria-pressed="${key === selected}" onclick="${onPick}('${key}')">
+      <span class="ed-icon" aria-hidden="true">${e.icon}</span>
+      <span class="ed-name">${L(e.short)}${mark ? ` <span class="ed-badge">${L(mark)}</span>` : ''}</span>
+      <span class="ed-count">${L("{0} kort", sumObj(d.baseCounts) + sumObj(d.expCounts))}</span>
+      <span class="ed-who">${L(e.who)}</span>
+      <span class="ed-info">${L(e.info)}</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+function renderEditions() {
+  const cur = currentPreset();
+  const html = editionCardsHTML(cur, 'selectEdition', key => editionChanged(key) ? "Tilpasset" : '')
+    + (editionChanged(cur) ? `<div class="ed-custom"><span>${L("Du har ændret i {0}.", [EDITIONS[cur].short])}</span>
+      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>` : '');
+  document.querySelectorAll('.editions').forEach(el => {
+    const focus = el.contains(document.activeElement) ? document.activeElement.dataset.edition || 'reset' : null;
+    el.innerHTML = html;
+    const back = focus && el.querySelector(focus === 'reset' ? '.ed-custom .btn' : `[data-edition="${focus}"]`);
+    if (back) back.focus({ preventScroll: true });
+  });
+  document.getElementById('next-game-note').hidden = !G || G.phase === "GAME_OVER" || G.edition === cur;
 }
 
-// Uden ★-kort er det Simpel: vælg den spiltype og de ark, der hører til
+// Uden ★-kort er det Simpel: vælg de ark, der hører til
 const isSimple = () => sumObj(state.expCounts) === 0;
 const currentPreset = () => isSimple() ? 'generous_base' : state.edition === 'wild' ? 'wild' : 'optimized';
 function syncEdition() {
   const simple = isSimple();
-  ['play-mode-sel', 'sim-mode'].forEach(id => { document.getElementById(id).value = simple ? 'base' : 'exp'; });
   document.getElementById('pr-inc-cal-exp').checked = !simple;
 }
 
@@ -2958,7 +3041,7 @@ function updateSummaryPills() {
   const eSum = sumObj(state.expCounts);
   const rSum = sumObj(state.recipeCounts);
   document.querySelectorAll('[data-ed="full"], [data-ed="simple"]').forEach(el => { el.hidden = (el.dataset.ed === 'simple') !== isSimple(); });
-  Object.keys(PRESETS).forEach(k => document.getElementById('preset-' + k).classList.toggle('btn-green', k === currentPreset()));
+  renderEditions();
   document.getElementById('sheet-summary-pills').innerHTML = `
     <div class="sheet-pill">
       <div class="big">${L("{0} kort", bSum)}</div>
@@ -2976,7 +3059,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 6 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 7 })); } catch (e) {}
 }
 
 // Udfyld manglende felter, så gamle eller ufuldstændige indstillinger ikke vælter siden
@@ -3009,6 +3092,18 @@ function normalizeState(p) {
   d.openUntil = clampInt(p.openUntil, 0, 24, 0);
   if (typeof p.name === 'string') d.name = p.name;
   if (Object.hasOwn(PRESETS, p.edition)) d.edition = p.edition;
+  d.editions = {};
+  Object.keys(PRESETS).forEach(key => {
+    const src = p.editions && p.editions[key];
+    if (!src) return;
+    const deck = presetDeck(key);
+    ['baseCounts', 'expCounts', 'recipeCounts'].forEach(k => Object.keys(deck[k]).forEach(id => { deck[k][id] = num((src[k] || {})[id], deck[k][id], 60); }));
+    COOKIE_DEFS.forEach(c => {
+      deck.recipeHearts[c.id] = clampInt((src.recipeHearts || {})[c.id], 1, HEARTS_MAX, deck.recipeHearts[c.id]);
+      deck.recipeClocks[c.id] = clampInt((src.recipeClocks || {})[c.id], 0, CLOCKS_MAX, deck.recipeClocks[c.id]);
+    });
+    d.editions[key] = deck;
+  });
   if (typeof p.smokeRule === 'boolean') d.smokeRule = p.smokeRule;
   if (!(p.v >= 4) && sumObj(d.expCounts) === 0) { // ældre Simpel-indstillinger havde ikke Juleknas' regler med
     d.expRules = JSON.parse(JSON.stringify(PRESETS.optimized.expRules));
@@ -3016,6 +3111,7 @@ function normalizeState(p) {
   }
   if (!(p.v >= 5) && sumObj(d.expCounts) > 0 && !(p.expCounts && "KLISTRET" in p.expCounts)) d.expCounts.KLISTRET = PRESETS.optimized.expCounts.KLISTRET; // nyt kort
   if (!(p.v >= 6) && d.expCounts.BRÆNDT_PÅ === 3) d.expCounts.BRÆNDT_PÅ = 0; // standard er ændret fra 3 til 0
+  if (!(p.v >= 7) && d.edition === 'wild' && d.expCounts.BRÆNDT_PÅ === 0) d.expCounts.BRÆNDT_PÅ = PRESETS.wild.expCounts.BRÆNDT_PÅ; // Juleknas Ekstra har fået 2
   d.risenDoor = p.risenDoor === true;
   d.risenChain = p.risenChain === true;
   return d;
@@ -3036,7 +3132,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 6 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 7 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
@@ -4370,7 +4466,7 @@ function fmtDelta(val, baseVal, unit) {
 }
 
 function runSimulationUI() {
-  const useExp = document.getElementById('sim-mode').value === 'exp';
+  const useExp = !isSimple();
   const nPlayers = parseInt(document.getElementById('sim-players').value, 10) || 4;
   const mode = document.getElementById('sim-strats').value;
   const lineup = mode === 'custom' ? state.simLineup.slice(0, nPlayers) : mode === 'tournament';
@@ -4378,14 +4474,15 @@ function runSimulationUI() {
 
   const res = runMonteCarlo(runs, nPlayers, useExp, lineup);
   lastSimResult = res;
-  lastSimInfo = { runs, nPlayers, useExp, lineup };
+  // Kortantallet gemmes, så resultatet også passer, når der skiftes udgave bagefter
+  lastSimInfo = { runs, nPlayers, useExp, lineup, counts: Object.fromEntries(CARD_DEFS.map(c => [c.id, (state.baseCounts[c.id] || 0) + (state.expCounts[c.id] || 0)])) };
   renderSimResults();
 }
 
 let lastSimInfo = null;
 function renderSimResults() {
   const res = lastSimResult, b = simBaseline;
-  const { runs, nPlayers, useExp, lineup } = lastSimInfo;
+  const { runs, nPlayers, lineup, counts } = lastSimInfo;
 
   let seatHTML = res.seatWinPct.map((pct, idx) =>
     `<span>${L("Spiller {0}", idx + 1)}: <strong>${pct.toFixed(1)}%</strong></span>`
@@ -4396,7 +4493,7 @@ function renderSimResults() {
   let specialRows = '';
   CARD_DEFS.forEach(c => {
     if (INGREDIENT_SET.has(c.id)) return;
-    const cnt = (state.baseCounts[c.id] || 0) + (useExp ? (state.expCounts[c.id] || 0) : 0);
+    const cnt = counts[c.id];
     if (cnt === 0) return;
     const dr = res.drawnCnt[c.id] || 0;
     const pl = res.playedCnt[c.id] || 0;
@@ -4416,7 +4513,7 @@ function renderSimResults() {
 
   let ingRows = '';
   CARD_DEFS.filter(c => INGREDIENT_SET.has(c.id)).forEach(c => {
-    const cnt = (state.baseCounts[c.id] || 0) + (useExp ? (state.expCounts[c.id] || 0) : 0);
+    const cnt = counts[c.id];
     ingRows += `<tr>
       <td><strong>${c.title}</strong> ${L("({0} stk.)", cnt)}</td>
       <td>${L("{0} felter/spiller", (res.missingCnt[c.id] / (runs * nPlayers)).toFixed(2))}</td>
@@ -4538,7 +4635,7 @@ function later(fn, ms) {
 function startNewGame() {
   closeModal();
   if (mobileMQ.matches) document.getElementById('game-setup').open = false;
-  const useExp = document.getElementById('play-mode-sel').value === 'exp';
+  const useExp = !isSimple();
   const aiCnt  = parseInt(document.getElementById('play-ai-cnt').value, 10) || 3;
   const rules  = useExp ? state.expRules : state.baseRules;
   const deck   = shuffleInPlace(buildDeckArray(useExp));
@@ -4559,7 +4656,7 @@ function startNewGame() {
   COOKIE_DEFS.forEach(ck => { supply[ck.id] = usesSheet() ? Infinity : state.recipeCounts[ck.id] || 20; });
 
   G = {
-    useExp, rules, deck, discard: [], supply, players,
+    useExp, edition: currentPreset(), rules, deck, discard: [], supply, players,
     sheet: usesSheet(), openUntil: openUntil(),
     day: 1, firstRound: true, turnIdx: 0,
     phase: "CHECK_OVEN", // CHECK_OVEN -> DRAW -> ACTION -> GAME_OVER
@@ -4579,8 +4676,9 @@ function startNewGame() {
     }
   });
 
-  addLog("🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.", [useExp ? "Juleknas" : "Simpel"], players.length, G.deck.length + players.length * rules.startHand,
+  addLog("🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.", [PRESETS[G.edition].name], players.length, G.deck.length + players.length * rules.startHand,
     { list: players.slice(1).map(p => ["{0}: {1}", p.name.replace(' (AI)', ''), BUILTIN_STRATS.some(x => x.id === p.strat.id) ? [p.strat.id === "balanced" ? "Balanceret" : p.strat.id === "big" ? "Store kager" : p.strat.id === "fast" ? "Hurtige småkager" : p.strat.id === "saboteur" ? "Sabotør" : "Fredelig"] : esc(p.strat.name)]) });
+  renderEditions(); // skjul beskeden om næste spil
   beginPlayerTurn();
 }
 
@@ -5550,6 +5648,12 @@ function cardPickHTML(a, onclick) {
 }
 
 /* ---- Velkomst og regler på skærmen ---- */
+let welcomeEd = 'generous_base'; // udgaven, der er valgt i velkomsten
+function pickWelcome(key) {
+  welcomeEd = key;
+  openWelcome();
+  document.querySelector(`#welcome [data-edition="${key}"]`).focus({ preventScroll: true });
+}
 function openWelcome() {
   const el = document.getElementById('welcome');
   el.innerHTML = `
@@ -5558,6 +5662,7 @@ function openWelcome() {
     <h3 id="welcome-title" tabindex="-1" autofocus>🎄 ${L("Velkommen til Juleknas!")}</h3>
     <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")}</p>
     <p class="first-time">${L("<strong>Første gang?</strong> Start med et simpelt spil. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
+    <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>
     <h4>${L("Det kan du her på siden")}</h4>
     <ul>
       <li><strong>${L("Spil")}:</strong> ${L("Spil mod 1–3 computerspillere.")}</li>
@@ -5566,28 +5671,31 @@ function openWelcome() {
       <li><strong>${L("Test")}:</strong> ${L("Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.")}</li>
     </ul>
     <div class="welcome-actions">
-      <button type="button" class="btn btn-green" onclick="startSimpleGame()">${L("▶ Start et simpelt spil")}</button>
-      <button type="button" class="btn" onclick="openRules(true)">${L("📖 Læs reglerne")}</button>
+      <button type="button" class="btn btn-green" onclick="startWelcomeGame()">${L("▶ Start {0}", [EDITIONS[welcomeEd].short])}</button>
+      <button type="button" class="btn" onclick="openRules(welcomeEd)">${L("📖 Læs reglerne")}</button>
       <button type="button" class="btn" onclick="document.getElementById('welcome').close()">${L("Se dig omkring først")}</button>
     </div>`;
   if (!el.open) el.showModal();
 }
-function startSimpleGame() {
+function startWelcomeGame() {
   document.getElementById('welcome').close();
-  document.getElementById('play-mode-sel').value = 'base';
+  selectEdition(welcomeEd);
   switchTab('play', document.querySelector('.tab-btn[onclick*="play"]'));
   startNewGame();
   window.scrollTo(0, 0);
 }
-// Samme tekst som regelarket, for Simpel eller Juleknas, uanset hvilken udgave der er valgt til print
-function openRules(simple) {
-  const own = state;
+// Samme tekst som regelarket, for en hvilken som helst udgave
+function openRules(key) {
+  const own = state, recipes = COOKIE_DEFS.map(c => [c.hearts, c.clocks]), deck = editionDeck(key);
   let sheets;
   try {
-    if (simple) state = { ...own, expCounts: PRESETS.generous_base.expCounts };
-    else if (isSimple()) state = { ...own, expCounts: PRESETS.optimized.expCounts };
+    state = { ...own, ...deck, edition: key };
+    COOKIE_DEFS.forEach(c => { c.hearts = deck.recipeHearts[c.id]; c.clocks = deck.recipeClocks[c.id]; });
     sheets = buildRulesSheetsHTML();
-  } finally { state = own; }
+  } finally {
+    state = own;
+    COOKIE_DEFS.forEach((c, i) => { [c.hearts, c.clocks] = recipes[i]; });
+  }
   const box = document.createElement('div');
   box.innerHTML = sheets.join('');
   const body = [...box.querySelectorAll('.rules-sheet-inner > div')].map(page => {
@@ -5595,9 +5703,8 @@ function openRules(simple) {
     return page.innerHTML;
   }).join('');
   const el = document.getElementById('rules-dlg');
-  const tab = (val, name) => `<button type="button" aria-pressed="${simple === val}" onclick="openRules(${val})">${L(name)}</button>`;
   el.innerHTML = `<div class="rules-top"><h3 id="rules-title" tabindex="-1" autofocus>${L("Regler")}</h3>
-      <span class="seg">${tab(true, "Simpel")}${tab(false, "Juleknas")}</span>
+      <span class="seg">${Object.keys(EDITIONS).map(k => `<button type="button" aria-pressed="${k === key}" onclick="openRules('${k}')">${L(EDITIONS[k].short)}</button>`).join('')}</span>
       <button type="button" class="btn" aria-label="${L("Luk")}" onclick="document.getElementById('rules-dlg').close()">✕</button></div>
     <div class="rules-read">${body}</div>`;
   if (!el.open) el.showModal();
@@ -5617,7 +5724,7 @@ const draft = { type: "wish", title: "", main: "", more: "" };
 function feedbackTech() {
   const tab = document.querySelector('.tab-panel.active').id.replace('tab-', '');
   return [`Version: ${VERSION}`, `Fane: ${tab}`, `Sprog: ${lang}`,
-    G ? `Spil: ${G.useExp ? 'Juleknas' : 'Simpel'}, ${G.day}. dec, ${G.players.length} spillere` : '',
+    G ? `Spil: ${PRESETS[G.edition].name}, ${G.day}. dec, ${G.players.length} spillere` : '',
     `Skærm: ${window.innerWidth} × ${window.innerHeight}`, `Browser: ${navigator.userAgent}`].filter(Boolean).join('\n');
 }
 // Overskrifterne er altid på dansk, så alle issues ser ens ud
