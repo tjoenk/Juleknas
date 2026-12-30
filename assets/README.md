@@ -52,7 +52,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
 | `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
-| `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
+| `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
 | `BRUNKAGER` | `brunkager.webp` | a plate of round brown cookies with almonds, with a red and green rim and a red bow |
 | `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
