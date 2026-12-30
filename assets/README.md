@@ -59,6 +59,8 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `OVN_0` | `ovn-aaben.webp` | a tall cast-iron stove with the door open, two trays of cookies and steam. About 600 × 880 px |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
+| `BAGSIDE` | `kort-bagside.webp` | the back of all cards except recipe cards: a gold star on dark green. 568 × 940 px, no transparency. The page adds the cream edge and the black line, and trims the image to the card size |
+| `BAGSIDE_OPSKRIFT` | `opskrift-bagside.webp` | the back of the recipe cards: a gold heart on dark red. Same format as `kort-bagside.webp` |
 | `SPILLEPLADE` | `spilleplade.webp` | the elf with the open cookie tins, on the player board |
 | `PLADE_HJERTE` | `spilleplade-hjerte.webp` | the braided paper heart with fir branches, on the player board |
 | `TITEL_JULEKNAS` | `titel-juleknas.webp` | the painted title "Juleknas" at the top of the board |
