@@ -75,6 +75,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `KAL_VANTER` | `kal-vanter.webp` | a pair of mittens, on ordinary days in the calendar |
 | `KAL_KAKAO` | `kal-kakao.webp` | a cup of hot cocoa, on ordinary days in the calendar |
 | `KAL_TROMME` | `kal-tromme.webp` | a small drum, on ordinary days in the calendar |
+| `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 160 × 140 px |
 
 Some files have other proportions:
 

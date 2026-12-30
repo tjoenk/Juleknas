@@ -671,13 +671,14 @@
   .has-art .cal-grid { gap: 2.4mm; }
   .has-art .cal-tile:not(.even-day, .advent-day, .xmas-day) { background: #fffdf6; }
   .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
-  .has-art .cal-tile.xmas-day { background: linear-gradient(#fffdf6 0 calc(100% - 6.4mm), #9e2a2b 0); border-color: #9e2a2b; }
+  .has-art .cal-tile.xmas-day { background: linear-gradient(#fffdf6 0 calc(100% - 7.2mm), #9e2a2b 0) border-box no-repeat; border-color: #9e2a2b; }
   .has-art .xmas-day .cal-num { color: #9e2a2b; }
   .has-art .xmas-day .cal-bonus { margin-bottom: -0.9mm; }
-  .bw-mode .has-art .cal-tile.xmas-day { background: linear-gradient(#ffffff 0 calc(100% - 6.4mm), #111111 0) !important; }
+  .bw-mode .has-art .cal-tile.xmas-day { background: linear-gradient(#ffffff 0 calc(100% - 7.2mm), #111111 0) border-box no-repeat !important; }
   .bw-mode .has-art .xmas-day .cal-num { color: #111111; }
   .cal-tree { position: absolute; left: 0; top: 0.8mm; width: 100%; height: 26.4mm; }
   .cal-pic { position: absolute; right: 2mm; bottom: 1.6mm; width: 23mm; height: 23mm; }
+  .cal-digits { display: block; width: 10.3mm; height: 9mm; margin: -0.6mm 0 -3.2mm -0.6mm; overflow: hidden; }
   .cal-title { height: 19mm; width: 54.8mm; flex: none; }
   .bw-mode .cal-frame {
     background: #ffffff !important;
@@ -2491,6 +2492,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.9", items: [] },
   { v: "2.12.8", items: [] },
   { v: "2.12.7", items: [] },
   { v: "2.12.6", items: [] },
@@ -2727,7 +2729,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "KAL_HJERTE", "KAL_KRÆMMERHUS", "KAL_NISSEHUE", "KAL_GRANKOGLE", "KAL_STJERNE", "KAL_VANTER", "KAL_KAKAO", "KAL_TROMME"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "KAL_HJERTE", "KAL_KRÆMMERHUS", "KAL_NISSEHUE", "KAL_GRANKOGLE", "KAL_STJERNE", "KAL_VANTER", "KAL_KAKAO", "KAL_TROMME", "TAL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2737,7 +2739,7 @@ const ART_NAMES = {
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys", JULETRÆ: "juletrae",
-  KAL_HJERTE: "kal-honninghjerte", KAL_KRÆMMERHUS: "kal-kraemmerhus", KAL_NISSEHUE: "kal-nissehue", KAL_GRANKOGLE: "kal-grankogle", KAL_STJERNE: "kal-stjerne", KAL_VANTER: "kal-vanter", KAL_KAKAO: "kal-kakao", KAL_TROMME: "kal-tromme",
+  KAL_HJERTE: "kal-honninghjerte", KAL_KRÆMMERHUS: "kal-kraemmerhus", KAL_NISSEHUE: "kal-nissehue", KAL_GRANKOGLE: "kal-grankogle", KAL_STJERNE: "kal-stjerne", KAL_VANTER: "kal-vanter", KAL_KAKAO: "kal-kakao", KAL_TROMME: "kal-tromme", TAL: "kal-tal",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -4252,6 +4254,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
 }
 
 function renderCandlesSVG(count, bw) {
+  // Med ny grafik rykkes 3 og 4 lys lidt til højre, så flammen går fri af tallet
   const art = hasArt('ADVENTSLYS'), w = count * (art ? 11.5 : 14);
   let items = '';
   for (let i = 0; i < count; i++) {
@@ -4260,7 +4263,7 @@ function renderCandlesSVG(count, bw) {
     items += `<rect x="${x}" y="12" width="8" height="17" rx="1" fill="#ffffff" stroke="#181818" stroke-width="1.6"/>
       <path d="M${x+4} 3 C${x+1} 7 ${x+1} 10 ${x+4} 11 C${x+7} 10 ${x+7} 7 ${x+4} 3 Z" fill="${bw ? '#181818' : '#f08c1d'}" stroke="#181818" stroke-width="1.1"/>`;
   }
-  return `<svg viewBox="0 0 ${w} 31" style="height:${art ? 19 : 12.5}mm; width:auto; margin:0 auto; display:block; ${art ? artGray(bw) : ''}">${items}</svg>`;
+  return `<svg viewBox="0 0 ${w} 31" style="height:${art ? 17.5 : 12.5}mm; width:auto; margin:0 auto; display:block; ${art ? `position:relative; left:${Math.max(0, count - 2) * 1.7}mm; ` + artGray(bw) : ''}">${items}</svg>`;
 }
 
 function buildCalendarSheetHTML(bw) {
@@ -4269,6 +4272,8 @@ function buildCalendarSheetHTML(bw) {
 
   // Med ny grafik: samme papir og kant som spillepladen, og den malede titel, hvor spillet hedder Juleknas
   const framed = ['ADVENTSLYS', 'JULETRÆ', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS'].every(hasArt), name = L('Juleknas');
+  // De malede tal ligger i ét billede med 6 × 4 lige store felter på 160 × 140
+  const num = d => framed && hasArt('TAL') ? `<svg class="cal-digits" viewBox="${(d - 1) % 6 * 160} ${Math.floor((d - 1) / 6) * 140} 160 140" role="img" aria-label="${d}" style="${artGray(bw)}">${artImage('TAL', 0, 0, 960, 560)}</svg>` : d;
   // De små motiver går på skift på de almindelige dage
   const pics = ART_READY.filter(id => id.startsWith('KAL_'));
   let plain = 0;
@@ -4277,7 +4282,7 @@ function buildCalendarSheetHTML(bw) {
   for (let d = 1; d <= 24; d++) {
     if (d === 24) {
       tiles += `<div class="cal-tile xmas-day">
-        <div class="cal-num">24</div>
+        <div class="cal-num">${num(24)}</div>
         ${framed ? `<svg class="cal-tree" viewBox="0 0 640 1000" style="${artGray(bw)}">${artImage('JULETRÆ', 0, 0, 640, 1000)}</svg>` : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
         <div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>
       </div>`;
@@ -4285,7 +4290,7 @@ function buildCalendarSheetHTML(bw) {
       const info = advMap[d];
       tiles += `<div class="cal-tile advent-day">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="cal-num">${d}</span>
+          <span class="cal-num">${num(d)}</span>
           <span style="font-size:7.5pt; font-weight:700;">${L("ADVENT")}</span>
         </div>
         <div>${renderCandlesSVG(info.c, bw)}</div>
@@ -4293,7 +4298,7 @@ function buildCalendarSheetHTML(bw) {
       </div>`;
     } else {
       tiles += `<div class="cal-tile ${d % 2 === 0 ? 'even-day' : ''}">
-        <div class="cal-num">${d}</div>
+        <div class="cal-num">${num(d)}</div>
         ${framed && hasArt(pics[plain % pics.length]) ? `<svg class="cal-pic" viewBox="0 0 100 100" style="${artGray(bw)}">${artImage(pics[plain++ % pics.length], 0, 0, 100, 100)}</svg>` : '<div></div>'}
       </div>`;
     }
