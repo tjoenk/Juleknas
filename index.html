@@ -1678,9 +1678,6 @@
                 <label>16. dec<input type="number" id="cfg-exp-adv16" min="0" max="8" onchange="onSettingsChange()"></label>
                 <label>23. dec<input type="number" id="cfg-exp-adv23" min="0" max="8" onchange="onSettingsChange()"></label>
               </div>
-              <label class="chk-label" style="margin-top:8px; font-size:12px;">
-                <input type="checkbox" id="cfg-exp-trade24" onchange="onSettingsChange()"> Kortbytning 24. dec.
-              </label>
             </div>
 
             <div class="rule-mode-card" data-ed="simple">
@@ -1700,9 +1697,6 @@
                 <label>16. dec<input type="number" id="cfg-base-adv16" min="0" max="8" onchange="onSettingsChange()"></label>
                 <label>23. dec<input type="number" id="cfg-base-adv23" min="0" max="8" onchange="onSettingsChange()"></label>
               </div>
-              <label class="chk-label" style="margin-top:8px; font-size:12px;">
-                <input type="checkbox" id="cfg-base-trade24" onchange="onSettingsChange()"> Kortbytning 24. dec.
-              </label>
             </div>
           </div>
 
@@ -2224,7 +2218,6 @@ const I18N_ROWS = [
   ["Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.", "Spelas när du sätter en kaka i ugnen, högst 1 per kaka. Ger 1 extra gräddningstid, men kakan räknas som 2 om den är klar före den 24. Annars bara som 1.", "Spilles når du setter en kake i ovnen, høyst 1 per kake. Gir 1 ekstra steketid, men kaken teller som 2 hvis den er ferdig før den 24. Ellers bare som 1.", "Pelataan, kun laitat leivonnaisen uuniin, enintään 1 kerrallaan. Tuo 1 lisäpaistoajan, mutta lasketaan kahtena, jos se valmistuu ennen 24. päivää. Muuten vain yhtenä.", "Play it as you put a bake in the oven, at most 1 per bake. Adds 1 baking time, but the bake counts as 2 if it is done before the 24th. Otherwise only as 1."],
   ["Fjern en andens kage i ovnen, hvis den har 3 eller flere bagetider. Den giver ingen ❤.", "Ta bort någon annans kaka i ugnen om den har 3 eller fler gräddningstider. Den ger inga ❤.", "Fjern en annens kake i ovnen hvis den har 3 eller flere steketider. Den gir ingen ❤.", "Poista toisen uunista leivonnainen, jolla on vähintään 3 paistoaikaa. Se ei tuota ❤.", "Remove another player's bake from the oven if it has 3 or more baking times. It scores no ❤."],
   ["Kager, der kun manglede 1 ur, brænder på og giver ingen ❤.", "Kakor som bara hade 1 klocka kvar bränns vid och ger inga ❤.", "Kaker som bare hadde 1 klokke igjen, blir svidd og gir ingen ❤.", "Leivonnaiset, joilla oli enää 1 kello, palavat eivätkä tuota ❤.", "Bakes with only 1 clock left burn and score no ❤."],
-  ["Kager, der stadig er i ovnen, tæller med som 1 kage. Det samme gør en fuld række.", "Kakor som fortfarande är i ugnen räknas som 1 kaka. Det gör också en full rad.", "Kaker som fortsatt er i ovnen, teller som 1 kake. Det gjør også en full rad.", "Uunissa yhä olevat lasketaan 1 leivonnaisena. Samoin täysi rivi.", "Bakes still in the oven count as 1 bake. So does a full row."],
   ["Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.", "Visa era poäng och räkna ihop ❤. Flest ❤ vinner. Vid lika vinner den med flest kakor. Är det också lika delar ni på segern.", "Vis poengene deres, og tell sammen ❤. Flest ❤ vinner. Ved likhet vinner den med flest kaker. Er det også likt, deler dere seieren.", "Paljastakaa pisteenne ja laskekaa ❤. Eniten ❤ voittaa. Tasapelissä voittaa se, jolla on eniten leivonnaisia. Jos sekin on tasan, voitto jaetaan.", "Reveal your scores and add up the ❤. Most ❤ wins. In a tie, the player with most bakes wins. If that is also tied, share the victory."],
   ["Saml ingredienser, bag julekager, og få dem i dåsen, før nissen når at drille. Smæk døren i for næsen af ham, og få Bedste til at hjælpe. Juleaften vinder den med flest ❤.", "Samla ingredienser, baka julkakor och få dem i burken innan tomten hinner busa. Smäll igen dörren mitt framför näsan på honom och låt Mormor hjälpa till. På julafton vinner den med flest ❤.", "Samle ingredienser, bak julekaker, og få dem i boksen før nissen rekker å gjøre rampestreker. Smell igjen døren rett foran nesen på ham, og få Bestemor til å hjelpe. På julaften vinner den med flest ❤.", "Kerää aineksia, leivo joululeivonnaisia ja saa ne purkkiin ennen kuin tonttu ehtii tehdä jekkuja. Paiskaa ovi kiinni sen nenän edestä ja pyydä Mummo apuun. Jouluaattona eniten ❤ voittaa.", "Collect ingredients, bake Christmas cookies and get them in the tin before the elf makes mischief. Slam the door in his face and let Grandma help. On Christmas Eve, the most ❤ wins."],
   ["+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!", "+1 gräddningstid. Klar före 24 dec: Kakan räknas dubbelt!", "+1 steketid. Ferdig før 24. des.: Kaken teller dobbelt!", "+1 paistoaika. Valmis ennen 24.12.: lasketaan kahtena!", "+1 baking time. Done before 24 Dec: it counts double!"],
@@ -2273,8 +2266,6 @@ const I18N_ROWS = [
   ["Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.","Alla drar extra kort i den runda då pjäsen står på en adventsdag.","Alle trekker ekstra kort i den runden brikken står på en adventsdag.","Kaikki nostavat lisäkortteja kierroksella, jolla nappula on adventtipäivässä.","Everyone draws extra cards in the round when the marker is on an Advent day."],
   ["Juleaften: sådan slutter spillet","Julafton: så slutar spelet","Julaften: slik slutter spillet","Jouluaatto: näin peli päättyy","Christmas Eve: how the game ends"],
   ["Når brikken når den 24., får alle én sidste tur, første spiller først.","När pjäsen når den 24 får alla en sista tur, första spelaren först.","Når brikken når den 24., får alle én siste tur, første spiller først.","Kun nappula saapuu 24. päivään, kaikki saavat yhden viimeisen vuoron aloittajasta alkaen.","When the marker reaches the 24th, everyone gets one last turn, starting with the first player."],
-  ["Derefter må I bytte ingredienser fra hånden, hvis begge siger ja, og lægge dem på pladen.","Därefter får ni byta ingredienser från handen om båda säger ja, och lägga dem på spelplanen.","Deretter kan dere bytte ingredienser fra hånden hvis begge sier ja, og legge dem på brettet.","Sen jälkeen saatte vaihtaa kädessä olevia aineksia, jos molemmat suostuvat, ja asettaa ne laudalle.","Then you may trade ingredients from hand if both agree, and place them on your boards."],
-  ["Der byttes ikke kort, og kort på hånden kan ikke længere lægges.","Inga kort byts, och kort på handen kan inte längre läggas.","Det byttes ikke kort, og kort på hånden kan ikke lenger legges.","Kortteja ei vaihdeta, eikä kädessä olevia voi enää asettaa.","No cards are traded, and cards in hand can no longer be placed."],
   ["Ingredienser ({0}): {1}.","Ingredienser ({0}): {1}.","Ingredienser ({0}): {1}.","Ainekset ({0}): {1}.","Ingredients ({0}): {1}."],
   ["Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles, rodes i eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.","Läggs på en tom plats och räknas som ingrediensen som saknas. Receptet kan inte bestjälas, röras till eller bytas. Ligger kvar tills raden gräddas och kan inte användas som betalning.","Legges på en tom plass og teller som ingrediensen som mangler. Oppskriften kan ikke stjeles fra, rotes i eller byttes. Blir liggende til raden stekes, og kan ikke brukes som betaling.","Asetetaan tyhjään ruutuun puuttuvan aineksen tilalle. Reseptistä ei voi varastaa, sitä ei voi sotkea eikä vaihtaa. Pysyy paikallaan, kunnes rivi paistetaan, eikä kelpaa maksuksi.","Place on an empty space; it counts as the missing ingredient. The recipe can't be stolen from, mixed up or swapped. Stays until the row is baked and can't be used as payment."],
   ["Fjern alle bagetider fra en af dine kager i ovnen. Kagen er færdig med det samme.", "Ta bort alla gräddningstider från en av dina kakor i ugnen. Kakan är klar direkt.", "Fjern alle steketider fra en av kakene dine i ovnen. Kaken er ferdig med en gang.", "Poista kaikki paistoajat yhdeltä uunissasi olevalta. Se on heti valmis.", "Remove all baking times from one of your bakes in the oven. It is done at once."],
@@ -2286,8 +2277,8 @@ const I18N_ROWS = [
   ["Læg 1 ekstra bagetid på en andens kage i ovnen. Der er ingen øvre grænse.","Lägg 1 extra gräddningstid på någon annans kaka i ugnen. Det finns ingen övre gräns.","Legg 1 ekstra steketid på en annens kake i ovnen. Det er ingen øvre grense.","Lisää 1 paistoaika toisen uunissa olevalle. Ylärajaa ei ole.","Add 1 baking time to another player's bake in the oven. There is no upper limit."],
   ["Flyt op til 2 ingredienser på én andens plade. Hvert kort skal flyttes til en tom plads med samme ingrediens på en opskrift, der ikke er i ovnen eller har Bedste.","Flytta upp till 2 ingredienser på en annans spelplan. Varje kort måste flyttas till en tom plats med samma ingrediens på ett recept som inte är i ugnen eller har Mormor.","Flytt opptil 2 ingredienser på én annens brett. Hvert kort må flyttes til en tom plass med samme ingrediens på en oppskrift som ikke er i ovnen eller har Bestemor.","Siirrä enintään 2 ainesosaa yhden pelaajan laudalla. Kortti siirtyy saman aineksen tyhjään ruutuun reseptissä, joka ei ole uunissa eikä Mummon suojassa.","Move up to 2 ingredients on one other player's board. Each card must go to an empty space for the same ingredient on a recipe that isn't in the oven or protected by Grandma."],
   ["Træk 1 kort fra en andens hånd uden at se det først. Er det et Pakkeleg, skal du spille det med det samme.","Dra 1 kort från någon annans hand utan att se det först. Är det en Paketlek måste du spela den direkt.","Trekk 1 kort fra hånden til en annen uten å se det først. Er det en Pakkelek, må du spille den med en gang.","Vedä 1 kortti toisen kädestä näkemättä sitä. Jos se on Pakettileikki, se on pelattava heti.","Draw 1 card from another player's hand without looking. If it is Pass the Parcel, you must play it at once."],
-  ["Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade.","Lås någon annans tomma ugn. Raden kan fortfarande fyllas men inte gräddas. Ägaren låser upp i sin egen tur med 2 lika ingredienser från hand eller spelplan.","Lås en annens tomme ovn. Raden kan fortsatt fylles, men ikke stekes. Eieren låser opp i sin egen tur med 2 like ingredienser fra hånd eller brett.","Lukitse toisen tyhjä uuni. Rivin voi täyttää, muttei paistaa. Omistaja avaa sen vuorollaan 2 samanlaisella aineksella kädestä tai laudalta.","Lock another player's empty oven. The row can still be filled but not baked. The owner unlocks it on their own turn with 2 matching ingredients from hand or board."],
-  ["Spær en andens opskrift, så ingen ingredienser kan komme ind på den. Ejeren får den fri i sin egen tur med 1 ingrediens, som opskriften bruger, fra hånd eller plade. Virker ikke på fulde rækker, låste ovne eller opskrifter med Bedste.","Spärra någon annans recept så att inga ingredienser kan läggas dit. Ägaren får loss det i sin egen tur med 1 ingrediens som receptet använder, från hand eller spelplan. Fungerar inte på fulla rader, låsta ugnar eller recept med Mormor.","Sperr en annens oppskrift, så ingen ingredienser kan komme inn på den. Eieren får den fri i sin egen tur med 1 ingrediens oppskriften bruker, fra hånd eller brett. Virker ikke på fulle rader, låste ovner eller oppskrifter med Bestemor.","Tuki toisen resepti, jolloin siihen ei voi lisätä aineksia. Omistaja vapauttaa sen vuorollaan 1 aineksella, jota resepti käyttää, kädestä tai laudalta. Ei toimi täysiin riveihin, lukittuihin uuneihin tai Mummon suojaamiin.","Block another player's recipe so no ingredients can be added. The owner frees it on their own turn with 1 ingredient the recipe uses, from hand or board. Doesn't work on full rows, locked ovens or recipes with Grandma."],
+  ["Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.", "Lås någon annans tomma ugn. Raden kan fortfarande fyllas men inte gräddas. Ägaren låser upp i sin egen tur med 2 lika ingredienser från hand eller spelplan. Kortet ligger på ugnen tills det är betalt och slängs sedan.", "Lås en annens tomme ovn. Raden kan fortsatt fylles, men ikke stekes. Eieren låser opp i sin egen tur med 2 like ingredienser fra hånd eller brett. Kortet ligger på ovnen til det er betalt, og kastes så.", "Lukitse toisen tyhjä uuni. Rivin voi täyttää, muttei paistaa. Omistaja avaa sen vuorollaan 2 samanlaisella aineksella kädestä tai laudalta. Kortti jää uunin päälle, kunnes on maksettu, ja hylätään sitten.", "Lock another player's empty oven. The row can still be filled but not baked. The owner unlocks it on their own turn with 2 matching ingredients from hand or board. The card stays on the oven until paid for, then it is discarded."],
+  ["Spær en andens opskrift, så ingen ingredienser kan komme ind på den. Ejeren får den fri i sin egen tur med 1 ingrediens, som opskriften bruger, fra hånd eller plade. Virker ikke på fulde rækker, låste ovne eller opskrifter med Bedste. Kortet ligger på opskriften, til der er betalt, og kasseres så.", "Spärra någon annans recept så att inga ingredienser kan läggas dit. Ägaren får loss det i sin egen tur med 1 ingrediens som receptet använder, från hand eller spelplan. Fungerar inte på fulla rader, låsta ugnar eller recept med Mormor. Kortet ligger på receptet tills det är betalt och slängs sedan.", "Sperr en annens oppskrift, så ingen ingredienser kan komme inn på den. Eieren får den fri i sin egen tur med 1 ingrediens oppskriften bruker, fra hånd eller brett. Virker ikke på fulle rader, låste ovner eller oppskrifter med Bestemor. Kortet ligger på oppskriften til det er betalt, og kastes så.", "Tuki toisen resepti, jolloin siihen ei voi lisätä aineksia. Omistaja vapauttaa sen vuorollaan 1 aineksella, jota resepti käyttää, kädestä tai laudalta. Ei toimi täysiin riveihin, lukittuihin uuneihin tai Mummon suojaamiin. Kortti jää reseptin päälle, kunnes on maksettu, ja hylätään sitten.", "Block another player's recipe so no ingredients can be added. The owner frees it on their own turn with 1 ingredient the recipe uses, from hand or board. Doesn't work on full rows, locked ovens or recipes with Grandma. The card stays on the recipe until paid for, then it is discarded."],
   ["Byt alle kort på en række med samme række hos en anden, også tomme pladser. Ingen af rækkerne må være i ovnen, klistret eller have Bedste. Låse bliver, hvor de er.","Byt alla kort på en rad med samma rad hos någon annan, även tomma platser. Ingen av raderna får vara i ugnen, kladdig eller ha Mormor. Lås stannar där de är.","Bytt alle kort på en rad med samme rad hos en annen, også tomme plasser. Ingen av radene kan være i ovnen, klissete eller ha Bestemor. Låser blir der de er.","Vaihda rivin kaikki kortit toisen pelaajan saman rivin kanssa, myös tyhjät ruudut. Kumpikaan ei saa olla uunissa, tahmea tai Mummon suojassa. Lukot pysyvät paikoillaan.","Swap all cards in a row with the same row of another player, including empty spaces. Neither row may be in the oven, stuck or have Grandma. Locks stay where they are."],
   ["Drillekort og forsvar","Busekort och försvar","Rampekort og forsvar","Jekut ja puolustus","Mischief and defence"],
   ["Drillekort må spilles fra første tur, og du må ramme den samme spiller flere gange.","Busekort får spelas från första turen, och du får träffa samma spelare flera gånger.","Rampekort kan spilles fra første tur, og du kan ramme samme spiller flere ganger.","Jekkukortteja saa pelata ensimmäisestä vuorosta alkaen, myös samaan pelaajaan useasti.","Mischief cards may be played from the first turn, and you may hit the same player more than once."],
@@ -2368,7 +2359,6 @@ const I18N_ROWS = [
   ["Kort før første tur:", "Kort före första turen:", "Kort før første tur:", "Kortit ennen 1. vuoroa:", "Cards before first turn:"],["Kort i de følgende ture:", "Kort i följande turer:", "Kort i de neste turene:", "Kortit muilla vuoroilla:", "Cards on later turns:"],
   ["Adventsbonus (+kort):","Adventsbonus (+kort):","Adventsbonus (+kort):","Adventtibonus (+korttia):","Advent bonus (+cards):"],
   ["2. dec","2 dec","2. des","2.12.","2 Dec"],["9. dec","9 dec","9. des","9.12.","9 Dec"],["16. dec","16 dec","16. des","16.12.","16 Dec"],["23. dec","23 dec","23. des","23.12.","23 Dec"],
-  ["Kortbytning 24. dec.","Kortbyte 24 dec","Kortbytte 24. des.","Korttien vaihto 24.12.","Card trading on 24 Dec"],
   ["<em>\"Røg i køkkenet!\"</em>-regel aktiv (gælder ikke i Småknas)", "Regeln <em>”Rök i köket!”</em> gäller (inte i Småknas)", "Regelen <em>«Røyk på kjøkkenet!»</em> gjelder (ikke i Småknas)", "Sääntö <em>”Savua keittiössä!”</em> käytössä (ei Pikku pipari -versiossa)", "<em>“Smoke in the kitchen!”</em> rule active (not in Little Crunch)"],
   ["Et kort, der sendes tilbage med <em>Risengrød</em>, kan stoppes med <em>Døren er lukket!</em>","Ett kort som skickas tillbaka med <em>Gröt</em> kan stoppas med <em>Dörren är stängd!</em>","Et kort som sendes tilbake med <em>Grøt</em>, kan stoppes med <em>Døren er stengt!</em>","<em>Puurolla</em> palautettu kortti voidaan pysäyttää kortilla <em>Ovi on kiinni!</em>","A card sent back with <em>Porridge</em> can be stopped with <em>The Door Is Shut!</em>"],
   ["<em>Risengrød</em> kan spilles på <em>Risengrød</em>, så kortet sendes tilbage igen","<em>Gröt</em> kan spelas på <em>Gröt</em>, så att kortet skickas tillbaka igen","<em>Grøt</em> kan spilles på <em>Grøt</em>, så kortet sendes tilbake igjen","<em>Puuroon</em> voi vastata <em>Puurolla</em>, jolloin kortti palaa taas takaisin","<em>Porridge</em> can be played on <em>Porridge</em>, sending the card back again"],
@@ -2478,7 +2468,6 @@ const I18N_ROWS = [
   ["En fuld række med låst ovn tæller ikke med.", "En full rad med låst ugn räknas inte.", "En full rad med låst ovn teller ikke.", "Täyttä riviä, jonka uuni on lukossa, ei lasketa.", "A full row with a locked oven does not count."],
   ["Lægges på en tom plads og tæller som den ingrediens, der mangler. Ingen kan stjæle fra den række.", "Läggs på en tom plats och räknas som den ingrediens som saknas. Ingen kan stjäla från den raden.", "Legges på en tom plass og teller som ingrediensen som mangler. Ingen kan stjele fra den raden.", "Asetetaan tyhjään ruutuun puuttuvan aineksen tilalle. Kukaan ei voi varastaa siltä riviltä.", "Goes on an empty space and counts as the missing ingredient. No one can steal from that row."],
   ["Bedstes hjælp beskytter også mod bytte og kan ikke bruges som betaling.", "Mormors hjälp skyddar också mot byte och kan inte användas som betalning.", "Bestemors hjelp beskytter også mot bytte og kan ikke brukes som betaling.", "Mummon apu suojaa myös vaihdolta, eikä se kelpaa maksuksi.", "Grandma's Help also protects against swaps and cannot be used as payment."],
-  ["Også låse lægges i afkastbunken. Brug en brik til at vise, hvad der er spærret.", "Även lås läggs i slänghögen. Använd en bricka för att visa vad som är spärrat.", "Også låser legges i kastebunken. Bruk en brikke til å vise hva som er sperret.", "Myös lukot menevät poistopakkaan. Merkitse suljettu kohta merkillä.", "Locks also go to the discard pile. Use a token to show what is blocked."],
   ["Den fulde Juleknas", "Hela Julknas", "Den fulle Juleknas", "Koko Meni pipariksi", "The full Christmas Crunch"],
   ["Spil som i Småknas, men med disse ændringer og tilføjelser.", "Spela som i Småknas, men med dessa ändringar och tillägg.", "Spill som i Småknas, men med disse endringene og tilleggene.", "Pelatkaa kuten Pikku pipari -versiota, mutta näillä muutoksilla ja lisäyksillä.", "Play as in Little Crunch, but with these changes and additions."],
   ["Det ændrer sig", "Det här ändras", "Dette endrer seg", "Tämä muuttuu", "What changes"],
@@ -2486,6 +2475,11 @@ const I18N_ROWS = [
   ["Nye kort", "Nya kort", "Nye kort", "Uudet kortit", "New cards"],
   ["Brug også kortene med ★, og vend spillepladens ★-side opad.", "Använd också korten med ★ och vänd spelplanens ★-sida uppåt.", "Bruk også kortene med ★, og vend brettets ★-side opp.", "Käyttäkää myös ★-kortteja ja kääntäkää pelilaudan ★-puoli ylöspäin.", "Use the cards with ★ too, and turn the ★ side of the board up."],
   ["Spring derfor trin 4 i turen over.", "Hoppa därför över steg 4 i turen.", "Hopp derfor over trinn 4 i turen.", "Ohittakaa siksi vuoron vaihe 4.", "So skip step 4 of the turn."],
+  ["Kort på hånden kan nu ikke længere lægges.", "Kort på handen kan nu inte längre läggas.", "Kort på hånden kan nå ikke lenger legges.", "Kädessä olevia kortteja ei voi enää asettaa.", "Cards in hand can no longer be placed."],
+  ["Kager i ovnen og fulde rækker tæller med som 1 kage hver.", "Kakor i ugnen och fulla rader räknas som 1 kaka var.", "Kaker i ovnen og fulle rader teller som 1 kake hver.", "Uunissa olevat ja täydet rivit lasketaan kukin 1 leivonnaisena.", "Bakes in the oven and full rows count as 1 bake each."],
+  ["Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.", "Kakor i ugnen och fulla rader räknas precis som i Småknas, men bara om ugnen inte är låst.", "Kaker i ovnen og fulle rader teller akkurat som i Småknas, men bare hvis ovnen ikke er låst.", "Uunissa olevat ja täydet rivit lasketaan kuten pelissä Pikku pipari, mutta vain jos uuni ei ole lukossa.", "Bakes in the oven and full rows count just as in Little Crunch, but only if the oven is not locked."],
+  ["Når spillet slutter juleaften, må I ikke længere bytte ingredienser. Kager i ovnen og fulde rækker tæller stadig med, hvis ovnen ikke er låst.", "När spelet slutar på julafton får ni inte längre byta ingredienser. Kakor i ugnen och fulla rader räknas fortfarande om ugnen inte är låst.", "Når spillet slutter på julaften, kan dere ikke lenger bytte ingredienser. Kaker i ovnen og fulle rader teller fortsatt hvis ovnen ikke er låst.", "Kun peli päättyy jouluaattona, aineksia ei enää vaihdeta. Uunissa olevat ja täydet rivit lasketaan yhä, jos uuni ei ole lukossa.", "When the game ends on Christmas Eve, you can no longer trade ingredients. Bakes in the oven and full rows still count if the oven is not locked."],
+  ["Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de.", "Låskort ligger kvar på spelplanen tills de är betalda. Först då slängs de.", "Låsekort blir liggende på brettet til de er betalt. Først da kastes de.", "Lukituskortit jäävät laudalle, kunnes ne on maksettu. Vasta sitten ne hylätään.", "Lock cards stay on the board until paid for. Only then are they discarded."],
   ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Paketlek är inte längre med i Julknas, men finns kvar i Småknas.", "Pakkelek er ikke lenger med i Juleknas, men fortsatt i Småknas.", "Pakettileikki ei ole enää mukana Meni pipariksi -pelissä, mutta on yhä Pikku piparissa.", "Pass the Parcel is no longer in Christmas Crunch, but still in Little Crunch."],
   ["Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød.", "Ett kort som har skickats tillbaka med Gröt kan nu stoppas med Dörren är stängd! eller skickas vidare med en ny Gröt.", "Et kort som er sendt i retur med Grøt, kan nå stoppes med Døren er stengt! eller sendes videre med en ny Grøt.", "Puurolla palautetun kortin voi nyt pysäyttää kortilla Ovi on kiinni! tai lähettää eteenpäin uudella Puurolla.", "A card returned with Porridge can now be stopped with The Door Is Shut! or sent on with another Porridge."],
   ["Juleaften", "Julafton", "Julaften", "Jouluaatto", "Christmas Eve"],
@@ -2504,6 +2498,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.4.0", items: ["Når spillet slutter juleaften, må I ikke længere bytte ingredienser. Kager i ovnen og fulde rækker tæller stadig med, hvis ovnen ikke er låst.", "Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de."] },
   { v: "2.3.0", items: ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød."] },
   { v: "2.2.0", items: ["Juleknas Light hedder nu Småknas."] },
   { v: "2.1.0", items: ["Ny regel i Juleknas: Kassér 2 ens ingredienser fra hånden, og træk 1 nyt kort. Højst 1 gang pr. tur.", "Én fælles adventskalender til begge udgaver: +1, +2, +3 og +4 kort.", "Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først."] },
@@ -2936,8 +2931,8 @@ function getCardSVG(id, bw) {
 
 // Kortene uden ★ er de samme i begge udgaver, så ét trykt sæt kan bruges til dem begge:
 // Småknas er kortene uden ★. Juleknas er alle kortene og de hemmelige bestillinger
-const BASE_RULES = { startHand: 7, drawPerTurn: 2, advent: {2:1, 9:2, 16:3, 23:4}, trade24: true };
-const EXP_RULES  = { startHand: 7, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4}, trade24: false };
+const BASE_RULES = { startHand: 7, drawPerTurn: 2, advent: {2:1, 9:2, 16:3, 23:4} };
+const EXP_RULES  = { startHand: 7, drawPerTurn: 3, advent: {2:1, 9:2, 16:3, 23:4} };
 const BASE_COUNTS = {
   MEL: 12, SUKKER: 12, SMØR: 9, MANDLER: 9, KRYDDERI: 10, ÆG: 3,
   MORMOR: 5, VARMLUFT: 2, DØREN_LUKKET: 3, PAKKELEG: 2,
@@ -3084,7 +3079,7 @@ function deckChanged(key) {
 }
 function editionChanged(key) {
   const rk = key === 'generous_base' ? 'baseRules' : 'expRules', a = state[rk], b = PRESETS[key][rk];
-  return deckChanged(key) || a.startHand !== b.startHand || a.drawPerTurn !== b.drawPerTurn || a.trade24 !== b.trade24 || !sameMap(a.advent, b.advent)
+  return deckChanged(key) || a.startHand !== b.startHand || a.drawPerTurn !== b.drawPerTurn || !sameMap(a.advent, b.advent)
     || (rk === 'expRules' && (!state.smokeRule || !state.risenDoor || !state.risenChain));
 }
 function selectEdition(key) {
@@ -3284,7 +3279,6 @@ function syncInputsFromState() {
   document.getElementById('cfg-base-adv9').value  = state.baseRules.advent[9];
   document.getElementById('cfg-base-adv16').value = state.baseRules.advent[16];
   document.getElementById('cfg-base-adv23').value = state.baseRules.advent[23];
-  document.getElementById('cfg-base-trade24').checked = !!state.baseRules.trade24;
 
   document.getElementById('cfg-exp-start').value = state.expRules.startHand;
   document.getElementById('cfg-exp-draw').value  = state.expRules.drawPerTurn;
@@ -3292,7 +3286,6 @@ function syncInputsFromState() {
   document.getElementById('cfg-exp-adv9').value  = state.expRules.advent[9];
   document.getElementById('cfg-exp-adv16').value = state.expRules.advent[16];
   document.getElementById('cfg-exp-adv23').value = state.expRules.advent[23];
-  document.getElementById('cfg-exp-trade24').checked = !!state.expRules.trade24;
 
   document.getElementById('cfg-smoke-rule').checked = !!state.smokeRule;
   document.getElementById('cfg-risen-door').checked = !!state.risenDoor;
@@ -3312,7 +3305,6 @@ function onSettingsChange() {
   state.baseRules.advent[9]   = clampInt(document.getElementById('cfg-base-adv9').value, 0, 8, 2);
   state.baseRules.advent[16]  = clampInt(document.getElementById('cfg-base-adv16').value, 0, 8, 3);
   state.baseRules.advent[23]  = clampInt(document.getElementById('cfg-base-adv23').value, 0, 8, 4);
-  state.baseRules.trade24     = document.getElementById('cfg-base-trade24').checked;
 
   state.expRules.startHand   = clampInt(document.getElementById('cfg-exp-start').value, 1, 15, 7);
   state.expRules.drawPerTurn = clampInt(document.getElementById('cfg-exp-draw').value, 1, 8, 3);
@@ -3320,7 +3312,6 @@ function onSettingsChange() {
   state.expRules.advent[9]   = clampInt(document.getElementById('cfg-exp-adv9').value, 0, 8, 2);
   state.expRules.advent[16]  = clampInt(document.getElementById('cfg-exp-adv16').value, 0, 8, 3);
   state.expRules.advent[23]  = clampInt(document.getElementById('cfg-exp-adv23').value, 0, 8, 4);
-  state.expRules.trade24     = document.getElementById('cfg-exp-trade24').checked;
 
   state.smokeRule       = document.getElementById('cfg-smoke-rule').checked;
   state.risenDoor       = document.getElementById('cfg-risen-door').checked;
@@ -3464,7 +3455,6 @@ function normalizeState(p) {
     d[k].startHand   = clampInt(num(src.startHand, d[k].startHand, 15) + extra, 1, 15, d[k].startHand);
     d[k].drawPerTurn = Math.max(1, num(src.drawPerTurn, d[k].drawPerTurn, 8));
     ADVENT_DAYS.forEach(day => { d[k].advent[day] = num(adv[day], d[k].advent[day], 8); });
-    if (typeof src.trade24 === 'boolean') d[k].trade24 = src.trade24;
   });
   ['baseCounts', 'expCounts', 'recipeCounts'].forEach(k => {
     if (!p[k]) return;
@@ -3821,8 +3811,8 @@ const CARD_RULES = {
   ROD_OPSKRIFT: "Flyt op til 2 ingredienser på én andens plade. Hvert kort skal flyttes til en tom plads med samme ingrediens på en opskrift, der ikke er i ovnen eller har Bedste.",
   LOMMETYV: "Træk 1 kort fra en andens hånd uden at se det først. Er det et Pakkeleg, skal du spille det med det samme.",
   BRÆNDT_PÅ: "Fjern en andens kage i ovnen, hvis den har 3 eller flere bagetider. Den giver ingen ❤.",
-  SPRÆNGT_SIKRING: "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade.",
-  KLISTRET: "Spær en andens opskrift, så ingen ingredienser kan komme ind på den. Ejeren får den fri i sin egen tur med 1 ingrediens, som opskriften bruger, fra hånd eller plade. Virker ikke på fulde rækker, låste ovne eller opskrifter med Bedste.",
+  SPRÆNGT_SIKRING: "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.",
+  KLISTRET: "Spær en andens opskrift, så ingen ingredienser kan komme ind på den. Ejeren får den fri i sin egen tur med 1 ingrediens, som opskriften bruger, fra hånd eller plade. Virker ikke på fulde rækker, låste ovne eller opskrifter med Bedste. Kortet ligger på opskriften, til der er betalt, og kasseres så.",
   FORVEKSLEDE: "Byt alle kort på en række med samme række hos en anden, også tomme pladser. Ingen af rækkerne må være i ovnen, klistret eller have Bedste. Låse bliver, hvor de er."
 };
 
@@ -3936,7 +3926,10 @@ function ruleKit(bw) {
   const pic = id => `<span class="r-pic">${getCardSVG(id, bw)}</span>`;
   const li = list => list.filter(Boolean).map(x => `<li>${x}</li>`).join('');
   const cols = (a, b) => `<div class="rules-cols"><div>${a}</div><div>${b}</div></div>`;
-  const trade = x => x.trade24 ? L("Derefter må I bytte ingredienser fra hånden, hvis begge siger ja, og lægge dem på pladen.") : L("Der byttes ikke kort, og kort på hånden kan ikke længere lægges.");
+  // Kagernes ❤, ingredienser og bagetid. Samme oversigt i begge dele, med den valgte udgaves tal
+  const cakeRow = () => `<div class="cake-row">${COOKIE_DEFS.map(c => `<div class="cake"><div class="cake-top">${pic(c.id)}<b>${c.hearts} ❤</b></div><strong>${c.name}</strong>
+            <div class="cake-req">${c.reqs.map(pic).join('')}</div>
+            <small>${c.clocks ? L("Ovn ({0} ur)", c.clocks) : L("Færdig straks")}</small></div>`).join('')}</div>`;
   // Ingredienser som felter og de øvrige kort i to grupper. amount(id) er teksten med antal, tom hvis kortet ikke skal med
   const ingRow = amount => `<div class="ing-row">${CARD_DEFS.filter(c => INGREDIENT_SET.has(c.id) && amount(c.id)).map(c => `<div>${pic(c.id)}<strong>${c.title}</strong><small>${amount(c.id)}</small></div>`).join('')}</div>`;
   const cardTable = amount => `<table class="mini-rule-table card-rules"><tbody>${["Hjælpe- & Reaktionskort", "Drillekort"].map((cat, i) => {
@@ -3945,12 +3938,12 @@ function ruleKit(bw) {
       `<tr><td>${pic(c.id)}</td><td><strong style="color:${bw ? '#000' : c.color}">${c.title}</strong> <span class="cnt">${amount(c.id)}</span></td><td>${cardRule(c.id)}</td></tr>`).join('') : '';
   }).join('')}</tbody></table>`;
   const has = id => (state.baseCounts[id] || 0) + (state.expCounts[id] || 0) > 0;
-  return { pic, li, cols, trade, ingRow, cardTable, has };
+  return { pic, li, cols, cakeRow, ingRow, cardTable, has };
 }
 
 // Del 1: hele Småknas og ikke mere end det. Kaldes med Småknas valgt. more: der kommer en del 2
 function lightRuleParts(bw, more, extraCards) {
-  const { pic, li, cols, trade, ingRow, cardTable, has } = ruleKit(bw), rules = state.baseRules;
+  const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw), rules = state.baseRules;
   const amount = id => [state.baseCounts[id] || '', state.expCounts[id] ? `${state.expCounts[id]} ★` : ''].filter(Boolean).join(' + ');
   // "<strong>Titel.</strong> Sætning. Sætning." som felt: første sætning for sig og resten som punkter
   const stepBox = (html, i) => {
@@ -3968,9 +3961,7 @@ function lightRuleParts(bw, more, extraCards) {
         </div>${more ? `<p class="new-here"><strong>${L("Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", '§')}</strong></p>` : ''}`;
   const cakes = `<h2>${L("Målet")}</h2>
         <p>${L("Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.")}</p>
-        <div class="cake-row">${COOKIE_DEFS.map(c => `<div class="cake"><div class="cake-top">${pic(c.id)}<b>${c.hearts} ❤</b></div><strong>${c.name}</strong>
-            <div class="cake-req">${c.reqs.map(pic).join('')}</div>
-            <small>${c.clocks ? L("Ovn ({0} ur)", c.clocks) : L("Færdig straks")}</small></div>`).join('')}</div>`;
+        ${cakeRow()}`;
   const setup = `<h2>${L("Gør klar")}</h2>
             <ol class="num">${li([
                 (needsTin ? L("Giv hver spiller en spilleplade og en lukket kagedåse.") : L("Giv hver spiller en spilleplade.")) + (more ? ' ' + L("Vend siden mærket Småknas opad.") : ''),
@@ -3998,7 +3989,7 @@ function lightRuleParts(bw, more, extraCards) {
         <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
         <div class="adv-row">${adventLeft().map(d => `<div class="adv"><strong>${L("{0}. december", d)}</strong>${renderCandlesSVG(ADVENT_DAYS.indexOf(d) + 1, bw)}<b>${L("+{0} KORT", rules.advent[d])}</b><small>${rules.drawPerTurn} + ${rules.advent[d]} = ${rules.drawPerTurn + rules.advent[d]}</small></div>`).join('')}</div>` : '';
   const ending = `<h2>${L("Juleaften: sådan slutter spillet")}</h2>
-            <ol class="num">${li([L("Når brikken når den 24., får alle én sidste tur, første spiller først."), trade(rules), L("Kager, der stadig er i ovnen, tæller med som 1 kage. Det samme gør en fuld række.") + (has("SPRÆNGT_SIKRING") ? ' ' + L("En fuld række med låst ovn tæller ikke med.") : ''), usesSheet() ? (until < 24 ? L("Ryk brikkerne frem efter de hemmelige sedler, én spiller ad gangen. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.") : L("Ryk brikkerne en sidste gang. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.")) : L("Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.")])}</ol>`;
+            <ol class="num">${li([L("Når brikken når den 24., får alle én sidste tur, første spiller først."), L("Kort på hånden kan nu ikke længere lægges."), L("Kager i ovnen og fulde rækker tæller med som 1 kage hver.") + (has("SPRÆNGT_SIKRING") ? ' ' + L("En fuld række med låst ovn tæller ikke med.") : ''), usesSheet() ? (until < 24 ? L("Ryk brikkerne frem efter de hemmelige sedler, én spiller ad gangen. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.") : L("Ryk brikkerne en sidste gang. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.")) : L("Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.")])}</ol>`;
   const cards = `<h2>${L("Kortene ({0} kort)", sumObj(state.baseCounts) + sumObj(state.expCounts))}</h2>${ingRow(amount)}${cardTable(amount)}`;
   const tease = `<h2>${L("Drillekort og forsvar")}</h2>
             <ul>${li([L("Drillekort må spilles fra første tur, og du må ramme den samme spiller flere gange."), L("Et drillekort skal have et gyldigt mål. Ellers bliver det på hånden."), (has("DØREN_LUKKET") || has("RISENGRØD")) && L("Nævn målet, før den anden svarer. Kun den, der bliver ramt, må svare med et reaktionskort."), L("Brugte kort lægges i afkastbunken med det samme."), L("Glemmer nogen at tjekke ovnen, må de gøre det, så snart I opdager det.")])}</ul>`;
@@ -4007,12 +3998,11 @@ function lightRuleParts(bw, more, extraCards) {
 
 // Del 2: kun det, der er anderledes eller nyt i forhold til Småknas. Kaldes med Juleknas valgt
 function fullRuleParts(bw, all) {
-  const { pic, li, cols, trade, ingRow, cardTable, has } = ruleKit(bw);
+  const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw);
   const br = state.baseRules, er = state.expRules, light = all.decks.generous_base, full = all.decks.optimized;
   const count = (d, id) => (d.baseCounts[id] || 0) + (d.expCounts[id] || 0);
   const isNew = id => count(full, id) && !count(light, id), orders = ordersOn(), smoke = state.smokeRule;
   const takenOut = CARD_DEFS.filter(c => count(light, c.id) > count(full, c.id)).map(c => `${count(light, c.id) - count(full, c.id)} × ${c.title}`).join(', ');
-  const locks = ["SPRÆNGT_SIKRING", "KLISTRET"].some(isNew);
   const intro = `<div class="rules-intro">
           <p class="hook">${L("Nogen ved dette bord har tænkt sig at brænde dine kager på.")}</p>
           <p>${L("I Juleknas kæmper I om at bage de bedste julekager inden juleaften, mens I stjæler hinandens smør, låser hinandens ovne og kalder det hygge.")} ${L("Bag småt og sikkert, eller gå efter de store kager, der står så længe i ovnen, at de når at få fjender. Smæk døren i. Slå igen med risengrød. Tilkald Bedste.")}</p>
@@ -4020,13 +4010,11 @@ function fullRuleParts(bw, all) {
           <p class="tagline"><strong>${L("Det er ikke slut, før det er i dåsen.")}</strong> <em>${L("Ingen nisser kom til skade under udviklingen. De er stadig derude. De har dit smør.")}</em></p>
         </div>
         <h2>${L("Den fulde Juleknas")}</h2><p>${L("Spil som i Småknas, men med disse ændringer og tilføjelser.")}</p>`;
-  const cake = (d, c) => `${d.recipeHearts[c.id]} ❤${light.recipeClocks[c.id] !== full.recipeClocks[c.id] ? ' · ' + (d.recipeClocks[c.id] ? L("Ovn ({0} ur)", d.recipeClocks[c.id]) : L("Færdig straks")) : ''}`;
   const changes = [
     [L("Kort i spillet"), ...[light, full].map(d => sumObj(d.baseCounts) + sumObj(d.expCounts))],
     [L("Kort før første tur"), br.startHand, er.startHand],
     [L("Kort pr. tur"), br.drawPerTurn, er.drawPerTurn],
-    ...adventLeft().map(d => [L("{0}. december", d), ...[br, er].map(x => L("+{0} KORT", x.advent[d]))]),
-    ...COOKIE_DEFS.map(c => [`${pic(c.id)} ${c.name}`, cake(light, c), cake(full, c)])
+    ...adventLeft().map(d => [L("{0}. december", d), ...[br, er].map(x => L("+{0} KORT", x.advent[d]))])
   ].filter(x => x[1] !== x[2]);
   const table = changes.length ? `<h2>${L("Det ændrer sig")}</h2>
         <table class="mini-rule-table cmp-table"><thead><tr><th></th><th><span class="ed-pill light">${L("Småknas")}</span></th><th><span class="ed-pill">${L("Juleknas")}</span></th></tr></thead><tbody>
@@ -4034,17 +4022,18 @@ function fullRuleParts(bw, all) {
   const setup = `<h2>${L("Gør klar")}</h2>
         <ul>${li([L("Brug også kortene med ★, og vend spillepladens ★-side opad."), takenOut && `${L("Tag disse kort fra")}: ${takenOut}.${count(light, "PAKKELEG") && !count(full, "PAKKELEG") ? ' ' + L("Spring derfor trin 4 i turen over.") : ''}`, orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
         <h2>${L("Juleaften")}</h2>
-        <ul>${li([er.trade24 !== br.trade24 && trade(er), orders && L("Vis jeres bestillinger, og læg ❤ til for dem, der er klaret."), isNew("SPRÆNGT_SIKRING") && L("En fuld række med låst ovn tæller ikke med.")])}</ul>`;
+        <ul>${li([orders && L("Vis jeres bestillinger, og læg ❤ til for dem, der er klaret."), isNew("SPRÆNGT_SIKRING") && L("Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.")])}</ul>`;
   const swap = `<h2>${L("Nye regler")}</h2><div class="turn-step"><h3>♻ ${L("Kassér 2 ens, træk 1")}</h3><p>${L("Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.")}</p></div>`;
   const smokeBox = smoke ? `<div class="turn-step two-col"><h3>🔥 ${L("Røg i køkkenet!")}</h3><ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget. I må gerne grine.")])}</ul></div>` : '';
   const fresh = CARD_DEFS.filter(c => !INGREDIENT_SET.has(c.id) && isNew(c.id)), more = id => { const n = count(full, id) - count(light, id); return n > 0 ? `+${n}${full.expCounts[id] ? ' ★' : ''}` : ''; };
   const starSum = CARD_DEFS.reduce((n, c) => n + Math.max(0, count(full, c.id) - count(light, c.id)), 0);
   const cards = `<h2>${L("Nye kort")}${starSum > 0 ? ` (${starSum} ★)` : ''}</h2>${ingRow(more)}${fresh.length ? cardTable(id => isNew(id) || !INGREDIENT_SET.has(id) && more(id) ? more(id) : '') : ''}
-        <ul>${li([has("MORMOR") && L("Bedstes hjælp beskytter også mod bytte og kan ikke bruges som betaling."), locks && L("Også låse lægges i afkastbunken. Brug en brik til at vise, hvad der er spærret."), has("SPRÆNGT_SIKRING") && has("KLISTRET") && L("En opskrift kan ikke være låst og klistret på samme tid.")])}</ul>`;
+        <ul>${li([has("MORMOR") && L("Bedstes hjælp beskytter også mod bytte og kan ikke bruges som betaling."), has("SPRÆNGT_SIKRING") && has("KLISTRET") && L("En opskrift kan ikke være låst og klistret på samme tid.")])}</ul>`;
   const ordersBlock = orders && `<h2>${L("Hemmelige bestillinger")}</h2>
         <p>${L("Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.")}${has("HOFLEVERANDØR") ? ' ' + L("En kage med Kgl. Hofleverandør tæller som 2.") : ''}</p>
         <div class="order-list">${ORDER_CARDS.map(o => `<div><p><strong>${o.name}</strong><br>${orderText(o).replace(/ × /g, '\u00a0×\u00a0')}</p><span class="order-pics">${orderItems(o).map(x => pic(x.cid)).join('')}</span><b>${o.hearts} ❤</b></div>`).join('')}</div>`;
-  return [[intro, cols(table, setup), swap, smokeBox, cards, ordersBlock]];
+  const cakes = `<h2>${L("Kagernes værdi og bagetid")}</h2>${cakeRow()}`;
+  return [[intro, cakes, cols(table, setup), swap, smokeBox, cards, ordersBlock]];
 }
 
 function buildRulesSheetsHTML(bw, all) {
@@ -4713,9 +4702,11 @@ function pickReturn(p, o, card, st, ctx) {
   return best;
 }
 
-// Udfør kortets effekt: att rammer a.o. Returnerer kort, der skifter hånd
-function applyAttack(att, a) {
+// Udfør kortets effekt: att rammer a.o. Returnerer kort, der skifter hånd.
+// Låsekort bliver liggende på modstanderens plade, til de er betalt, og tages derfor op af afkastbunken igen
+function applyAttack(att, a, discard) {
   const { card, o, cid, si } = a;
+  if (card === "SPRÆNGT_SIKRING" || card === "KLISTRET") discard.splice(discard.lastIndexOf(card), 1);
   if (card === "BRÆNDT_PÅ") { o.oven[cid] = 0; o.hof[cid] = false; }
   else if (card === "NISSEN_OVN") o.oven[cid]++;
   else if (card === "SPRÆNGT_SIKRING") o.lock[cid] = true;
@@ -4743,12 +4734,12 @@ function freeStuck(p, prio, discard) {
       const cheap = cookiesByValue().reverse();
       for (const c of cheap.slice(0, cheap.indexOf(cid))) {
         const si = p.rows[c].findIndex(v => INGREDIENT_SET.has(v) && reqs.includes(v));
-        if (si !== -1) { discard.push(p.rows[c][si]); p.rows[c][si] = null; p.stuck[cid] = false; return true; }
+        if (si !== -1) { discard.push(p.rows[c][si]); p.rows[c][si] = null; p.stuck[cid] = false; discard.push("KLISTRET"); return true; }
       }
     }
     if (!pay || (missing.length === 1 && spare(pay) <= 0)) return false; // gem den sidste ingrediens, der mangler
     p.hand.splice(p.hand.indexOf(pay), 1);
-    discard.push(pay);
+    discard.push(pay, "KLISTRET");
     p.stuck[cid] = false;
     return true;
   });
@@ -4774,6 +4765,7 @@ function unlockOvens(p, prio, order, discard) {
       discard.push(match);
     });
     p.lock[cid] = false;
+    discard.push("SPRÆNGT_SIKRING");
     opened.push(cid);
   });
   return opened;
@@ -5059,7 +5051,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
         if (b) simAttack(o, { ...b, card, o: att }, true);
         return;
       }
-      applyAttack(att, a);
+      applyAttack(att, a, discard);
     }
 
     function defendAttack(opp, card, returned) {
@@ -5150,7 +5142,6 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
     players.forEach(p => {
       // Obligatoriske kort modtaget efter sidste tur kan ikke længere spilles
       p.hand = p.hand.filter(c => c !== "PAKKELEG");
-      if (rules.trade24) mandatoryPlace(p);
       tryStartOven(p); // fulde rækker tæller, hvis ovnen ikke er låst
       cookieOrder.forEach(cid => { if (p.oven[cid] > 0) finishBake(p, cid, true); });
     });
@@ -5652,8 +5643,8 @@ function humanPlayMandatory() {
 }
 
 // Læg ingredienser, der kun passer ét sted. force: også når spilleren har slået autoplacering fra
-function autoPlaceUnambiguousHuman(force) {
-  if (!prefs.auto && !force) return;
+function autoPlaceUnambiguousHuman() {
+  if (!prefs.auto) return;
   const p = G.players[0];
   if (mandatoryCard(p)) return; // obligatoriske kort først
   let moved = true;
@@ -5732,7 +5723,7 @@ function humanFreeRecipe(cid) {
   if (!kinds.length && !onBoard) { notify("Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.", { list: uses.map(c => ({ c })) }); return; }
   const pay = (c, at) => {
     if (at) p.rows[at.cid][at.si] = null; else p.hand.splice(p.hand.indexOf(c), 1);
-    G.discard.push(c);
+    G.discard.push(c, "KLISTRET");
     p.stuck[cid] = false;
     addLog("🍯 Du fik {0} fri med 1 {1}.", { k: cid }, { c });
     endTarget();
@@ -5762,6 +5753,7 @@ function chooseUnlockCards(cid, picks) {
       G.discard.push(x.ing);
     });
     p.lock[cid] = false;
+    G.discard.push("SPRÆNGT_SIKRING");
     addLog("🔓 Du låste ovnen til {0} op med 2 × {1}.", { k: cid }, { c: item.ing });
     endTarget();
     autoPlaceUnambiguousHuman();
@@ -6031,7 +6023,7 @@ function launchAttack(att, a, returned, next) {
 
   const hit = asked => {
     if (me && card === "ROD_OPSKRIFT") { openRod(o, next); return; } // du flytter selv kortene
-    const got = applyAttack(att, a);
+    const got = applyAttack(att, a, G.discard);
     const did = [me ? meKey : you ? youKey : aiKey, ...args];
     let more = '';
     if (card === "LOMMETYV" && got && (me || you)) more = [me ? "Du fik <strong>{0}</strong>." : "Du mistede <strong>{0}</strong>.", { c: got }];
@@ -6417,7 +6409,6 @@ function finishWholeGame() {
   G.smokeOpportunity = null;
   document.getElementById('smoke-alert-bar').style.display = 'none';
   G.players.forEach(p => {
-    if (G.rules.trade24) { if (p.isAI) aiAutoPlace(p); else autoPlaceUnambiguousHuman(true); }
     COOKIE_DEFS.forEach(ck => {
       if (p.oven[ck.id] === 0 && !p.lock[ck.id] && p.rows[ck.id].every(v => v !== null)) {
         p.rows[ck.id].fill(null);
