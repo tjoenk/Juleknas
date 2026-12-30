@@ -67,15 +67,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
 | `ADVENTSLYS` | `adventslys.webp` | one lit candle with fir and a red ribbon. The calendar repeats it 1 to 4 times |
 | `JULETRÆ` | `juletrae.webp` | the Christmas tree on 24 December in the calendar |
-| `KAL_HJERTE` | `kal-honninghjerte.webp` | a gingerbread heart, on ordinary days in the calendar |
-| `KAL_KRÆMMERHUS` | `kal-kraemmerhus.webp` | a paper cone with sweets, on ordinary days in the calendar |
-| `KAL_NISSEHUE` | `kal-nissehue.webp` | a red elf hat, on ordinary days in the calendar |
-| `KAL_GRANKOGLE` | `kal-grankogle.webp` | a fir sprig with a cone, on ordinary days in the calendar |
-| `KAL_STJERNE` | `kal-stjerne.webp` | a golden star, on ordinary days in the calendar |
-| `KAL_VANTER` | `kal-vanter.webp` | a pair of mittens, on ordinary days in the calendar |
-| `KAL_KAKAO` | `kal-kakao.webp` | a cup of hot cocoa, on ordinary days in the calendar |
-| `KAL_TROMME` | `kal-tromme.webp` | a small drum, on ordinary days in the calendar |
-| `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 160 × 140 px |
+| `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 280 × 245 px, each number in the middle of its cell |
 | `ADVENT` | `kal-advent.webp` | the painted word "Advent" on the four Advent days, in every language but Finnish |
 | `JULEAFTEN` | `kal-juleaften.webp` | the painted word "Juleaften" on 24 December, used in Danish only |
 | `TITEL_FLAD` | `titel-juleknas-flad.webp` | the title "Juleknas" without the arch, on the calendar |
