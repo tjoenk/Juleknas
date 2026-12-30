@@ -2518,6 +2518,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.4", items: [] },
   { v: "2.13.3", items: [] },
   { v: "2.13.2", items: [] },
   { v: "2.13.1", items: [] },
@@ -2786,7 +2787,7 @@ const ART_NAMES = {
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
 const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 25, OVN_0: 26.5, MORMOR: 22.4, VARMLUFT: 22, TURBO: 23, DØREN_LUKKET: 22, RISENGRØD: 22, PAKKELEG: 25.5, HOFLEVERANDØR: 22, NISSEN_OVN: 23, BRÆNDT_PÅ: 25 };
 // Så mange mm flyttes motivet ned på kortet
-const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3 };
+const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3, BRÆNDT_PÅ: -3.5 }; // røgen går op bag banneret
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
