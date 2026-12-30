@@ -7,7 +7,7 @@ One image per motif. The same file is used on cards, player boards, rules and in
 - **Change:** replace the file and raise the version in `CHANGELOG`, so browsers fetch the new one.
 - **Add:** save the file here with the name below and add its id to `ART_READY` in `index.html`.
 
-A motif that is not in `ART_READY`, or whose file is missing, uses the built-in drawing. Black & white prints are made from the same file.
+The images are shown when **Artwork** is set to **New artwork**, in the print section or in Play. A motif that is not in `ART_READY`, or whose file is missing, uses the built-in drawing. Black & white prints are made from the same file.
 
 Use **1 of each** in the print section to check everything on paper.
 

@@ -1745,12 +1745,17 @@
               <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
               <strong>Liggende A4:</strong> Spilleplader &amp; Adventskalendere
             </label>
-            <span style="margin-left:auto; display:inline-flex; align-items:center; gap:8px;">
-              <strong style="font-size:12.5px;">Grafik:</strong>
+            <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px 14px;">
+              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Tegninger:</strong>
+              <select id="pref-art" aria-label="Tegninger" onchange="setPref('art', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
+                <option value="simple">Enkle streger</option>
+                <option value="new">Ny grafik</option>
+              </select></span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Grafik:</strong>
               <select id="print-color-mode" onchange="renderPrintPreview()" style="padding:4px 8px; border-radius:5px; font-weight:600;">
                 <option value="color">Farve (Playtest-farver)</option>
                 <option value="bw">Sort/Hvid (Toner-venlig)</option>
-              </select>
+              </select></span>
             </span>
           </div>
 
@@ -1879,6 +1884,13 @@
               <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
               <button type="button" data-pref="board" data-val="text" onclick="setPref('board', 'text')">Tekst</button>
               <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
+            </span>
+          </div>
+          <div role="group" aria-labelledby="pref-art-label">
+            <strong id="pref-art-label">Tegninger:</strong>
+            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
+              <button type="button" data-pref="art" data-val="simple" onclick="setPref('art', 'simple')">Enkle streger</button>
+              <button type="button" data-pref="art" data-val="new" onclick="setPref('art', 'new')">Ny grafik</button>
             </span>
           </div>
           <div role="group" aria-labelledby="pref-menu-label">
@@ -2418,6 +2430,8 @@ const I18N_ROWS = [
   ["Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de.", "Låskort ligger kvar på spelplanen tills de är betalda. Först då slängs de.", "Låsekort blir liggende på brettet til de er betalt. Først da kastes de.", "Lukituskortit jäävät laudalle, kunnes ne on maksettu. Vasta sitten ne hylätään.", "Lock cards stay on the board until paid for. Only then are they discarded."],
   ["Sæt alle til 0", "Sätt alla till 0", "Sett alle til 0", "Aseta kaikki nollaan", "Set all to 0"],
   ["Grafikken Julestik er taget ud af printet.", "Grafiken Julgravyr har tagits bort från utskriften.", "Grafikken Julestikk er tatt ut av utskriften.", "Joulukaiverrus-grafiikka on poistettu tulostuksesta.", "The Christmas engraving graphics have been removed from the print."],
+  ["Tegninger:", "Teckningar:", "Tegninger:", "Piirrokset:", "Artwork:"], ["Enkle streger", "Enkla streck", "Enkle streker", "Yksinkertaiset viivat", "Simple lines"], ["Ny grafik", "Ny grafik", "Ny grafikk", "Uusi grafiikka", "New artwork"],
+  ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger.", "Du kan nu välja mellan enkla streck och ny grafik under utskrift och i Spela. Den nya grafiken är inte klar, så vissa kort har fortfarande de enkla strecken.", "Du kan nå velge mellom enkle streker og ny grafikk under utskrift og i Spill. Den nye grafikken er ikke ferdig, så noen kort har fortsatt de enkle strekene.", "Voit nyt valita yksinkertaisten viivojen ja uuden grafiikan välillä tulostuksessa ja Pelaa-välilehdellä. Uusi grafiikka ei ole vielä valmis, joten joissakin korteissa on yhä yksinkertaiset viivat.", "You can now choose between simple lines and new artwork under print and in Play. The new artwork is not finished, so some cards still use the simple lines."],
   ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
   ["Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan för varje version och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett til hver utgave og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta kumpaankin versioon ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board for each edition and one calendar in the same print. For working on the graphics."],
   ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
@@ -2443,6 +2457,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.0", items: ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger."] },
   { v: "2.8.3", items: [] },
   { v: "2.8.2", items: [] },
   { v: "2.8.1", items: [] },
@@ -2634,6 +2649,7 @@ const SHORT_NAME = {
 Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
 
 /* Tegninger som billedfiler. Hvert motiv har én fil, assets/<navn>.webp, som bruges på kort, plader, regler og i spillet.
+   Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
 const ART_READY = ["MEL", "NISSEN_STJÆLER", "BRUNKAGER"];
@@ -2648,12 +2664,13 @@ const ART_NAMES = {
   SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
 };
 const artMissing = new Set(); // filer, der ikke kunne hentes
-const hasArt = id => ART_READY.includes(id) && !artMissing.has(id);
+const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
 const artURL = id => new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
 const artImage = (id, x, y, w, h) => `<image href="${artURL(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 const artGray = bw => bw ? 'filter:grayscale(1);' : '';
 function loadArt() {
+  if (prefs.art !== 'new') return;
   Promise.all(ART_READY.map(id => new Promise(done => {
     const img = new Image();
     img.onload = () => done(true);
@@ -5278,9 +5295,10 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons' };
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple' }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
+  if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -5309,12 +5327,14 @@ function toggleFold(btn) {
 }
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
+  document.getElementById('pref-art').value = prefs.art;
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
 function setPref(key, val) {
   prefs[key] = val;
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
+  if (key === 'art') { loadArt(); applyLang(); return; }
   if (!G) return;
   // Slås autoplacering til midt i din tur, lægges kortene med det samme (men ikke midt i et målvalg)
   if (key === 'auto' && val && G.turnIdx === 0 && G.phase === "ACTION" && !G.target) {
