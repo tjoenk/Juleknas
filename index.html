@@ -529,6 +529,12 @@
   .p-card-title.long-title {
     font-size: 5.5pt;
   }
+  /* Banneret går lidt ud over rammen i siderne */
+  .p-card-frame.has-banner { overflow: visible; }
+  .has-banner .p-card-art { overflow-x: clip; }
+  .p-card-title.banner { border: 0; background: none; padding: 0; position: relative; z-index: 1; }
+  .p-card-title.banner svg { position: absolute; left: 50%; top: -0.3mm; width: 28.2mm; height: 6.17mm; margin-left: -14.1mm; font-weight: 800; }
+  .p-card-title.banner text { fill: #111; letter-spacing: 0; }
   .p-card-art {
     flex: 1;
     display: flex;
@@ -2460,6 +2466,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.10.0", items: [] },
   { v: "2.9.19", items: [] },
   { v: "2.9.18", items: [] },
   { v: "2.9.17", items: [] },
@@ -2674,7 +2681,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2683,7 +2690,8 @@ const ART_NAMES = {
   KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
-  SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
+  SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys",
+  BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
 const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 25, OVN_0: 26.5 };
@@ -3670,19 +3678,33 @@ const boardName = () => L(isSimple() ? "Småknas" : "Juleknas");
 const calRules = () => isSimple() ? state.baseRules : state.expRules;
 const calendarNote = () => isSimple() ? L("Træk {0} kort/tur", state.baseRules.drawPerTurn)
   : L("Træk {0} kort/tur (Småknas: {1}) · Juleknas: Kassér 2 ens, træk 1", state.expRules.drawPerTurn, state.baseRules.drawPerTurn);
+// Kortets titel. Med ny grafik står den på et buet banner, og skriften bliver så stor, som der er plads til
+let bannerNo = 0, bannerCtx;
+function cardTitleHTML(title, long, bw) {
+  if (!hasArt('BANNER')) return `<div class="p-card-title ${long ? 'long-title' : ''}">${title}</div>`;
+  const text = title.toUpperCase(), id = `banner-${++bannerNo}`;
+  bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
+  bannerCtx.font = `800 100px ${getComputedStyle(document.body).fontFamily}`;
+  const size = Math.min(158, 1375 / (bannerCtx.measureText(text).width / 100)); // 1375 = plads mellem bannerets folder
+  // buen går midt mellem de røde linjer og flyttes ned med det halve af bogstavernes højde
+  const y = v => (v + size * .363).toFixed(1);
+  return `<div class="p-card-title banner"><svg viewBox="54 50 1892 414"><g style="${artGray(bw)}">${artImage('BANNER', 54, 50, 1892, 414)}</g><path id="${id}" d="M300 ${y(245)} Q1000 ${y(135)} 1700 ${y(245)}" fill="none"/><text font-size="${size.toFixed(1)}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${text}</textPath></text></svg></div>`;
+}
+const bannerClass = () => hasArt('BANNER') ? 'has-banner' : '';
+
 function renderCardHTML(cardDef, isStar, bw) {
   const desc = cardText(cardDef.id) || "";
   const hasText = desc.length > 0;
   const longTitle = cardDef.title.length >= 16;
   const longText = lang === 'da' ? '' : desc.length > 92 ? 'xlong' : desc.length > 80 ? 'long' : '';
   return `<div class="p-card ${hasText ? 'has-text' : ''}">
-    <div class="p-card-frame" style="--c-frame:${cardDef.color}; --c-bg:${cardDef.bg}; --c-orn:${cardDef.color};">
+    <div class="p-card-frame ${bannerClass()}" style="--c-frame:${cardDef.color}; --c-bg:${cardDef.bg}; --c-orn:${cardDef.color};">
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span class="star-badge">${isStar ? '★' : ''}</span>
         <span class="corner-orn">♥</span>
       </div>
-      <div class="p-card-title ${longTitle ? 'long-title' : ''}">${cardDef.title}</div>
+      ${cardTitleHTML(cardDef.title, longTitle, bw)}
       <div class="p-card-art">${getCardSVG(cardDef.id, bw)}</div>
       ${hasText ? `<div class="p-card-desc ${longText}">${desc}</div>` : ''}
       <div class="p-card-bot">
@@ -3706,13 +3728,13 @@ const heartLines = groups => groups.map(g => `<small>${editionNames(g.keys)}</sm
 function renderRecipeCardHTML(cookieDef, bw, all) {
   const groups = all ? all.groups(d => d.recipeHearts[cookieDef.id]) : [];
   return `<div class="p-card">
-    <div class="p-card-frame" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">
+    <div class="p-card-frame ${bannerClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span></span>
         <span class="corner-orn">♥</span>
       </div>
-      <div class="p-card-title ${cookieDef.name.length >= 13 ? 'long-title' : ''}">${cookieDef.name.toUpperCase()}</div>
+      ${cardTitleHTML(cookieDef.name.toUpperCase(), cookieDef.name.length >= 13, bw)}
       <div class="p-card-art">${getCardSVG(cookieDef.id, bw)}</div>
       <div class="p-card-hearts ${groups.length > 1 ? 'split' : ''}">${groups.length > 1 ? heartLines(groups) : renderHeartsRows(cookieDef.hearts)}</div>
       <div class="p-card-bot">
@@ -3726,13 +3748,13 @@ function renderRecipeCardHTML(cookieDef, bw, all) {
 function renderOrderCardHTML(o, bw) {
   const items = orderItems(o);
   return `<div class="p-card">
-    <div class="p-card-frame" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">
+    <div class="p-card-frame ${bannerClass()}" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span class="order-tag">${L("BESTILLING")}</span>
         <span class="corner-orn">♥</span>
       </div>
-      <div class="p-card-title ${o.name.length >= 13 ? 'long-title' : ''}">${o.name}</div>
+      ${cardTitleHTML(o.name, o.name.length >= 13, bw)}
       <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<b>${x.n} ×</b><span>${COOKIE_BY_ID[x.cid].name}</span></div>`).join('')}</div>
       <div class="p-card-hearts">${o.hearts} ❤</div>
       <div class="p-card-bot">
