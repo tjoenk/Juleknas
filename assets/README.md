@@ -55,8 +55,8 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | golden ridged ring-shaped butter cookies on the same plate with a red bow |
 | `BRUNKAGER` | `brunkager.webp` | a plate of round brown cookies with almonds, with a red and green rim and a red bow |
-| `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
-| `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
+| `OVN` | `ovn.webp` | the same tall stove, closed, with a large, empty, glowing window. About 600 × 880 px |
+| `OVN_0` | `ovn-aaben.webp` | a tall cast-iron stove with the door open, two trays of cookies and steam. About 600 × 880 px |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
 | `SPILLEPLADE` | `spilleplade.webp` | the elf with the open cookie tins, on the player board |
@@ -79,7 +79,7 @@ Some files have other proportions:
 
 - **`banner.webp`:** 1200 × 263 px. The page stretches it 25% in height. The title follows the arch, so a new banner needs the same shape, or new positions in `cardTitleHTML`.
 - **The corner flourish** is not a file. It is a vector path (`CORNER_CURL` and `CORNER_HEART` in `index.html`), so each card can use its own color. It is drawn for the top left corner and mirrored to the others.
-- **`ovn.webp`:** the clocks are drawn on top, so the window must cover 20–80% of the width and 39–66% of the height. If the window moves, change the `art` positions in `ovenClocks`.
+- **`ovn.webp`:** the clocks are drawn on top, so the window must cover 24–76% of the width and 35–77% of the height. If the window moves, change the `art` positions in `ovenClocks`.
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.
 
