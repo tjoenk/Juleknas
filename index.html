@@ -1729,7 +1729,7 @@
 
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">1 af hver</button>
-            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, én spilleplade og én kalender i samme print. Til arbejdet med grafikken.</span>
+            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.</span>
           </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Begge udgaver samlet</strong></label>
@@ -2419,7 +2419,7 @@ const I18N_ROWS = [
   ["Sæt alle til 0", "Sätt alla till 0", "Sett alle til 0", "Aseta kaikki nollaan", "Set all to 0"],
   ["Grafikken Julestik er taget ud af printet.", "Grafiken Julgravyr har tagits bort från utskriften.", "Grafikken Julestikk er tatt ut av utskriften.", "Joulukaiverrus-grafiikka on poistettu tulostuksesta.", "The Christmas engraving graphics have been removed from the print."],
   ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
-  ["Ét af hvert kort, én spilleplade og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board and one calendar in the same print. For working on the graphics."],
+  ["Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan för varje version och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett til hver utgave og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta kumpaankin versioon ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board for each edition and one calendar in the same print. For working on the graphics."],
   ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
   ["Spilleplade", "Spelplan", "Spillebrett", "Pelilauta", "Player board"],
   ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print.", "Ny knapp under utskrift: 1 av varje visar ett av varje kort, en spelplan och en kalender i samma utskrift.", "Ny knapp under utskrift: 1 av hver viser ett av hvert kort, ett spillebrett og én kalender i samme utskrift.", "Uusi painike tulostuksessa: 1 kutakin näyttää yhden kutakin korttia, yhden pelilaudan ja yhden kalenterin samassa tulosteessa.", "New button under print: 1 of each shows one of each card, one player board and one calendar in the same print."],
@@ -2443,6 +2443,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.8.1", items: [] },
   { v: "2.8.0", items: ["Grafikken Julestik er taget ud af printet."] },
   { v: "2.7.0", items: ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print."] },
   { v: "2.6.0", items: ["Under Kortfordeling kan du nu sætte alle kort til 0 med ét tryk."] },
@@ -4122,7 +4123,7 @@ function togglePrintAll(on) {
   renderScoreSettings();
   renderPrintPreview();
 }
-// 1 af hver: ét af hvert kort, én spilleplade og én kalender i samme print, uanset kortfordelingen. Til arbejdet med grafikken
+// 1 af hver: ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print, uanset kortfordelingen. Til arbejdet med grafikken
 let printSample = false;
 function toggleSample() {
   printSample = !printSample;
@@ -4136,8 +4137,9 @@ function sampleSheets(bw, sheets, captions) {
   // Kort, der kun findes som ★-kort, vises med ★
   const cards = CARD_DEFS.map(c => renderCardHTML(c, !BASE_COUNTS[c.id], bw));
   chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw))], L("Ét af hvert kort"), sheets, captions);
-  captions.push(L("Spilleplade") + ' · ' + L(EDITIONS[currentPreset()].short), L("Adventskalender"));
-  sheets.push(...[buildPlayerBoardSheetHTML(1, bw), buildCalendarSheetHTML(bw)].map(html => `<div class="turn-page">${html}</div>`));
+  const boards = ["generous_base", "optimized"];
+  captions.push(...boards.map(k => L("Spilleplade") + ' · ' + L(EDITIONS[k].short)), L("Adventskalender"));
+  sheets.push(...[...boards.map(k => withEdition(k, () => buildPlayerBoardSheetHTML(1, bw))), buildCalendarSheetHTML(bw)].map(html => `<div class="turn-page">${html}</div>`));
 }
 function renderPrintPreview() {
   // Det samlede print tager udgangspunkt i Juleknas
