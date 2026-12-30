@@ -672,16 +672,16 @@
   .has-art .cal-grid { gap: 2.4mm; }
   .has-art .cal-tile:not(.advent-day, .xmas-day) { background: #fffdf6; }
   .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
-  .cal-tree { position: absolute; right: 0.6mm; top: 0.8mm; width: 17.4mm; height: 23.6mm; }
+  .cal-tree { position: absolute; right: 0.6mm; top: 1mm; width: 17.4mm; height: 25mm; }
   .has-art .cal-tile.xmas-day { background: #fffdf6; border-color: #9e2a2b; }
   .bw-mode .has-art .cal-tile.xmas-day { background: #ffffff !important; }
-  .cal-eve { position: absolute; left: 0; bottom: 0.7mm; width: 100%; height: 9.4mm; }
-  .cal-plus { position: absolute; left: 0; right: 0; bottom: 1mm; margin: auto; width: 21.87mm; height: 7mm; }
-  .cal-advent { position: absolute; right: 0.6mm; top: 1.6mm; width: 17.8mm; height: 6mm; }
+  .cal-eve { position: absolute; left: 0; bottom: 0.4mm; width: 100%; height: 7.4mm; }
+  .cal-plus { position: absolute; left: 0; right: 0; bottom: 0.5mm; margin: auto; width: 20mm; height: 6.4mm; }
+  .cal-advent { position: absolute; right: 0.6mm; top: 3.6mm; width: 17.8mm; height: 6mm; }
   /* Tallet er lige stort alle dage: midt i feltet, og til venstre på advent og den 24. */
   .cal-digits { position: absolute; inset: 0; margin: auto; width: 20.6mm; height: 18mm; }
-  .advent-day .cal-digits, .xmas-day .cal-digits { inset: 5mm auto auto 0.4mm; margin: 0; }
-  .cal-candles { position: absolute; right: 0.4mm; top: 10mm; width: 16.9mm; height: 11.4mm; }
+  .advent-day .cal-digits, .xmas-day .cal-digits { inset: 0 auto 0 0.4mm; margin: auto 0; }
+  .cal-candles { position: absolute; right: 0.4mm; top: 13.4mm; width: 16.9mm; height: 11.4mm; }
   .cal-title { height: 19mm; width: 54.9mm; flex: none; }
   .cal-curl { width: 80mm; height: 9.0mm; flex: none; }
   .cal-curl.right { transform: scaleX(-1); }
@@ -2497,6 +2497,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.17", items: [] },
   { v: "2.12.16", items: [] },
   { v: "2.12.15", items: [] },
   { v: "2.12.14", items: [] },
