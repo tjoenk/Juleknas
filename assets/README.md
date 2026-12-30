@@ -38,7 +38,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `ÆG` | `aeg.webp` | a brown egg on a little straw |
 | `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun, rolling out dough |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
-| `TURBO` | `turbo-bagning.webp` | a kitchen timer racing at full speed |
+| `TURBO` | `turbo-bagning.webp` | two winged clocks flying away: time flies |
 | `DØREN_LUKKET` | `doeren-er-lukket.webp` | a firmly closed wooden door |
 | `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
 | `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
