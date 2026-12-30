@@ -323,6 +323,9 @@
     gap: 8px;
     margin-top: 10px;
   }
+  #pr-sample[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .print-toolbar.sampling .chk-label { opacity: .45; }
+  .turn-page { display: contents; }
   .sheet-pill {
     background: var(--cream);
     border: 1px solid var(--border);
@@ -1376,6 +1379,10 @@
     }
     /* Hvert ark er én fast blok. Ellers skubber Safari indholdet ned og laver ekstra, næsten tomme sider */
     .a4-portrait-sheet, .a4-landscape-sheet { contain: size layout; }
+    /* 1 af hver: de liggende ark drejes, så hele printet kan være på stående A4 */
+    .turn-page { display: block; position: relative; width: 210mm; height: 296.5mm; overflow: hidden; contain: size layout; break-after: page; break-inside: avoid; }
+    .turn-page .a4-landscape-sheet { position: absolute; left: 210mm; top: 0; transform: rotate(90deg); transform-origin: 0 0; }
+    .turn-page:last-child { break-after: auto; }
     .a4-portrait-sheet:last-child,
     .a4-landscape-sheet:last-child {
       page-break-after: auto !important;
@@ -1719,8 +1726,7 @@
           </h2>
           <div class="sheet-summary" id="sheet-summary-pills"></div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            <button type="button" class="btn btn-sm" onclick="setAllCounts(0)">Sæt alle til 0</button>
-            <button type="button" class="btn btn-sm" onclick="setAllCounts(1)">Sæt alle til 1</button>
+            <button type="button" class="btn btn-sm" onclick="clearCounts()">Sæt alle til 0</button>
           </div>
           <div style="margin-top:10px; max-height:620px; overflow-y:auto;">
             <table class="dist-table">
@@ -1754,6 +1760,10 @@
             </div>
           </div>
 
+          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
+            <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">1 af hver</button>
+            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, én spilleplade og én kalender i samme print. Til arbejdet med grafikken.</span>
+          </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Begge udgaver samlet</strong></label>
             <span style="font-size:12.5px; color:var(--muted);">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print liggende A4 på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
@@ -2478,8 +2488,12 @@ const I18N_ROWS = [
   ["Når spillet slutter juleaften, må I ikke længere bytte ingredienser. Kager i ovnen og fulde rækker tæller stadig med, hvis ovnen ikke er låst.", "När spelet slutar på julafton får ni inte längre byta ingredienser. Kakor i ugnen och fulla rader räknas fortfarande om ugnen inte är låst.", "Når spillet slutter på julaften, kan dere ikke lenger bytte ingredienser. Kaker i ovnen og fulle rader teller fortsatt hvis ovnen ikke er låst.", "Kun peli päättyy jouluaattona, aineksia ei enää vaihdeta. Uunissa olevat ja täydet rivit lasketaan yhä, jos uuni ei ole lukossa.", "When the game ends on Christmas Eve, you can no longer trade ingredients. Bakes in the oven and full rows still count if the oven is not locked."],
   ["Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de.", "Låskort ligger kvar på spelplanen tills de är betalda. Först då slängs de.", "Låsekort blir liggende på brettet til de er betalt. Først da kastes de.", "Lukituskortit jäävät laudalle, kunnes ne on maksettu. Vasta sitten ne hylätään.", "Lock cards stay on the board until paid for. Only then are they discarded."],
   ["Sæt alle til 0", "Sätt alla till 0", "Sett alle til 0", "Aseta kaikki nollaan", "Set all to 0"],
-  ["Sæt alle til 1", "Sätt alla till 1", "Sett alle til 1", "Aseta kaikki ykköseen", "Set all to 1"],
-  ["Under Kortfordeling kan du nu sætte alle kort til 0 eller 1 med ét tryk.", "Under Kortfördelning kan du nu sätta alla kort till 0 eller 1 med ett tryck.", "Under Kortfordeling kan du nå sette alle kort til 0 eller 1 med ett trykk.", "Korttijakaumassa voit nyt asettaa kaikkien korttien määräksi 0 tai 1 yhdellä napautuksella.", "Under Card distribution you can now set all cards to 0 or 1 with one tap."],
+  ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
+  ["Ét af hvert kort, én spilleplade og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board and one calendar in the same print. For working on the graphics."],
+  ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
+  ["Spilleplade", "Spelplan", "Spillebrett", "Pelilauta", "Player board"],
+  ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print.", "Ny knapp under utskrift: 1 av varje visar ett av varje kort, en spelplan och en kalender i samma utskrift.", "Ny knapp under utskrift: 1 av hver viser ett av hvert kort, ett spillebrett og én kalender i samme utskrift.", "Uusi painike tulostuksessa: 1 kutakin näyttää yhden kutakin korttia, yhden pelilaudan ja yhden kalenterin samassa tulosteessa.", "New button under print: 1 of each shows one of each card, one player board and one calendar in the same print."],
+  ["Under Kortfordeling kan du nu sætte alle kort til 0 med ét tryk.", "Under Kortfördelning kan du nu sätta alla kort till 0 med ett tryck.", "Under Kortfordeling kan du nå sette alle kort til 0 med ett trykk.", "Korttijakaumassa voit nyt asettaa kaikkien korttien määräksi 0 yhdellä napautuksella.", "Under Card distribution you can now set all cards to 0 with one tap."],
   ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil.", "Automatisk placering av kort är nu avstängd som standard. Du kan slå på den under Spela.", "Automatisk plassering av kort er nå slått av som standard. Du kan slå den på under Spill.", "Korttien automaattinen asettaminen on nyt oletuksena pois käytöstä. Voit ottaa sen käyttöön Pelaa-välilehdellä.", "Automatic card placement is now off by default. You can turn it on under Play."],
   ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Paketlek är inte längre med i Julknas, men finns kvar i Småknas.", "Pakkelek er ikke lenger med i Juleknas, men fortsatt i Småknas.", "Pakettileikki ei ole enää mukana Meni pipariksi -pelissä, mutta on yhä Pikku piparissa.", "Pass the Parcel is no longer in Christmas Crunch, but still in Little Crunch."],
   ["Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød.", "Ett kort som har skickats tillbaka med Gröt kan nu stoppas med Dörren är stängd! eller skickas vidare med en ny Gröt.", "Et kort som er sendt i retur med Grøt, kan nå stoppes med Døren er stengt! eller sendes videre med en ny Grøt.", "Puurolla palautetun kortin voi nyt pysäyttää kortilla Ovi on kiinni! tai lähettää eteenpäin uudella Puurolla.", "A card returned with Porridge can now be stopped with The Door Is Shut! or sent on with another Porridge."],
@@ -2499,7 +2513,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
-  { v: "2.6.0", items: ["Under Kortfordeling kan du nu sætte alle kort til 0 eller 1 med ét tryk."] },
+  { v: "2.7.0", items: ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print."] },
+  { v: "2.6.0", items: ["Under Kortfordeling kan du nu sætte alle kort til 0 med ét tryk."] },
   { v: "2.5.3", items: [] },
   { v: "2.5.2", items: [] },
   { v: "2.5.1", items: ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil."] },
@@ -3425,11 +3440,11 @@ function setCount(pool, id, val) {
   keepInPlace(countsChanged);
 }
 
-// Sæt alle kort i tabellen til samme antal. ★-kortene afgør udgaven, så den kan skifte.
+// Sæt alle kort i tabellen til 0. Uden ★-kort skifter udgaven til Småknas.
 // Egne ændringer i den udgave, man forlader, gemmes, så de er der, når man vælger den igen
-function setAllCounts(n) {
+function clearCounts() {
   const cur = currentPreset(), kept = deckChanged(cur) ? clone(editionDeck(cur)) : null;
-  [state.baseCounts, state.expCounts, ...(usesSheet() ? [] : [state.recipeCounts])].forEach(map => Object.keys(map).forEach(id => { map[id] = n; }));
+  [state.baseCounts, state.expCounts, ...(usesSheet() ? [] : [state.recipeCounts])].forEach(map => Object.keys(map).forEach(id => { map[id] = 0; }));
   if (currentPreset() !== cur) {
     state.editions = { ...state.editions };
     if (kept) state.editions[cur] = kept; else delete state.editions[cur];
@@ -3611,6 +3626,7 @@ function importSettingsJSON(ev) {
    3. A4 PLAYTEST PRINT GENERATOR (CARDS, RULES, BOARDS, CALENDARS)
    ========================================================================= */
 function getPrintOrient() {
+  if (printSample) return 'portrait';
   const el = document.querySelector('input[name="print-orient"]:checked');
   return el ? el.value : 'portrait';
 }
@@ -4282,9 +4298,26 @@ function togglePrintAll(on) {
   renderScoreSettings();
   renderPrintPreview();
 }
+// 1 af hver: ét af hvert kort, én spilleplade og én kalender i samme print, uanset kortfordelingen. Til arbejdet med grafikken
+let printSample = false;
+function toggleSample() {
+  printSample = !printSample;
+  document.getElementById('pr-sample').setAttribute('aria-pressed', printSample);
+  const bar = document.querySelector('.print-toolbar');
+  bar.classList.toggle('sampling', printSample);
+  bar.querySelectorAll('input, #pr-board-count').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
+  onPrintFilterChange();
+}
+function sampleSheets(bw, sheets, captions) {
+  // Kort, der kun findes som ★-kort, vises med ★
+  const cards = CARD_DEFS.map(c => renderCardHTML(c, !BASE_COUNTS[c.id], bw));
+  chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw))], L("Ét af hvert kort"), sheets, captions);
+  captions.push(L("Spilleplade") + ' · ' + L(EDITIONS[currentPreset()].short), L("Adventskalender"));
+  sheets.push(...[buildPlayerBoardSheetHTML(1, bw), buildCalendarSheetHTML(bw)].map(html => `<div class="turn-page">${html}</div>`));
+}
 function renderPrintPreview() {
   // Det samlede print tager udgangspunkt i Juleknas
-  if (document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
+  if (!printSample && document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
   else renderPrintSheets(null);
 }
 function renderPrintSheets(all) {
@@ -4298,7 +4331,8 @@ function renderPrintSheets(all) {
   const sheets = [];
   const captions = [];
 
-  if (orient === 'portrait') {
+  if (printSample) sampleSheets(bw, sheets, captions);
+  else if (orient === 'portrait') {
     const incRules   = document.getElementById('pr-inc-rules').checked;
     const incBase    = document.getElementById('pr-inc-base').checked;
     const incExp     = document.getElementById('pr-inc-exp').checked;
