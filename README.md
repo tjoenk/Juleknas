@@ -43,7 +43,7 @@ The rules are included in the print.
 
 ## For developers
 
-The whole site is one file, `index.html`, with no build step and no dependencies. Clone the project and open the file in a browser.
+The whole site is `index.html`, with no build step and no dependencies. Artwork can be added as image files in [`assets`](assets/README.md). Clone the project and open the file in a browser.
 
 - Versions and news are in `CHANGELOG` in `index.html`, newest first.
 - Translations are in `I18N_ROWS`: Danish, Swedish, Norwegian, Finnish and English.

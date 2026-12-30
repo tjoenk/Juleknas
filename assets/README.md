@@ -1,0 +1,67 @@
+# Artwork
+
+One image per motif. The same file is used on cards, player boards, rules and in the digital game. Frames, titles, texts, ❤ and numbers are added by `index.html`, so they must not be in the images.
+
+## Add or change an image
+
+- **Change:** replace the file and raise the version in `CHANGELOG`, so browsers fetch the new one.
+- **Add:** save the file here with the name below and add its id to `ART_READY` in `index.html`.
+
+The images are shown when **Artwork** is set to **New artwork**, in the print section or in Play. A motif that is not in `ART_READY`, or whose file is missing, uses the built-in drawing. Black & white prints are made from the same file.
+
+Use **1 of each** in the print section to check everything on paper.
+
+## Requirements
+
+- WebP with a transparent background, about 600 × 600 px and preferably below 60 KB
+- One centred motif that fills most of the image
+- Bold, simple shapes: the drawing is only about 15–21 mm on a card, and 9 mm on some orders
+- No text, frame or ground shadow
+
+Source images from an AI tool should be PNG, at least 1024 × 1024 px.
+
+## Prompt
+
+Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference and use the same prompt every time:
+
+> Illustration of **[motif]** for a small Christmas card game. Same style as the attached reference: hand-painted watercolour on paper, thick black ink outlines, warm colours with red and green Christmas accents. One centred object, simple bold shapes readable at 15 mm. Plain white background. No text, no frame, no border, no ground shadow.
+
+## Motifs
+
+| Id | File | Motif |
+|---|---|---|
+| `MEL` | `mel.webp` | a sack of flour |
+| `SUKKER` | `sukker.webp` | a small pile of sugar cubes |
+| `SMØR` | `smoer.webp` | a block of butter on a dish |
+| `MANDLER` | `mandler.webp` | a few almonds |
+| `KRYDDERI` | `krydderi.webp` | cinnamon sticks and star anise |
+| `ÆG` | `aeg.webp` | a single egg |
+| `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun |
+| `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
+| `TURBO` | `turbo-bagning.webp` | a kitchen timer racing at full speed |
+| `DØREN_LUKKET` | `doeren-er-lukket.webp` | a firmly closed wooden door |
+| `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
+| `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
+| `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
+| `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
+| `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | a cheeky Danish Christmas elf opening an oven door |
+| `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
+| `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
+| `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of burnt, smoking cookies |
+| `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
+| `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
+| `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
+| `PEBERNØDDER` | `pebernoedder.webp` | a small pile of round Danish peppernuts |
+| `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
+| `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
+| `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
+| `OVN` | `ovn.webp` | a closed oven seen from the front with a large, empty, glowing window |
+| `OVN_0` | `ovn-aaben.webp` | the same oven with the door open and finished cookies on the tray |
+| `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
+| `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
+
+Some files have other proportions:
+
+- **`ovn.webp` and `ovn-aaben.webp`:** 600 × 660 px. In `ovn.webp` the clocks are drawn on top, so the window must cover 22–78% of the width and 35–72% of the height.
+- **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
+- **`adventslys.webp`:** 240 × 580 px.

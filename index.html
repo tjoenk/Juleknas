@@ -1745,12 +1745,17 @@
               <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
               <strong>Liggende A4:</strong> Spilleplader &amp; Adventskalendere
             </label>
-            <span style="margin-left:auto; display:inline-flex; align-items:center; gap:8px;">
-              <strong style="font-size:12.5px;">Grafik:</strong>
+            <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px 14px;">
+              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Tegninger:</strong>
+              <select id="pref-art" aria-label="Tegninger" onchange="setPref('art', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
+                <option value="simple">Enkle streger</option>
+                <option value="new">Ny grafik</option>
+              </select></span>
+              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Grafik:</strong>
               <select id="print-color-mode" onchange="renderPrintPreview()" style="padding:4px 8px; border-radius:5px; font-weight:600;">
                 <option value="color">Farve (Playtest-farver)</option>
                 <option value="bw">Sort/Hvid (Toner-venlig)</option>
-              </select>
+              </select></span>
             </span>
           </div>
 
@@ -1879,6 +1884,13 @@
               <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
               <button type="button" data-pref="board" data-val="text" onclick="setPref('board', 'text')">Tekst</button>
               <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
+            </span>
+          </div>
+          <div role="group" aria-labelledby="pref-art-label">
+            <strong id="pref-art-label">Tegninger:</strong>
+            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
+              <button type="button" data-pref="art" data-val="simple" onclick="setPref('art', 'simple')">Enkle streger</button>
+              <button type="button" data-pref="art" data-val="new" onclick="setPref('art', 'new')">Ny grafik</button>
             </span>
           </div>
           <div role="group" aria-labelledby="pref-menu-label">
@@ -2418,6 +2430,8 @@ const I18N_ROWS = [
   ["Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de.", "Låskort ligger kvar på spelplanen tills de är betalda. Först då slängs de.", "Låsekort blir liggende på brettet til de er betalt. Først da kastes de.", "Lukituskortit jäävät laudalle, kunnes ne on maksettu. Vasta sitten ne hylätään.", "Lock cards stay on the board until paid for. Only then are they discarded."],
   ["Sæt alle til 0", "Sätt alla till 0", "Sett alle til 0", "Aseta kaikki nollaan", "Set all to 0"],
   ["Grafikken Julestik er taget ud af printet.", "Grafiken Julgravyr har tagits bort från utskriften.", "Grafikken Julestikk er tatt ut av utskriften.", "Joulukaiverrus-grafiikka on poistettu tulostuksesta.", "The Christmas engraving graphics have been removed from the print."],
+  ["Tegninger:", "Teckningar:", "Tegninger:", "Piirrokset:", "Artwork:"], ["Enkle streger", "Enkla streck", "Enkle streker", "Yksinkertaiset viivat", "Simple lines"], ["Ny grafik", "Ny grafik", "Ny grafikk", "Uusi grafiikka", "New artwork"],
+  ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger.", "Du kan nu välja mellan enkla streck och ny grafik under utskrift och i Spela. Den nya grafiken är inte klar, så vissa kort har fortfarande de enkla strecken.", "Du kan nå velge mellom enkle streker og ny grafikk under utskrift og i Spill. Den nye grafikken er ikke ferdig, så noen kort har fortsatt de enkle strekene.", "Voit nyt valita yksinkertaisten viivojen ja uuden grafiikan välillä tulostuksessa ja Pelaa-välilehdellä. Uusi grafiikka ei ole vielä valmis, joten joissakin korteissa on yhä yksinkertaiset viivat.", "You can now choose between simple lines and new artwork under print and in Play. The new artwork is not finished, so some cards still use the simple lines."],
   ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
   ["Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan för varje version och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett til hver utgave og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta kumpaankin versioon ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board for each edition and one calendar in the same print. For working on the graphics."],
   ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
@@ -2443,6 +2457,9 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.0", items: ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger."] },
+  { v: "2.8.3", items: [] },
+  { v: "2.8.2", items: [] },
   { v: "2.8.1", items: [] },
   { v: "2.8.0", items: ["Grafikken Julestik er taget ud af printet."] },
   { v: "2.7.0", items: ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print."] },
@@ -2631,7 +2648,56 @@ const SHORT_NAME = {
 };
 Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
 
+/* Tegninger som billedfiler. Hvert motiv har én fil, assets/<navn>.webp, som bruges på kort, plader, regler og i spillet.
+   Vises, når Tegninger står på Ny grafik (prefs.art).
+   Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
+   Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
+const ART_READY = ["MEL", "NISSEN_STJÆLER", "BRUNKAGER"];
+const ART_NAMES = {
+  MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
+  MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
+  PAKKELEG: "pakkeleg", HOFLEVERANDØR: "hofleverandoer", NISSEN_STJÆLER: "nissen-stjaeler", NISSEN_OVN: "nissen-aabner-ovnen",
+  ROD_OPSKRIFT: "rod-i-opskriften", LOMMETYV: "lommetyv-nissen", BRÆNDT_PÅ: "braendt-paa", SPRÆNGT_SIKRING: "spraengt-sikring",
+  KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
+  PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
+  OVN: "ovn", OVN_0: "ovn-aaben", // OVN: lukket ovn uden ure. Urene tegnes ovenpå
+  SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
+};
+const artMissing = new Set(); // filer, der ikke kunne hentes
+const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
+// Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
+const artURL = id => new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+const artImage = (id, x, y, w, h) => `<image href="${artURL(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const artGray = bw => bw ? 'filter:grayscale(1);' : '';
+function loadArt() {
+  if (prefs.art !== 'new') return;
+  Promise.all(ART_READY.map(id => new Promise(done => {
+    const img = new Image();
+    img.onload = () => done(true);
+    img.onerror = () => { artMissing.add(id); done(false); };
+    img.src = artURL(id);
+  }))).then(ok => { if (ok.includes(false)) applyLang(); }); // vis de gamle tegninger i stedet
+}
+// Ovnens ure, tegnet i ruden: x 18-62 og y 31-63 i en tegning på 80 × 88
+function ovenClocks(n) {
+  const at = n === 1 ? [[40, 47]] : n === 2 ? [[30, 47], [50, 47]] : {
+    3: [[25.5, 47], [40, 47], [54.5, 47]],
+    4: [[31, 39.5], [49, 39.5], [31, 54.5], [49, 54.5]],
+    5: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [32.5, 54.5], [47.5, 54.5]],
+    6: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [25.5, 54.5], [40, 54.5], [54.5, 54.5]]
+  }[n];
+  // radius, stregtykkelser og viserens længder
+  const [r, ring, hand, up, dx, dy] = n === 1 ? [11.5, 2.4, 2.4, 8, 6, 3] : n === 2 ? [9.2, 2.4, 2.2, 6, 4.5, 2] : [6.3, 2, 1.7, 4, 3, 1.4];
+  return at.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" stroke-width="${ring}"/>
+          <polyline points="${x},${y - up} ${x},${y} ${x + dx},${y - dy}" stroke-width="${hand}" stroke-linecap="round"/>`).join('');
+}
+
 function getCardSVG(id, bw) {
+  const clocks = /^OVN_[1-6]$/.test(id) ? +id.slice(4) : 0, file = clocks ? 'OVN' : id;
+  if (hasArt(file)) {
+    const h = file.startsWith('OVN') ? 88 : 80;
+    return `<svg viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
+  }
   const stroke = "#181818";
   const f = (col) => bw ? "#ffffff" : col;
   const fDark = (col) => bw ? "#222222" : col;
@@ -2856,30 +2922,13 @@ function getCardSVG(id, bw) {
     case "OVN_4":
     case "OVN_5":
     case "OVN_6": {
-      const two = (id === "OVN_2");
-      const nClocks = +id.slice(4);
-      const manyClocks = nClocks < 3 ? '' : ({
-        3: [[25.5, 47], [40, 47], [54.5, 47]],
-        4: [[31, 39.5], [49, 39.5], [31, 54.5], [49, 54.5]],
-        5: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [32.5, 54.5], [47.5, 54.5]],
-        6: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [25.5, 54.5], [40, 54.5], [54.5, 54.5]]
-      })[nClocks].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.3" fill="#ffffff" stroke-width="2"/>
-          <polyline points="${x},${y - 4} ${x},${y} ${x + 3},${y - 1.4}" stroke-width="1.7" stroke-linecap="round"/>`).join('');
       return `<svg viewBox="0 0 80 88" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round">
         <rect x="12" y="14" width="56" height="60" rx="3" fill="${fMid('#3f4347')}"/>
         <rect x="12" y="14" width="56" height="11" rx="2" fill="${fMid('#575c61')}"/>
         <circle cx="21" cy="19.5" r="2.2" fill="${f('#f2c94c')}"/><circle cx="31" cy="19.5" r="2.2" fill="${f('#f2c94c')}"/>
         <circle cx="49" cy="19.5" r="2.2" fill="${f('#f2c94c')}"/><circle cx="59" cy="19.5" r="2.2" fill="${f('#f2c94c')}"/>
         <rect x="18" y="31" width="44" height="32" rx="2" fill="${f('#e8992c')}"/>
-        ${manyClocks ? manyClocks : !two ? `
-          <circle cx="40" cy="47" r="11.5" fill="#ffffff"/>
-          <polyline points="40,39 40,47 46,44" stroke-width="2.4" stroke-linecap="round"/>
-        ` : `
-          <circle cx="30" cy="47" r="9.2" fill="#ffffff"/>
-          <polyline points="30,41 30,47 34.5,45" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="50" cy="47" r="9.2" fill="#ffffff"/>
-          <polyline points="50,41 50,47 54.5,45" stroke-width="2.2" stroke-linecap="round"/>
-        `}
+        ${ovenClocks(clocks)}
         <path d="M16 74 L14 82 M64 74 L66 82" stroke-width="3.2" stroke-linecap="round"/>
       </svg>`;
     }
@@ -4034,7 +4083,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
           <div style="font-family:Georgia,serif; font-size:31pt; font-weight:900; color:${heroColor}; letter-spacing:0.5px; line-height:1;">${boardName()}</div>
           <div style="font-size:9pt; font-weight:700; color:${pineColor}; margin-top:1mm;">${isSimple() ? '' : '★ · '}${L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum)}</div>
         </div>
-        <svg viewBox="0 0 220 190" style="width:74mm; height:64mm; margin-top:2mm;">
+        ${hasArt('SPILLEPLADE') ? `<svg viewBox="0 0 220 190" style="width:74mm; height:64mm; margin-top:2mm; ${artGray(bw)}">${artImage('SPILLEPLADE', 0, 0, 220, 190)}</svg>` : `<svg viewBox="0 0 220 190" style="width:74mm; height:64mm; margin-top:2mm;">
           <!-- Braided Danish Christmas Heart & Nisse with Cookie Tin -->
           <g stroke="#181818" stroke-width="2.3" stroke-linejoin="round">
             <line x1="58" y1="8" x2="58" y2="26" stroke-width="3"/>
@@ -4056,21 +4105,22 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
             <!-- Holly sprigs -->
             <circle cx="104" cy="68" r="4" fill="${goldColor}"/>
           </g>
-        </svg>
+        </svg>`}
       </div>
     </div>
   </div>`;
 }
 
 function renderCandlesSVG(count, bw) {
-  const w = count * 14;
+  const w = count * 14, art = hasArt('ADVENTSLYS');
   let items = '';
   for (let i = 0; i < count; i++) {
     const x = i * 14 + 3;
+    if (art) { items += artImage('ADVENTSLYS', i * 14 + 1, 1, 12, 29); continue; }
     items += `<rect x="${x}" y="12" width="8" height="17" rx="1" fill="#ffffff" stroke="#181818" stroke-width="1.6"/>
       <path d="M${x+4} 3 C${x+1} 7 ${x+1} 10 ${x+4} 11 C${x+7} 10 ${x+7} 7 ${x+4} 3 Z" fill="${bw ? '#181818' : '#f08c1d'}" stroke="#181818" stroke-width="1.1"/>`;
   }
-  return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block;">${items}</svg>`;
+  return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block; ${art ? artGray(bw) : ''}">${items}</svg>`;
 }
 
 function buildCalendarSheetHTML(bw) {
@@ -5245,9 +5295,10 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons' };
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple' }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
+  if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -5276,12 +5327,14 @@ function toggleFold(btn) {
 }
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
+  document.getElementById('pref-art').value = prefs.art;
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
 function setPref(key, val) {
   prefs[key] = val;
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
+  if (key === 'art') { loadArt(); applyLang(); return; }
   if (!G) return;
   // Slås autoplacering til midt i din tur, lægges kortene med det samme (men ikke midt i et målvalg)
   if (key === 'auto' && val && G.turnIdx === 0 && G.phase === "ACTION" && !G.target) {
@@ -6810,6 +6863,7 @@ window.addEventListener('DOMContentLoaded', () => {
   startNewGame();
   applyLang();
   checkVersion(returning);
+  loadArt();
 });
 </script>
 </body>
