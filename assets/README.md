@@ -45,12 +45,12 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `HOFLEVERANDØR` | `hofleverandoer.webp` | a royal crown on a gold medal with a gingerbread heart and two recipe scrolls |
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
 | `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | the elf opens the stove door and lets cold air in to the cookies |
-| `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
-| `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
+| `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | the elf with crossed arms, moving an egg and a block of butter to each other's places on a shelf |
+| `LOMMETYV` | `lommetyv-nissen.webp` | the elf hushing with a finger to his lips while he pulls a card from someone's hand |
 | `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of charred cookies with smoke and a flame, held in oven mitts |
-| `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
-| `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
-| `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
+| `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a cracked porcelain fuse with sparks, smoke and a brass padlock with holly |
+| `KLISTRET` | `klistrede-sider.webp` | an open cookbook with thick syrup gluing the pages together, and a green bookmark |
+| `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays, one with ring-shaped butter cookies and one with brown cookies, and a red and a green arrow swapping them |
 | `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
 | `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | golden ridged ring-shaped butter cookies on the same plate with a red bow |
