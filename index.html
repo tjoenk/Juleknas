@@ -2496,6 +2496,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.11", items: [] },
   { v: "2.12.10", items: [] },
   { v: "2.12.9", items: [] },
   { v: "2.12.8", items: [] },
@@ -4314,8 +4315,8 @@ function buildCalendarSheetHTML(bw) {
   return `<div class="a4-landscape-sheet">
     <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>` : ''}
       <div class="cal-header">
-        ${framed && name === 'Juleknas' ? `<svg class="cal-title" viewBox="0 0 1016 352" style="${artGray(bw)}">${artImage('TITEL_JULEKNAS', 0, 0, 1016, 352)}</svg>` : `<h2>${name}</h2>`}
-        <span class="cal-sub-badge">${calendarNote()}</span>
+        ${framed && name === 'Juleknas' ? `<svg class="cal-title" viewBox="0 0 1016 352" style="${artGray(bw)}">${artImage('TITEL_JULEKNAS', 0, 0, 1016, 352)}</svg>` : `<h2>${name}</h2>`}${framed ? '' : `
+        <span class="cal-sub-badge">${calendarNote()}</span>`}
       </div>
       <div class="cal-grid">${tiles}</div>
     </div>
