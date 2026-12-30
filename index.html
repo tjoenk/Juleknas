@@ -783,7 +783,7 @@
     color: #23533a;
     font-family: Georgia, serif;
   }
-  .rules-intro { margin-top: 2.5mm; padding: 2.5mm 3.5mm; border-left: 1.2mm solid #a3282b; background: #fbf4e6; font-size: 0.95em; line-height: 1.35; }
+  .rules-intro { margin-top: 2.5mm; padding: 2.5mm 3.5mm; border-left: 1.2mm solid #a3282b; background: #fbf4e6; line-height: 1.35; }
   .rules-intro p { margin: 0 0 1mm; }
   .rules-intro .hook { font-family: Georgia, serif; font-size: 13pt; font-weight: 700; line-height: 1.15; color: #a3282b; margin-bottom: 1.5mm; }
   .rules-intro .tagline { margin-bottom: 0; }
@@ -848,6 +848,7 @@
   .score-line i { font-style: normal; border: 0.25mm solid #666; margin-left: -0.25mm; height: 6mm; display: flex; align-items: center; justify-content: center; color: #666; font-size: 7.4pt; }
   .bw-mode .score-block { border-color: #000; }
   .rules-long { display: block; font-size: 9pt; line-height: 1.34; } /* ikke flex: så deler Safari arket over to sider ved print */
+  .rules-text { font-size: 10pt; } /* samme skrift på alle regelsider */
   .rules-long p { margin: 1mm 0; }
   .rules-long ol, .rules-long ul { margin: 1mm 0; padding-left: 4.5mm; }
   .rules-long li { margin-bottom: 0.9mm; }
@@ -876,8 +877,8 @@
   .adv { background: #fdf3cf; border-color: #d9b34a; } .adv svg { height: 2.2em !important; margin: 0.3em auto !important; } .adv > * { display: block; } .adv .ed-pill { padding: 0.1em 0.45em; font-size: 0.78em; }
   .new-here { margin-top: 0.8em !important; padding: 0.5em 0.9em; border-radius: 0.6em; background: #e6efe8; } .bw-mode .new-here { background: #fff; border: 0.3mm solid #000; } .rules-read .new-here { display: none; }
   .two-col { margin-top: 0.8em; } .two-col ul { columns: 2; column-gap: 2em; } .two-col li { break-inside: avoid; } .rules-read .two-col ul { columns: auto 240px; }
-  .turn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-top: 0.6em; }
-  .turn-grid > div { display: flex; flex-direction: column; gap: 0.8em; } .turn-grid .turn-step:last-child { flex: 1; }
+  .turn-list { display: grid; gap: 0.6em; margin-top: 0.6em; } /* læses oppefra og ned */
+  .turn-list .turn-step { display: grid; grid-template-columns: 11.5em 1fr; gap: 0 1em; } .rules-long .turn-list h3 { align-self: start; margin: 0.1em 0 0; } .turn-list p:first-child { margin-top: 0; }
   .turn-step { padding: 0.7em 0.9em; border: 0.3mm solid #cfc4b0; border-radius: 0.6em; }
   .turn-step h3 { display: flex; align-items: center; gap: 0.5em; margin: 0 0 0.3em; font-size: 1.12em; color: #23533a; text-transform: none; letter-spacing: 0; }
   .rules-long .turn-step h3, .rules-long .ex-step h3 { margin: 0 0 0.3em; font-size: 1.12em; }
@@ -885,7 +886,7 @@
   .ing-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5em; margin: 0.6em 0 0.9em; text-align: center; }
   .ing-row > div { padding: 0.4em 0.2em; border: 0.3mm solid #cfc4b0; border-radius: 0.6em; }
   .ing-row strong, .ing-row small { display: block; font-size: 0.82em; } .ing-row .r-pic { width: 2.4em; height: 2.4em; }
-  .rules-sheet-inner .card-rules, .rules-read .card-rules { margin-top: 0; font-size: 0.93em; line-height: 1.28; }
+  .rules-sheet-inner .card-rules, .rules-read .card-rules { margin-top: 0; font-size: 1em; line-height: 1.28; }
   .rules-sheet-inner .card-rules td, .rules-read .card-rules td { border-width: 0 0 0.25mm; border-color: #ddd4c2; padding: 0.3em 0.5em; vertical-align: middle; }
   .card-rules td:first-child { width: 2.6em; } .card-rules td:nth-child(2) { width: 25%; } .card-rules .r-pic { width: 2.2em; height: 2.2em; }
   .card-rules .cnt { white-space: nowrap; color: #555; }
@@ -896,24 +897,21 @@
   .bw-mode .card-rules .grp th { background: #eee !important; color: #000 !important; }
   .cmp-table .yes { color: #23533a; } .bw-mode .cmp-table .yes { color: #000; }
   .order-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4em; }
-  .order-list > div { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0; border-bottom: 0.25mm solid #ddd4c2; font-size: 0.93em; line-height: 1.25; }
+  .order-list > div { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0; border-bottom: 0.25mm solid #ddd4c2; line-height: 1.25; }
   .order-list p { flex: 1; margin: 0 !important; } .order-list b { width: 3.2em; text-align: right; white-space: nowrap; color: #a3282b; } .bw-mode .order-list b { color: #000; }
   /* Eksempeltur: tegnede trin med pile */
-  .ex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 3.5mm; }
-  .ex-step { border: 0.3mm solid #cfc4b0; border-radius: 2mm; padding: 2mm 2.5mm; }
+  .ex-step { display: grid; grid-template-columns: 68mm 1fr; gap: 0 5mm; align-items: center; margin-top: 2mm; border: 0.3mm solid #cfc4b0; border-radius: 2mm; padding: 1mm 2.5mm; }
   .ex-step h3 { display: flex; align-items: center; gap: 1.8mm; margin: 0; font-size: 1.12em; color: #23533a; text-transform: none; letter-spacing: 0; }
   .ex-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #23533a; color: #fff; font-size: 9pt; }
-  .ex-step svg.ex-fig { display: block; width: 100%; height: auto; margin: 1.2mm 0; }
-  .ex-step.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; align-items: center; }
-  .ex-step.wide h3 { grid-column: 1 / -1; }
-  .rules-long .ex-end, .rules-read .ex-end { margin-top: 3.5mm; }
+  .ex-step svg.ex-fig { display: block; width: 100%; height: auto; }
+  .rules-long .ex-end, .rules-read .ex-end { margin-top: 2mm; }
   .ex-end { padding: 2mm 3mm; border-radius: 2mm; background: #e6efe8; font-weight: 700; text-align: center; }
   .bw-mode .ex-step { border-color: #000; } .bw-mode .ex-step h3 { color: #000; } .bw-mode .ex-num { background: #000; } .bw-mode .ex-end { background: #fff; border: 0.3mm solid #000; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Georgia, serif; font-size: 1.42em; line-height: 1.15; }
   .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 1.02em; color: #23533a; text-transform: none; letter-spacing: 0; }
   .bw-mode .rules-long h3 { color: #000; }
-  .rules-long .mini-rule-table { font-size: 0.93em; }
+  .rules-long .mini-rule-table { font-size: 1em; }
   .mini-rule-table.cmp-table th, .mini-rule-table.cmp-table td { border-width: 0 0 0.25mm; border-color: #ddd4c2; background: none; padding: 0.42em 0.4em; } .cmp-table th[scope] { width: 44%; }
 
   /* Simulator Styles */
@@ -1200,9 +1198,8 @@
   .rules-read ol, .rules-read ul { margin: 6px 0; padding-left: 22px; }
   .rules-read li { margin-bottom: 7px; }
   .rules-read .rules-cols { display: block; }
-  .rules-read .ex-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 12px; }
   .rules-read .ex-step { padding: 10px 12px; border-width: 1px; border-radius: 8px; }
-  .rules-read .ex-step.wide { display: block; }
+  .rules-read .ex-step { display: block; margin-top: 12px; }
   .rules-read .ex-step h3 { gap: 8px; font-size: 15px; }
   .rules-read .ex-num { width: 23px; height: 23px; font-size: 13px; }
   .rules-read .ex-step svg.ex-fig { max-width: 420px; margin: 6px auto; }
@@ -1213,7 +1210,8 @@
   .rules-read .mini-rule-table th, .rules-read .mini-rule-table td { padding: 7px 9px; border-width: 1px; vertical-align: top; }
   .rules-read .card-rules td:nth-child(2) { width: 32%; overflow-wrap: anywhere; }
   .rules-read .cake-row, .rules-read .adv-row { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
-  .rules-read .turn-grid, .rules-read .order-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rules-read .turn-list .turn-step { display: block; }
+  .rules-read .order-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   .rules-read .ing-row { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); }
   @media (max-width: 480px) { .rules-top .seg { order: 1; flex: 1 0 100%; } .rules-top .seg button { flex: 1; } }
   .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
@@ -2498,6 +2496,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.4.1", items: [] },
   { v: "2.4.0", items: ["Når spillet slutter juleaften, må I ikke længere bytte ingredienser. Kager i ovnen og fulde rækker tæller stadig med, hvis ovnen ikke er låst.", "Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de."] },
   { v: "2.3.0", items: ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød."] },
   { v: "2.2.0", items: ["Juleknas Light hedder nu Småknas."] },
@@ -3879,7 +3878,7 @@ function exampleTurnBlocks(rules, has, smoke, bw) {
   const iS = quick.reqs.indexOf("SUKKER"), jS = butter.reqs.indexOf("SUKKER"), jB = butter.reqs.indexOf("SMØR"), jM = butter.reqs.indexOf("MEL");
   const all = quick.reqs.map((_, i) => i), rowX = Math.min(100, 298 - butter.reqs.length * 36), butterX = rowX + jB * 36 + 16;
   const steps = [];
-  const add = (num, title, body, txt, h = 112, wide) => steps.push(`<div class="ex-step ${wide ? 'wide' : ''}"><h3><span class="ex-num">${num}</span>${title}</h3>${a.fig(title, body, h)}<p>${txt}</p></div>`);
+  const add = (num, title, body, txt, h = 112) => steps.push(`<div class="ex-step">${a.fig(title, body, h)}<div><h3><span class="ex-num">${num}</span>${title}</h3><p>${txt}</p></div></div>`);
 
   const tile = (d, x, on) => `<rect x="${x}" y="38" width="66" height="66" rx="6" fill="${on ? a.tint('#e6efe8') : '#fff'}" stroke="${on ? a.GREEN : a.GREY}" stroke-width="${on ? 3 : 1.6}"/>${a.text(x + 16, 62, d, { size: 19 })}`;
   const pawn = (x, ghost) => `<g ${ghost ? 'opacity=".3"' : ''}><circle cx="${x}" cy="74" r="7" fill="${a.RED}"/><path d="M${x - 11} 99 Q${x} 72 ${x + 11} 99 Z" fill="${a.RED}"/></g>`;
@@ -3911,11 +3910,11 @@ function exampleTurnBlocks(rules, has, smoke, bw) {
       : L("Rækken er fuld, og Alma kasserer kortene. {0} har ingen ure, så kagen er færdig med det samme og giver {1} ❤.", `<strong>${quick.name}</strong>`, quick.hearts));
 
   if (steal && door) add('!', L("Uden for din tur: forsvar"), a.text(31, 14, 'Freja') + a.card("NISSEN_STJÆLER", 6, 22) + a.arrow(60, 55, 80, 55, 112, 55) + a.cross(130, 55) + a.text(202, 14, 'Alma') + a.card("DØREN_LUKKET", 154, 22) + a.slot("SMØR", 216, 39, true),
-    L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 92, steps.length % 2 === 0);
+    L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 92);
 
   const sum = (slow ? slow.hearts : 0) + (k ? 0 : quick.hearts), blocks = [];
   blocks.push(`<h2>${L("Eksempel: Almas tur")}</h2><p>${L("Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".")}</p>`);
-  for (let i = 0; i < steps.length; i += 2) blocks.push(`<div class="ex-row">${steps.slice(i, i + 2).join('')}</div>`);
+  for (let i = 0; i < steps.length; i++) blocks.push(steps[i]);
   blocks.push(`<p class="ex-end">${sum ? L("Almas tur gav {0} ❤. Nu er det Bos tur.", sum) : L("Nu er det Bos tur.")}</p>`);
   return blocks;
 }
@@ -3948,7 +3947,7 @@ function lightRuleParts(bw, more, extraCards) {
   // "<strong>Titel.</strong> Sætning. Sætning." som felt: første sætning for sig og resten som punkter
   const stepBox = (html, i) => {
     const [, title, rest] = html.match(/^<strong>(.*?)\.?<\/strong>\s*([^]*)$/), parts = rest.split(/(?<=[.!?]) (?=[A-ZÆØÅÄÖÉ]|<span)/);
-    return `<div class="turn-step"><h3><span class="ex-num">${i + 1}</span>${title}</h3>${parts.length > 2 ? `<p>${parts[0]}</p><ul>${li(parts.slice(1))}</ul>` : `<p>${rest}</p>`}</div>`;
+    return `<div class="turn-step"><h3><span class="ex-num">${i + 1}</span>${title}</h3><div>${parts.length > 2 ? `<p>${parts[0]}</p><ul>${li(parts.slice(1))}</ul>` : `<p>${rest}</p>`}</div></div>`;
   };
   const until = openUntil(), needsTin = !usesSheet() && until < 24;
   const scoreHow = usesSheet()
@@ -3984,7 +3983,7 @@ function lightRuleParts(bw, more, extraCards) {
     L("<strong>Spil kort, og bag.</strong> Spil så mange hjælpe- og drillekort, du vil. Er en række fuld, må du sætte kagen i ovnen: Kassér rækkens kort, og læg 1 bagetid på ovnen pr. ur. Får du nye ingredienser undervejs, skal de lægges, hvis de passer.") + (COOKIE_DEFS.some(c => c.clocks === 0) ? ' ' + L("Kager uden ure er færdige med det samme.") : '')
   ].filter(Boolean);
   const turn = `<h2>${L("Din tur ({0} trin)", turnSteps.length)}</h2>
-        <div class="turn-grid">${[turnSteps.slice(0, -2), turnSteps.slice(-2)].map((list, i) => `<div>${list.map((t, k) => stepBox(t, k + i * (turnSteps.length - 2))).join('')}</div>`).join('')}</div>`;
+        <div class="turn-list">${turnSteps.map(stepBox).join('')}</div>`;
   const advent = adventLeft().length ? `<h2>${L("Adventsdage")}</h2>
         <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
         <div class="adv-row">${adventLeft().map(d => `<div class="adv"><strong>${L("{0}. december", d)}</strong>${renderCandlesSVG(ADVENT_DAYS.indexOf(d) + 1, bw)}<b>${L("+{0} KORT", rules.advent[d])}</b><small>${rules.drawPerTurn} + ${rules.advent[d]} = ${rules.drawPerTurn + rules.advent[d]}</small></div>`).join('')}</div>` : '';
@@ -3993,7 +3992,7 @@ function lightRuleParts(bw, more, extraCards) {
   const cards = `<h2>${L("Kortene ({0} kort)", sumObj(state.baseCounts) + sumObj(state.expCounts))}</h2>${ingRow(amount)}${cardTable(amount)}`;
   const tease = `<h2>${L("Drillekort og forsvar")}</h2>
             <ul>${li([L("Drillekort må spilles fra første tur, og du må ramme den samme spiller flere gange."), L("Et drillekort skal have et gyldigt mål. Ellers bliver det på hånden."), (has("DØREN_LUKKET") || has("RISENGRØD")) && L("Nævn målet, før den anden svarer. Kun den, der bliver ramt, må svare med et reaktionskort."), L("Brugte kort lægges i afkastbunken med det samme."), L("Glemmer nogen at tjekke ovnen, må de gøre det, så snart I opdager det.")])}</ul>`;
-  return [[intro, cakes, cols(setup, scoring + note)], [turn, advent, ending], exampleTurnBlocks(rules, has, false, bw), [cards, tease]];
+  return [[intro, cakes, cols(setup, scoring + note)], [turn, advent], exampleTurnBlocks(rules, has, false, bw), [cards, tease, ending]];
 }
 
 // Del 2: kun det, der er anderledes eller nyt i forhold til Småknas. Kaldes med Juleknas valgt
@@ -4045,8 +4044,8 @@ function buildRulesSheetsHTML(bw, all) {
   const parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all).map(blocks => ({ blocks, full: true })))];
   parts.forEach(p => { p.blocks = p.blocks.filter(Boolean); });
 
-  const sheet = (page, total, size, body, full, first) => `<div class="a4-portrait-sheet">
-    <div class="rules-sheet-inner rules-long" style="font-size:${size}pt">
+  const sheet = (page, total, body, full, first) => `<div class="a4-portrait-sheet">
+    <div class="rules-sheet-inner rules-long rules-text">
       <div>
         <div class="r-head ${first ? 'first' : ''}">
           <h1>${full ? L("Juleknas – Regler") : L("Småknas – Regler")}</h1>
@@ -4057,29 +4056,28 @@ ${body.replace(/ ❤/g, '\u00a0❤')}
     </div>
     ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
   </div>`;
-  // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én
+  // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én.
+  // Skriften er altid den samme (.rules-text) og må aldrig gøres mindre for at få plads
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute; left:0; top:0; visibility:hidden; pointer-events:none;';
   document.body.append(probe);
-  const fits = (blocks, size) => {
-    probe.innerHTML = sheet(1, 9, size, blocks.join(''), false, true);
+  const fits = blocks => {
+    probe.innerHTML = sheet(1, 9, blocks.join(''), false, true);
     const box = probe.querySelector('.rules-sheet-inner');
     return box.firstElementChild.offsetHeight <= box.clientHeight - 2 * parseFloat(getComputedStyle(box).paddingTop) && box.scrollWidth <= box.clientWidth;
   };
-  const SIZES = [11, 10.4, 10, 9.6, 9.2, 8.8, 8.4, 8], best = blocks => SIZES.find(size => fits(blocks, size)); // største skrift, der kan være på siden
   const pages = [];
   parts.forEach(({ blocks, full }) => {
-    if (best(blocks)) { pages.push({ blocks, full }); return; }
     let cur = [];
     blocks.forEach(b => {
-      if (cur.length && !fits([...cur, b], 9.2)) { pages.push({ blocks: cur, full }); cur = []; }
+      if (cur.length && !fits([...cur, b])) { pages.push({ blocks: cur, full }); cur = []; }
       cur.push(b);
     });
     pages.push({ blocks: cur, full });
   });
-  const sizes = pages.map(p => best(p.blocks) || SIZES[SIZES.length - 1]), lightEnd = pages.filter(p => !p.full).length;
+  const lightEnd = pages.filter(p => !p.full).length;
   probe.remove();
-  return pages.map((p, i) => sheet(i + 1, pages.length, sizes[i], p.blocks.join('').replace('§', lightEnd), p.full, i === 0 || i === lightEnd));
+  return pages.map((p, i) => sheet(i + 1, pages.length, p.blocks.join('').replace('§', lightEnd), p.full, i === 0 || i === lightEnd));
 }
 
 // Hemmelige sedler til skjulte point. Tallene er summen af ❤, så man slipper for at gange
