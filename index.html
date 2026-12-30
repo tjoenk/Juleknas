@@ -1526,10 +1526,9 @@
     .view-prefs .seg button { padding: 4px 7px; }
     .play-toggles label.chk-label { flex-wrap: nowrap; }
 
-    .opponents-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; }
-    .opp-panel { flex: 0 0 min(82%, 290px); scroll-snap-align: start; padding: 8px; }
+    .opponents-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } /* modstanderne under hinanden */
+    .opp-panel { padding: 8px; }
     .mini-row-pill { padding: 3px 5px; }
-    .opp-panel:only-child { flex-basis: 100%; }
 
     #game-dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; margin: 0;
@@ -1554,7 +1553,6 @@
     #turn-controls-area .card-pick.both svg { width: 32px; height: 32px; }
     .place-msg { font-size: 13.5px; line-height: 1.25; }
     .place-msg small { font-size: 11px; }
-    .opp-panel.aimed { flex-basis: 88%; }
     #hand-area > strong { font-size: 12px; }
     /* Op til 3 rækker små kort ad gangen; flere typer end det kan rulles lodret */
     .hand-cards { grid-template-columns: repeat(auto-fill, minmax(51px, 1fr)); gap: 6px 5px; margin-top: 0; padding: 6px 4px 3px; max-height: min(207px, 36vh); overflow-y: auto; overscroll-behavior: contain; }
@@ -2493,6 +2491,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.4.6", items: [] },
   { v: "2.4.5", items: [] },
   { v: "2.4.4", items: [] },
   { v: "2.4.3", items: [] },
@@ -5852,14 +5851,13 @@ function focusTarget() {
   const first = document.querySelector('#tab-play .tgt');
   if (!first) return;
   const top = document.querySelector('.app-header').offsetHeight;
-  const area = document.getElementById(G.target.own ? 'human-board-area' : 'opponents-area');
+  // Hos modstanderne den første plade, der kan vælges på, for de kan stå under hinanden
+  const area = G.target.own ? document.getElementById('human-board-area') : first.closest('.opp-panel') || document.getElementById('opponents-area');
   const box = area.getBoundingClientRect();
   const dock = mobileMQ.matches ? document.getElementById('game-dock').offsetHeight : 0;
   if (box.top < top || box.bottom > window.innerHeight - dock) {
     window.scrollTo({ top: box.top + window.scrollY - top - 6 });
   }
-  const panel = first.closest('.opp-panel');
-  if (panel) area.scrollLeft += panel.getBoundingClientRect().left - box.left;
 }
 
 function humanClickHandCard(handIdx) {
@@ -6767,10 +6765,8 @@ function renderGameUI() {
     </${tag}>`;
   }).join('');
   const oppArea = document.getElementById('opponents-area');
-  const oppScroll = oppArea.scrollLeft;
   document.getElementById('tab-play').classList.toggle('aiming', !!T);
   oppArea.innerHTML = oppHTML;
-  oppArea.scrollLeft = oppScroll;
 
   // Human Board
   const h = G.players[0];
