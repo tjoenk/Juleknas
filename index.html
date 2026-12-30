@@ -2460,6 +2460,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.13", items: [] },
   { v: "2.9.12", items: [] },
   { v: "2.9.11", items: [] },
   { v: "2.9.10", items: [] },
@@ -2667,7 +2668,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "BRUNKAGER", "OVN", "OVN_0"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "BRUNKAGER", "OVN", "OVN_0", "UR"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2675,7 +2676,7 @@ const ART_NAMES = {
   ROD_OPSKRIFT: "rod-i-opskriften", LOMMETYV: "lommetyv-nissen", BRÆNDT_PÅ: "braendt-paa", SPRÆNGT_SIKRING: "spraengt-sikring",
   KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
-  OVN: "ovn", OVN_0: "ovn-aaben", // OVN: lukket ovn uden ure. Urene tegnes ovenpå
+  OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -2698,6 +2699,16 @@ function loadArt() {
 // Ovnens ure, tegnet i ruden: x 18-62 og y 31-63 i en tegning på 80 × 88.
 // Billedfilen (art) er 80 × 80 med en lavere rude: x 16-64 og y 31-53
 function ovenClocks(n, art) {
+  if (art && hasArt('UR')) {
+    // urskivens midte og billedets størrelse. Skiven er 0,76 af billedets bredde, og midten ligger 0,1 under billedets midte
+    const [size, spots] = {
+      1: [23.4, [[40, 44.2]]], 2: [23.4, [[29, 44.2], [51, 44.2]]], 3: [19, [[24.5, 44], [40, 44], [55.5, 44]]],
+      4: [13, [[28.8, 37.6], [43.8, 37.6], [36.3, 48.2], [51.3, 48.2]]],
+      5: [13, [[25, 37.6], [40, 37.6], [55, 37.6], [32.5, 48.2], [47.5, 48.2]]],
+      6: [13, [[21.8, 37.6], [36.4, 37.6], [51, 37.6], [29.1, 48.2], [43.7, 48.2], [58.3, 48.2]]]
+    }[n];
+    return spots.map(([x, y]) => artImage('UR', +(x - size / 2).toFixed(2), +(y - size * .6).toFixed(2), size, size)).join('');
+  }
   const at = art ? {
     1: [[40, 42.3]], 2: [[29, 42.3], [51, 42.3]], 3: [[24.5, 42.3], [40, 42.3], [55.5, 42.3]],
     4: [[32, 36.8], [48, 36.8], [32, 47.9], [48, 47.9]],
