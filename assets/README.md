@@ -46,7 +46,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
 | `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | the elf opens the stove door and lets cold air in to the cookies |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | the elf with crossed arms, moving an egg and a block of butter to each other's places on a shelf |
-| `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
+| `LOMMETYV` | `lommetyv-nissen.webp` | the elf hushing with a finger to his lips while he pulls a card from someone's hand |
 | `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of charred cookies with smoke and a flame, held in oven mitts |
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a cracked porcelain fuse with sparks, smoke and a brass padlock with holly |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with thick syrup gluing the pages together, and a green bookmark |
