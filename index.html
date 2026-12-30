@@ -786,7 +786,7 @@
   .rules-intro { margin-top: 2.5mm; padding: 2.5mm 3.5mm; border-left: 1.2mm solid #a3282b; background: #fbf4e6; line-height: 1.35; }
   .rules-intro p { margin: 0 0 1mm; }
   .rules-intro .hook { font-family: Georgia, serif; font-size: 13pt; font-weight: 700; line-height: 1.15; color: #a3282b; margin-bottom: 1.5mm; }
-  .rules-intro .tagline { margin-bottom: 0; }
+  .rules-intro p:last-child { margin-bottom: 0; }
   .bw-mode .rules-intro { background: #fff; border-color: #000; }
   .bw-mode .rules-intro .hook { color: #000; }
   .bw-mode .rules-sheet-inner h1,
@@ -2297,8 +2297,6 @@ const I18N_ROWS = [
   ["Det er december. Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt til hinanden. For I har hver især lovet nogen kager til juleaften, og ingen vil sige til hvem. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Og pladen, du lige havde gjort klar, står pludselig ovre hos naboen.", "Det är december. Det doftar pepparkakor, ljusen är tända och alla ler lite för vänligt mot varandra. För ni har var och en lovat någon kakor till julafton, och ingen vill säga till vem. Smöret försvinner så fort du vänder ryggen till. Ugnen slocknar utan förklaring. Och plåten du just hade gjort i ordning står plötsligt hos grannen.", "Det er desember. Det dufter av brunkaker, lysene er tent, og alle smiler litt for vennlig til hverandre. For dere har hver for dere lovet noen kaker til julaften, og ingen vil si til hvem. Smøret forsvinner så snart du snur ryggen til. Ovnen slukner uten forklaring. Og brettet du nettopp hadde gjort klart, står plutselig borte hos naboen.", "On joulukuu. Piparit tuoksuvat, kynttilät palavat ja kaikki hymyilevät toisilleen hieman liian ystävällisesti. Jokainen teistä on nimittäin luvannut jollekin leivonnaisia jouluaatoksi, eikä kukaan suostu kertomaan kenelle. Voi katoaa heti, kun käännät selkäsi. Uuni sammuu ilman selitystä. Ja pelti, jonka juuri sait valmiiksi, onkin yhtäkkiä naapurilla.", "It is December. The air smells of gingerbread, the candles are lit, and everyone is smiling at each other a little too kindly. Each of you has promised someone cookies for Christmas Eve, and nobody will say who. The butter vanishes the moment you turn your back. The oven goes out without explanation. And the tray you just got ready is suddenly over at your neighbour's."],
   ["Nogen giver nissen skylden. Nogen har mel på fingrene. Oppe på loftet damper risengrøden, Bedste nikker, som om hun har set det hele før, og ude fra køkkenet lugter det ganske svagt af brændt.", "Någon skyller på tomten. Någon har mjöl på fingrarna. Uppe på loftet ångar gröten, Mormor nickar som om hon har sett allt förut, och från köket luktar det alldeles svagt bränt.", "Noen gir nissen skylden. Noen har mel på fingrene. Oppe på loftet damper grøten, Bestemor nikker som om hun har sett alt før, og fra kjøkkenet lukter det ganske svakt svidd.", "Joku syyttää tonttua. Jollakin on jauhoja sormissa. Ullakolla höyryää puuro, Mummo nyökkää kuin olisi nähnyt kaiken ennenkin, ja keittiöstä leijuu aivan heikko palaneen käry.", "Someone blames the elf. Someone has flour on their fingers. Up in the attic the porridge is steaming, Grandma nods as if she has seen it all before, and from the kitchen comes the faintest smell of burning."],
   ["Og glem aldrig ovnen. Ellers rejser en voksen person sig og brøler <strong>\"RØG I KØKKENET!\"</strong> med alt for stor glæde.", "Och glöm aldrig ugnen. Annars reser sig en vuxen människa och vrålar <strong>”RÖK I KÖKET!”</strong> med alldeles för stor glädje.", "Og glem aldri ovnen. Ellers reiser et voksent menneske seg og brøler <strong>«RØYK PÅ KJØKKENET!»</strong> med altfor stor glede.", "Äläkä koskaan unohda uunia. Muuten joku aikuinen ihminen nousee seisomaan ja karjuu <strong>”SAVUA KEITTIÖSSÄ!”</strong> aivan liian iloisena.", "And never forget the oven. Otherwise a grown adult will stand up and roar <strong>“SMOKE IN THE KITCHEN!”</strong> with far too much joy."],
-  ["Det er ikke slut, før det er i dåsen.", "Det är inte klart förrän det är i burken.", "Det er ikke over før det er i boksen.", "Peli ei ole ohi ennen kuin kaikki on purkissa.", "It's not over until it's in the tin."],
-  ["Ingen nisser kom til skade under udviklingen. De er stadig derude. De har dit smør.", "Inga tomtar kom till skada under utvecklingen. De är fortfarande där ute. De har ditt smör.", "Ingen nisser kom til skade under utviklingen. De er fortsatt der ute. De har smøret ditt.", "Yksikään tonttu ei loukkaantunut pelin kehityksessä. Ne ovat yhä vapaalla jalalla. Voisi on niillä.", "No elves were harmed in the making of this game. They are still out there. They have your butter."],
   // Ingredienser og kort
   ["MEL","MJÖL","MEL","JAUHOT","FLOUR"],["SUKKER","SOCKER","SUKKER","SOKERI","SUGAR"],["SMØR","SMÖR","SMØR","VOI","BUTTER"],
   ["MANDLER","MANDEL","MANDLER","MANTELIT","ALMONDS"],["KRYDDERI","KRYDDA","KRYDDER","MAUSTE","SPICE"],["ÆG","ÄGG","EGG","MUNA","EGG"],
@@ -2496,6 +2494,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.4.4", items: [] },
   { v: "2.4.3", items: [] },
   { v: "2.4.2", items: [] },
   { v: "2.4.1", items: [] },
@@ -3958,7 +3957,6 @@ function lightRuleParts(bw, more, extraCards) {
   const intro = `<div class="rules-intro">
           <p class="hook">${L("Nissen er sulten. Og han har set dine småkager.")}</p>
           <p>${L("Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.")}</p>
-          <p class="tagline"><strong>${L("Det er ikke slut, før det er i dåsen.")}</strong></p>
         </div>${more ? `<p class="new-here"><strong>${L("Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", '§')}</strong></p>` : ''}`;
   const cakes = `<h2>${L("Målet")}</h2>
         <p>${L("Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.")}</p>
@@ -4009,7 +4007,6 @@ function fullRuleParts(bw, all) {
           <p>${L("Det er december. Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt til hinanden. For I har hver især lovet nogen kager til juleaften, og ingen vil sige til hvem. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Og pladen, du lige havde gjort klar, står pludselig ovre hos naboen.")}</p>
           <p>${L("Nogen giver nissen skylden. Nogen har mel på fingrene. Oppe på loftet damper risengrøden, Bedste nikker, som om hun har set det hele før, og ude fra køkkenet lugter det ganske svagt af brændt.")}</p>
           <p>${L("Og glem aldrig ovnen. Ellers rejser en voksen person sig og brøler <strong>\"RØG I KØKKENET!\"</strong> med alt for stor glæde.")}</p>
-          <p class="tagline"><strong>${L("Det er ikke slut, før det er i dåsen.")}</strong> <em>${L("Ingen nisser kom til skade under udviklingen. De er stadig derude. De har dit smør.")}</em></p>
         </div>
         <h2>${L("Den fulde Juleknas")}</h2><p>${L("Spil som i Småknas, men med disse ændringer og tilføjelser.")}</p>`;
   const changes = [
