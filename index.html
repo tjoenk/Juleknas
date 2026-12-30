@@ -553,8 +553,8 @@
   .has-text .p-card-bot:has(.star-badge:not(:empty)) { height: 3.5mm; } /* og af stjernen */
   .p-card-title.banner { border: 0; background: none; padding: 0; min-height: 6.2mm; position: relative; z-index: 1; }
   .p-card-title.banner svg { position: absolute; left: 50%; top: -0.84mm; width: 28.2mm; height: 7.71mm; margin-left: -14.1mm; }
-  .p-card-title.banner text { fill: #2b1510; letter-spacing: 0; font-family: Juleknas, sans-serif; font-weight: 700; }
-  .bw-mode .p-card-title.banner text { fill: #111; }
+  .p-card-title.banner text, .fig-title text { fill: #2b1510; letter-spacing: 0; font-family: Juleknas, sans-serif; font-weight: 700; }
+  .bw-mode .p-card-title.banner text, .bw-mode .fig-title text { fill: #111; }
   .p-card-art {
     flex: 1;
     display: flex;
@@ -979,13 +979,33 @@
   .order-list > div { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0; border-bottom: 0.25mm solid #ddd4c2; line-height: 1.25; }
   .order-list p { flex: 1; margin: 0 !important; } .order-list b { width: 3.2em; text-align: right; white-space: nowrap; color: #a3282b; } .bw-mode .order-list b { color: #000; }
   /* Eksempeltur: tegnede trin med pile */
-  .ex-step { display: grid; grid-template-columns: 68mm 1fr; gap: 0 5mm; align-items: center; margin-top: 2mm; border: 0.3mm solid #cfc4b0; border-radius: 2mm; padding: 1mm 2.5mm; }
+  .ex-step { display: grid; grid-template-columns: 112mm 1fr; gap: 0 5mm; align-items: center; margin-top: 2mm; border: 0.3mm solid #cfc4b0; border-radius: 2mm; padding: 1.5mm 2.5mm; }
   .ex-step h3 { display: flex; align-items: center; gap: 1.8mm; margin: 0; font-size: 1.12em; color: #23533a; text-transform: none; letter-spacing: 0; }
   .ex-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #23533a; color: #fff; font-size: 9pt; }
   .ex-step svg.ex-fig { display: block; width: 100%; height: auto; }
   .rules-long .ex-end, .rules-read .ex-end { margin-top: 2mm; }
   .ex-end { padding: 2mm 3mm; border-radius: 2mm; background: #e6efe8; font-weight: 700; text-align: center; }
   .bw-mode .ex-step { border-color: #000; } .bw-mode .ex-step h3 { color: #000; } .bw-mode .ex-num { background: #000; } .bw-mode .ex-end { background: #fff; border: 0.3mm solid #000; }
+  .adv-candles { display: block; } .adv .cal-candle { position: static; display: inline-block; width: auto; height: 3.6em !important; margin: 0.2em 0.1em !important; }
+  .intro-art { float: right; width: 25mm; height: 25mm; margin: -1mm -1mm -1mm 3mm; } .rules-intro { display: flow-root; }
+  .swap-step { display: grid; grid-template-columns: 1fr 78mm; gap: 0 4mm; align-items: center; } .swap-step svg { display: block; width: 100%; height: auto; }
+  .rules-read .swap-step { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  /* Regler med ny grafik: overskrifter i kortenes skrift, papir og kant fra spillepladen */
+  .rules-art { --c-frame: #23533a; }
+  .rules-art.rules-sheet-inner { position: relative; }
+  .rules-art > .p-corner { width: 5mm; height: 5mm; }
+  .rules-art.rules-long h2, .rules-art.rules-read h2, .rules-art .r-head h1 { font-family: Juleknas, Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+  .rules-art.rules-long h2 { font-size: 1.55em; }
+  .rules-paper { position: absolute; left: 0; top: 0; width: 210mm; height: 296.5mm; }
+  .rules-sheet-inner.framed { border-color: transparent !important; background: none; padding: 7.5mm 7mm; }
+  .framed .r-head.first { margin: 0; padding: 0 0 1mm; background: none; border-radius: 0; color: #4a2a1a; }
+  .framed.rules-sheet-inner .r-head.first h1 { display: flex; align-items: center; gap: 4mm; font-size: 22pt; color: #a3282b; }
+  .framed .r-head h1 svg { width: 58mm; height: 20.1mm; }
+  .framed .r-head h1 span { font-size: 22pt; }
+  .rules-art .cake-top .r-pic { width: 5em; height: 5em; } .rules-art .cake-req .r-pic { flex-basis: 2.2em; height: 2.2em; }
+  .rules-art .ing-row .r-pic { width: 3.6em; height: 3.6em; }
+  .rules-art .card-rules td:first-child { width: 4em; } .rules-art .card-rules .r-pic { width: 3.6em; height: 3.6em; }
+  .rules-art .order-pics .r-pic { width: 2.6em; height: 2.6em; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Georgia, serif; font-size: 1.42em; line-height: 1.15; }
   .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 1.02em; color: #23533a; text-transform: none; letter-spacing: 0; }
@@ -1281,7 +1301,7 @@
   .rules-read .ex-step { display: block; margin-top: 12px; }
   .rules-read .ex-step h3 { gap: 8px; font-size: 15px; }
   .rules-read .ex-num { width: 23px; height: 23px; font-size: 13px; }
-  .rules-read .ex-step svg.ex-fig { max-width: 420px; margin: 6px auto; }
+  .rules-read .ex-step svg.ex-fig { max-width: 560px; margin: 6px auto; }
   .rules-read .ex-end { padding: 10px 12px; border-radius: 8px; }
   .rules-read .rules-intro { margin-top: 12px; padding: 10px 14px; border-left-width: 4px; font-size: 14.5px; line-height: 1.45; }
   .rules-read .rules-intro .hook { font-size: 19px; }
@@ -2552,6 +2572,7 @@ const I18N_ROWS = [
   ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3.","Under utskrift kan du nu välja kort i Mini European-storlek (44 × 68 mm). Spelplanerna blir större i samma mån och skrivs ut på A3.","Under utskrift kan du nå velge kort i Mini European-størrelse (44 × 68 mm). Spillebrettene blir tilsvarende større og skrives ut på A3.","Voit nyt valita tulostukseen Mini European -kokoiset kortit (44 × 68 mm). Pelilaudat suurenevat samassa suhteessa ja tulostetaan A3:lle.","When printing, you can now choose Mini European size cards (44 × 68 mm). The boards are scaled up to match and print on A3."],
   ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet.","Korten kan nu få en baksida. Slå på Baksida på korten under utskrift och skriv ut dubbelsidigt.","Kortene kan nå få en bakside. Slå på Bakside på kortene under utskrift, og skriv ut tosidig.","Kortteihin saa nyt kääntöpuolen. Valitse tulostuksessa Korteille kääntöpuoli ja tulosta kaksipuolisena.","The cards can now have a back. Turn on Card backs in the print section and print two-sided."],
   ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden.","Baksidan på beställningarna är nu mörkblå med en kungakrona, så att högarna är lätta att skilja åt.","Baksiden på bestillingene er nå mørkeblå med en kongekrone, så bunkene er lette å skille fra hverandre.","Tilausten kääntöpuoli on nyt tummansininen ja siinä on kuninkaankruunu, joten pinot erottaa helposti toisistaan.","The back of the orders is now dark blue with a royal crown, so the piles are easy to tell apart."],
+  ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort.","Reglerna har fått den nya grafiken, och exemplen är större och visar de riktiga korten.","Reglene har fått den nye grafikken, og eksemplene er større og viser de riktige kortene.","Säännöissä on uusi grafiikka, ja esimerkit ovat suurempia ja näyttävät oikeat kortit.","The rules have the new artwork, and the examples are bigger and show the real cards."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2600,6 +2621,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.16.0", items: ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort."] },
   { v: "2.15.2", items: [] },
   { v: "2.15.1", items: ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden."] },
   { v: "2.15.0", items: ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet."] },
@@ -4078,44 +4100,51 @@ function cardRule(id) {
 }
 /* ---- Eksempeltur i reglerne ----
    Tegnes ud fra den valgte udgave, startdato og kagernes værdier, så den altid passer til reglerne.
-   Hver figur er 300 enheder bred. */
+   Kortene er tegnet som de rigtige kort. Hver figur er 300 enheder bred. */
 function exampleArt(bw) {
   const col = c => bw ? '#000' : c, tint = c => bw ? '#fff' : c;
   const GREEN = col('#23533a'), RED = col('#a3282b'), GREY = col('#8a7d6b');
-  const art = (id, x, y, size, op) => getCardSVG(id, bw).replace('<svg ', `<svg x="${x}" y="${y}" width="${size}" height="${size}" ${op ? `opacity="${op}"` : ''} `);
   const text = (x, y, t, o = {}) => {
     const size = o.size || 12, est = String(t).length * size * 0.56;
     return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${o.weight || 700}" fill="${o.fill || '#222'}" text-anchor="${o.anchor || 'middle'}" ${o.max && est > o.max ? `textLength="${o.max}" lengthAdjust="spacingAndGlyphs"` : ''}>${t}</text>`;
   };
   // Buet pil fra (x1,y1) til (x2,y2) med knæk ved (cx,cy)
   const arrow = (x1, y1, cx, cy, x2, y2, c = RED, dash) => {
-    const a = Math.atan2(y2 - cy, x2 - cx), h = 10;
+    const a = Math.atan2(y2 - cy, x2 - cx), h = 12;
     const pt = (d, side) => `${(x2 - d * Math.cos(a) + side * Math.sin(a)).toFixed(1)},${(y2 - d * Math.sin(a) - side * Math.cos(a)).toFixed(1)}`;
-    return `<path d="M${x1} ${y1} Q${cx} ${cy} ${pt(h - 2, 0).replace(',', ' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" ${dash ? 'stroke-dasharray="5 5"' : ''}/><polygon points="${x2},${y2} ${pt(h, 6)} ${pt(h, -6)}" fill="${c}"/>`;
+    return `<path d="M${x1} ${y1} Q${cx} ${cy} ${pt(h - 2, 0).replace(',', ' ')}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" ${dash ? 'stroke-dasharray="5 5"' : ''}/><polygon points="${x2},${y2} ${pt(h, 7)} ${pt(h, -7)}" fill="${c}"/>`;
   };
-  // Lange kortnavne deles på to linjer
-  const name = (t, x, y) => {
-    const w = t.split(' ');
-    if (t.length <= 8 || w.length < 2) return text(x, y + 3, t, { size: 10, max: 44 });
-    const cut = Math.ceil(w.length / 2);
-    return text(x, y - 2, w.slice(0, cut).join(' '), { size: 9.5, max: 45 }) + text(x, y + 8, w.slice(cut).join(' '), { size: 9.5, max: 45 });
+  // Et kort med samme ramme, titel og motiv som de printede, men uden tekst. Tegnes i mm (30 × 45) og skaleres til bredden w
+  const frame = (x, y, w, color, title, body, o = {}) => {
+    const c = o.ghost ? '#8a8a8a' : bw ? '#111' : color, long = title.length * 1.6 > 25;
+    const label = !title ? '' : hasArt('BANNER') ? cardTitleHTML(title, false, bw || o.ghost).match(/<svg[^]*<\/svg>/)[0].replace('<svg ', '<svg class="fig-title" x="0.9" y="4.71" width="28.2" height="7.71" ')
+      : `<path d="M1.9 5.6H28.1V10.8H1.9Z" fill="#fff"/><path d="M1.9 5.6H28.1M1.9 10.8H28.1" stroke="#222" stroke-width="0.35"/><text x="15" y="9.1" font-size="2.5" font-weight="800" text-anchor="middle" fill="#111" ${long ? 'textLength="25" lengthAdjust="spacingAndGlyphs"' : ''}>${title.toUpperCase()}</text>`;
+    const curls = prefs.art !== 'new' ? '' : ['', 'translate(30 0) scale(-1 1)', 'translate(0 45) scale(1 -1)', 'translate(30 45) scale(-1 -1)'].map(t => `<g transform="${t} translate(1.95 1.95) scale(0.00786)" fill="${c}"><path d="${CORNER_CURL}"/><path d="${CORNER_HEART}"/></g>`).join('');
+    return `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.5}" viewBox="0 0 30 45"><rect x="0.2" y="0.2" width="29.6" height="44.6" rx="1.2" fill="#fff" stroke="${o.ghost ? '#777' : '#555'}" stroke-width="0.3" ${o.ghost ? 'stroke-dasharray="1.2 0.9"' : ''}/>
+      <g ${o.ghost ? 'opacity="0.4"' : ''}><rect x="1.5" y="1.5" width="27" height="42" rx="1.7" fill="${bw || o.ghost ? '#fff' : o.bg}" stroke="${c}" stroke-width="0.85"/>${curls}${body}${label}</g>
+      ${o.hot ? `<rect x="0.7" y="0.7" width="28.6" height="43.6" rx="1.2" fill="none" stroke="${RED}" stroke-width="1.7"/>` : ''}</svg>`;
   };
-  const card = (id, x, y) => {
-    const c = CARD_BY_ID[id];
-    return `<rect x="${x}" y="${y}" width="50" height="66" rx="5" fill="${tint(c.bg)}" stroke="${col(c.color)}" stroke-width="2"/>${art(id, x + 7, y + 3, 36)}${name(SHORT_NAME[id], x + 25, y + 54)}`;
+  const motif = (id, y, ghost) => { const size = hasArt(/^OVN_[1-6]$/.test(id) ? 'OVN' : id) ? ART_SIZE[id.replace(/^OVN_[1-6]$/, 'OVN')] || 22 : 20; return getCardSVG(id, bw || ghost).replace('<svg ', `<svg x="${15 - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" `); };
+  const card = (id, x, y, w = 58, o = {}) => frame(x, y, w, CARD_BY_ID[id].color, CARD_BY_ID[id].title, motif(id, 27, o.ghost), { bg: CARD_BY_ID[id].bg, ...o });
+  // Opskriftsrækken på pladen. full: hvilke pladser der har kort, hot: pladsen, pilen peger på
+  const row = (cid, x, y, w, full, hot) => COOKIE_BY_ID[cid].reqs.map((id, i) => card(id, x + i * (w + 3), y, w, { ghost: !full.includes(i), hot: i === hot })).join('');
+  const recipe = (cid, x, y, w = 62) => {
+    const lines = renderHeartsRows(COOKIE_BY_ID[cid].hearts).split('<br>');
+    return frame(x, y, w, '#9c5a25', COOKIE_BY_ID[cid].name, motif(cid, 24.5) + lines.map((t, i) => `<text x="15" y="${40.5 - (lines.length - 1 - i) * 3}" font-size="3" text-anchor="middle" fill="${RED}">${t}</text>`).join(''), { bg: '#fdf9f0' });
   };
-  const slot = (id, x, y, full, hot) => `<rect x="${x}" y="${y}" width="32" height="32" rx="4" fill="${full ? '#fff' : tint('#faf6ee')}" stroke="${hot ? RED : full ? col(CARD_BY_ID[id].color) : GREY}" stroke-width="${hot ? 3 : 1.6}" ${full ? '' : 'stroke-dasharray="4 3"'}/>${art(id, x + 4, y + 4, 24, full ? 0 : 0.3)}`;
-  // En opskriftsrække. full: hvilke pladser der har kort, hot: pladsen, pilen peger på
-  const row = (cid, x, y, full, hot) =>
-    COOKIE_BY_ID[cid].reqs.map((id, i) => slot(id, x + i * 36, y, full.includes(i), i === hot)).join('');
-  const clock = (x, y, off) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#222" stroke-width="2"/><polyline points="${x},${y - 6} ${x},${y} ${x + 4},${y + 2}" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>${off ? `<path d="M${x - 11} ${y + 11} L${x + 11} ${y - 11}" stroke="${RED}" stroke-width="3.5" stroke-linecap="round"/>` : ''}`;
-  const oven = (cid, x, y, clocks, off) => `<rect x="${x}" y="${y}" width="86" height="88" rx="7" fill="${tint('#e9e1d4')}" stroke="#222" stroke-width="2.2"/><rect x="${x + 8}" y="${y + 26}" width="70" height="54" rx="5" fill="${tint('#ffe7b0')}" stroke="#222" stroke-width="1.8"/>${art(cid, x + 20, y + 30, 46)}` +
-    Array.from({ length: Math.min(clocks, 4) }, (_, i) => clock(x + 43 + (i - (Math.min(clocks, 4) - 1) / 2) * 21, y + 13, off)).join('');
-  const done = (cid, x, y) => `<rect x="${x}" y="${y}" width="78" height="88" rx="7" fill="${tint('#e6efe8')}" stroke="${GREEN}" stroke-width="2.5"/>${art(cid, x + 14, y + 6, 50)}${text(x + 39, y + 78, `+${COOKIE_BY_ID[cid].hearts} ❤`, { size: 18, fill: RED })}`;
-  const deck = (x, y) => [8, 4, 0].map(d => `<rect x="${x + d}" y="${y - d}" width="50" height="66" rx="5" fill="${tint('#23533a')}" stroke="${bw ? '#000' : '#fff'}" stroke-width="1.6"/>`).join('') + text(x + 25, y + 42, '★', { size: 26, fill: bw ? '#000' : '#ffe8b3' });
+  // Ovnen med så mange ure, som der er bagetid tilbage. off: uret fjernes
+  const oven = (x, y, clocks, off, w = 62) => frame(x, y, w, '#6e4726', '', motif(`OVN_${Math.min(clocks, 6)}`, 21.5) + (off ? `<path d="M10.8 ${hasArt('OVN') ? '26.5 L19.2 18.1' : '27.5 L19.2 19.1'}" stroke="${RED}" stroke-width="1.6" stroke-linecap="round"/>` : ''), { bg: '#fbf6ec' });
+  // Opskriftskortet, man får for en færdig kage
+  const done = (cid, x, y) => recipe(cid, x, y) + text(x + 86, y + 54, `+${COOKIE_BY_ID[cid].hearts} ❤`, { size: 21, fill: RED, max: 44 });
+  // Kort med bagsiden opad
+  const back = (x, y, w = 58) => {
+    const { art: id, bg, shape } = CARD_BACKS.card, painted = hasArt(id) && !bw;
+    return `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.5}" viewBox="0 0 30 45"><rect x="0.2" y="0.2" width="29.6" height="44.6" rx="1.2" fill="${tint('#f4e6c4')}" stroke="#555" stroke-width="0.3"/>${painted ? artImage(id, 2.5, 2.5, 25, 40).replace('<image ', '<image preserveAspectRatio="xMidYMid slice" ') : `<rect x="2.5" y="2.5" width="25" height="40" fill="${tint(bg)}"/><path d="${shape}" transform="translate(2.5 2.6) scale(0.0984)" fill="${tint('#e3a93c')}" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round"/>`}<rect x="2.5" y="2.5" width="25" height="40" rx="1.2" fill="none" stroke="#1d1a16" stroke-width="0.5"/></svg>`;
+  };
+  const deck = (x, y) => [8, 4, 0].map(d => back(x + d, y - d)).join('');
   const cross = (x, y) => `<path d="M${x - 11} ${y - 11} L${x + 11} ${y + 11} M${x + 11} ${y - 11} L${x - 11} ${y + 11}" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`;
   const fig = (label, body, h) => `<svg class="ex-fig" viewBox="0 0 300 ${h}" role="img" aria-label="${label}" font-family="inherit">${body}</svg>`;
-  return { GREEN, RED, GREY, tint, text, arrow, card, slot, row, oven, done, deck, cross, fig };
+  return { GREEN, RED, GREY, tint, text, arrow, card, row, recipe, oven, done, back, deck, cross, fig };
 }
 // Returnerer eksemplets blokke: indledning, rækker med to trin og afslutning
 function exampleTurnBlocks(rules, has, smoke, bw) {
@@ -4127,41 +4156,43 @@ function exampleTurnBlocks(rules, has, smoke, bw) {
   let from = Math.min(startDay() + 3, 20);
   if (ADVENT_DAYS.includes(from + 1)) from++;
   const iS = quick.reqs.indexOf("SUKKER"), jS = butter.reqs.indexOf("SUKKER"), jB = butter.reqs.indexOf("SMØR"), jM = butter.reqs.indexOf("MEL");
-  const all = quick.reqs.map((_, i) => i), rowX = Math.min(100, 298 - butter.reqs.length * 36), butterX = rowX + jB * 36 + 16;
+  const all = quick.reqs.map((_, i) => i), len = butter.reqs.length;
+  const placeW = Math.min(42, Math.floor(206 / len) - 3), stealW = Math.min(42, Math.floor(184 / len) - 3), butterX = 80 + jB * (stealW + 3) + stealW / 2; // kortenes bredde i de lange rækker
   const steps = [];
-  const add = (num, title, body, txt, h = 112) => steps.push(`<div class="ex-step">${a.fig(title, body, h)}<div><h3><span class="ex-num">${num}</span>${title}</h3><p>${txt}</p></div></div>`);
+  const add = (num, title, body, txt, h) => steps.push(`<div class="ex-step">${a.fig(title, body, h)}<div><h3><span class="ex-num">${num}</span>${title}</h3><p>${txt}</p></div></div>`);
 
-  const tile = (d, x, on) => `<rect x="${x}" y="38" width="66" height="66" rx="6" fill="${on ? a.tint('#e6efe8') : '#fff'}" stroke="${on ? a.GREEN : a.GREY}" stroke-width="${on ? 3 : 1.6}"/>${a.text(x + 16, 62, d, { size: 19 })}`;
-  const pawn = (x, ghost) => `<g ${ghost ? 'opacity=".3"' : ''}><circle cx="${x}" cy="74" r="7" fill="${a.RED}"/><path d="M${x - 11} 99 Q${x} 72 ${x + 11} 99 Z" fill="${a.RED}"/></g>`;
-  add(1, L("Kalender"), tile(from, 40) + tile(from + 1, 117, true) + tile(from + 2, 194) + pawn(80, true) + pawn(157) + a.arrow(73, 32, 111, -4, 150, 34),
-    L("Alma er første spiller og rykker brikken frem til den {0}. De andre rykker den ikke.", from + 1));
+  const digits = (d, x, y) => hasArt('TAL') ? `<svg x="${x + 4}" y="${y + 4}" width="42" height="36.8" viewBox="${(d - 1) % 6 * 160} ${Math.floor((d - 1) / 6) * 140} 160 140" style="${artGray(bw)}">${artImage('TAL', 0, 0, 960, 560)}</svg>` : a.text(x + 20, y + 30, d, { size: 25 });
+  const tile = (d, x, on) => `<rect x="${x}" y="28" width="84" height="74" rx="7" fill="${on ? a.tint('#e6efe8') : a.tint('#fffdf6')}" stroke="${on ? a.GREEN : a.GREY}" stroke-width="${on ? 3.5 : 1.8}"/>${digits(d, x, 28)}`;
+  const pawn = (x, ghost) => `<g ${ghost ? 'opacity=".3"' : ''} fill="${a.RED}" stroke="#1d1a16" stroke-width="1.8" stroke-linejoin="round"><path d="M${x - 15} 96 Q${x - 5} 82 ${x - 5} 68 H${x + 5} Q${x + 5} 82 ${x + 15} 96 Z"/><circle cx="${x}" cy="62" r="10"/></g>`;
+  add(1, L("Kalender"), tile(from, 10) + tile(from + 1, 108, true) + tile(from + 2, 206) + pawn(72, true) + pawn(170) + a.arrow(70, 26, 118, -14, 164, 24),
+    L("Alma er første spiller og rykker brikken frem til den {0}. De andre rykker den ikke.", from + 1), 106);
 
-  if (slow) add(2, L("Tjek ovnen"), a.oven(slow.id, 24, 12, 1, true) + a.arrow(120, 56, 150, 40, 188, 54) + a.done(slow.id, 196, 12),
-    L("{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.", `<strong>${slow.name}</strong>`, slow.hearts) + (smoke ? ' ' + L("Glemmer Alma det, må de andre råbe <em>\"Røg i køkkenet!\"</em>") : ''));
+  if (slow) add(2, L("Tjek ovnen"), a.recipe(slow.id, 6, 10) + a.oven(72, 10, 1, true) + a.arrow(142, 54, 164, 40, 186, 52) + a.done(slow.id, 192, 10),
+    L("{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.", `<strong>${slow.name}</strong>`, slow.hearts) + (smoke ? ' ' + L("Glemmer Alma det, må de andre råbe <em>\"Røg i køkkenet!\"</em>") : ''), 112);
 
   const n = rules.drawPerTurn;
   const drawn = ["SUKKER", ...["NISSEN_STJÆLER", "DØREN_LUKKET", "VARMLUFT", "TURBO", "NISSEN_OVN", "RISENGRØD"].filter(has)].slice(0, Math.min(n, 3));
-  add(3, L("Træk kort"), a.deck(14, 28) + a.arrow(80, 58, 98, 44, 118, 56) + drawn.map((id, i) => a.card(id, 126 + i * 56, 24)).join('') + (n > drawn.length ? a.text(126 + drawn.length * 56 + 2, 62, `+${n - drawn.length}`, { anchor: 'start', size: 14 }) : ''),
-    L("Alma trækker {0} kort fra bunken.", `<strong>${n}</strong>`) + (gift ? ' ' + L("Der er ikke noget Pakkeleg, så trin 4 springes over.") : ''));
+  add(3, L("Træk kort"), a.deck(6, 14) + a.arrow(78, 58, 94, 46, 112, 56) + drawn.map((id, i) => a.card(id, 118 + i * 60, 14)).join('') + (n > drawn.length ? a.text(118 + drawn.length * 60 + 2, 62, `+${n - drawn.length}`, { anchor: 'start', size: 14 }) : ''),
+    L("Alma trækker {0} kort fra bunken.", `<strong>${n}</strong>`) + (gift ? ' ' + L("Der er ikke noget Pakkeleg, så trin 4 springes over.") : ''), 110);
 
-  add(place, L("Læg ingredienser"), a.card("SUKKER", 6, 30) + a.row(quick.id, 84, 24, all.filter(i => i !== iS), iS) + a.text(84 + quick.reqs.length * 36 + 4, 44, quick.name, { anchor: 'start', max: 100 }) +
-    a.row(butter.id, 84, 74, [], -1) + a.text(84, 120, butter.name, { anchor: 'start' }) +
-    a.arrow(58, 44, 88, -8, 100 + iS * 36, 20) + a.arrow(58, 76, 92, 56, 96 + jS * 36, 71, a.GREY, true),
-    L("Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.", `<strong>${quick.name}</strong>`), 124);
+  add(place, L("Læg ingredienser"), a.card("SUKKER", 4, 34) + a.row(quick.id, 92, 18, 42, all.filter(i => i !== iS), iS) + a.text(231, 53, quick.name, { anchor: 'start', max: 67 }) +
+    a.row(butter.id, 92, 98, placeW, [], -1) + a.text(92, 112 + placeW * 1.5, butter.name, { anchor: 'start' }) +
+    a.arrow(56, 34, 96, -12, 111 + iS * 45, 16) + a.arrow(64, 86, 100, 80, 92 + jS * (placeW + 3) + placeW / 2, 97, a.GREY, true),
+    L("Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.", `<strong>${quick.name}</strong>`), 116 + placeW * 1.5);
 
-  if (steal) add(play, L("Spil kort: dril de andre"), a.card("NISSEN_STJÆLER", 6, 24) + a.text(rowX - 6, 42, 'Bo', { anchor: 'end' }) + a.row(butter.id, rowX, 22, [jM, jB], jB) +
-    a.text(rowX - 6, 98, 'Alma', { anchor: 'end', max: rowX - 64 }) + a.row(butter.id, rowX, 78, [], jB) +
-    a.arrow(58, 36, 110, -10, butterX - 2, 18) + a.arrow(butterX, 57, butterX, 60, butterX, 75, a.GREEN),
-    L("Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.", `<strong>${CARD_BY_ID.NISSEN_STJÆLER.title}</strong>`));
+  if (steal) add(play, L("Spil kort: dril de andre"), a.card("NISSEN_STJÆLER", 4, 40) + a.row(butter.id, 80, 18, stealW, [jM, jB], jB) + a.text(82 + len * (stealW + 3), 22 + stealW * 0.75, 'Bo', { anchor: 'start', size: 13 }) +
+    a.row(butter.id, 80, 38 + stealW * 1.5, stealW, [], jB) + a.text(82 + len * (stealW + 3), 42 + stealW * 2.25, 'Alma', { anchor: 'start', size: 13, max: 34 }) +
+    a.arrow(56, 40, 100, -14, butterX - 3, 16) + a.arrow(butterX, 19 + stealW * 1.5, butterX, 24 + stealW * 1.5, butterX, 38 + stealW * 1.5, a.GREEN),
+    L("Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.", `<strong>${CARD_BY_ID.NISSEN_STJÆLER.title}</strong>`), 42 + stealW * 3);
 
   const k = quick.clocks;
-  add(play, L("Bag"), a.text(10, 29, quick.name, { anchor: 'start' }) + a.row(quick.id, 10, 34, all) + a.arrow(122, 50, 150, 36, 194, 50) + (k ? a.oven(quick.id, 202, 12, k) : a.done(quick.id, 202, 12)) +
-    a.arrow(62, 70, 62, 84, 62, 92, a.GREY) + a.text(62, 107, L("Kasseres"), { size: 12, fill: a.GREY }),
+  add(play, L("Bag"), a.text(4, 14, quick.name, { anchor: 'start' }) + a.row(quick.id, 4, 20, 42, all) + a.arrow(142, 54, 164, 40, 186, 52) + (k ? a.oven(192, 10, k) : a.done(quick.id, 192, 10)) +
+    a.arrow(70, 86, 70, 92, 70, 104, a.GREY) + a.text(70, 118, L("Kasseres"), { size: 12, fill: a.GREY }),
     k ? L("Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.", `<strong>${quick.name}</strong>`, k)
-      : L("Rækken er fuld, og Alma kasserer kortene. {0} har ingen ure, så kagen er færdig med det samme og giver {1} ❤.", `<strong>${quick.name}</strong>`, quick.hearts));
+      : L("Rækken er fuld, og Alma kasserer kortene. {0} har ingen ure, så kagen er færdig med det samme og giver {1} ❤.", `<strong>${quick.name}</strong>`, quick.hearts), 122);
 
-  if (steal && door) add('!', L("Uden for din tur: forsvar"), a.text(31, 14, 'Freja') + a.card("NISSEN_STJÆLER", 6, 22) + a.arrow(60, 55, 80, 55, 112, 55) + a.cross(130, 55) + a.text(202, 14, 'Alma') + a.card("DØREN_LUKKET", 154, 22) + a.slot("SMØR", 216, 39, true),
-    L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 92);
+  if (steal && door) add('!', L("Uden for din tur: forsvar"), a.text(33, 13, 'Freja', { size: 13 }) + a.card("NISSEN_STJÆLER", 4, 20) + a.arrow(66, 62, 80, 62, 98, 62) + a.cross(114, 62) + a.text(191, 13, 'Alma', { size: 13 }) + a.card("DØREN_LUKKET", 130, 20) + a.card("SMØR", 194, 20),
+    L("Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.", `<strong>${CARD_BY_ID.DØREN_LUKKET.title}</strong>`), 110);
 
   const sum = (slow ? slow.hearts : 0) + (k ? 0 : quick.hearts), blocks = [];
   blocks.push(`<h2>${L("Eksempel: Almas tur")}</h2><p>${L("Alma, Bo og Freja spiller. Følg pilene. Tallene er trinene fra \"Din tur\".")}</p>`);
@@ -4188,12 +4219,14 @@ function ruleKit(bw) {
       `<tr><td>${pic(c.id)}</td><td><strong style="color:${bw ? '#000' : c.color}">${c.title}</strong> <span class="cnt">${amount(c.id)}</span></td><td>${cardRule(c.id)}</td></tr>`).join('') : '';
   }).join('')}</tbody></table>`;
   const has = id => (state.baseCounts[id] || 0) + (state.expCounts[id] || 0) > 0;
-  return { pic, li, cols, cakeRow, ingRow, cardTable, has };
+  // Tegning til højre i indledningen (kun ny grafik)
+  const introArt = (id, w, h) => hasArt(id) ? `<svg class="intro-art" viewBox="0 0 ${w} ${h}" style="${artGray(bw)}">${artImage(id, 0, 0, w, h)}</svg>` : '';
+  return { introArt, pic, li, cols, cakeRow, ingRow, cardTable, has };
 }
 
 // Del 1: hele Småknas og ikke mere end det. Kaldes med Småknas valgt. more: der kommer en del 2
 function lightRuleParts(bw, more, extraCards, twoSets) {
-  const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw), rules = state.baseRules;
+  const { introArt, pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw), rules = state.baseRules;
   const amount = id => [state.baseCounts[id] || '', state.expCounts[id] ? `${state.expCounts[id]} ★` : ''].filter(Boolean).join(' + ');
   // "<strong>Titel.</strong> Sætning. Sætning." som felt: første sætning for sig og resten som punkter
   const stepBox = (html, i) => {
@@ -4205,7 +4238,7 @@ function lightRuleParts(bw, more, extraCards, twoSets) {
     ? (until === 0 ? L("Hver gang en af dine kager er færdig, sætter du 1 kryds ud for den på din hemmelige seddel. Alle må få antallet at vide, men ikke hvilke det er. Brikkerne bliver på START til juleaften.") : until === 24 ? L("Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.") : L("Til og med den {0}. december rykker du din brik 1 felt frem på scoreboardet pr. ❤, hver gang en kage er færdig. Når kalenderen rykker til den {1}., bliver brikkerne stående, og nye kager krydses af på jeres hemmelige sedler.", until, until + 1))
     : L("Tag 1 af kagens opskriftskort for hver færdig kage.") + ' ' + (until === 0 ? L("Læg kortene skjult i din dåse. Alle må få antallet at vide, men ikke hvilke det er.") : until === 24 ? L("Læg kortene åbent foran dig, så alle kan se, hvem der fører.") : L("Til og med den {0}. december ligger kortene åbent foran dig. Når brikken rykker til den {1}., lægger alle deres kort i dåsen, og nye kort lægges skjult oveni.", until, until + 1));
   const intro = `<div class="rules-intro">
-          <p class="hook">${L("Nissen er sulten. Og han har set dine småkager.")}</p>
+          ${introArt('SPILLEPLADE', 684, 752)}<p class="hook">${L("Nissen er sulten. Og han har set dine småkager.")}</p>
           <p>${L("Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.")}</p>
         </div>${more ? `<p class="new-here"><strong>${L("Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", '§')}</strong></p>` : ''}`;
   const cakes = `<h2>${L("Målet")}</h2>
@@ -4236,7 +4269,7 @@ function lightRuleParts(bw, more, extraCards, twoSets) {
         <div class="turn-list">${turnSteps.map(stepBox).join('')}</div>`;
   const advent = adventLeft().length ? `<h2>${L("Adventsdage")}</h2>
         <p>${L("Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.")}</p>
-        <div class="adv-row">${adventLeft().map(d => `<div class="adv"><strong>${L("{0}. december", d)}</strong>${renderCandlesSVG(ADVENT_DAYS.indexOf(d) + 1, bw)}<b>${L("+{0} KORT", rules.advent[d])}</b><small>${rules.drawPerTurn} + ${rules.advent[d]} = ${rules.drawPerTurn + rules.advent[d]}</small></div>`).join('')}</div>` : '';
+        <div class="adv-row">${adventLeft().map(d => `<div class="adv"><strong>${L("{0}. december", d)}</strong><span class="adv-candles">${renderCandlesSVG(ADVENT_DAYS.indexOf(d) + 1, bw)}</span><b>${L("+{0} KORT", rules.advent[d])}</b><small>${rules.drawPerTurn} + ${rules.advent[d]} = ${rules.drawPerTurn + rules.advent[d]}</small></div>`).join('')}</div>` : '';
   const ending = `<h2>${L("Juleaften: sådan slutter spillet")}</h2>
             <ol class="num">${li([L("Når brikken når den 24., får alle én sidste tur, første spiller først."), L("Kort på hånden kan nu ikke længere lægges."), L("Kager i ovnen og fulde rækker tæller med som 1 kage hver.") + (has("SPRÆNGT_SIKRING") ? ' ' + L("En fuld række med låst ovn tæller ikke med.") : ''), usesSheet() ? (until < 24 ? L("Ryk brikkerne frem efter de hemmelige sedler, én spiller ad gangen. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.") : L("Ryk brikkerne en sidste gang. Den, der er længst fremme, vinder. Står brikkerne lige, deler I sejren.")) : L("Vis jeres point, og tæl ❤ sammen. Flest ❤ vinder. Står det lige, vinder den med flest kager. Er det også lige, deler I sejren.")])}</ol>`;
   const cards = `<h2>${L("Kortene ({0} kort)", sumObj(state.baseCounts) + sumObj(state.expCounts))}</h2>${ingRow(amount)}${cardTable(amount)}`;
@@ -4247,13 +4280,13 @@ function lightRuleParts(bw, more, extraCards, twoSets) {
 
 // Del 2: kun det, der er anderledes eller nyt i forhold til Småknas. Kaldes med Juleknas valgt
 function fullRuleParts(bw, all, twoSets) {
-  const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw);
+  const { introArt, pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw);
   const br = state.baseRules, er = state.expRules, light = all.decks.generous_base, full = all.decks.optimized;
   const count = (d, id) => (d.baseCounts[id] || 0) + (d.expCounts[id] || 0);
   const isNew = id => count(full, id) && !count(light, id), orders = ordersOn(), smoke = state.smokeRule;
   const takenOut = CARD_DEFS.filter(c => count(light, c.id) > count(full, c.id)).map(c => `${count(light, c.id) - count(full, c.id)} × ${c.title}`).join(', ');
   const intro = `<div class="rules-intro">
-          <p class="hook">${L("Nogen ved dette bord har tænkt sig at brænde dine kager på.")}</p>
+          ${introArt('BRÆNDT_PÅ', 600, 600)}<p class="hook">${L("Nogen ved dette bord har tænkt sig at brænde dine kager på.")}</p>
           <p>${L("Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.")}</p>
           <p>${L("Og ude fra køkkenet lugter det ganske svagt af brændt.")}</p>
         </div>
@@ -4271,8 +4304,9 @@ function fullRuleParts(bw, all, twoSets) {
         <ul>${li([L("Brug også kortene med ★, og vend spillepladens ★-side opad."), twoSets && !usesSheet() && L("Brug opskriftskortene med ★ i stedet for dem uden."), takenOut && `${L("Tag disse kort fra")}: ${takenOut}.${count(light, "PAKKELEG") && !count(full, "PAKKELEG") ? ' ' + L("Spring derfor trin 4 i turen over.") : ''}`, orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
         <h2>${L("Juleaften")}</h2>
         <ul>${li([orders && L("Vis jeres bestillinger, og læg ❤ til for dem, der er klaret."), isNew("SPRÆNGT_SIKRING") && L("Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.")])}</ul>`;
-  const swap = `<h2>${L("Nye regler")}</h2><div class="turn-step"><h3>♻ ${L("Kassér 2 ens, træk 1")}</h3><p>${L("Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.")}</p></div>`;
-  const smokeBox = smoke ? `<div class="turn-step two-col"><h3>🔥 ${L("Røg i køkkenet!")}</h3><ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget.")])}</ul></div>` : '';
+  const a = exampleArt(bw), swapFig = a.fig(L("Kassér 2 ens, træk 1"), a.card("MEL", 40, 4) + a.card("MEL", 72, 4) + a.arrow(140, 48, 160, 36, 182, 46) + a.back(190, 4), 94);
+  const swap = `<h2>${L("Nye regler")}</h2><div class="turn-step swap-step"><div><h3>${L("Kassér 2 ens, træk 1")}</h3><p>${L("Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.")}</p></div>${swapFig}</div>`;
+  const smokeBox = smoke ? `<div class="turn-step two-col"><h3>${hasArt('BRÆNDT_PÅ') ? pic('BRÆNDT_PÅ') : '🔥'} ${L("Røg i køkkenet!")}</h3><ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget.")])}</ul></div>` : '';
   const fresh = CARD_DEFS.filter(c => !INGREDIENT_SET.has(c.id) && isNew(c.id)), more = id => { const n = count(full, id) - count(light, id); return n > 0 ? `+${n}${full.expCounts[id] ? ' ★' : ''}` : ''; };
   const starSum = CARD_DEFS.reduce((n, c) => n + Math.max(0, count(full, c.id) - count(light, c.id)), 0);
   const cards = `<h2>${L("Nye kort")}${starSum > 0 ? ` (${starSum} ★)` : ''}</h2>${ingRow(more)}${fresh.length ? cardTable(id => isNew(id) || !INGREDIENT_SET.has(id) && more(id) ? more(id) : '') : ''}
@@ -4293,11 +4327,18 @@ function buildRulesSheetsHTML(bw, all) {
   const parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all, twoSets).map(blocks => ({ blocks, full: true })))];
   parts.forEach(p => { p.blocks = p.blocks.filter(Boolean); });
 
+  // Ny grafik: første side i hver del har spillepladens papir, kant og malede titel. De andre har kortenes snirkler. Sort/hvid er uden kanten, som bruger meget toner
+  const art = prefs.art === 'new', framed = calendarArtReady() && !bw;
+  const heading = (full, first) => {
+    const text = full ? L("Juleknas – Regler") : L("Småknas – Regler"), id = { Juleknas: 'TITEL_FLAD', 'Småknas': 'TITEL_FLAD_SMÅKNAS' }[full ? L("Juleknas") : L("Småknas")];
+    return first && framed && id ? `<h1><svg viewBox="0 0 1100 381" role="img" aria-label="${text}" style="${artGray(bw)}">${artImage(id, 0, 0, 1100, 381)}</svg><span>${L("Regler")}</span></h1>` : `<h1>${text}</h1>`;
+  };
   const sheet = (page, total, body, full, first) => `<div class="a4-portrait-sheet">
-    <div class="rules-sheet-inner rules-long rules-text">
+    ${first && framed ? `<svg class="rules-paper" viewBox="0 0 2100 2965" preserveAspectRatio="none"><g transform="translate(2100 0) rotate(90)">${boardPaperHTML(bw)}</g></svg>` : ''}
+    <div class="rules-sheet-inner rules-long rules-text ${art ? 'rules-art' : ''} ${first && framed ? 'framed' : ''}">${art && !(first && framed) ? cornersHTML() : ''}
       <div>
         <div class="r-head ${first ? 'first' : ''}">
-          <h1>${full ? L("Juleknas – Regler") : L("Småknas – Regler")}</h1>
+          ${heading(full, first)}
           <span>${first ? (full ? L("2–4 spillere") : L("2–4 spillere · Fra 7 år")) + ' · ' : ''}${L("Side {0} af {1}", page, total)}</span>
         </div>
 ${body.replace(/ ❤/g, '\u00a0❤')}
@@ -4310,16 +4351,16 @@ ${body.replace(/ ❤/g, '\u00a0❤')}
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute; left:0; top:0; visibility:hidden; pointer-events:none;';
   document.body.append(probe);
-  const fits = blocks => {
-    probe.innerHTML = sheet(1, 9, blocks.join(''), false, true);
+  const fits = (blocks, full, first) => {
+    probe.innerHTML = sheet(1, 9, blocks.join(''), full, first);
     const box = probe.querySelector('.rules-sheet-inner');
-    return box.firstElementChild.offsetHeight <= box.clientHeight - 2 * parseFloat(getComputedStyle(box).paddingTop) && box.scrollWidth <= box.clientWidth;
+    return box.querySelector(':scope > div').offsetHeight <= box.clientHeight - 2 * parseFloat(getComputedStyle(box).paddingTop) && box.scrollWidth <= box.clientWidth;
   };
   const pages = [];
   parts.forEach(({ blocks, full }) => {
     let cur = [];
     blocks.forEach(b => {
-      if (cur.length && !fits([...cur, b])) { pages.push({ blocks: cur, full }); cur = []; }
+      if (cur.length && !fits([...cur, b], full, !pages.some(p => !p.full === !full))) { pages.push({ blocks: cur, full }); cur = []; }
       cur.push(b);
     });
     pages.push({ blocks: cur, full });
@@ -6836,7 +6877,7 @@ function openRules(key) {
   el.innerHTML = `<div class="rules-top"><h3 id="rules-title" tabindex="-1" autofocus>${L("Regler")}</h3>
       <span class="seg">${Object.keys(EDITIONS).map(k => `<button type="button" aria-pressed="${k === key}" onclick="openRules('${k}')">${L(EDITIONS[k].short)}</button>`).join('')}</span>
       <button type="button" class="btn" aria-label="${L("Luk")}" onclick="document.getElementById('rules-dlg').close()">✕</button></div>
-    <div class="rules-read">${body}</div>`;
+    <div class="rules-read ${prefs.art === 'new' ? 'rules-art' : ''}">${body}</div>`;
   if (!el.open) el.showModal();
   el.scrollTop = 0;
 }
