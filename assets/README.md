@@ -34,7 +34,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `SUKKER` | `sukker.webp` | a pile of cane sugar with a wooden scoop and a few sugar lumps |
 | `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
 | `MANDLER` | `mandler.webp` | a small pile of almonds, two of them blanched |
-| `KRYDDERI` | `krydderi.webp` | two cinnamon sticks and a star anise |
+| `KRYDDERI` | `krydderi.webp` | two cinnamon sticks, a star anise and a few cloves |
 | `ÆG` | `aeg.webp` | a brown egg on a little straw |
 | `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
