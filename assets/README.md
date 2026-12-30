@@ -30,7 +30,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 
 | Id | File | Motif |
 |---|---|---|
-| `MEL` | `mel.webp` | a sack of flour |
+| `MEL` | `mel.webp` | a pile of flour in front of a sack, with a few ears of wheat |
 | `SUKKER` | `sukker.webp` | a pile of cane sugar with a wooden scoop and a few sugar lumps |
 | `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
 | `MANDLER` | `mandler.webp` | a small pile of almonds, two of them blanched |
