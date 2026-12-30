@@ -547,6 +547,8 @@
     max-width: 17.5mm;
     max-height: 15.5mm;
   }
+  /* Ny grafik har flere detaljer og må fylde al den plads, teksten ikke bruger */
+  .p-card.has-text .p-card-art svg.art-img { max-width: 24mm; max-height: 24mm; }
   .p-card-desc {
     font-size: 5.3pt;
     line-height: 1.13;
@@ -2457,6 +2459,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.1", items: [] },
   { v: "2.9.0", items: ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger."] },
   { v: "2.8.3", items: [] },
   { v: "2.8.2", items: [] },
@@ -2696,7 +2699,7 @@ function getCardSVG(id, bw) {
   const clocks = /^OVN_[1-6]$/.test(id) ? +id.slice(4) : 0, file = clocks ? 'OVN' : id;
   if (hasArt(file)) {
     const h = file.startsWith('OVN') ? 88 : 80;
-    return `<svg viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
+    return `<svg class="art-img" viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
   }
   const stroke = "#181818";
   const f = (col) => bw ? "#ffffff" : col;
