@@ -549,6 +549,7 @@
   }
   /* Ny grafik har flere detaljer og må fylde al den plads, teksten ikke bruger */
   .p-card.has-text .p-card-art svg.art-img { max-width: 24mm; max-height: 24mm; }
+  .p-card .p-card-art svg.art-big { flex: none; width: var(--art); height: var(--art); max-width: none; max-height: none; margin: -6mm; } /* ART_SIZE */
   .p-card-desc {
     font-size: 5.3pt;
     line-height: 1.13;
@@ -2459,6 +2460,13 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.8", items: [] },
+  { v: "2.9.7", items: [] },
+  { v: "2.9.6", items: [] },
+  { v: "2.9.5", items: [] },
+  { v: "2.9.4", items: [] },
+  { v: "2.9.3", items: [] },
+  { v: "2.9.2", items: [] },
   { v: "2.9.1", items: [] },
   { v: "2.9.0", items: ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger."] },
   { v: "2.8.3", items: [] },
@@ -2655,7 +2663,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "NISSEN_STJÆLER", "BRUNKAGER"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "BRUNKAGER"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2666,6 +2674,8 @@ const ART_NAMES = {
   OVN: "ovn", OVN_0: "ovn-aaben", // OVN: lukket ovn uden ure. Urene tegnes ovenpå
   SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
 };
+// Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
+const ART_SIZE = { SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25 };
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
@@ -2699,7 +2709,8 @@ function getCardSVG(id, bw) {
   const clocks = /^OVN_[1-6]$/.test(id) ? +id.slice(4) : 0, file = clocks ? 'OVN' : id;
   if (hasArt(file)) {
     const h = file.startsWith('OVN') ? 88 : 80;
-    return `<svg class="art-img" viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
+    const size = ART_SIZE[file];
+    return `<svg class="art-img${size ? ' art-big' : ''}" viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${size ? `--art:${size}mm;` : ''}${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
   }
   const stroke = "#181818";
   const f = (col) => bw ? "#ffffff" : col;

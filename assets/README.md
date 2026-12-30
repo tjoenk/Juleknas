@@ -7,7 +7,7 @@ One image per motif. The same file is used on cards, player boards, rules and in
 - **Change:** replace the file and raise the version in `CHANGELOG`, so browsers fetch the new one.
 - **Add:** save the file here with the name below and add its id to `ART_READY` in `index.html`.
 
-The images are shown when **Artwork** is set to **New artwork**, in the print section or in Play. A motif that is not in `ART_READY`, or whose file is missing, uses the built-in drawing. Black & white prints are made from the same file.
+The images are shown when **Artwork** is set to **New artwork**, in the print section or in Play. A wide motif can be made larger on the cards with `ART_SIZE`. A motif that is not in `ART_READY`, or whose file is missing, uses the built-in drawing. Black & white prints are made from the same file.
 
 Use **1 of each** in the print section to check everything on paper.
 
@@ -31,11 +31,11 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | Id | File | Motif |
 |---|---|---|
 | `MEL` | `mel.webp` | a sack of flour |
-| `SUKKER` | `sukker.webp` | a small pile of sugar cubes |
-| `SMØR` | `smoer.webp` | a block of butter on a dish |
-| `MANDLER` | `mandler.webp` | a few almonds |
-| `KRYDDERI` | `krydderi.webp` | cinnamon sticks and star anise |
-| `ÆG` | `aeg.webp` | a single egg |
+| `SUKKER` | `sukker.webp` | a pile of cane sugar with a wooden scoop and a few sugar lumps |
+| `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
+| `MANDLER` | `mandler.webp` | a small pile of almonds, two of them blanched |
+| `KRYDDERI` | `krydderi.webp` | two cinnamon sticks, a star anise and a few cloves |
+| `ÆG` | `aeg.webp` | a brown egg on a little straw |
 | `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
 | `TURBO` | `turbo-bagning.webp` | a kitchen timer racing at full speed |
