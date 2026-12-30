@@ -56,7 +56,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
 | `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
 | `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
-| `OVN_0` | `ovn-aaben.webp` | the same oven with the door open and finished cookies on the tray |
+| `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
 | `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
