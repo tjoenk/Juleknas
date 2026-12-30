@@ -1718,6 +1718,10 @@
             <span style="font-size:11.5px; font-weight:600; color:var(--muted);">36 kort = 1 A4-ark</span>
           </h2>
           <div class="sheet-summary" id="sheet-summary-pills"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            <button type="button" class="btn btn-sm" onclick="setAllCounts(0)">Sæt alle til 0</button>
+            <button type="button" class="btn btn-sm" onclick="setAllCounts(1)">Sæt alle til 1</button>
+          </div>
           <div style="margin-top:10px; max-height:620px; overflow-y:auto;">
             <table class="dist-table">
               <thead>
@@ -2473,6 +2477,9 @@ const I18N_ROWS = [
   ["Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.", "Kakor i ugnen och fulla rader räknas precis som i Småknas, men bara om ugnen inte är låst.", "Kaker i ovnen og fulle rader teller akkurat som i Småknas, men bare hvis ovnen ikke er låst.", "Uunissa olevat ja täydet rivit lasketaan kuten pelissä Pikku pipari, mutta vain jos uuni ei ole lukossa.", "Bakes in the oven and full rows count just as in Little Crunch, but only if the oven is not locked."],
   ["Når spillet slutter juleaften, må I ikke længere bytte ingredienser. Kager i ovnen og fulde rækker tæller stadig med, hvis ovnen ikke er låst.", "När spelet slutar på julafton får ni inte längre byta ingredienser. Kakor i ugnen och fulla rader räknas fortfarande om ugnen inte är låst.", "Når spillet slutter på julaften, kan dere ikke lenger bytte ingredienser. Kaker i ovnen og fulle rader teller fortsatt hvis ovnen ikke er låst.", "Kun peli päättyy jouluaattona, aineksia ei enää vaihdeta. Uunissa olevat ja täydet rivit lasketaan yhä, jos uuni ei ole lukossa.", "When the game ends on Christmas Eve, you can no longer trade ingredients. Bakes in the oven and full rows still count if the oven is not locked."],
   ["Låsekort bliver liggende på pladen, til de er betalt. Først da kasseres de.", "Låskort ligger kvar på spelplanen tills de är betalda. Först då slängs de.", "Låsekort blir liggende på brettet til de er betalt. Først da kastes de.", "Lukituskortit jäävät laudalle, kunnes ne on maksettu. Vasta sitten ne hylätään.", "Lock cards stay on the board until paid for. Only then are they discarded."],
+  ["Sæt alle til 0", "Sätt alla till 0", "Sett alle til 0", "Aseta kaikki nollaan", "Set all to 0"],
+  ["Sæt alle til 1", "Sätt alla till 1", "Sett alle til 1", "Aseta kaikki ykköseen", "Set all to 1"],
+  ["Under Kortfordeling kan du nu sætte alle kort til 0 eller 1 med ét tryk.", "Under Kortfördelning kan du nu sätta alla kort till 0 eller 1 med ett tryck.", "Under Kortfordeling kan du nå sette alle kort til 0 eller 1 med ett trykk.", "Korttijakaumassa voit nyt asettaa kaikkien korttien määräksi 0 tai 1 yhdellä napautuksella.", "Under Card distribution you can now set all cards to 0 or 1 with one tap."],
   ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil.", "Automatisk placering av kort är nu avstängd som standard. Du kan slå på den under Spela.", "Automatisk plassering av kort er nå slått av som standard. Du kan slå den på under Spill.", "Korttien automaattinen asettaminen on nyt oletuksena pois käytöstä. Voit ottaa sen käyttöön Pelaa-välilehdellä.", "Automatic card placement is now off by default. You can turn it on under Play."],
   ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Paketlek är inte längre med i Julknas, men finns kvar i Småknas.", "Pakkelek er ikke lenger med i Juleknas, men fortsatt i Småknas.", "Pakettileikki ei ole enää mukana Meni pipariksi -pelissä, mutta on yhä Pikku piparissa.", "Pass the Parcel is no longer in Christmas Crunch, but still in Little Crunch."],
   ["Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød.", "Ett kort som har skickats tillbaka med Gröt kan nu stoppas med Dörren är stängd! eller skickas vidare med en ny Gröt.", "Et kort som er sendt i retur med Grøt, kan nå stoppes med Døren er stengt! eller sendes videre med en ny Grøt.", "Puurolla palautetun kortin voi nyt pysäyttää kortilla Ovi on kiinni! tai lähettää eteenpäin uudella Puurolla.", "A card returned with Porridge can now be stopped with The Door Is Shut! or sent on with another Porridge."],
@@ -2492,6 +2499,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.6.0", items: ["Under Kortfordeling kan du nu sætte alle kort til 0 eller 1 med ét tryk."] },
   { v: "2.5.3", items: [] },
   { v: "2.5.2", items: [] },
   { v: "2.5.1", items: ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil."] },
@@ -3415,6 +3423,18 @@ function setCount(pool, id, val) {
   const map = pool === 'base' ? state.baseCounts : (pool === 'exp' ? state.expCounts : state.recipeCounts);
   map[id] = clampInt(val, 0, 60, 0);
   keepInPlace(countsChanged);
+}
+
+// Sæt alle kort i tabellen til samme antal. ★-kortene afgør udgaven, så den kan skifte.
+// Egne ændringer i den udgave, man forlader, gemmes, så de er der, når man vælger den igen
+function setAllCounts(n) {
+  const cur = currentPreset(), kept = deckChanged(cur) ? clone(editionDeck(cur)) : null;
+  [state.baseCounts, state.expCounts, ...(usesSheet() ? [] : [state.recipeCounts])].forEach(map => Object.keys(map).forEach(id => { map[id] = n; }));
+  if (currentPreset() !== cur) {
+    state.editions = { ...state.editions };
+    if (kept) state.editions[cur] = kept; else delete state.editions[cur];
+  }
+  keepInPlace(() => { renderScoreSettings(); countsChanged(); });
 }
 
 function countsChanged() {
