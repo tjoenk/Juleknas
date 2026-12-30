@@ -31,7 +31,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | Id | File | Motif |
 |---|---|---|
 | `MEL` | `mel.webp` | a sack of flour |
-| `SUKKER` | `sukker.webp` | a small pile of sugar cubes |
+| `SUKKER` | `sukker.webp` | a pile of cane sugar with a wooden scoop and a few sugar lumps |
 | `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
 | `MANDLER` | `mandler.webp` | a few almonds |
 | `KRYDDERI` | `krydderi.webp` | cinnamon sticks and star anise |
