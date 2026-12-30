@@ -2459,6 +2459,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.2", items: [] },
   { v: "2.9.1", items: [] },
   { v: "2.9.0", items: ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger."] },
   { v: "2.8.3", items: [] },
@@ -2655,7 +2656,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "NISSEN_STJÆLER", "BRUNKAGER"];
+const ART_READY = ["MEL", "SMØR", "NISSEN_STJÆLER", "BRUNKAGER"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",

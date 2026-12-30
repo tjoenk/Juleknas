@@ -32,7 +32,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 |---|---|---|
 | `MEL` | `mel.webp` | a sack of flour |
 | `SUKKER` | `sukker.webp` | a small pile of sugar cubes |
-| `SMØR` | `smoer.webp` | a block of butter on a dish |
+| `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
 | `MANDLER` | `mandler.webp` | a few almonds |
 | `KRYDDERI` | `krydderi.webp` | cinnamon sticks and star anise |
 | `ÆG` | `aeg.webp` | a single egg |
