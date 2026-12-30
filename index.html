@@ -621,7 +621,11 @@
     border-color: #111111 !important;
   }
   .board-frame.has-art { border-color: transparent !important; background: none !important; isolation: isolate; }
-  .board-art { position: absolute; left: -4.6mm; top: -4.6mm; width: 279.8mm; height: 199.3mm; z-index: -1; }
+  .board-art { position: absolute; left: -13.2mm; top: -9.7mm; width: 297mm; height: 209.5mm; z-index: -1; }
+  /* De grå felter er dækkende, så kanten ikke skinner igennem dem */
+  .has-art .board-slot-gray { filter: none; opacity: 1; background: #fffdf8; }
+  .has-art .board-slot-gray .p-card { filter: grayscale(100%); opacity: 0.44; }
+  .bw-mode .has-art .board-slot-gray { background: #ffffff; }
   .board-row {
     display: flex;
     align-items: center;
@@ -2473,6 +2477,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.1", items: [] },
   { v: "2.12.0", items: [] },
   { v: "2.11.11", items: [] },
   { v: "2.11.10", items: [] },
@@ -4150,20 +4155,21 @@ function buildScoreBoardHTML(all) {
   </div>`;
 }
 
-// Spillepladens baggrund med ny grafik: papir, kant, grene, nisse og titel. 10 enheder = 1 mm
+// Spillepladens baggrund med ny grafik: papir, kant, grene, nisse og titel. Dækker hele siden, 10 enheder = 1 mm
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_GREN', 'PLADE_KANT', 'PLADE_PAPIR'].every(hasArt);
 function boardArtHTML(playerNum, bw) {
-  const name = boardName(), font = "Georgia, 'Times New Roman', serif", mid = 2172;
+  const name = boardName(), font = "Georgia, 'Times New Roman', serif", mid = 2275;
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
   bannerCtx.font = `900 100px ${font}`;
-  const size = Math.min(110, 36000 / bannerCtx.measureText(name).width); // titlen må fylde 36 mm
+  const size = Math.min(110, 37000 / bannerCtx.measureText(name).width); // titlen må fylde 37 mm
   const lines = L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum).split(' · ');
-  return `<svg class="board-art" viewBox="0 0 2798 1993">
-    ${bw ? '' : artImage('PLADE_PAPIR', 0, 0, 2798, 1993)}
-    <g style="${artGray(bw)}">${artImage('PLADE_KANT', 0, 0, 2798, 1993)}${artImage('PLADE_GREN', 1744, 75, 980, 928)}${artImage('SPILLEPLADE', 2299, 1040, 425, 383)}</g>
-    <g text-anchor="middle" fill="${bw ? '#111111' : '#23533a'}" font-weight="700" font-size="30">
-      <text x="${mid}" y="800" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" fill="${bw ? '#111111' : '#9e2a2b'}">${name}</text>
-      ${lines.map((t, i) => `<text x="${mid}" y="${860 + i * 42}">${i || isSimple() ? '' : '★ · '}${t}</text>`).join('')}
+  const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
+  return `<svg class="board-art" viewBox="0 0 2970 2095">
+    ${bw ? '' : page('PLADE_PAPIR')}
+    <g style="${artGray(bw)}">${page('PLADE_KANT')}${artImage('PLADE_GREN', 1925, 205, 855, 810)}${artImage('SPILLEPLADE', 2390, 1075, 390, 352)}</g>
+    <g text-anchor="middle" fill="${bw ? '#111111' : '#23533a'}" font-weight="700" font-size="29">
+      <text x="${mid}" y="835" transform="rotate(-6 ${mid} 835)" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#4a2a10" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke"'}>${name}</text>
+      ${lines.map((t, i) => `<text x="${mid}" y="${915 + i * 40}">${i || isSimple() ? '' : '★ · '}${t}</text>`).join('')}
     </g>
   </svg>`;
 }

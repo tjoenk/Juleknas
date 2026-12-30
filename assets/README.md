@@ -61,7 +61,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
 | `SPILLEPLADE` | `spilleplade.webp` | the elf with two open cookie tins, on the player board |
 | `PLADE_GREN` | `spilleplade-gren.webp` | fir branches, holly and a braided paper heart, top right on the board |
-| `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (279.8 × 199.3 mm, 6 mm wide, transparent inside) |
+| `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (the whole A4 page, transparent inside and outside) |
 | `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
