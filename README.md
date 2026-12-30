@@ -28,6 +28,8 @@ The site opens in Danish. Tap a flag at the top to switch to English, Swedish, N
 
 Want bigger cards? Set **Card size** to **Mini European** (44 × 68 mm, fits standard sleeves). The player boards are scaled up to match and print on **Landscape A3**. Everything else stays on A4.
 
+Want a back on the cards? Turn on **Card backs** and print two-sided, flipped on the long edge.
+
 Always print at 100% / actual size, so the cards fit the boards. You also need a marker for the calendar, small tokens for baking time and a closed tin for each player.
 
 The rules are included in the print.

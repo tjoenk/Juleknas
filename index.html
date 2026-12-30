@@ -637,6 +637,14 @@
     flex-shrink: 0;
   }
 
+  /* Kortenes bagside. Den lyse kant går 2 mm ud over kortene, så et lidt skævt dobbeltsidet print ikke ses */
+  .card-back { width: 30mm; height: 45mm; box-sizing: border-box; padding: 2.3mm; background: #f4e6c4; }
+  .mini-cards .card-back { height: 46.3636mm; }
+  .back-grid .card-back { outline: 2mm solid #f4e6c4; }
+  .card-back > div { height: 100%; box-sizing: border-box; border: 0.4mm solid #1d1a16; border-radius: 1.8mm; overflow: hidden; background: #2f6142; }
+  .card-back img, .card-back svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bw-mode .card-back, .bw-mode .card-back > div { background: #ffffff; outline-color: transparent; }
+  #portrait-filters:not(:has(#pr-backs:checked)) .backs-tip { display: none; }
   /* Mini European: kortet på 30 mm tegnes 46,3636 mm højt og forstørres 22/15 gange til præcis 44 x 68 mm */
   .mini-cards .p-card, .mini-cards .p-card-empty { height: 46.3636mm; }
   .card-grid-6x6.mini-cards {
@@ -1891,6 +1899,8 @@
             <label class="chk-label" id="lbl-inc-score" data-ed="" hidden><input type="checkbox" id="pr-inc-score" checked onchange="renderPrintPreview()"> Hemmelige sedler</label>
             <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
             <label class="chk-label" style="color:var(--muted);"><input type="checkbox" id="pr-sep-sheets" checked onchange="renderPrintPreview()"> Start hver kortgruppe på nyt A4-ark</label>
+            <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
+            <span class="backs-tip" style="flex:1 1 100%; font-size:12.5px; color:var(--muted);">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
           </div>
 
           <!-- Landscape Checkboxes -->
@@ -2451,6 +2461,9 @@ const I18N_ROWS = [
   ["Grafik:","Grafik:","Grafikk:","Grafiikka:","Graphics:"],["Farve (Playtest-farver)","Färg","Farge","Väri","Colour"],["Sort/Hvid (Toner-venlig)","Svartvitt (sparar toner)","Svart-hvitt (sparer toner)","Mustavalkoinen (säästää mustetta)","Black & white (saves toner)"],
   ["2. Inkluder ark:","2. Ta med ark:","2. Ta med ark:","2. Mukaan otettavat arkit:","2. Include sheets:"],["Kort uden ★","Kort utan ★","Kort uten ★","Kortit ilman ★","Cards without ★"],["Kort med ★","Kort med ★","Kort med ★","★-kortit","Cards with ★"],["Opskriftskort","Receptkort","Oppskriftskort","Reseptikortit","Recipe cards"],
   ["Start hver kortgruppe på nyt A4-ark","Börja varje kortgrupp på ett nytt A4-ark","Start hver kortgruppe på nytt A4-ark","Aloita jokainen korttiryhmä uudelta arkilta","Start each card group on a new A4 sheet"],
+  ["Bagside på kortene","Baksida på korten","Bakside på kortene","Korteille kääntöpuoli","Card backs"],
+  ["Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.","Slå på dubbelsidig utskrift i utskriftsfönstret och vänd längs långsidan. Skriv först ut ett kortark som prov.","Slå på tosidig utskrift i utskriftsvinduet, og vend langs langsiden. Skriv først ut ett kortark som prøve.","Valitse tulostusikkunassa kaksipuolinen tulostus ja käännä pitkän reunan ympäri. Tulosta ensin yksi korttiarkki kokeeksi.","Turn on two-sided printing in the print dialog and flip on the long edge. Print one card sheet first as a test."],
+  ["Bagside","Baksida","Bakside","Kääntöpuoli","Back"],["Tom bagside","Tom baksida","Tom bakside","Tyhjä kääntöpuoli","Blank back"],
   ["2. Inkluder liggende ark:","2. Ta med liggande ark:","2. Ta med liggende ark:","2. Mukaan otettavat vaaka-arkit:","2. Include landscape sheets:"],["Spilleplader:","Spelplaner:","Spillebrett:","Pelilaudat:","Boards:"],["1 stk.","1 st.","1 stk.","1 kpl","1"],["2 stk.","2 st.","2 stk.","2 kpl","2"],["4 stk.","4 st.","4 stk.","4 kpl","4"],
   ["<strong>Print-tip (1:1 mål på 3,0 × 4,5 cm):</strong> Vælg <em>\"Gem som PDF\"</em> eller din printer i udskriftsvinduet, sæt <strong>Skalering til 100 % / Faktisk størrelse</strong> (slå <em>\"Tilpas til side\"</em> fra), og slå evt. <em>Baggrundsgrafik</em> til for farverammer.","<strong>Utskriftstips (1:1, 3,0 × 4,5 cm):</strong> Välj <em>”Spara som PDF”</em> eller din skrivare i utskriftsfönstret, sätt <strong>Skala till 100 % / Verklig storlek</strong> (stäng av <em>”Anpassa till sida”</em>) och slå vid behov på <em>Bakgrundsgrafik</em> för färgade ramar.","<strong>Utskriftstips (1:1, 3,0 × 4,5 cm):</strong> Velg <em>«Lagre som PDF»</em> eller skriveren din i utskriftsvinduet, sett <strong>Skalering til 100 % / Faktisk størrelse</strong> (slå av <em>«Tilpass til side»</em>), og slå eventuelt på <em>Bakgrunnsgrafikk</em> for fargede rammer.","<strong>Tulostusvinkki (1:1, 3,0 × 4,5 cm):</strong> Valitse tulostusikkunassa <em>”Tallenna PDF-muodossa”</em> tai tulostimesi, aseta <strong>Skaalaus 100 % / Todellinen koko</strong> (poista <em>”Sovita sivulle”</em>) ja ota tarvittaessa käyttöön <em>Taustagrafiikka</em> värikehyksiä varten.","<strong>Print tip (1:1, 3.0 × 4.5 cm):</strong> Choose <em>“Save as PDF”</em> or your printer in the print dialog, set <strong>Scale to 100% / Actual size</strong> (turn off <em>“Fit to page”</em>) and, if needed, turn on <em>Background graphics</em> for coloured frames."],
   ["Klar til print: {0} A4-sider.","Klart för utskrift: {0} A4-sidor.","Klart til utskrift: {0} A4-sider.","Valmiina tulostettavaksi: {0} A4-sivua.","Ready to print: {0} A4 pages."],
@@ -2537,6 +2550,7 @@ const I18N_ROWS = [
   ["Træk {0} kort/tur (Småknas: {1}) · Juleknas: Kassér 2 ens, træk 1", "Dra {0} kort/tur (Småknas: {1}) · Julknas: Släng 2 likadana, dra 1", "Trekk {0} kort/tur (Småknas: {1}) · Juleknas: Kast 2 like, trekk 1", "Nosta {0} korttia/vuoro (Pikku pipari: {1}) · Meni pipariksi: Hylkää 2 samaa, nosta 1", "Draw {0} cards/turn (Little Crunch: {1}) · Christmas Crunch: Discard 2 matching, draw 1"],
   ["Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.", "Ställ kalenderpjäsen på <strong>{0} december</strong> och ta fram brickor för gräddningstid.", "Sett kalenderbrikken på <strong>{0}. desember</strong>, og finn brikker til steketid.", "Aseta kalenterinappula kohtaan <strong>{0}.12.</strong> ja ota esiin paistoaikamerkit.", "Put the marker on <strong>{0} December</strong>. Find baking time tokens."],
   ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3.","Under utskrift kan du nu välja kort i Mini European-storlek (44 × 68 mm). Spelplanerna blir större i samma mån och skrivs ut på A3.","Under utskrift kan du nå velge kort i Mini European-størrelse (44 × 68 mm). Spillebrettene blir tilsvarende større og skrives ut på A3.","Voit nyt valita tulostukseen Mini European -kokoiset kortit (44 × 68 mm). Pelilaudat suurenevat samassa suhteessa ja tulostetaan A3:lle.","When printing, you can now choose Mini European size cards (44 × 68 mm). The boards are scaled up to match and print on A3."],
+  ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet.","Korten kan nu få en baksida. Slå på Baksida på korten under utskrift och skriv ut dubbelsidigt.","Kortene kan nå få en bakside. Slå på Bakside på kortene under utskrift, og skriv ut tosidig.","Kortteihin saa nyt kääntöpuolen. Valitse tulostuksessa Korteille kääntöpuoli ja tulosta kaksipuolisena.","The cards can now have a back. Turn on Card backs in the print section and print two-sided."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2585,6 +2599,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.15.0", items: ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet."] },
   { v: "2.14.0", items: ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3."] },
   { v: "2.13.14", items: [] },
   { v: "2.13.13", items: [] },
@@ -2849,7 +2864,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "FORVEKSLEDE", "SPRÆNGT_SIKRING", "KLISTRET", "ROD_OPSKRIFT", "LOMMETYV", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "FORVEKSLEDE", "SPRÆNGT_SIKRING", "KLISTRET", "ROD_OPSKRIFT", "LOMMETYV", "BAGSIDE", "BAGSIDE_OPSKRIFT", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2860,6 +2875,7 @@ const ART_NAMES = {
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
   TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", PLUS_KORT: "kal-plus-kort", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
+  BAGSIDE: "kort-bagside", BAGSIDE_OPSKRIFT: "opskrift-bagside",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -3917,7 +3933,7 @@ function renderHeartsRows(n) {
 
 // Juleknas-kortene har ★, så de kan kendes fra Småknas-kortene
 function renderRecipeCardHTML(cookieDef, bw) {
-  return `<div class="p-card">
+  return `<div class="p-card recipe-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
@@ -3979,6 +3995,22 @@ function renderOvenSlotHTML(clocks, bw) {
   </div>`;
 }
 
+// Bagsiden er ens på alle kort i samme bunke, så den ikke afslører noget: rød med hjerte på opskriftskort og grøn med stjerne på resten.
+// Sort/hvid er kun streger, så den sparer toner
+function cardBackHTML(bw, recipe) {
+  const id = recipe ? 'BAGSIDE_OPSKRIFT' : 'BAGSIDE';
+  if (hasArt(id) && !bw) return `<div class="card-back"><div><img src="${artURL(id)}" alt=""></div></div>`;
+  const shape = recipe ? 'M127 266C62 214 53 190 53 172C53 148 71 134 90 134C107 134 120 143 127 157C134 143 147 134 164 134C183 134 201 148 201 172C201 190 192 214 127 266Z'
+    : 'M127 132L146 179L197 183L158 216L170 266L127 239L84 266L96 216L57 183L108 179Z';
+  return `<div class="card-back"><div><svg viewBox="0 0 254 404" preserveAspectRatio="xMidYMid slice"><rect width="254" height="404" fill="${bw ? '#ffffff' : recipe ? '#a3282b' : '#2f6142'}"/><path d="${shape}" fill="${bw ? '#ffffff' : '#e3a93c'}" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round"/></svg></div></div>`;
+}
+const withBacks = () => !printSample && document.getElementById('pr-backs').checked;
+// Tom side, så det næste ark begynder på en forside
+function blankBack(sheetsOut, captionsOut) {
+  captionsOut.push(L("Tom bagside"));
+  sheetsOut.push('<div class="a4-portrait-sheet"></div>');
+}
+
 function chunkCardsToSheets(items, labelPrefix, sheetsOut, captionsOut) {
   const per = cardsPerSheet();
   for (let i = 0; i < items.length; i += per) {
@@ -3997,6 +4029,14 @@ function chunkCardsToSheets(items, labelPrefix, sheetsOut, captionsOut) {
       </div>
       <div class="card-grid-6x6 ${isMini() ? 'mini-cards' : ''}">${cells}</div>
     </div>`);
+    if (withBacks()) {
+      // Rækkerne er spejlvendt, fordi arket vendes på den lange kant
+      const cols = isMini() ? 4 : 6, bw = document.getElementById('print-color-mode').value !== 'color';
+      const backs = Array.from({ length: per }, (_, k) => slice[k - k % cols + cols - 1 - k % cols])
+        .map(card => card ? cardBackHTML(bw, card.startsWith('<div class="p-card recipe-card')) : '<div></div>').join('');
+      captionsOut.push(`${labelPrefix} – ${L("Ark {0}/{1}", sheetIdx, totalIdx)} – ${L("Bagside")}`);
+      sheetsOut.push(`<div class="a4-portrait-sheet"><div class="card-grid-6x6 back-grid ${isMini() ? 'mini-cards' : ''}">${backs}</div></div>`);
+    }
   }
 }
 
@@ -4495,9 +4535,11 @@ function toggleSample() {
   onPrintFilterChange();
 }
 function sampleSheets(bw, sheets, captions) {
+  // Bagsiderne er kun med, når de er slået til, for de kræver et ark mere
+  const backs = document.getElementById('pr-backs').checked ? [cardBackHTML(bw), cardBackHTML(bw, true)] : [];
   // Kort, der kun findes som ★-kort, vises med ★
   const cards = CARD_DEFS.map(c => renderCardHTML(c, !BASE_COUNTS[c.id], bw));
-  chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw))], L("Ét af hvert kort"), sheets, captions);
+  chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw)), ...backs], L("Ét af hvert kort"), sheets, captions);
   const boards = ["generous_base", "optimized"];
   const both = calendarArtReady(); // i den nye grafik har kalenderen udgavens navn
   captions.push(...boards.map(k => L("Spilleplade") + ' · ' + L(EDITIONS[k].short)), ...(both ? boards.map(k => L("Adventskalender") + ' · ' + L(EDITIONS[k].short)) : [L("Adventskalender")]));
@@ -4533,11 +4575,13 @@ function renderPrintSheets(all) {
         captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, pages.length));
         sheets.push(html);
       });
+      if (withBacks() && sheets.length % 2) blankBack(sheets, captions);
     }
 
     if (usesSheet() && openUntil() < 24 && document.getElementById('pr-inc-score').checked) {
       captions.push(L("Hemmelige sedler (1 ark til 2 spil)"));
       sheets.push(buildSecretSlipsHTML(all));
+      if (withBacks()) blankBack(sheets, captions); // sedlerne klippes ud
     }
 
     const baseCards = [];
