@@ -589,6 +589,10 @@
   .has-banner .order-tag { font: 700 6.6pt/1 Juleknas, sans-serif; letter-spacing: 0; color: #2b1510; }
   .has-banner .order-tag::first-letter { font-size: 1.25em; }
   .bw-mode .has-banner .order-tag { color: #111; }
+  .oven-tag { position: absolute; left: 0; right: 0; bottom: 4.4mm; text-align: center; font-size: 6.4pt; line-height: 1; font-weight: 800; color: #444; }
+  .has-banner .oven-tag { font: 700 8pt/1 Juleknas, sans-serif; color: #2b1510; }
+  .oven-tag i { font-style: normal; font-size: 1.25em; line-height: 0; }
+  .bw-mode .oven-tag { color: #111; }
   /* Bestillinger: den frie plads deles ligeligt, så der er lige langt over og under hjertetallet */
   .order-art { display: grid; gap: 0.9mm; padding: 0 0.8mm; margin-top: auto; }
   .order-art > div { display: grid; grid-template-columns: 9mm 1fr; column-gap: 0.6mm; align-items: center; }
@@ -2399,7 +2403,7 @@ const I18N_ROWS = [
   ["Juleknas – Kort uden ★","Julknas – Kort utan ★","Juleknas – Kort uten ★","Meni pipariksi – Kortit ilman ★","Christmas Crunch – Cards without ★"],["Juleknas – Kort med ★","Julknas – Kort med ★","Juleknas – Kort med ★","Meni pipariksi – ★-kortit","Christmas Crunch – Cards with ★"],["Juleknas – Opskriftskort","Julknas – Receptkort","Juleknas – Oppskriftskort","Meni pipariksi – Reseptikortit","Christmas Crunch – Recipe cards"],["Juleknas – Samlede Kortark","Julknas – Alla kort","Juleknas – Alle kort","Meni pipariksi – Kaikki kortit","Christmas Crunch – All cards"],
   ["Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)","Spelplan {0} av {1} (liggande A4 · fält 3,0 × 4,5 cm)","Spillebrett {0} av {1} (liggende A4 · felt 3,0 × 4,5 cm)","Pelilauta {0}/{1} (vaaka-A4 · ruudut 3,0 × 4,5 cm)","Board {0} of {1} (landscape A4 · spaces 3.0 × 4.5 cm)"],
   ["Spilleplade {0} · Felter: 3,0 × 4,5 cm","Spelplan {0} · Fält: 3,0 × 4,5 cm","Spillebrett {0} · Felt: 3,0 × 4,5 cm","Pelilauta {0} · Ruudut: 3,0 × 4,5 cm","Board {0} · Spaces: 3.0 × 4.5 cm"],
-  ["FÆRDIG STRAKS","KLAR DIREKT","FERDIG STRAKS","HETI VALMIS","DONE AT ONCE"],["OVN (1 UR)","UGN (1 KLOCKA)","OVN (1 KLOKKE)","UUNI (1 KELLO)","OVEN (1 CLOCK)"],["OVN ({0} URE)","UGN ({0} KLOCKOR)","OVN ({0} KLOKKER)","UUNI ({0} KELLOA)","OVEN ({0} CLOCKS)"],
+  ["FÆRDIG STRAKS","KLAR DIREKT","FERDIG STRAKS","HETI VALMIS","DONE AT ONCE"],
   ["JULEAFTEN","JULAFTON","JULAFTEN","JOULUAATTO","CHRISTMAS EVE"],["ADVENT","ADVENT","ADVENT","ADVENTTI","ADVENT"],["+{0} KORT","+{0} KORT","+{0} KORT","+{0} KORTTIA","+{0} CARDS"],["Træk {0} kort/tur","Dra {0} kort/tur","Trekk {0} kort/tur","Nosta {0} korttia/vuoro","Draw {0} cards/turn"],
   // Regelark
   ["Juleknas – Regler","Julknas – Regler","Juleknas – Regler","Meni pipariksi – Säännöt","Christmas Crunch – Rules"],["Småknas – Regler", "Småknas – Regler", "Småknas – Regler", "Pikku pipari – Säännöt", "Little Crunch – Rules"],["2–4 spillere","2–4 spelare","2–4 spillere","2–4 pelaajaa","2–4 players"],["2–4 spillere · Fra 7 år","2–4 spelare · Från 7 år","2–4 spillere · Fra 7 år","2–4 pelaajaa · 7+ v.","2–4 players · Ages 7+"],
@@ -2518,6 +2522,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.5", items: [] },
   { v: "2.13.4", items: [] },
   { v: "2.13.3", items: [] },
   { v: "2.13.2", items: [] },
@@ -3883,16 +3888,18 @@ function renderOrderCardHTML(o, bw) {
   </div>`;
 }
 
+// Ovnens ure er tegnet på ovnen, så kun ovnen uden ure har en tekst
 function renderOvenSlotHTML(clocks, bw) {
   const svgId = `OVN_${clocks}`;
   return `<div class="p-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#6e4726; --c-bg:#fbf6ec; --c-orn:#6e4726;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
-        <span style="font-size:5.5pt; font-weight:800; color:#444;">${clocks === 0 ? L("FÆRDIG STRAKS") : clocks === 1 ? L("OVN (1 UR)") : L("OVN ({0} URE)", clocks)}</span>
+        <span></span>
         <span class="corner-orn">♥</span>
       </div>
       <div class="p-card-art" style="padding:1mm;">${getCardSVG(svgId, bw)}</div>
+      ${clocks === 0 ? `<div class="oven-tag">${bannerCaps(L("FÆRDIG STRAKS"))}</div>` : ''}
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
         <span class="corner-orn">♥</span>
