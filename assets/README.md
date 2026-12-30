@@ -65,7 +65,16 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `TITEL_SMÅKNAS` | `titel-smaaknas.webp` | the painted title "Småknas". Names in other languages are written by the page |
 | `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (the whole A4 page, transparent inside and outside) |
 | `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
-| `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
+| `ADVENTSLYS` | `adventslys.webp` | one lit candle with fir and a red ribbon. The calendar repeats it 1 to 4 times |
+| `JULETRÆ` | `juletrae.webp` | the Christmas tree on 24 December in the calendar |
+| `KAL_HJERTE` | `kal-honninghjerte.webp` | a gingerbread heart, on ordinary days in the calendar |
+| `KAL_KRÆMMERHUS` | `kal-kraemmerhus.webp` | a paper cone with sweets, on ordinary days in the calendar |
+| `KAL_NISSEHUE` | `kal-nissehue.webp` | a red elf hat, on ordinary days in the calendar |
+| `KAL_GRANKOGLE` | `kal-grankogle.webp` | a fir sprig with a cone, on ordinary days in the calendar |
+| `KAL_STJERNE` | `kal-stjerne.webp` | a golden star, on ordinary days in the calendar |
+| `KAL_VANTER` | `kal-vanter.webp` | a pair of mittens, on ordinary days in the calendar |
+| `KAL_KAKAO` | `kal-kakao.webp` | a cup of hot cocoa, on ordinary days in the calendar |
+| `KAL_TROMME` | `kal-tromme.webp` | a small drum, on ordinary days in the calendar |
 
 Some files have other proportions:
 

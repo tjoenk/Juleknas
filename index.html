@@ -665,6 +665,20 @@
     justify-content: space-between;
     box-sizing: border-box;
   }
+  .cal-frame.has-art { position: relative; isolation: isolate; border-color: transparent !important; background: none !important; padding: 10.2mm 7.6mm 9.6mm; }
+  .cal-frame.has-art .board-art { left: -13.4mm; top: -9.9mm; }
+  .has-art .cal-header { height: 20mm; gap: 6mm; }
+  .has-art .cal-grid { gap: 2.4mm; }
+  .has-art .cal-tile:not(.even-day, .advent-day, .xmas-day) { background: #fffdf6; }
+  .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
+  .has-art .cal-tile.xmas-day { background: linear-gradient(#fffdf6 0 calc(100% - 6.4mm), #9e2a2b 0); border-color: #9e2a2b; }
+  .has-art .xmas-day .cal-num { color: #9e2a2b; }
+  .has-art .xmas-day .cal-bonus { margin-bottom: -0.9mm; }
+  .bw-mode .has-art .cal-tile.xmas-day { background: linear-gradient(#ffffff 0 calc(100% - 6.4mm), #111111 0) !important; }
+  .bw-mode .has-art .xmas-day .cal-num { color: #111111; }
+  .cal-tree { position: absolute; left: 0; top: 0.8mm; width: 100%; height: 26.4mm; }
+  .cal-pic { position: absolute; right: 2mm; bottom: 1.6mm; width: 23mm; height: 23mm; }
+  .cal-title { height: 19mm; width: 54.8mm; flex: none; }
   .bw-mode .cal-frame {
     background: #ffffff !important;
     border-color: #111111 !important;
@@ -2477,6 +2491,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.8", items: [] },
   { v: "2.12.7", items: [] },
   { v: "2.12.6", items: [] },
   { v: "2.12.5", items: [] },
@@ -2712,7 +2727,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "KAL_HJERTE", "KAL_KRÆMMERHUS", "KAL_NISSEHUE", "KAL_GRANKOGLE", "KAL_STJERNE", "KAL_VANTER", "KAL_KAKAO", "KAL_TROMME"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2721,7 +2736,8 @@ const ART_NAMES = {
   KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
-  SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
+  SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys", JULETRÆ: "juletrae",
+  KAL_HJERTE: "kal-honninghjerte", KAL_KRÆMMERHUS: "kal-kraemmerhus", KAL_NISSEHUE: "kal-nissehue", KAL_GRANKOGLE: "kal-grankogle", KAL_STJERNE: "kal-stjerne", KAL_VANTER: "kal-vanter", KAL_KAKAO: "kal-kakao", KAL_TROMME: "kal-tromme",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -4163,6 +4179,11 @@ function buildScoreBoardHTML(all) {
 
 // Spillepladens baggrund med ny grafik: papir, kant, titel, hjerte og nisse. Dækker hele siden, 10 enheder = 1 mm
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].every(hasArt);
+// Papir og kant ud til sidens kant. Sort/hvid er uden papir. Bruges også af kalenderen
+function boardPaperHTML(bw) {
+  const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
+  return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}">${page('PLADE_KANT')}</g>`;
+}
 function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
   const painted = { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name]; // malede titler. Andre navne skrives samme sted
@@ -4171,10 +4192,9 @@ function boardArtHTML(bw) {
   const size = Math.min(210, 92000 / bannerCtx.measureText(name).width); // titlen må fylde 92 mm
   // Titlen ligger foran nissens hue. De to clipPath fjerner titlens røde dråbe oven på huen og den flig af kvasten, der stikker ud ved s'et
   const elf = artImage('SPILLEPLADE', 2080, 395, 629, 692);
-  const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   return `<svg class="board-art" viewBox="0 0 2970 2095">
-    ${bw ? '' : page('PLADE_PAPIR')}
-    <g style="${artGray(bw)}">${page('PLADE_KANT')}${painted ? `<clipPath id="${arc}-hue"><path d="M2050 380H2655V411H2800V1120H2050Z"/></clipPath><g clip-path="url(#${arc}-hue)">${elf}</g>` : elf}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? `<clipPath id="${arc}"><path clip-rule="evenodd" d="M1700 100H2900V700H1700ZM2520 486V502H2529V521H2589V486Z"/></clipPath><g clip-path="url(#${arc})">${artImage(painted, 1767, 192, 1016, 352)}</g>` : ''}</g>
+    ${boardPaperHTML(bw)}
+    <g style="${artGray(bw)}">${painted ? `<clipPath id="${arc}-hue"><path d="M2050 380H2655V411H2800V1120H2050Z"/></clipPath><g clip-path="url(#${arc}-hue)">${elf}</g>` : elf}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? `<clipPath id="${arc}"><path clip-rule="evenodd" d="M1700 100H2900V700H1700ZM2520 486V502H2529V521H2589V486Z"/></clipPath><g clip-path="url(#${arc})">${artImage(painted, 1767, 192, 1016, 352)}</g>` : ''}</g>
     ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/><text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
   </svg>`;
 }
@@ -4232,27 +4252,33 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
 }
 
 function renderCandlesSVG(count, bw) {
-  const w = count * 14, art = hasArt('ADVENTSLYS');
+  const art = hasArt('ADVENTSLYS'), w = count * (art ? 11.5 : 14);
   let items = '';
   for (let i = 0; i < count; i++) {
     const x = i * 14 + 3;
-    if (art) { items += artImage('ADVENTSLYS', i * 14 + 1, 1, 12, 29); continue; }
+    if (art) { items += artImage('ADVENTSLYS', i * 11.5, 0, 11.5, 31); continue; }
     items += `<rect x="${x}" y="12" width="8" height="17" rx="1" fill="#ffffff" stroke="#181818" stroke-width="1.6"/>
       <path d="M${x+4} 3 C${x+1} 7 ${x+1} 10 ${x+4} 11 C${x+7} 10 ${x+7} 7 ${x+4} 3 Z" fill="${bw ? '#181818' : '#f08c1d'}" stroke="#181818" stroke-width="1.1"/>`;
   }
-  return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block; ${art ? artGray(bw) : ''}">${items}</svg>`;
+  return `<svg viewBox="0 0 ${w} 31" style="height:${art ? 19 : 12.5}mm; width:auto; margin:0 auto; display:block; ${art ? artGray(bw) : ''}">${items}</svg>`;
 }
 
 function buildCalendarSheetHTML(bw) {
   const rules = calRules();
   const advMap = { 2: { c: 1, b: rules.advent[2] }, 9: { c: 2, b: rules.advent[9] }, 16: { c: 3, b: rules.advent[16] }, 23: { c: 4, b: rules.advent[23] } };
 
+  // Med ny grafik: samme papir og kant som spillepladen, og den malede titel, hvor spillet hedder Juleknas
+  const framed = ['ADVENTSLYS', 'JULETRÆ', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS'].every(hasArt), name = L('Juleknas');
+  // De små motiver går på skift på de almindelige dage
+  const pics = ART_READY.filter(id => id.startsWith('KAL_'));
+  let plain = 0;
+
   let tiles = '';
   for (let d = 1; d <= 24; d++) {
     if (d === 24) {
       tiles += `<div class="cal-tile xmas-day">
         <div class="cal-num">24</div>
-        <div style="text-align:center; font-size:15pt;">🎄</div>
+        ${framed ? `<svg class="cal-tree" viewBox="0 0 640 1000" style="${artGray(bw)}">${artImage('JULETRÆ', 0, 0, 640, 1000)}</svg>` : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
         <div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>
       </div>`;
     } else if (advMap[d]) {
@@ -4268,15 +4294,15 @@ function buildCalendarSheetHTML(bw) {
     } else {
       tiles += `<div class="cal-tile ${d % 2 === 0 ? 'even-day' : ''}">
         <div class="cal-num">${d}</div>
-        <div></div>
+        ${framed && hasArt(pics[plain % pics.length]) ? `<svg class="cal-pic" viewBox="0 0 100 100" style="${artGray(bw)}">${artImage(pics[plain++ % pics.length], 0, 0, 100, 100)}</svg>` : '<div></div>'}
       </div>`;
     }
   }
 
   return `<div class="a4-landscape-sheet">
-    <div class="cal-frame">
+    <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>` : ''}
       <div class="cal-header">
-        <h2>${L('Juleknas')}</h2>
+        ${framed && name === 'Juleknas' ? `<svg class="cal-title" viewBox="0 0 1016 352" style="${artGray(bw)}">${artImage('TITEL_JULEKNAS', 0, 0, 1016, 352)}</svg>` : `<h2>${name}</h2>`}
         <span class="cal-sub-badge">${calendarNote()}</span>
       </div>
       <div class="cal-grid">${tiles}</div>
