@@ -2460,6 +2460,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.11", items: [] },
   { v: "2.9.10", items: [] },
   { v: "2.9.9", items: [] },
   { v: "2.9.8", items: [] },
@@ -2665,7 +2666,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "BRUNKAGER"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "BRUNKAGER", "OVN"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2677,7 +2678,7 @@ const ART_NAMES = {
   SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
-const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25 };
+const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, OVN: 25 };
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
@@ -2693,16 +2694,22 @@ function loadArt() {
     img.src = artURL(id);
   }))).then(ok => { if (ok.includes(false)) applyLang(); }); // vis de gamle tegninger i stedet
 }
-// Ovnens ure, tegnet i ruden: x 18-62 og y 31-63 i en tegning på 80 × 88
-function ovenClocks(n) {
-  const at = n === 1 ? [[40, 47]] : n === 2 ? [[30, 47], [50, 47]] : {
+// Ovnens ure, tegnet i ruden: x 18-62 og y 31-63 i en tegning på 80 × 88.
+// Billedfilen (art) er 80 × 80 med en lavere rude: x 16-64 og y 31-53
+function ovenClocks(n, art) {
+  const at = art ? {
+    1: [[40, 42.3]], 2: [[29, 42.3], [51, 42.3]], 3: [[24.5, 42.3], [40, 42.3], [55.5, 42.3]],
+    4: [[32, 36.8], [48, 36.8], [32, 47.9], [48, 47.9]],
+    5: [[26, 36.8], [40, 36.8], [54, 36.8], [33, 47.9], [47, 47.9]],
+    6: [[26, 36.8], [40, 36.8], [54, 36.8], [26, 47.9], [40, 47.9], [54, 47.9]]
+  }[n] : n === 1 ? [[40, 47]] : n === 2 ? [[30, 47], [50, 47]] : {
     3: [[25.5, 47], [40, 47], [54.5, 47]],
     4: [[31, 39.5], [49, 39.5], [31, 54.5], [49, 54.5]],
     5: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [32.5, 54.5], [47.5, 54.5]],
     6: [[25.5, 39.5], [40, 39.5], [54.5, 39.5], [25.5, 54.5], [40, 54.5], [54.5, 54.5]]
   }[n];
   // radius, stregtykkelser og viserens længder
-  const [r, ring, hand, up, dx, dy] = n === 1 ? [11.5, 2.4, 2.4, 8, 6, 3] : n === 2 ? [9.2, 2.4, 2.2, 6, 4.5, 2] : [6.3, 2, 1.7, 4, 3, 1.4];
+  const [r, ring, hand, up, dx, dy] = art ? (n === 1 ? [9.2, 2.2, 2.2, 6.2, 4.6, 2.3] : n === 2 ? [8.6, 2.2, 2, 5.6, 4.2, 1.9] : n === 3 ? [6.6, 1.9, 1.7, 4.2, 3.1, 1.4] : [4.6, 1.5, 1.4, 2.9, 2.2, 1]) : n === 1 ? [11.5, 2.4, 2.4, 8, 6, 3] : n === 2 ? [9.2, 2.4, 2.2, 6, 4.5, 2] : [6.3, 2, 1.7, 4, 3, 1.4];
   return at.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" stroke-width="${ring}"/>
           <polyline points="${x},${y - up} ${x},${y} ${x + dx},${y - dy}" stroke-width="${hand}" stroke-linecap="round"/>`).join('');
 }
@@ -2710,9 +2717,8 @@ function ovenClocks(n) {
 function getCardSVG(id, bw) {
   const clocks = /^OVN_[1-6]$/.test(id) ? +id.slice(4) : 0, file = clocks ? 'OVN' : id;
   if (hasArt(file)) {
-    const h = file.startsWith('OVN') ? 88 : 80;
     const size = ART_SIZE[file];
-    return `<svg class="art-img${size ? ' art-big' : ''}" viewBox="0 0 80 ${h}" fill="none" stroke="#181818" stroke-linejoin="round" style="${size ? `--art:${size}mm;` : ''}${artGray(bw)}">${artImage(file, 0, 0, 80, h)}${clocks ? ovenClocks(clocks) : ''}</svg>`;
+    return `<svg class="art-img${size ? ' art-big' : ''}" viewBox="0 0 80 80" fill="none" stroke="#181818" stroke-linejoin="round" style="${size ? `--art:${size}mm;` : ''}${artGray(bw)}">${artImage(file, 0, 0, 80, 80)}${clocks ? ovenClocks(clocks, true) : ''}</svg>`;
   }
   const stroke = "#181818";
   const f = (col) => bw ? "#ffffff" : col;

@@ -55,13 +55,13 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
 | `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
-| `OVN` | `ovn.webp` | a closed oven seen from the front with a large, empty, glowing window |
+| `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
 | `OVN_0` | `ovn-aaben.webp` | the same oven with the door open and finished cookies on the tray |
 | `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
 Some files have other proportions:
 
-- **`ovn.webp` and `ovn-aaben.webp`:** 600 × 660 px. In `ovn.webp` the clocks are drawn on top, so the window must cover 22–78% of the width and 35–72% of the height.
+- **`ovn.webp`:** the clocks are drawn on top, so the window must cover 20–80% of the width and 39–66% of the height. If the window moves, change the `art` positions in `ovenClocks`.
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.
