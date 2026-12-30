@@ -44,7 +44,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `PAKKELEG` | `pakkeleg.webp` | a present passed from hand to hand, with an arrow pointing left (the direction of play) |
 | `HOFLEVERANDØR` | `hofleverandoer.webp` | a royal crown on a gold medal with a gingerbread heart and two recipe scrolls |
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
-| `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | a cheeky Danish Christmas elf opening an oven door |
+| `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | the elf opens the stove door and lets cold air in to the cookies |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
 | `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
 | `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of burnt, smoking cookies |
