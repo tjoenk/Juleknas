@@ -40,7 +40,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
 | `TURBO` | `turbo-bagning.webp` | two winged clocks flying away: time flies |
 | `DØREN_LUKKET` | `doeren-er-lukket.webp` | a barred and locked door with a wreath, and an elf hat caught in it |
-| `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
+| `RISENGRØD` | `risengroed.webp` | a happy elf behind a big bowl of rice porridge with butter and cinnamon |
 | `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
 | `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
