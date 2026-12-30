@@ -537,9 +537,10 @@
   .bw-mode .p-corner, .bw-mode .p-corner-heart { fill: #111111; }
   .has-corners .corner-orn { visibility: hidden; }
   .has-text .has-corners .p-card-bot { height: 3.2mm; } /* så teksten går fri af snirklerne */
-  .p-card-title.banner { border: 0; background: none; padding: 0; position: relative; z-index: 1; }
-  .p-card-title.banner svg { position: absolute; left: 50%; top: -0.3mm; width: 28.2mm; height: 6.17mm; margin-left: -14.1mm; font-weight: 800; }
-  .p-card-title.banner text { fill: #111; letter-spacing: 0; }
+  .p-card-title.banner { border: 0; background: none; padding: 0; min-height: 6.2mm; position: relative; z-index: 1; }
+  .p-card-title.banner svg { position: absolute; left: 50%; top: -0.84mm; width: 28.2mm; height: 7.71mm; margin-left: -14.1mm; }
+  .p-card-title.banner text { fill: #2b1510; letter-spacing: 0; font-family: Juleknas, sans-serif; font-weight: 700; }
+  .bw-mode .p-card-title.banner text { fill: #111; }
   .p-card-art {
     flex: 1;
     display: flex;
@@ -583,16 +584,34 @@
   .p-card-hearts.split { font-size: 6.4pt; line-height: 1.2; letter-spacing: 0; }
   .p-card-hearts small { font-size: 5pt; font-weight: 700; color: #333; }
   .order-tag { font-size: 4.8pt; font-weight: 800; letter-spacing: 0.3px; color: #444; }
-  .order-art { flex: 1; min-height: 0; display: grid; align-content: center; gap: 0.8mm; padding: 0 1mm; }
-  .order-art > div { display: grid; grid-template-columns: 9mm 1fr; column-gap: 1mm; align-items: center; }
-  .order-art svg { grid-row: 1 / 3; width: 9mm; height: 9mm; }
-  .order-art b { align-self: end; font-size: 9pt; line-height: 1; }
-  .order-art span { align-self: start; font-size: 5.2pt; line-height: 1.1; font-weight: 700; }
-  .order-art.four { gap: 0.3mm; }
-  .order-art.four > div { grid-template-columns: 5.2mm 5mm 1fr; }
-  .order-art.four svg { grid-row: auto; width: 5.2mm; height: 5.2mm; }
-  .order-art.four b { align-self: center; font-size: 6.6pt; }
-  .order-art.four span { align-self: center; font-size: 4.8pt; }
+  /* Med ny grafik: samme skrift som titlen, med større startbogstav */
+  .has-banner .order-tag { font: 700 6.6pt/1 Juleknas, sans-serif; letter-spacing: 0; color: #2b1510; }
+  .has-banner .order-tag::first-letter { font-size: 1.25em; }
+  .bw-mode .has-banner .order-tag { color: #111; }
+  /* Bestillinger: den frie plads deles ligeligt, så der er lige langt over og under hjertetallet */
+  .order-art { display: grid; gap: 0.9mm; padding: 0 0.8mm; margin-top: auto; }
+  .order-art > div { display: grid; grid-template-columns: 9mm 1fr; column-gap: 0.6mm; align-items: center; }
+  .order-art svg { width: 9mm; height: 9mm; }
+  .order-art p { margin: 0; text-align: center; white-space: nowrap; }
+  .order-art b { display: block; font-size: 9pt; line-height: 1; }
+  .order-art span { display: block; font-size: 5.2pt; line-height: 1.1; font-weight: 700; }
+  .order-art.four { gap: 0.1mm; }
+  .order-art.four svg { width: 4.8mm; height: 4.8mm; justify-self: center; }
+  .order-art.four b { font-size: 6.4pt; line-height: 0.95; }
+  .order-art.four span { font-size: 4.8pt; line-height: 1; }
+  .has-banner .order-art p { font-family: Juleknas, sans-serif; color: #2b1510; }
+  .has-banner .order-art b { font-size: 10.5pt; line-height: 0.95; }
+  .has-banner .order-art span { font-size: 6pt; line-height: 1.05; }
+  .has-banner .order-art.four b { font-size: 7pt; line-height: 0.9; }
+  .has-banner .order-art.four span { font-size: 5.4pt; line-height: 1; }
+  .has-banner .order-art span.long { font-size: 5.1pt; }
+  .has-banner .order-hearts { padding-bottom: 0.6mm; } /* Bestilling er højere end bundlinjen */
+  .order-art i { font-style: normal; font-size: 1.25em; line-height: 0; }
+  .bw-mode .has-banner .order-art p { color: #111; }
+  .order-hearts { display: flex; align-items: center; justify-content: center; gap: 1mm; flex-shrink: 0; margin: auto 0; font-size: 11pt; line-height: 1; color: #c92a2a; }
+  .order-hearts svg { width: 4mm; height: 3.6mm; fill: currentColor; }
+  .has-banner .order-hearts b { font: 400 16pt/0.75 Juleskrift, Georgia, serif; -webkit-text-stroke: 0.12mm currentColor; }
+  .bw-mode .order-hearts { color: #000; }
   .p-card-bot {
     height: 2.6mm;
     display: flex;
@@ -2498,6 +2517,9 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.2", items: [] },
+  { v: "2.13.1", items: [] },
+  { v: "2.13.0", items: [] },
   { v: "2.12.20", items: [] },
   { v: "2.12.19", items: [] },
   { v: "2.12.18", items: [] },
@@ -2769,8 +2791,21 @@ const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissin
 const artURL = id => new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
 const artImage = (id, x, y, w, h) => `<image href="${artURL(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 const artGray = bw => bw ? 'filter:grayscale(1);' : '';
+// Skrifttypen til kortenes titler. Den står i sin egen <style> med fuld adresse, så den også findes i den rene print-side
+function loadTitleFont() {
+  const font = '700 100px Juleknas';
+  if (!document.getElementById('title-font')) {
+    const css = document.createElement('style');
+    css.id = 'title-font';
+    css.textContent = `@font-face { font-family: Juleknas; font-weight: 700; src: url("${new URL(`assets/juleknas-bold.woff2?v=${CHANGELOG[0].v}`, document.baseURI).href}") format("woff2"); }`;
+    document.head.append(css);
+  }
+  if (document.fonts.check(font)) return;
+  document.fonts.load(font).then(renderPrintPreview, () => {}); // titlerne måles igen, når skriften er hentet
+}
 function loadArt() {
   if (prefs.art !== 'new') return;
+  loadTitleFont();
   Promise.all(ART_READY.map(id => new Promise(done => {
     const img = new Image();
     img.onload = () => done(true);
@@ -3744,17 +3779,22 @@ const boardName = () => L(isSimple() ? "Småknas" : "Juleknas");
 const calRules = () => isSimple() ? state.baseRules : state.expRules;
 const calendarNote = () => isSimple() ? L("Træk {0} kort/tur", state.baseRules.drawPerTurn)
   : L("Træk {0} kort/tur (Småknas: {1}) · Juleknas: Kassér 2 ens, træk 1", state.expRules.drawPerTurn, state.baseRules.drawPerTurn);
-// Kortets titel. Med ny grafik står den på et buet banner, og skriften bliver så stor, som der er plads til
+// Kortets titel. Med ny grafik står den på et buet banner med store bogstaver, og det første i hvert ord er lidt større.
+// Skriften bliver så stor, som der er plads til. Banneret er strakt 25 % i højden
 let bannerNo = 0, bannerCtx;
 function cardTitleHTML(title, long, bw) {
   if (!hasArt('BANNER')) return `<div class="p-card-title ${long ? 'long-title' : ''}">${title}</div>`;
-  const text = title.toUpperCase(), id = `banner-${++bannerNo}`;
+  const words = title.toUpperCase().split(' ').filter(Boolean), id = `banner-${++bannerNo}`, big = 1.25;
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
-  bannerCtx.font = `800 100px ${getComputedStyle(document.body).fontFamily}`;
-  const size = Math.min(158, 1375 / (bannerCtx.measureText(text).width / 100)); // 1375 = plads mellem bannerets folder
+  bannerCtx.font = '700 100px Juleknas, sans-serif';
+  const width = t => bannerCtx.measureText(t).width / 100;
+  const total = words.reduce((sum, w) => sum + width(w[0]) * big + width(w.slice(1)), width(' ') * (words.length - 1));
+  const size = Math.min(160, 1260 / total); // 1260 = plads mellem bannerets folder
   // buen går midt mellem de røde linjer og flyttes ned med det halve af bogstavernes højde
-  const y = v => (v + size * .363).toFixed(1);
-  return `<div class="p-card-title banner"><svg viewBox="54 50 1892 414"><g style="${artGray(bw)}">${artImage('BANNER', 54, 50, 1892, 414)}</g><path id="${id}" d="M300 ${y(245)} Q1000 ${y(135)} 1700 ${y(245)}" fill="none"/><text font-size="${size.toFixed(1)}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${text}</textPath></text></svg></div>`;
+  const y = v => (v + size * .4).toFixed(1);
+  const text = words.map(w => `<tspan font-size="${(size * big).toFixed(1)}">${w[0]}</tspan>${w.slice(1)}`).join(' ');
+  const image = artImage('BANNER', 54, 50, 1892, 517.5).replace('<image ', '<image preserveAspectRatio="none" ');
+  return `<div class="p-card-title banner"><svg viewBox="54 50 1892 517.5"><g style="${artGray(bw)}">${image}</g><path id="${id}" d="M200 ${y(312.5)} Q1000 ${y(137.5)} 1800 ${y(312.5)}" fill="none"/><text font-size="${size.toFixed(1)}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${text}</textPath></text></svg></div>`;
 }
 // Snirkel med hjerte til kortets hjørner, tegnet til øverste venstre hjørne og spejlet til de andre. 100 enheder = 1 mm i fuld størrelse
 const CORNER_CURL = "M94 414C48 408 22 359 43 319C62 281 124 288 124 328C124 348 104 351 96 332C87 309 60 329 66 354C71 381 102 392 129 379C175 355 181 270 140 228C99 187 30 197 5 247L0 257L0 230L-0 204L8 197C38 172 90 165 125 183C129 184 132 185 132 185C132 180 108 141 86 111C75 95 74 87 81 80C88 73 95 75 117 91C136 105 180 132 183 132C184 132 183 129 181 125C165 88 171 43 197 8L203 -0L230 -0L256 -0L247 5C185 39 187 126 251 157C309 186 384 158 384 107C384 83 371 68 349 67C323 65 310 87 331 97C351 105 346 128 324 125C276 116 286 44 337 37C407 27 441 116 387 167C337 214 254 209 157 152C144 145 144 144 157 167C208 259 211 343 165 389C152 402 134 412 120 413C116 414 110 415 108 415C106 415 99 415 94 414Z";
@@ -3816,20 +3856,23 @@ function renderRecipeCardHTML(cookieDef, bw, all) {
   </div>`;
 }
 
+// Navn skrevet som titlerne på bannerne: store bogstaver, og det første i hvert ord er lidt større (<i>)
+const bannerCaps = name => hasArt('BANNER') ? name.toUpperCase().split(' ').map(w => `<i>${w[0]}</i>${w.slice(1)}`).join(' ') : name;
 function renderOrderCardHTML(o, bw) {
   const items = orderItems(o);
   return `<div class="p-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
-        <span class="order-tag">${L("BESTILLING")}</span>
+        <span></span>
         <span class="corner-orn">♥</span>
       </div>
       ${cardTitleHTML(o.name, o.name.length >= 13, bw)}
-      <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<b>${x.n} ×</b><span>${COOKIE_BY_ID[x.cid].name}</span></div>`).join('')}</div>
-      <div class="p-card-hearts">${o.hearts} ❤</div>
+      <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<p><b>${x.n} ×</b><span class="${COOKIE_BY_ID[x.cid].name.length > 13 ? 'long' : ''}">${bannerCaps(COOKIE_BY_ID[x.cid].name)}</span></p></div>`).join('')}</div>
+      <div class="order-hearts"><b>${o.hearts}</b><svg viewBox="0 0 20 18" role="img" aria-label="❤"><path d="M10 18C4 13 0 9.6 0 5.4C0 2.3 2.3 0 5.2 0C7.2 0 9 1.1 10 2.9C11 1.1 12.8 0 14.8 0C17.7 0 20 2.3 20 5.4C20 9.6 16 13 10 18Z"/></svg></div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
+        <span class="order-tag">${L("BESTILLING")}</span>
         <span class="corner-orn">♥</span>
       </div>
     </div>

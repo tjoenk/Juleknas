@@ -77,8 +77,12 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 
 Some files have other proportions:
 
-- **`banner.webp`:** 1200 × 263 px. The title follows the arch, so a new banner needs the same shape, or new positions in `cardTitleHTML`.
+- **`banner.webp`:** 1200 × 263 px. The page stretches it 25% in height. The title follows the arch, so a new banner needs the same shape, or new positions in `cardTitleHTML`.
 - **The corner flourish** is not a file. It is a vector path (`CORNER_CURL` and `CORNER_HEART` in `index.html`), so each card can use its own color. It is drawn for the top left corner and mirrored to the others.
 - **`ovn.webp`:** the clocks are drawn on top, so the window must cover 20–80% of the width and 39–66% of the height. If the window moves, change the `art` positions in `ovenClocks`.
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.
+
+## Title font
+
+`juleknas-bold.woff2` is the hand-drawn font for the card titles on the banner. `juleknas-bold.ttf` is the same font for installing on a computer. It has A–Z, ÆØÅÄÖ and common punctuation. The letters are traced from a hand-painted alphabet. The digits and × are drawn to match.
