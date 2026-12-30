@@ -59,8 +59,8 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
-| `SPILLEPLADE` | `spilleplade.webp` | the elf with two open cookie tins, on the player board |
-| `PLADE_GREN` | `spilleplade-gren.webp` | fir branches, holly and a braided paper heart, top right on the board |
+| `SPILLEPLADE` | `spilleplade.webp` | the corner of the player board: fir, a braided heart, the title "Juleknas" and an elf with cookie tins |
+| `PLADE_UDEN_TITEL` | `spilleplade-uden-titel.webp` | the same picture without the title, for the other names and languages (the page writes the name) |
 | `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (the whole A4 page, transparent inside and outside) |
 | `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
