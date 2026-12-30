@@ -2492,6 +2492,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.5.2", items: [] },
   { v: "2.5.1", items: ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil."] },
   { v: "2.4.6", items: [] },
   { v: "2.4.5", items: [] },
@@ -3040,6 +3041,20 @@ function applyRecipes() {
       ${stepper(c, 'clock', L("Bagetid (ure)"), c.clocks, 0, CLOCKS_MAX)}
     </div>`).join('');
 }
+// Linjen "Du har ændret i ..." kommer og går øverst på siden. Rul lige så meget, som den flytter,
+// så den knap eller det felt, man bruger, bliver samme sted på skærmen
+function keepInPlace(update) {
+  const el = window.event && window.event.target instanceof Element ? window.event.target.closest('button, input') : null;
+  if (!el) return update();
+  const box = el.closest('#heart-grid, #dist-tbody'), controls = () => [...box.querySelectorAll('button, input')];
+  const i = box ? controls().indexOf(el) : -1, top = el.getBoundingClientRect().top;
+  update();
+  const now = el.isConnected ? el : box && controls()[i]; // + og - tegnes forfra
+  if (!now) return;
+  if (now !== el && el.tagName === 'BUTTON') now.focus({ preventScroll: true });
+  const moved = now.getBoundingClientRect().top - top;
+  if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+}
 function recipesChanged() {
   applyRecipes();
   buildDistTable();
@@ -3049,7 +3064,7 @@ function recipesChanged() {
 function setRecipe(kind, id, val) {
   const map = kind === 'heart' ? state.recipeHearts : state.recipeClocks;
   map[id] = kind === 'heart' ? clampInt(val, 1, HEARTS_MAX, map[id]) : clampInt(val, 0, CLOCKS_MAX, map[id]);
-  recipesChanged();
+  keepInPlace(recipesChanged);
 }
 function resetRecipes() {
   state.recipeHearts = { ...(PRESETS[currentPreset()].recipeHearts || DEFAULT_HEARTS) };
@@ -3318,9 +3333,11 @@ function onSettingsChange() {
   state.risenDoor       = document.getElementById('cfg-risen-door').checked;
   state.risenChain      = document.getElementById('cfg-risen-chain').checked;
 
-  updateSummaryPills();
-  renderPrintPreview();
-  saveToStorage();
+  keepInPlace(() => {
+    updateSummaryPills();
+    renderPrintPreview();
+    saveToStorage();
+  });
 }
 
 function buildDistTable() {
@@ -3380,14 +3397,16 @@ function buildDistTable() {
 function adjCount(pool, id, delta) {
   const map = pool === 'base' ? state.baseCounts : (pool === 'exp' ? state.expCounts : state.recipeCounts);
   map[id] = Math.max(0, Math.min(60, (map[id] || 0) + delta));
-  buildDistTable();
-  renderPrintPreview();
-  saveToStorage();
+  keepInPlace(countsChanged);
 }
 
 function setCount(pool, id, val) {
   const map = pool === 'base' ? state.baseCounts : (pool === 'exp' ? state.expCounts : state.recipeCounts);
   map[id] = clampInt(val, 0, 60, 0);
+  keepInPlace(countsChanged);
+}
+
+function countsChanged() {
   buildDistTable();
   renderPrintPreview();
   saveToStorage();
