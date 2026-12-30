@@ -35,7 +35,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `SMØR` | `smoer.webp` | a block of butter with a slice cut off, on its opened wrapping paper |
 | `MANDLER` | `mandler.webp` | a small pile of almonds, two of them blanched |
 | `KRYDDERI` | `krydderi.webp` | cinnamon sticks and star anise |
-| `ÆG` | `aeg.webp` | a single egg |
+| `ÆG` | `aeg.webp` | a brown egg on a little straw |
 | `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
 | `TURBO` | `turbo-bagning.webp` | a kitchen timer racing at full speed |
