@@ -76,6 +76,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `KAL_KAKAO` | `kal-kakao.webp` | a cup of hot cocoa, on ordinary days in the calendar |
 | `KAL_TROMME` | `kal-tromme.webp` | a small drum, on ordinary days in the calendar |
 | `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 160 × 140 px |
+| `ADVENT` | `kal-advent.webp` | the painted word "Advent" on the four Advent days, in every language but Finnish |
 | `JULEAFTEN` | `kal-juleaften.webp` | the painted word "Juleaften" on 24 December, used in Danish only |
 | `TITEL_FLAD` | `titel-juleknas-flad.webp` | the title "Juleknas" without the arch, on the calendar |
 | `TITEL_FLAD_SMÅKNAS` | `titel-smaaknas-flad.webp` | the title "Småknas" without the arch, on the calendar for the simple version |
