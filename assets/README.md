@@ -51,18 +51,21 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
-| `PEBERNØDDER` | `pebernoedder.webp` | a small pile of round Danish peppernuts |
-| `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
-| `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
-| `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
+| `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
+| `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
+| `VANILJEKRANSE` | `vaniljekranse.webp` | golden ridged ring-shaped butter cookies on the same plate with a red bow |
+| `BRUNKAGER` | `brunkager.webp` | a plate of round brown cookies with almonds, with a red and green rim and a red bow |
 | `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
+| `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
 | `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
 Some files have other proportions:
 
+- **`banner.webp`:** 1200 × 263 px. The title follows the arch, so a new banner needs the same shape, or new positions in `cardTitleHTML`.
+- **The corner flourish** is not a file. It is a vector path (`CORNER_CURL` and `CORNER_HEART` in `index.html`), so each card can use its own color. It is drawn for the top left corner and mirrored to the others.
 - **`ovn.webp`:** the clocks are drawn on top, so the window must cover 20–80% of the width and 39–66% of the height. If the window moves, change the `art` positions in `ovenClocks`.
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.
