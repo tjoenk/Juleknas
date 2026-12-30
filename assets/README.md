@@ -50,7 +50,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of charred cookies with smoke and a flame, held in oven mitts |
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
-| `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
+| `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays, one with ring-shaped butter cookies and one with brown cookies, and a red and a green arrow swapping them |
 | `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
 | `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | golden ridged ring-shaped butter cookies on the same plate with a red bow |

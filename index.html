@@ -2522,6 +2522,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.10", items: [] },
   { v: "2.13.9", items: [] },
   { v: "2.13.8", items: [] },
   { v: "2.13.7", items: [] },
@@ -2780,7 +2781,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "FORVEKSLEDE", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2794,9 +2795,9 @@ const ART_NAMES = {
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
-const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 31, OVN_0: 31, MORMOR: 22.4, VARMLUFT: 22, TURBO: 23, DØREN_LUKKET: 22, RISENGRØD: 22, PAKKELEG: 25.5, HOFLEVERANDØR: 22, NISSEN_OVN: 23, BRÆNDT_PÅ: 25 };
+const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 31, OVN_0: 31, MORMOR: 22.4, VARMLUFT: 22, TURBO: 23, DØREN_LUKKET: 22, RISENGRØD: 22, PAKKELEG: 25.5, HOFLEVERANDØR: 22, NISSEN_OVN: 23, BRÆNDT_PÅ: 25, FORVEKSLEDE: 23 };
 // Så mange mm flyttes motivet ned på kortet
-const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3, BRÆNDT_PÅ: -3.5, OVN_0: -4, OVN: -1.7 }; // røgen går op bag banneret
+const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3, BRÆNDT_PÅ: -3.5, FORVEKSLEDE: -0.7, OVN_0: -4, OVN: -1.7 }; // røgen går op bag banneret
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
