@@ -39,7 +39,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun, rolling out dough |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
 | `TURBO` | `turbo-bagning.webp` | two winged clocks flying away: time flies |
-| `DØREN_LUKKET` | `doeren-er-lukket.webp` | a firmly closed wooden door |
+| `DØREN_LUKKET` | `doeren-er-lukket.webp` | a barred and locked door with a wreath, and an elf hat caught in it |
 | `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
 | `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
 | `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
