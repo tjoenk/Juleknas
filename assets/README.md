@@ -47,7 +47,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | the elf opens the stove door and lets cold air in to the cookies |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
 | `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
-| `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of burnt, smoking cookies |
+| `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of charred cookies with smoke and a flame, held in oven mitts |
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
