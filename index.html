@@ -672,9 +672,11 @@
   .has-art .cal-grid { gap: 2.4mm; }
   .has-art .cal-tile:not(.advent-day, .xmas-day) { background: #fffdf6; }
   .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
-  .cal-tree { position: absolute; right: 0.5mm; top: 9.2mm; width: 9.9mm; height: 15.5mm; }
-  .has-art .cal-tile.xmas-day { background: #fffdf6; border-color: #9e2a2b; }
-  .bw-mode .has-art .cal-tile.xmas-day { background: #ffffff !important; }
+  .cal-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .has-art .cal-tile.xmas-day { background: #9e2a2b; border-color: #7c1d1f; }
+  .xmas-day .cal-digits { filter: invert(1) hue-rotate(180deg) sepia(0.5) brightness(1.2) !important; }
+  .cal-eve { filter: brightness(0) invert(1) sepia(0.2) !important; }
+  .bw-mode .xmas-day .cal-digits, .bw-mode .cal-eve { filter: grayscale(1) invert(1) brightness(1.3) !important; }
   .cal-eve { position: absolute; left: 0; bottom: 0.5mm; width: 100%; height: 7mm; }
   .cal-plus { position: absolute; left: 0; right: 0; bottom: 0.9mm; margin: auto; width: 17.5mm; height: 5.6mm; }
   .cal-advent { position: absolute; left: 0; right: 0; top: 1.3mm; margin: auto; width: 17.8mm; height: 6mm; }
@@ -2496,6 +2498,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.20", items: [] },
   { v: "2.12.19", items: [] },
   { v: "2.12.18", items: [] },
   { v: "2.12.17", items: [] },
@@ -2743,7 +2746,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2752,7 +2755,7 @@ const ART_NAMES = {
   KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
-  SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys", JULETRÆ: "juletrae",
+  SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
   TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", PLUS_KORT: "kal-plus-kort", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
   BANNER: "banner" // bag titlen på kortene
 };
@@ -4281,7 +4284,7 @@ function renderCandlesSVG(count, bw) {
   return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block; ">${items}</svg>`;
 }
 
-const calendarArtReady = () => ['ADVENTSLYS', 'JULETRÆ', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_FLAD', 'TITEL_FLAD_SMÅKNAS'].every(hasArt);
+const calendarArtReady = () => ['ADVENTSLYS', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_FLAD', 'TITEL_FLAD_SMÅKNAS'].every(hasArt);
 function buildCalendarSheetHTML(bw) {
   const rules = calRules();
   const advMap = { 2: { c: 1, b: rules.advent[2] }, 9: { c: 2, b: rules.advent[9] }, 16: { c: 3, b: rules.advent[16] }, 23: { c: 4, b: rules.advent[23] } };
@@ -4304,12 +4307,18 @@ function buildCalendarSheetHTML(bw) {
     return word('cal-plus', 400, 128, painted ? 'PLUS_KORT' : '', text, 160, 112, painted ? b - 1 : 0);
   };
 
+  // Små stjerner på juleaften: [x, y, størrelse]
+  const stars = `<svg class="cal-stars" viewBox="0 0 383 338" aria-hidden="true">${[[46, 62, 21], [98, 30, 10], [192, 40, 14], [292, 32, 10], [336, 78, 21], [66, 146, 9], [36, 232, 15], [322, 168, 9], [348, 248, 15], [26, 302, 9], [357, 302, 9]].map(([x, y, r]) => {
+    const k = r * 0.14;
+    return `<path d="M${x} ${y - r} Q${x + k} ${y - k} ${x + r * 0.7} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r * 0.7} ${y} Q${x - k} ${y - k} ${x} ${y - r} Z" fill="${bw ? '#ffffff' : '#e9bd62'}"/>`;
+  }).join('')}</svg>`;
+
   let tiles = '';
   for (let d = 1; d <= 24; d++) {
     if (d === 24) {
       tiles += `<div class="cal-tile xmas-day">
         <div class="cal-num">${num(24)}</div>
-        ${framed ? `<svg class="cal-tree" viewBox="0 0 640 1000" style="${artGray(bw)}">${artImage('JULETRÆ', 0, 0, 640, 1000)}</svg>` : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
+        ${framed ? stars : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
         ${framed ? word('cal-eve', 700, 252, L("JULEAFTEN") === "JULEAFTEN" ? 'JULEAFTEN' : '', words(L("JULEAFTEN")), 220, 172) : `<div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>`}
       </div>`;
     } else if (advMap[d]) {
