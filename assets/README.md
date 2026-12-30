@@ -57,7 +57,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
 | `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
-| `UR` | `ur.webp` | a gold pocket watch with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
+| `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 

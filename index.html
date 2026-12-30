@@ -2460,6 +2460,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.14", items: [] },
   { v: "2.9.13", items: [] },
   { v: "2.9.12", items: [] },
   { v: "2.9.11", items: [] },
@@ -2700,14 +2701,14 @@ function loadArt() {
 // Billedfilen (art) er 80 × 80 med en lavere rude: x 16-64 og y 31-53
 function ovenClocks(n, art) {
   if (art && hasArt('UR')) {
-    // urskivens midte og billedets størrelse. Skiven er 0,76 af billedets bredde, og midten ligger 0,1 under billedets midte
+    // billedets størrelse og urenes midte
     const [size, spots] = {
-      1: [23.4, [[40, 44.2]]], 2: [23.4, [[29, 44.2], [51, 44.2]]], 3: [19, [[24.5, 44], [40, 44], [55.5, 44]]],
-      4: [13, [[28.8, 37.6], [43.8, 37.6], [36.3, 48.2], [51.3, 48.2]]],
-      5: [13, [[25, 37.6], [40, 37.6], [55, 37.6], [32.5, 48.2], [47.5, 48.2]]],
-      6: [13, [[21.8, 37.6], [36.4, 37.6], [51, 37.6], [29.1, 48.2], [43.7, 48.2], [58.3, 48.2]]]
+      1: [22.2, [[40, 42.4]]], 2: [22.2, [[28.4, 42.4], [51.6, 42.4]]], 3: [16.2, [[24, 42.4], [40, 42.4], [56, 42.4]]],
+      4: [12.5, [[29.2, 37.2], [43.6, 37.2], [36.4, 47.3], [50.8, 47.3]]],
+      5: [12.5, [[25.6, 37.2], [40, 37.2], [54.4, 37.2], [32.8, 47.3], [47.2, 47.3]]],
+      6: [12.5, [[22.6, 37.2], [36.8, 37.2], [51, 37.2], [29.7, 47.3], [43.9, 47.3], [58.1, 47.3]]]
     }[n];
-    return spots.map(([x, y]) => artImage('UR', +(x - size / 2).toFixed(2), +(y - size * .6).toFixed(2), size, size)).join('');
+    return spots.map(([x, y]) => artImage('UR', +(x - size / 2).toFixed(2), +(y - size / 2).toFixed(2), size, size)).join('');
   }
   const at = art ? {
     1: [[40, 42.3]], 2: [[29, 42.3], [51, 42.3]], 3: [[24.5, 42.3], [40, 42.3], [55.5, 42.3]],
