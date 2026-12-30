@@ -15,7 +15,7 @@ Use **1 of each** in the print section to check everything on paper.
 
 - WebP with a transparent background, about 600 × 600 px and preferably below 60 KB
 - One centred motif that fills most of the image
-- Bold, simple shapes: the drawing is only about 15–21 mm on a card, and 9 mm on some orders
+- Bold, simple shapes: the drawing is only about 15–24 mm on a card, and 9 mm on some orders
 - No text, frame or ground shadow
 
 Source images from an AI tool should be PNG, at least 1024 × 1024 px.
