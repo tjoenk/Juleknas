@@ -2477,6 +2477,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.5", items: [] },
   { v: "2.12.4", items: [] },
   { v: "2.12.3", items: [] },
   { v: "2.12.2", items: [] },
@@ -4160,7 +4161,7 @@ function buildScoreBoardHTML(all) {
 
 // Spillepladens baggrund med ny grafik: papir, kant, titel, hjerte og nisse. Dækker hele siden, 10 enheder = 1 mm
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].every(hasArt);
-function boardArtHTML(playerNum, bw) {
+function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
   const painted = { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name]; // malede titler. Andre navne skrives samme sted
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
@@ -4169,11 +4170,8 @@ function boardArtHTML(playerNum, bw) {
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   return `<svg class="board-art" viewBox="0 0 2970 2095">
     ${bw ? '' : page('PLADE_PAPIR')}
-    <g style="${artGray(bw)}">${page('PLADE_KANT')}${artImage('SPILLEPLADE', 2215, 545, 568, 624)}${artImage('PLADE_HJERTE', 2072, 580, 335, 276)}${painted ? artImage(painted, 1767, 192, 1016, 352) : ''}</g>
-    <g text-anchor="middle" font-weight="700">
-      ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/><text font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
-      ${L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum).split(' · ').map((t, i) => `<text x="2585" y="${1270 + i * 42}" font-size="30" fill="${bw ? '#111111' : '#23533a'}">${i || isSimple() ? '' : '★ · '}${t}</text>`).join('')}
-    </g>
+    <g style="${artGray(bw)}">${page('PLADE_KANT')}${artImage('SPILLEPLADE', 2180, 537, 505, 555)}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? artImage(painted, 1767, 192, 1016, 352) : ''}</g>
+    ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/><text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
   </svg>`;
 }
 
@@ -4187,7 +4185,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
     return `<div class="board-row">${recHTML}${ingHTML}${ovnHTML}</div>`;
   }).join('');
 
-  if (boardArtReady()) return `<div class="a4-landscape-sheet"><div class="board-frame has-art">${boardArtHTML(playerNum, bw)}${rowsHTML}</div></div>`;
+  if (boardArtReady()) return `<div class="a4-landscape-sheet"><div class="board-frame has-art">${boardArtHTML(bw)}${rowsHTML}</div></div>`;
 
   const heroColor = bw ? '#111111' : '#9e2a2b';
   const pineColor = bw ? '#222222' : '#23533a';
