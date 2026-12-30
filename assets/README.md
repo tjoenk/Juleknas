@@ -42,7 +42,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `DØREN_LUKKET` | `doeren-er-lukket.webp` | a barred and locked door with a wreath, and an elf hat caught in it |
 | `RISENGRØD` | `risengroed.webp` | a happy elf behind a big bowl of rice porridge with butter and cinnamon |
 | `PAKKELEG` | `pakkeleg.webp` | a present passed from hand to hand, with an arrow pointing left (the direction of play) |
-| `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
+| `HOFLEVERANDØR` | `hofleverandoer.webp` | a royal crown on a gold medal with a gingerbread heart and two recipe scrolls |
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
 | `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | a cheeky Danish Christmas elf opening an oven door |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
