@@ -65,6 +65,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 Some files have other proportions:
 
 - **`banner.webp`:** 1200 × 263 px. The title follows the arch, so a new banner needs the same shape, or new positions in `cardTitleHTML`.
+- **The corner flourish** is not a file. It is a vector path (`CORNER_CURL` and `CORNER_HEART` in `index.html`), so each card can use its own color. It is drawn for the top left corner and mirrored to the others.
 - **`ovn.webp`:** the clocks are drawn on top, so the window must cover 20–80% of the width and 39–66% of the height. If the window moves, change the `art` positions in `ovenClocks`.
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.

@@ -532,6 +532,11 @@
   /* Banneret går lidt ud over rammen i siderne */
   .p-card-frame.has-banner { overflow: visible; }
   .has-banner .p-card-art { overflow-x: clip; }
+  .p-corner { position: absolute; width: 3.3mm; height: 3.3mm; fill: var(--c-frame, #333); } /* snirklerne */
+  .p-corner-heart { fill: var(--c-orn, #9e2a2b); }
+  .bw-mode .p-corner, .bw-mode .p-corner-heart { fill: #111111; }
+  .has-corners .corner-orn { visibility: hidden; }
+  .has-text .has-corners .p-card-bot { height: 3.2mm; } /* så teksten går fri af snirklerne */
   .p-card-title.banner { border: 0; background: none; padding: 0; position: relative; z-index: 1; }
   .p-card-title.banner svg { position: absolute; left: 50%; top: -0.3mm; width: 28.2mm; height: 6.17mm; margin-left: -14.1mm; font-weight: 800; }
   .p-card-title.banner text { fill: #111; letter-spacing: 0; }
@@ -2466,6 +2471,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.11.0", items: [] },
   { v: "2.10.0", items: [] },
   { v: "2.9.19", items: [] },
   { v: "2.9.18", items: [] },
@@ -3690,7 +3696,12 @@ function cardTitleHTML(title, long, bw) {
   const y = v => (v + size * .363).toFixed(1);
   return `<div class="p-card-title banner"><svg viewBox="54 50 1892 414"><g style="${artGray(bw)}">${artImage('BANNER', 54, 50, 1892, 414)}</g><path id="${id}" d="M300 ${y(245)} Q1000 ${y(135)} 1700 ${y(245)}" fill="none"/><text font-size="${size.toFixed(1)}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${text}</textPath></text></svg></div>`;
 }
-const bannerClass = () => hasArt('BANNER') ? 'has-banner' : '';
+// Snirkel med hjerte til kortets hjørner, tegnet til øverste venstre hjørne og spejlet til de andre. 100 enheder = 1 mm i fuld størrelse
+const CORNER_CURL = "M94 414C48 408 22 359 43 319C62 281 124 288 124 328C124 348 104 351 96 332C87 309 60 329 66 354C71 381 102 392 129 379C175 355 181 270 140 228C99 187 30 197 5 247L0 257L0 230L-0 204L8 197C38 172 90 165 125 183C129 184 132 185 132 185C132 180 108 141 86 111C75 95 74 87 81 80C88 73 95 75 117 91C136 105 180 132 183 132C184 132 183 129 181 125C165 88 171 43 197 8L203 -0L230 -0L256 -0L247 5C185 39 187 126 251 157C309 186 384 158 384 107C384 83 371 68 349 67C323 65 310 87 331 97C351 105 346 128 324 125C276 116 286 44 337 37C407 27 441 116 387 167C337 214 254 209 157 152C144 145 144 144 157 167C208 259 211 343 165 389C152 402 134 412 120 413C116 414 110 415 108 415C106 415 99 415 94 414Z";
+const CORNER_HEART = "M259 342C243 332 233 297 233 249L233 233L253 234C312 238 336 246 344 267C351 287 333 305 308 302L298 301L299 311C301 338 279 355 259 342Z";
+const cornersHTML = () => prefs.art !== 'new' ? '' : ['1,1', '-1,1', '1,-1', '-1,-1'].map(flip =>
+  `<svg class="p-corner" viewBox="0 0 420 420" style="${flip[0] === '-' ? 'right' : 'left'}:0; ${flip.endsWith('-1') ? 'bottom' : 'top'}:0; transform:scale(${flip});"><path d="${CORNER_CURL}"/><path class="p-corner-heart" d="${CORNER_HEART}"/></svg>`).join('');
+const frameClass = () => (hasArt('BANNER') ? 'has-banner ' : '') + (prefs.art === 'new' ? 'has-corners' : '');
 
 function renderCardHTML(cardDef, isStar, bw) {
   const desc = cardText(cardDef.id) || "";
@@ -3698,7 +3709,7 @@ function renderCardHTML(cardDef, isStar, bw) {
   const longTitle = cardDef.title.length >= 16;
   const longText = lang === 'da' ? '' : desc.length > 92 ? 'xlong' : desc.length > 80 ? 'long' : '';
   return `<div class="p-card ${hasText ? 'has-text' : ''}">
-    <div class="p-card-frame ${bannerClass()}" style="--c-frame:${cardDef.color}; --c-bg:${cardDef.bg}; --c-orn:${cardDef.color};">
+    <div class="p-card-frame ${frameClass()}" style="--c-frame:${cardDef.color}; --c-bg:${cardDef.bg}; --c-orn:${cardDef.color};">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span class="star-badge">${isStar ? '★' : ''}</span>
@@ -3728,7 +3739,7 @@ const heartLines = groups => groups.map(g => `<small>${editionNames(g.keys)}</sm
 function renderRecipeCardHTML(cookieDef, bw, all) {
   const groups = all ? all.groups(d => d.recipeHearts[cookieDef.id]) : [];
   return `<div class="p-card">
-    <div class="p-card-frame ${bannerClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">
+    <div class="p-card-frame ${frameClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span></span>
@@ -3748,7 +3759,7 @@ function renderRecipeCardHTML(cookieDef, bw, all) {
 function renderOrderCardHTML(o, bw) {
   const items = orderItems(o);
   return `<div class="p-card">
-    <div class="p-card-frame ${bannerClass()}" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">
+    <div class="p-card-frame ${frameClass()}" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span class="order-tag">${L("BESTILLING")}</span>
@@ -3768,7 +3779,7 @@ function renderOrderCardHTML(o, bw) {
 function renderOvenSlotHTML(clocks, bw) {
   const svgId = `OVN_${clocks}`;
   return `<div class="p-card">
-    <div class="p-card-frame" style="--c-frame:#6e4726; --c-bg:#fbf6ec; --c-orn:#6e4726;">
+    <div class="p-card-frame ${frameClass()}" style="--c-frame:#6e4726; --c-bg:#fbf6ec; --c-orn:#6e4726;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
         <span style="font-size:5.5pt; font-weight:800; color:#444;">${clocks === 0 ? L("FÆRDIG STRAKS") : clocks === 1 ? L("OVN (1 UR)") : L("OVN ({0} URE)", clocks)}</span>
