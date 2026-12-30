@@ -22,9 +22,9 @@ Source images from an AI tool should be PNG, at least 1024 × 1024 px.
 
 ## Prompt
 
-Attach an approved image as style reference and use the same prompt every time:
+Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference and use the same prompt every time:
 
-> Illustration of **[motif]** for a small Christmas card game. Same style as the attached reference: **[style]**. One centred object, simple bold shapes readable at 15 mm. Plain white background. No text, no frame, no border, no ground shadow.
+> Illustration of **[motif]** for a small Christmas card game. Same style as the attached reference: hand-painted watercolour on paper, thick black ink outlines, warm colours with red and green Christmas accents. One centred object, simple bold shapes readable at 15 mm. Plain white background. No text, no frame, no border, no ground shadow.
 
 ## Motifs
 
@@ -43,7 +43,7 @@ Attach an approved image as style reference and use the same prompt every time:
 | `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
 | `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
 | `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
-| `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with a cookie |
+| `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
 | `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | a cheeky Danish Christmas elf opening an oven door |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
 | `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
@@ -54,7 +54,7 @@ Attach an approved image as style reference and use the same prompt every time:
 | `PEBERNØDDER` | `pebernoedder.webp` | a small pile of round Danish peppernuts |
 | `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
-| `BRUNKAGER` | `brunkager.webp` | gingerbread cookies: a star and a heart |
+| `BRUNKAGER` | `brunkager.webp` | thin round Danish brown spice cookies with almonds on a Christmas plate |
 | `OVN` | `ovn.webp` | a closed oven seen from the front with a large, empty, glowing window |
 | `OVN_0` | `ovn-aaben.webp` | the same oven with the door open and finished cookies on the tray |
 | `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
