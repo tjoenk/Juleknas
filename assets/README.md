@@ -51,7 +51,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
-| `PEBERNØDDER` | `pebernoedder.webp` | a small pile of round Danish peppernuts |
+| `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
 | `FINSKBRØD` | `finskbroed.webp` | rectangular Danish butter cookies with chopped almonds and pearl sugar |
 | `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
 | `BRUNKAGER` | `brunkager.webp` | a plate of round brown cookies with almonds, with a red and green rim and a red bow |
