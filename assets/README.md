@@ -77,6 +77,8 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `KAL_TROMME` | `kal-tromme.webp` | a small drum, on ordinary days in the calendar |
 | `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 160 × 140 px |
 | `JULEAFTEN` | `kal-juleaften.webp` | the painted word "Juleaften" on 24 December, used in Danish only |
+| `TITEL_FLAD` | `titel-juleknas-flad.webp` | the title "Juleknas" without the arch, on the calendar |
+| `SNIRKEL` | `snirkel.webp` | the golden swirls to the left of the calendar title. The page mirrors them on the right |
 
 Some files have other proportions:
 
