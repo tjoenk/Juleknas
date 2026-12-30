@@ -2492,6 +2492,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.5.3", items: [] },
+  { v: "2.5.2", items: [] },
   { v: "2.5.1", items: ["Automatisk placering af kort er nu slået fra som standard. Du kan slå den til under Spil."] },
   { v: "2.4.6", items: [] },
   { v: "2.4.5", items: [] },
@@ -3033,12 +3035,35 @@ function applyRecipes() {
         <input type="number" id="${kind}-${c.id}" min="${min}" max="${max}" value="${value}" onchange="setRecipe('${kind}', '${c.id}', this.value)">
         <button class="step-btn" aria-label="${c.name}, ${label}: ${L("1 mere")}" onclick="setRecipe('${kind}', '${c.id}', ${value + 1})">+</button>
       </div>`;
-  document.getElementById('heart-grid').innerHTML = COOKIE_DEFS.map(c => `
+  patchHTML(document.getElementById('heart-grid'), COOKIE_DEFS.map(c => `
     <div class="heart-item">
       <strong>${c.name}</strong>
       ${stepper(c, 'heart', L("Værdi (❤)"), c.hearts, 1, HEARTS_MAX)}
       ${stepper(c, 'clock', L("Bagetid (ure)"), c.clocks, 0, CLOCKS_MAX)}
-    </div>`).join('');
+    </div>`).join(''));
+}
+// Opdater kun det, der er ændret, så knappen under fingeren ikke bliver tegnet forfra (det får iOS til at rulle)
+function patchHTML(el, html) {
+  const next = el.cloneNode(false);
+  next.innerHTML = html;
+  const same = (a, b) => a.nodeName === b.nodeName && a.childNodes.length === b.childNodes.length && [...a.childNodes].every((n, i) => same(n, b.childNodes[i]));
+  if (!same(el, next)) { el.innerHTML = html; return; }
+  const sync = (a, b) => {
+    if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    [...b.attributes].forEach(x => { if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value); });
+    if (a.nodeName === 'INPUT' && a.value !== b.value) a.value = b.value;
+    a.childNodes.forEach((n, i) => sync(n, b.childNodes[i]));
+  };
+  el.childNodes.forEach((n, i) => sync(n, next.childNodes[i]));
+}
+// Skifter udgaven, fordi man ændrer i ★-kortene, kommer og går der felter længere oppe. Rul så kun det, de flytter
+function keepInPlace(update) {
+  const el = window.event && window.event.target instanceof Element ? window.event.target.closest('button, input') : null;
+  const top = el && el.getBoundingClientRect().top;
+  update();
+  if (!el || !el.isConnected) return;
+  const moved = el.getBoundingClientRect().top - top;
+  if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
 }
 function recipesChanged() {
   applyRecipes();
@@ -3049,7 +3074,7 @@ function recipesChanged() {
 function setRecipe(kind, id, val) {
   const map = kind === 'heart' ? state.recipeHearts : state.recipeClocks;
   map[id] = kind === 'heart' ? clampInt(val, 1, HEARTS_MAX, map[id]) : clampInt(val, 0, CLOCKS_MAX, map[id]);
-  recipesChanged();
+  keepInPlace(recipesChanged);
 }
 function resetRecipes() {
   state.recipeHearts = { ...(PRESETS[currentPreset()].recipeHearts || DEFAULT_HEARTS) };
@@ -3158,11 +3183,12 @@ function editionCardsHTML(selected, onPick, badge) {
     </button>`;
   }).join('')}</div>`;
 }
+// Linjen "Du har ændret i ..." har altid sin plads, så siden ikke flytter sig, når den kommer og går
 function renderEditions() {
   const cur = currentPreset();
   const html = editionCardsHTML(cur, 'selectEdition', key => editionChanged(key) ? "Tilpasset" : '')
-    + (editionChanged(cur) ? `<div class="ed-custom"><span>${L("Du har ændret i {0}.", [PRESETS[cur].name])}</span>
-      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>` : '')
+    + `<div class="ed-custom"${editionChanged(cur) ? '' : ' style="visibility:hidden"'}><span>${L("Du har ændret i {0}.", [PRESETS[cur].name])}</span>
+      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>`
     + `<label class="score-row ed-start"><span>${L("Startdato")}</span><select onchange="setStartDay(this.value)">${Array.from({ length: START_MAX }, (_, i) => i + 1).map(d =>
       `<option value="${d}" ${d === startDay() ? 'selected' : ''}>${d === 1 ? L("1. december · hele spillet, 24 runder") : L("{0}. december · {1} runder", d, 25 - d)}</option>`).join('')}</select></label>`;
   document.querySelectorAll('.editions').forEach(el => {
@@ -3318,9 +3344,11 @@ function onSettingsChange() {
   state.risenDoor       = document.getElementById('cfg-risen-door').checked;
   state.risenChain      = document.getElementById('cfg-risen-chain').checked;
 
-  updateSummaryPills();
-  renderPrintPreview();
-  saveToStorage();
+  keepInPlace(() => {
+    updateSummaryPills();
+    renderPrintPreview();
+    saveToStorage();
+  });
 }
 
 function buildDistTable() {
@@ -3373,21 +3401,23 @@ function buildDistTable() {
   });
   }
 
-  tbody.innerHTML = html;
+  patchHTML(tbody, html);
   updateSummaryPills();
 }
 
 function adjCount(pool, id, delta) {
   const map = pool === 'base' ? state.baseCounts : (pool === 'exp' ? state.expCounts : state.recipeCounts);
   map[id] = Math.max(0, Math.min(60, (map[id] || 0) + delta));
-  buildDistTable();
-  renderPrintPreview();
-  saveToStorage();
+  keepInPlace(countsChanged);
 }
 
 function setCount(pool, id, val) {
   const map = pool === 'base' ? state.baseCounts : (pool === 'exp' ? state.expCounts : state.recipeCounts);
   map[id] = clampInt(val, 0, 60, 0);
+  keepInPlace(countsChanged);
+}
+
+function countsChanged() {
   buildDistTable();
   renderPrintPreview();
   saveToStorage();
