@@ -1,57 +1,58 @@
 # 🎄 Juleknas
 
-**▶️ Spil og print her: https://tjoenk.github.io/Juleknas/**
+**▶️ Play and print here: https://tjoenk.github.io/Juleknas/**
 
-*Nissen er sulten. Og han har set dine småkager.*
+*The elf is hungry. And he has seen your cookies.*
 
-Juleknas er et kortspil for 2–4 spillere. Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Imens stjæler de andre fra din plade og åbner din ovn. Den, der har flest ❤ juleaften, vinder.
+Juleknas (*Christmas Crunch* in English) is a card game for 2–4 players. Collect ingredients, bake Christmas cookies and get them in the tin before Christmas Eve. Meanwhile, the others steal from your board and open your oven. Whoever has the most ❤ on Christmas Eve wins.
 
-På siden kan du printe hele spillet eller spille det mod computeren. Det er gratis til privat brug.
+On the site you can print the whole game or play it against the computer. It is free for private use.
 
-## To udgaver
+The site opens in Danish. Tap a flag at the top to switch to English, Swedish, Norwegian or Finnish.
 
-| | 🍪 Småknas | 🎄 Juleknas |
+## Two editions
+
+| | 🍪 Little Crunch (*Småknas*) | 🎄 Christmas Crunch (*Juleknas*) |
 |---|---|---|
-| Til | Børn fra 7 år og første gang | Når I kender spillet |
-| Spillekort | 72 | 106 |
-| Kort pr. tur | 2 | 3 |
-| Særligt | Få drillekort og Pakkeleg | 5 nye slags kort, hemmelige bestillinger og røg i køkkenet |
+| For | Ages 7+ and first games | When you know the game |
+| Playing cards | 72 | 106 |
+| Cards per turn | 2 | 3 |
+| Special | Few mischief cards, and Pass the Parcel | 5 new kinds of cards, secret orders and smoke in the kitchen |
 
-## Print spillet
+## Print the game
 
-1. Åbn [siden](https://tjoenk.github.io/Juleknas/), og vælg udgave.
-2. Print de stående ark: regler, kort og bestillinger. Slå **Opskriftskort** til, for de er ikke valgt fra start.
-3. Skift til **Liggende A4**, og print spilleplader og adventskalender.
-4. Klip kortene ud. De måler 3,0 × 4,5 cm.
+1. Open [the site](https://tjoenk.github.io/Juleknas/) and choose an edition.
+2. Print the portrait sheets: rules, cards and orders. Turn on **Recipe cards**, as they are not selected by default.
+3. Switch to **Landscape A4** and print the player boards and the Advent calendar.
+4. Cut out the cards. They measure 3.0 × 4.5 cm.
 
-Print altid i 100 % / faktisk størrelse, så kortene passer til pladerne. I skal selv finde en brik til kalenderen, små brikker til bagetid og en lukket dåse til hver spiller.
+Always print at 100% / actual size, so the cards fit the boards. You also need a marker for the calendar, small tokens for baking time and a closed tin for each player.
 
-Reglerne kommer med i printet.
+The rules are included in the print.
 
-## Det kan siden også
+## What else the site can do
 
-- **Spil:** Spil mod 1–3 computerspillere.
-- **Tilpas:** Ret antallet af kort, kagernes værdi og bagetid, og hvordan I tæller point. Du kan gemme indstillingerne i en fil og hente dem igen.
-- **Strategi:** Bestem, hvordan computerspillerne spiller.
-- **Test:** Simulér mange spil, og se, hvordan dine ændringer påvirker balancen.
-- **Sprog:** Dansk, svensk, norsk, finsk og engelsk.
+- **Play:** Play against 1–3 computer players.
+- **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
+- **Strategies:** Decide how the computer players play.
+- **Test:** Simulate many games and see how your changes affect the balance.
 
-## Fejl og ønsker
+## Bugs and ideas
 
-[Opret en sag på GitHub](https://github.com/tjoenk/Juleknas/issues/new/choose). Skriv gerne versionsnummeret, som står nederst på siden.
+[Open an issue on GitHub](https://github.com/tjoenk/Juleknas/issues/new/choose). Please include the version number shown at the bottom of the site.
 
-## Til udviklere
+## For developers
 
-Hele siden er én fil, `index.html`, uden byggetrin og uden andre pakker. Hent projektet, og åbn filen i en browser.
+The whole site is one file, `index.html`, with no build step and no dependencies. Clone the project and open the file in a browser.
 
-- Versioner og nyheder står i `CHANGELOG` i `index.html`, med den nyeste øverst.
-- Oversættelser står i `I18N_ROWS`: dansk, svensk, norsk, finsk og engelsk.
-- **1 af hver** under print laver ét af hvert kort, en spilleplade til hver udgave og en kalender. Den er til arbejdet med grafikken.
+- Versions and news are in `CHANGELOG` in `index.html`, newest first.
+- Translations are in `I18N_ROWS`: Danish, Swedish, Norwegian, Finnish and English.
+- **1 of each** in the print section makes one of each card, one player board for each edition and one calendar. It is meant for working on the graphics.
 
-## Licens
+## License
 
-© 2026 Thorbjørn Gude Weber. Alle rettigheder forbeholdes.
+© 2026 Thorbjørn Gude Weber. All rights reserved.
 
-Du må gerne spille og printe Juleknas til privat brug og dele linket til siden. Du må ikke sælge, udgive eller bearbejde spillet uden tilladelse. Se [LICENSE](LICENSE).
+You may play and print Juleknas for private use and share the link to the site. You may not sell, publish or adapt the game without permission. See [LICENSE](LICENSE).
 
-Lavet med Claude Code.
+Made with Claude Code.
