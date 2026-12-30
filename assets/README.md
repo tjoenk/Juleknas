@@ -85,4 +85,4 @@ Some files have other proportions:
 
 ## Title font
 
-`juleknas-bold.woff2` is the hand-drawn font for the card titles on the banner. `juleknas-bold.ttf` is the same font for installing on a computer. It has A–Z, ÆØÅÄÖ and common punctuation, but no digits.
+`juleknas-bold.woff2` is the hand-drawn font for the card titles on the banner. `juleknas-bold.ttf` is the same font for installing on a computer. It has A–Z, ÆØÅÄÖ and common punctuation. The letters are traced from a hand-painted alphabet. The digits and × are drawn to match.
