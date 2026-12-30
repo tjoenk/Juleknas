@@ -582,8 +582,6 @@
     flex-shrink: 0;
   }
   .bw-mode .p-card-hearts { color: #000000 !important; }
-  .p-card-hearts.split { font-size: 6.4pt; line-height: 1.2; letter-spacing: 0; }
-  .p-card-hearts small { font-size: 5pt; font-weight: 700; color: #333; }
   .order-tag { font-size: 4.8pt; font-weight: 800; letter-spacing: 0.3px; color: #444; }
   /* Med ny grafik: samme skrift som titlen, med større startbogstav */
   .has-banner .order-tag { font: 700 6.6pt/1 Juleknas, sans-serif; letter-spacing: 0; color: #2b1510; }
@@ -2409,6 +2407,8 @@ const I18N_ROWS = [
   ["Juleknas – Regler","Julknas – Regler","Juleknas – Regler","Meni pipariksi – Säännöt","Christmas Crunch – Rules"],["Småknas – Regler", "Småknas – Regler", "Småknas – Regler", "Pikku pipari – Säännöt", "Little Crunch – Rules"],["2–4 spillere","2–4 spelare","2–4 spillere","2–4 pelaajaa","2–4 players"],["2–4 spillere · Fra 7 år","2–4 spelare · Från 7 år","2–4 spillere · Fra 7 år","2–4 pelaajaa · 7+ v.","2–4 players · Ages 7+"],
   ["Gør klar","Förberedelser","Gjør klart","Valmistelut","Setup"],
   ["Giv hver spiller en spilleplade og en lukket kagedåse.","Ge varje spelare en spelplan och en stängd kakburk.","Gi hver spiller et spillebrett og en lukket kakeboks.","Anna jokaiselle pelaajalle pelilauta ja suljettu keksipurkki.","Give each player a board and a closed cookie tin."],
+  ["Læg de 4 slags opskriftskort uden ★ i 4 bunker på bordet.", "Lägg de 4 sorternas receptkort utan ★ i 4 högar på bordet.", "Legg de 4 slagene oppskriftskort uten ★ i 4 bunker på bordet.", "Laita 4 erilaista ★-merkitöntä reseptikorttia 4 pinoon pöydälle.", "Place the 4 kinds of recipe cards without ★ in 4 piles on the table."],
+  ["Brug opskriftskortene med ★ i stedet for dem uden.", "Använd receptkorten med ★ i stället för dem utan.", "Bruk oppskriftskortene med ★ i stedet for dem uten.", "Käyttäkää ★-reseptikortteja merkitsemättömien sijaan.", "Use the recipe cards with ★ instead of the ones without."],
   ["Læg de 4 slags opskriftskort i 4 bunker på bordet.","Lägg de 4 sorternas receptkort i 4 högar på bordet.","Legg de 4 slagene oppskriftskort i 4 bunker på bordet.","Laita 4 erilaista reseptikorttia 4 pinoon pöydälle.","Place the 4 kinds of recipe cards in 4 piles on the table."],
   ["Bland de {0} kort uden ★, og giv <strong>{1} kort</strong> til hver.","Blanda de {0} korten utan ★ och ge <strong>{1} kort</strong> till var och en.","Stokk de {0} kortene uten ★, og gi <strong>{1} kort</strong> til hver.","Sekoita {0} korttia ilman ★ ja jaa jokaiselle <strong>{1} korttia</strong>.","Shuffle the {0} cards without ★ and deal <strong>{1} cards</strong> to each player."],
   ["Din tur ({0} trin)","Din tur ({0} steg)","Din tur ({0} trinn)","Vuorosi ({0} vaihetta)","Your turn ({0} steps)"],
@@ -2522,6 +2522,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.9", items: [] },
+  { v: "2.13.8", items: [] },
   { v: "2.13.7", items: [] },
   { v: "2.13.6", items: [] },
   { v: "2.13.5", items: [] },
@@ -3839,9 +3841,8 @@ function renderHeartsRows(n) {
   return '❤'.repeat(top) + '<br>' + '❤'.repeat(n - top);
 }
 
-const heartLines = groups => groups.map(g => `<small>${editionNames(g.keys)}</small> ${g.val} ❤`).join('<br>');
-function renderRecipeCardHTML(cookieDef, bw, all) {
-  const groups = all ? all.groups(d => d.recipeHearts[cookieDef.id]) : [];
+// Juleknas-kortene har ★, så de kan kendes fra Småknas-kortene
+function renderRecipeCardHTML(cookieDef, bw) {
   return `<div class="p-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">${cornersHTML()}
       <div class="p-card-top">
@@ -3851,9 +3852,10 @@ function renderRecipeCardHTML(cookieDef, bw, all) {
       </div>
       ${cardTitleHTML(cookieDef.name.toUpperCase(), cookieDef.name.length >= 13, bw)}
       <div class="p-card-art">${getCardSVG(cookieDef.id, bw)}</div>
-      <div class="p-card-hearts ${groups.length > 1 ? 'split' : ''}">${groups.length > 1 ? heartLines(groups) : renderHeartsRows(cookieDef.hearts)}</div>
+      <div class="p-card-hearts">${renderHeartsRows(cookieDef.hearts)}</div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
+        <span class="star-badge">${isSimple() ? '' : '★'}</span>
         <span class="corner-orn">♥</span>
       </div>
     </div>
@@ -4069,7 +4071,7 @@ function ruleKit(bw) {
 }
 
 // Del 1: hele Småknas og ikke mere end det. Kaldes med Småknas valgt. more: der kommer en del 2
-function lightRuleParts(bw, more, extraCards) {
+function lightRuleParts(bw, more, extraCards, twoSets) {
   const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw), rules = state.baseRules;
   const amount = id => [state.baseCounts[id] || '', state.expCounts[id] ? `${state.expCounts[id]} ★` : ''].filter(Boolean).join(' + ');
   // "<strong>Titel.</strong> Sætning. Sætning." som felt: første sætning for sig og resten som punkter
@@ -4091,7 +4093,7 @@ function lightRuleParts(bw, more, extraCards) {
   const setup = `<h2>${L("Gør klar")}</h2>
             <ol class="num">${li([
                 (needsTin ? L("Giv hver spiller en spilleplade og en lukket kagedåse.") : L("Giv hver spiller en spilleplade.")) + (more ? ' ' + L("Vend siden mærket Småknas opad.") : ''),
-                !usesSheet() && L("Læg de 4 slags opskriftskort i 4 bunker på bordet."),
+                !usesSheet() && (twoSets ? L("Læg de 4 slags opskriftskort uden ★ i 4 bunker på bordet.") : L("Læg de 4 slags opskriftskort i 4 bunker på bordet.")),
                 usesSheet() && until > 0 && L("Læg scoreboardet midt på bordet. Alle vælger en brik og stiller den på START."),
                 usesSheet() && until < 24 && L("Klip de hemmelige sedler ud, og giv én til hver spiller."),
                 L("Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.", startDay()),
@@ -4123,7 +4125,7 @@ function lightRuleParts(bw, more, extraCards) {
 }
 
 // Del 2: kun det, der er anderledes eller nyt i forhold til Småknas. Kaldes med Juleknas valgt
-function fullRuleParts(bw, all) {
+function fullRuleParts(bw, all, twoSets) {
   const { pic, li, cols, cakeRow, ingRow, cardTable, has } = ruleKit(bw);
   const br = state.baseRules, er = state.expRules, light = all.decks.generous_base, full = all.decks.optimized;
   const count = (d, id) => (d.baseCounts[id] || 0) + (d.expCounts[id] || 0);
@@ -4145,7 +4147,7 @@ function fullRuleParts(bw, all) {
         <table class="mini-rule-table cmp-table"><thead><tr><th></th><th><span class="ed-pill light">${L("Småknas")}</span></th><th><span class="ed-pill">${L("Juleknas")}</span></th></tr></thead><tbody>
           ${changes.map(x => `<tr><th scope="row">${x[0]}</th><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')}</tbody></table>` : '';
   const setup = `<h2>${L("Gør klar")}</h2>
-        <ul>${li([L("Brug også kortene med ★, og vend spillepladens ★-side opad."), takenOut && `${L("Tag disse kort fra")}: ${takenOut}.${count(light, "PAKKELEG") && !count(full, "PAKKELEG") ? ' ' + L("Spring derfor trin 4 i turen over.") : ''}`, orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
+        <ul>${li([L("Brug også kortene med ★, og vend spillepladens ★-side opad."), twoSets && !usesSheet() && L("Brug opskriftskortene med ★ i stedet for dem uden."), takenOut && `${L("Tag disse kort fra")}: ${takenOut}.${count(light, "PAKKELEG") && !count(full, "PAKKELEG") ? ' ' + L("Spring derfor trin 4 i turen over.") : ''}`, orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
         <h2>${L("Juleaften")}</h2>
         <ul>${li([orders && L("Vis jeres bestillinger, og læg ❤ til for dem, der er klaret."), isNew("SPRÆNGT_SIKRING") && L("Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.")])}</ul>`;
   const swap = `<h2>${L("Nye regler")}</h2><div class="turn-step"><h3>♻ ${L("Kassér 2 ens, træk 1")}</h3><p>${L("Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.")}</p></div>`;
@@ -4162,12 +4164,12 @@ function fullRuleParts(bw, all) {
 }
 
 function buildRulesSheetsHTML(bw, all) {
-  const simple = isSimple();
+  const simple = isSimple(), twoSets = !!all; // samlet print har opskriftskort til hver udgave
   if (!simple && !all) all = allEditions();
   // Kort uden ★, som er med i printet, men ikke i Småknas (kun hvis en udgave er ændret)
   const extra = simple ? '' : CARD_DEFS.map(c => [(all.union.baseCounts[c.id] || 0) - (all.decks.generous_base.baseCounts[c.id] || 0), c.title]).filter(x => x[0] > 0).map(x => `${x[0]} × ${x[1]}`).join(', ');
-  const light = withEdition('generous_base', () => lightRuleParts(bw, !simple, extra ? ` (${L("Tag disse kort fra")}: ${extra})` : ''));
-  const parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all).map(blocks => ({ blocks, full: true })))];
+  const light = withEdition('generous_base', () => lightRuleParts(bw, !simple, extra ? ` (${L("Tag disse kort fra")}: ${extra})` : '', twoSets));
+  const parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all, twoSets).map(blocks => ({ blocks, full: true })))];
   parts.forEach(p => { p.blocks = p.blocks.filter(Boolean); });
 
   const sheet = (page, total, body, full, first) => `<div class="a4-portrait-sheet">
@@ -4483,10 +4485,12 @@ function renderPrintSheets(all) {
 
     const recCards = [];
     if (incRecipes) {
-      COOKIE_DEFS.forEach(ck => {
-        const cnt = src.recipeCounts[ck.id] || 0;
-        for (let i = 0; i < cnt; i++) recCards.push(renderRecipeCardHTML(ck, bw, all));
+      const addSet = counts => COOKIE_DEFS.forEach(ck => {
+        for (let i = 0; i < (counts[ck.id] || 0); i++) recCards.push(renderRecipeCardHTML(ck, bw));
       });
+      // Samlet print: et sæt til hver udgave, for kagerne er ikke lige meget værd
+      if (all) ["generous_base", "optimized"].forEach(k => withEdition(k, () => addSet(all.decks[k].recipeCounts)));
+      else addSet(src.recipeCounts);
     }
 
     if (sepSheets) {
