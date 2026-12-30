@@ -2551,6 +2551,7 @@ const I18N_ROWS = [
   ["Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.", "Ställ kalenderpjäsen på <strong>{0} december</strong> och ta fram brickor för gräddningstid.", "Sett kalenderbrikken på <strong>{0}. desember</strong>, og finn brikker til steketid.", "Aseta kalenterinappula kohtaan <strong>{0}.12.</strong> ja ota esiin paistoaikamerkit.", "Put the marker on <strong>{0} December</strong>. Find baking time tokens."],
   ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3.","Under utskrift kan du nu välja kort i Mini European-storlek (44 × 68 mm). Spelplanerna blir större i samma mån och skrivs ut på A3.","Under utskrift kan du nå velge kort i Mini European-størrelse (44 × 68 mm). Spillebrettene blir tilsvarende større og skrives ut på A3.","Voit nyt valita tulostukseen Mini European -kokoiset kortit (44 × 68 mm). Pelilaudat suurenevat samassa suhteessa ja tulostetaan A3:lle.","When printing, you can now choose Mini European size cards (44 × 68 mm). The boards are scaled up to match and print on A3."],
   ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet.","Korten kan nu få en baksida. Slå på Baksida på korten under utskrift och skriv ut dubbelsidigt.","Kortene kan nå få en bakside. Slå på Bakside på kortene under utskrift, og skriv ut tosidig.","Kortteihin saa nyt kääntöpuolen. Valitse tulostuksessa Korteille kääntöpuoli ja tulosta kaksipuolisena.","The cards can now have a back. Turn on Card backs in the print section and print two-sided."],
+  ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden.","Baksidan på beställningarna är nu mörkblå med en kungakrona, så att högarna är lätta att skilja åt.","Baksiden på bestillingene er nå mørkeblå med en kongekrone, så bunkene er lette å skille fra hverandre.","Tilausten kääntöpuoli on nyt tummansininen ja siinä on kuninkaankruunu, joten pinot erottaa helposti toisistaan.","The back of the orders is now dark blue with a royal crown, so the piles are easy to tell apart."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2599,6 +2600,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.15.2", items: [] },
+  { v: "2.15.1", items: ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden."] },
   { v: "2.15.0", items: ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet."] },
   { v: "2.14.0", items: ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3."] },
   { v: "2.13.14", items: [] },
@@ -2864,7 +2867,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "FORVEKSLEDE", "SPRÆNGT_SIKRING", "KLISTRET", "ROD_OPSKRIFT", "LOMMETYV", "BAGSIDE", "BAGSIDE_OPSKRIFT", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "FORVEKSLEDE", "SPRÆNGT_SIKRING", "KLISTRET", "ROD_OPSKRIFT", "LOMMETYV", "BAGSIDE", "BAGSIDE_OPSKRIFT", "BAGSIDE_BESTILLING", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2875,7 +2878,7 @@ const ART_NAMES = {
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
   TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", PLUS_KORT: "kal-plus-kort", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
-  BAGSIDE: "kort-bagside", BAGSIDE_OPSKRIFT: "opskrift-bagside",
+  BAGSIDE: "kort-bagside", BAGSIDE_OPSKRIFT: "opskrift-bagside", BAGSIDE_BESTILLING: "bestilling-bagside",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -3956,7 +3959,7 @@ function renderRecipeCardHTML(cookieDef, bw) {
 const bannerCaps = name => hasArt('BANNER') ? name.toUpperCase().split(' ').map(w => `<i>${w[0]}</i>${w.slice(1)}`).join(' ') : name;
 function renderOrderCardHTML(o, bw) {
   const items = orderItems(o);
-  return `<div class="p-card">
+  return `<div class="p-card order-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#7a2f45; --c-bg:#fdf6f1; --c-orn:#7a2f45;">${cornersHTML()}
       <div class="p-card-top">
         <span class="corner-orn">♥</span>
@@ -3995,14 +3998,17 @@ function renderOvenSlotHTML(clocks, bw) {
   </div>`;
 }
 
-// Bagsiden er ens på alle kort i samme bunke, så den ikke afslører noget: rød med hjerte på opskriftskort og grøn med stjerne på resten.
-// Sort/hvid er kun streger, så den sparer toner
-function cardBackHTML(bw, recipe) {
-  const id = recipe ? 'BAGSIDE_OPSKRIFT' : 'BAGSIDE';
-  if (hasArt(id) && !bw) return `<div class="card-back"><div><img src="${artURL(id)}" alt=""></div></div>`;
-  const shape = recipe ? 'M127 266C62 214 53 190 53 172C53 148 71 134 90 134C107 134 120 143 127 157C134 143 147 134 164 134C183 134 201 148 201 172C201 190 192 214 127 266Z'
-    : 'M127 132L146 179L197 183L158 216L170 266L127 239L84 266L96 216L57 183L108 179Z';
-  return `<div class="card-back"><div><svg viewBox="0 0 254 404" preserveAspectRatio="xMidYMid slice"><rect width="254" height="404" fill="${bw ? '#ffffff' : recipe ? '#a3282b' : '#2f6142'}"/><path d="${shape}" fill="${bw ? '#ffffff' : '#e3a93c'}" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round"/></svg></div></div>`;
+// Bagsiden er ens på alle kort i samme bunke, så den ikke afslører noget. Sort/hvid er kun streger, så den sparer toner
+const CARD_BACKS = {
+  card: { art: 'BAGSIDE', bg: '#2f6142', shape: 'M127 132L146 179L197 183L158 216L170 266L127 239L84 266L96 216L57 183L108 179Z' }, // stjerne
+  recipe: { art: 'BAGSIDE_OPSKRIFT', bg: '#a3282b', shape: 'M127 266C62 214 53 190 53 172C53 148 71 134 90 134C107 134 120 143 127 157C134 143 147 134 164 134C183 134 201 148 201 172C201 190 192 214 127 266Z' }, // hjerte
+  order: { art: 'BAGSIDE_BESTILLING', bg: '#22396b', shape: 'M72 270L68 246L74 240L69 226C38 194 56 155 92 158C105 159 115 165 121 172L122 170A11 11 0 0 1 121 150L122 143L110 146L110 130L122 133L119 121L135 121L132 133L144 130L144 146L132 143L133 150A11 11 0 0 1 132 170L133 172C139 165 149 159 162 158C198 155 216 194 185 226L180 240L186 246L182 270Q127 280 72 270Z' } // kongekrone
+};
+const backKind = card => (card.match(/^<div class="p-card (recipe|order)-card/) || [, 'card'])[1];
+function cardBackHTML(bw, kind) {
+  const { art, bg, shape } = CARD_BACKS[kind];
+  if (hasArt(art) && !bw) return `<div class="card-back"><div><img src="${artURL(art)}" alt=""></div></div>`;
+  return `<div class="card-back"><div><svg viewBox="0 0 254 404" preserveAspectRatio="xMidYMid slice" stroke="#1d1a16" stroke-linejoin="round"><rect width="254" height="404" stroke="none" fill="${bw ? '#ffffff' : bg}"/><path d="${shape}" fill="${bw ? '#ffffff' : '#e3a93c'}" stroke-width="5"/></svg></div></div>`;
 }
 const withBacks = () => !printSample && document.getElementById('pr-backs').checked;
 // Tom side, så det næste ark begynder på en forside
@@ -4033,7 +4039,7 @@ function chunkCardsToSheets(items, labelPrefix, sheetsOut, captionsOut) {
       // Rækkerne er spejlvendt, fordi arket vendes på den lange kant
       const cols = isMini() ? 4 : 6, bw = document.getElementById('print-color-mode').value !== 'color';
       const backs = Array.from({ length: per }, (_, k) => slice[k - k % cols + cols - 1 - k % cols])
-        .map(card => card ? cardBackHTML(bw, card.startsWith('<div class="p-card recipe-card')) : '<div></div>').join('');
+        .map(card => card ? cardBackHTML(bw, backKind(card)) : '<div></div>').join('');
       captionsOut.push(`${labelPrefix} – ${L("Ark {0}/{1}", sheetIdx, totalIdx)} – ${L("Bagside")}`);
       sheetsOut.push(`<div class="a4-portrait-sheet"><div class="card-grid-6x6 back-grid ${isMini() ? 'mini-cards' : ''}">${backs}</div></div>`);
     }
@@ -4536,7 +4542,7 @@ function toggleSample() {
 }
 function sampleSheets(bw, sheets, captions) {
   // Bagsiderne er kun med, når de er slået til, for de kræver et ark mere
-  const backs = document.getElementById('pr-backs').checked ? [cardBackHTML(bw), cardBackHTML(bw, true)] : [];
+  const backs = document.getElementById('pr-backs').checked ? Object.keys(CARD_BACKS).map(kind => cardBackHTML(bw, kind)) : [];
   // Kort, der kun findes som ★-kort, vises med ★
   const cards = CARD_DEFS.map(c => renderCardHTML(c, !BASE_COUNTS[c.id], bw));
   chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw)), ...backs], L("Ét af hvert kort"), sheets, captions);
