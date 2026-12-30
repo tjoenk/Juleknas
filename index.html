@@ -2460,6 +2460,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.9.15", items: [] },
   { v: "2.9.14", items: [] },
   { v: "2.9.13", items: [] },
   { v: "2.9.12", items: [] },
@@ -2681,7 +2682,7 @@ const ART_NAMES = {
   SPILLEPLADE: "spilleplade", ADVENTSLYS: "adventslys"
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
-const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, OVN: 25, OVN_0: 26.5 };
+const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, BRUNKAGER: 25, OVN: 25, OVN_0: 26.5 };
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
