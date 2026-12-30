@@ -2522,6 +2522,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.13.9", items: [] },
   { v: "2.13.8", items: [] },
   { v: "2.13.7", items: [] },
   { v: "2.13.6", items: [] },
@@ -3840,8 +3841,8 @@ function renderHeartsRows(n) {
   return '❤'.repeat(top) + '<br>' + '❤'.repeat(n - top);
 }
 
-// isStar: Juleknas-kortene i det samlede print, så de kan kendes fra Småknas-kortene
-function renderRecipeCardHTML(cookieDef, bw, isStar) {
+// Juleknas-kortene har ★, så de kan kendes fra Småknas-kortene
+function renderRecipeCardHTML(cookieDef, bw) {
   return `<div class="p-card">
     <div class="p-card-frame ${frameClass()}" style="--c-frame:#9c5a25; --c-bg:#fdf9f0; --c-orn:#9e2a2b;">${cornersHTML()}
       <div class="p-card-top">
@@ -3854,7 +3855,7 @@ function renderRecipeCardHTML(cookieDef, bw, isStar) {
       <div class="p-card-hearts">${renderHeartsRows(cookieDef.hearts)}</div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
-        <span class="star-badge">${isStar ? '★' : ''}</span>
+        <span class="star-badge">${isSimple() ? '' : '★'}</span>
         <span class="corner-orn">♥</span>
       </div>
     </div>
@@ -4484,12 +4485,12 @@ function renderPrintSheets(all) {
 
     const recCards = [];
     if (incRecipes) {
-      const addSet = (counts, isStar) => COOKIE_DEFS.forEach(ck => {
-        for (let i = 0; i < (counts[ck.id] || 0); i++) recCards.push(renderRecipeCardHTML(ck, bw, isStar));
+      const addSet = counts => COOKIE_DEFS.forEach(ck => {
+        for (let i = 0; i < (counts[ck.id] || 0); i++) recCards.push(renderRecipeCardHTML(ck, bw));
       });
-      // Samlet print: et sæt til hver udgave, for kagerne er ikke lige meget værd. Juleknas har ★
-      if (all) ["generous_base", "optimized"].forEach(k => withEdition(k, () => addSet(all.decks[k].recipeCounts, k === "optimized")));
-      else addSet(src.recipeCounts, false);
+      // Samlet print: et sæt til hver udgave, for kagerne er ikke lige meget værd
+      if (all) ["generous_base", "optimized"].forEach(k => withEdition(k, () => addSet(all.decks[k].recipeCounts)));
+      else addSet(src.recipeCounts);
     }
 
     if (sepSheets) {
