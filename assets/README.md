@@ -68,8 +68,10 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `ADVENTSLYS` | `adventslys.webp` | one lit candle with fir and a red ribbon. The calendar repeats it 1 to 4 times |
 | `JULETRÆ` | `juletrae.webp` | the Christmas tree on 24 December in the calendar |
 | `TAL` | `kal-tal.webp` | the numbers 1 to 24 for the calendar in one image: 6 × 4 cells of 280 × 245 px, each number in the middle of its cell |
-| `ADVENT` | `kal-advent.webp` | the painted word "Advent" on the four Advent days, in every language but Finnish |
-| `JULEAFTEN` | `kal-juleaften.webp` | the painted word "Juleaften" on 24 December, used in Danish only |
+| `PLUS_KORT` | `kal-plus-kort.webp` | "+1 kort" to "+4 kort" in one image: 2 × 2 cells of 400 × 128 px. Other numbers and languages use the font |
+| (font) | `juleskrift.woff2` | the handwriting as a font, made from the painted alphabet and numbers: A–Å, a–å, Ä, Ö, 0–9 and + |
+| `ADVENT` | `kal-advent.webp` | the painted word "Advent" on the four Advent days, in every language but Finnish, which uses the font |
+| `JULEAFTEN` | `kal-juleaften.webp` | the painted word "Juleaften" on 24 December, used in Danish only. Other languages use the font |
 | `TITEL_FLAD` | `titel-juleknas-flad.webp` | the title "Juleknas" without the arch, on the calendar |
 | `TITEL_FLAD_SMÅKNAS` | `titel-smaaknas-flad.webp` | the title "Småknas" without the arch, on the calendar for the simple version |
 | `SNIRKEL` | `snirkel.webp` | the golden swirls to the left of the calendar title. The page mirrors them on the right |

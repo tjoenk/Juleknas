@@ -652,6 +652,7 @@
     align-items: flex-end;
   }
 
+  @font-face { font-family: Juleskrift; src: url(assets/juleskrift.woff2) format('woff2'); font-display: block; }
   /* Advent Calendar on 1 Landscape A4 Sheet */
   .cal-frame {
     width: 100%;
@@ -671,16 +672,11 @@
   .has-art .cal-grid { gap: 2.4mm; }
   .has-art .cal-tile:not(.advent-day, .xmas-day) { background: #fffdf6; }
   .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
-  .has-art .cal-tile.xmas-day { background: linear-gradient(#fffdf6 0 calc(100% - 7.2mm), #9e2a2b 0) border-box no-repeat; border-color: #9e2a2b; }
-  .has-art .xmas-day .cal-num { color: #9e2a2b; }
-  .has-art .xmas-day .cal-bonus { margin-bottom: -0.9mm; }
-  .bw-mode .has-art .cal-tile.xmas-day { background: linear-gradient(#ffffff 0 calc(100% - 7.2mm), #111111 0) border-box no-repeat !important; }
-  .bw-mode .has-art .xmas-day .cal-num { color: #111111; }
-  .cal-tree { position: absolute; right: 0.6mm; top: 0.8mm; width: 17.4mm; height: 26.4mm; }
-  .has-art .cal-tile.xmas-day.painted { background: #fffdf6; }
-  .bw-mode .has-art .cal-tile.xmas-day.painted { background: #ffffff !important; }
-  .painted .cal-tree { height: 23.6mm; }
+  .cal-tree { position: absolute; right: 0.6mm; top: 0.8mm; width: 17.4mm; height: 23.6mm; }
+  .has-art .cal-tile.xmas-day { background: #fffdf6; border-color: #9e2a2b; }
+  .bw-mode .has-art .cal-tile.xmas-day { background: #ffffff !important; }
   .cal-eve { position: absolute; left: 0; bottom: 0.7mm; width: 100%; height: 9.4mm; }
+  .cal-plus { position: absolute; left: 0; right: 0; bottom: 1mm; margin: auto; width: 21.87mm; height: 7mm; }
   .cal-advent { position: absolute; right: 0.6mm; top: 1.6mm; width: 17.8mm; height: 6mm; }
   /* Tallet er lige stort alle dage: midt i feltet, og til venstre på advent og den 24. */
   .cal-digits { position: absolute; inset: 0; margin: auto; width: 20.6mm; height: 18mm; }
@@ -2501,6 +2497,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.16", items: [] },
   { v: "2.12.15", items: [] },
   { v: "2.12.14", items: [] },
   { v: "2.12.13", items: [] },
@@ -2744,7 +2741,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "TAL", "JULEAFTEN", "ADVENT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "JULETRÆ", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2754,7 +2751,7 @@ const ART_NAMES = {
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys", JULETRÆ: "juletrae",
-  TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
+  TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", PLUS_KORT: "kal-plus-kort", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -4294,25 +4291,33 @@ function buildCalendarSheetHTML(bw) {
   // De malede tal ligger i ét billede med 6 × 4 lige store felter
   const num = d => framed && hasArt('TAL') ? `<svg class="cal-digits" viewBox="${(d - 1) % 6 * 160} ${Math.floor((d - 1) / 6) * 140} 160 140" role="img" aria-label="${d}" style="${artGray(bw)}">${artImage('TAL', 0, 0, 960, 560)}</svg>` : d;
 
+  // Ordene er malet, hvor de findes. På andre sprog og ved andre antal skrives de med samme håndskrift (Juleskrift)
+  const words = t => t.toLowerCase().replace(/(^| )\S/g, c => c.toUpperCase());
+  const word = (cls, w, h, id, text, size, y, n = 0) => `<svg class="${cls}" viewBox="${n % 2 * w} ${n > 1 ? h : 0} ${w} ${h}" role="img" aria-label="${text}" style="${id ? artGray(bw) : 'overflow:visible;'}">${id
+    ? artImage(id, 0, 0, id === 'PLUS_KORT' ? w * 2 : w, id === 'PLUS_KORT' ? h * 2 : h)
+    : `<text x="${w / 2}" y="${y}" text-anchor="middle" font-family="Juleskrift, Georgia, serif" font-size="${size}" fill="${bw ? '#181818' : '#4f2e1f'}">${text}</text>`}</svg>`;
+  const plusWord = b => {
+    const text = L("+{0} KORT", b).toLowerCase(), painted = text === `+${b} kort` && b >= 1 && b <= 4;
+    return word('cal-plus', 400, 128, painted ? 'PLUS_KORT' : '', text, 160, 112, painted ? b - 1 : 0);
+  };
+
   let tiles = '';
   for (let d = 1; d <= 24; d++) {
     if (d === 24) {
-      // Ordet er malet på dansk. På de andre sprog står det på et rødt bånd
-      const painted = framed && hasArt('JULEAFTEN') && L("JULEAFTEN") === "JULEAFTEN";
-      tiles += `<div class="cal-tile xmas-day${painted ? ' painted' : ''}">
+      tiles += `<div class="cal-tile xmas-day">
         <div class="cal-num">${num(24)}</div>
         ${framed ? `<svg class="cal-tree" viewBox="0 0 640 1000" style="${artGray(bw)}">${artImage('JULETRÆ', 0, 0, 640, 1000)}</svg>` : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
-        ${painted ? `<svg class="cal-eve" viewBox="0 0 700 252" role="img" aria-label="Juleaften" style="${artGray(bw)}">${artImage('JULEAFTEN', 0, 0, 700, 252)}</svg>` : `<div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>`}
+        ${framed ? word('cal-eve', 700, 252, L("JULEAFTEN") === "JULEAFTEN" ? 'JULEAFTEN' : '', words(L("JULEAFTEN")), 220, 172) : `<div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>`}
       </div>`;
     } else if (advMap[d]) {
       const info = advMap[d];
       tiles += `<div class="cal-tile advent-day">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span class="cal-num">${num(d)}</span>
-          ${framed && hasArt('ADVENT') && L("ADVENT") === "ADVENT" ? `<svg class="cal-advent" viewBox="0 0 700 235" role="img" aria-label="Advent" style="${artGray(bw)}">${artImage('ADVENT', 0, 0, 700, 235)}</svg>` : `<span style="font-size:7.5pt; font-weight:700;">${L("ADVENT")}</span>`}
+          ${framed ? word('cal-advent', 700, 235, L("ADVENT") === "ADVENT" ? 'ADVENT' : '', words(L("ADVENT")), 250, 165) : `<span style="font-size:7.5pt; font-weight:700;">${L("ADVENT")}</span>`}
         </div>
         <div>${renderCandlesSVG(info.c, bw)}</div>
-        <div class="cal-bonus">${L("+{0} KORT", info.b)}</div>
+        ${framed ? plusWord(info.b) : `<div class="cal-bonus">${L("+{0} KORT", info.b)}</div>`}
       </div>`;
     } else {
       tiles += `<div class="cal-tile ${d % 2 === 0 ? 'even-day' : ''}">
