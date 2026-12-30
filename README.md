@@ -26,6 +26,8 @@ The site opens in Danish. Tap a flag at the top to switch to English, Swedish, N
 3. Switch to **Landscape A4** and print the player boards and the Advent calendar.
 4. Cut out the cards. They measure 3.0 × 4.5 cm.
 
+Want bigger cards? Set **Card size** to **Mini European** (44 × 68 mm, fits standard sleeves). The player boards are scaled up to match and print on **Landscape A3**. Everything else stays on A4.
+
 Always print at 100% / actual size, so the cards fit the boards. You also need a marker for the calendar, small tokens for baking time and a closed tin for each player.
 
 The rules are included in the print.
