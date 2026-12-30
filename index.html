@@ -2477,6 +2477,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.12.3", items: [] },
   { v: "2.12.2", items: [] },
   { v: "2.12.1", items: [] },
   { v: "2.12.0", items: [] },
@@ -2707,7 +2708,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_UDEN_TITEL", "PLADE_KANT", "PLADE_PAPIR"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_SMÅKNAS", "PLADE_UDEN_TITEL", "PLADE_KANT", "PLADE_PAPIR"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2716,7 +2717,7 @@ const ART_NAMES = {
   KLISTRET: "klistrede-sider", FORVEKSLEDE: "forvekslede-plader",
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
-  SPILLEPLADE: "spilleplade", PLADE_UDEN_TITEL: "spilleplade-uden-titel", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
+  SPILLEPLADE: "spilleplade", PLADE_SMÅKNAS: "spilleplade-smaaknas", PLADE_UDEN_TITEL: "spilleplade-uden-titel", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -4157,17 +4158,17 @@ function buildScoreBoardHTML(all) {
 }
 
 // Spillepladens baggrund med ny grafik: papir, kant, tegning og titel. Dækker hele siden, 10 enheder = 1 mm
-const boardArtReady = () => ['SPILLEPLADE', 'PLADE_UDEN_TITEL', 'PLADE_KANT', 'PLADE_PAPIR'].every(hasArt);
+const boardArtReady = () => ['SPILLEPLADE', 'PLADE_SMÅKNAS', 'PLADE_UDEN_TITEL', 'PLADE_KANT', 'PLADE_PAPIR'].every(hasArt);
 function boardArtHTML(playerNum, bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", x = 2462, y = 566;
-  const painted = name === 'Juleknas'; // navnet er malet på tegningen. Andre navne skrives samme sted
+  const painted = { Juleknas: 'SPILLEPLADE', 'Småknas': 'PLADE_SMÅKNAS' }[name]; // navnet er malet på tegningen. Andre navne skrives samme sted
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
   bannerCtx.font = `900 100px ${font}`;
   const size = Math.min(100, 37000 / bannerCtx.measureText(name).width); // titlen må fylde 37 mm
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   return `<svg class="board-art" viewBox="0 0 2970 2095">
     ${bw ? '' : page('PLADE_PAPIR')}
-    <g style="${artGray(bw)}">${page('PLADE_KANT')}${artImage(painted ? 'SPILLEPLADE' : 'PLADE_UDEN_TITEL', 1978, 200, 812, 956)}</g>
+    <g style="${artGray(bw)}">${page('PLADE_KANT')}${artImage(painted || 'PLADE_UDEN_TITEL', 1978, 200, 812, 956)}</g>
     <g text-anchor="middle" font-weight="700">
       ${painted ? '' : `<text x="${x}" y="${y}" transform="rotate(-16 ${x} ${y})" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#4a2a10" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke"'}>${name}</text>`}
       ${L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum).split(' · ').map((t, i) => `<text x="2585" y="${1270 + i * 42}" font-size="30" fill="${bw ? '#111111' : '#23533a'}">${i || isSimple() ? '' : '★ · '}${t}</text>`).join('')}
