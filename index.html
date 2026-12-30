@@ -366,6 +366,7 @@
     cursor: pointer;
     user-select: none;
   }
+  .print-toolbar:not(.scaled-set) .only-scaled { display: none; }
   /* Mini European: spillepladerne har deres eget A3-print, og resten bliver på A4 */
   .print-toolbar.mini-size .no-mini, .print-toolbar:not(.mini-size) .only-mini,
   .mini-size #landscape-filters:not(.a3) .for-boards, #landscape-filters.a3 .not-boards { display: none; }
@@ -436,6 +437,11 @@
     overflow: hidden;
     flex-shrink: 0;
   }
+  /* Skaleret sæt: papiret er uændret, og hele arkets indhold skaleres om midten, så for- og bagsider stadig passer */
+  .scaled-sheet.scaled-sheet { padding: 0 !important; } /* to gange, så den også slår reglerne til print */
+  .scaled-sheet > .sheet-body { position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; transform: scale(var(--set-scale)); }
+  .a4-portrait-sheet > .sheet-body { padding: 13.25mm 15mm; }
+  .a4-landscape-sheet > .sheet-body { padding: 8.5mm 12mm; }
   .sheet-header-tag {
     position: absolute;
     top: 4mm;
@@ -1879,6 +1885,10 @@
                 <option value="mini">Mini European – 44 × 68 mm</option>
               </select>
             </label>
+            <label class="chk-label"><strong>Skalér sættet:</strong>
+              <input type="number" id="pref-scale" min="50" max="105" step="1" value="100" inputmode="numeric" onchange="setPref('scale', this.value)" style="width:64px; height:auto; padding:4px 6px; border-radius:5px; font-weight:600;"> %
+            </label>
+            <span class="only-scaled" style="font-size:12.5px; color:var(--muted);">Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.</span>
             <span class="only-mini" style="font-size:12.5px; color:var(--muted);">Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.</span>
           </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
@@ -2475,6 +2485,8 @@ const I18N_ROWS = [
   ["1. Vælg format:","1. Välj format:","1. Velg format:","1. Valitse muoto:","1. Choose format:"],
   ["Kortstørrelse:","Kortstorlek:","Kortstørrelse:","Korttien koko:","Card size:"],["Lille – 30 × 45 mm","Liten – 30 × 45 mm","Liten – 30 × 45 mm","Pieni – 30 × 45 mm","Small – 30 × 45 mm"],["Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm"],
   ["Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.","Korten passar i Mini European-fickor. Spelplanerna blir större och ska skrivas ut på liggande A3.","Kortene passer i Mini European-lommer. Spillebrettene blir større og må skrives ut på liggende A3.","Kortit sopivat Mini European -suojataskuihin. Pelilaudat suurenevat, ja ne tulostetaan vaaka-A3:lle.","The cards fit Mini European sleeves. The boards get bigger and must be printed on landscape A3."],
+  ["Skalér sættet:","Skala setet:","Skaler settet:","Skaalaa setti:","Scale the set:"],
+  ["Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.","Kort, planer och alla andra ark skalas lika mycket, så att de fortfarande passar ihop. Behåll 100 % i utskriftsfönstret.","Kort, brett og alle andre ark skaleres like mye, så de fortsatt passer sammen. Behold 100 % i utskriftsvinduet.","Kortit, laudat ja kaikki muut arkit skaalataan yhtä paljon, joten ne sopivat edelleen yhteen. Pidä tulostusikkunassa 100 %.","Cards, boards and all other sheets are scaled by the same amount, so they still fit together. Keep 100% in the print dialog."],
   ["Liggende A3:","Liggande A3:","Liggende A3:","Vaaka-A3:","Landscape A3:"],["Spilleplader","Spelplaner","Spillebrett","Pelilaudat","Boards"],["Adventskalendere","Adventskalendrar","Adventskalendere","Joulukalenterit","Advent calendars"],
   ["Stående A4:","Stående A4:","Stående A4:","Pysty-A4:","Portrait A4:"],["Kortark (3,0 × 4,5 cm) & Regelbog","Kortark (3,0 × 4,5 cm) och regler","Kortark (3,0 × 4,5 cm) og regler","Korttiarkit (3,0 × 4,5 cm) ja säännöt","Card sheets (3.0 × 4.5 cm) & rules"],
   ["Liggende A4:","Liggande A4:","Liggende A4:","Vaaka-A4:","Landscape A4:"],["Spilleplader & Adventskalendere","Spelplaner och adventskalendrar","Spillebrett og adventskalendere","Pelilaudat ja joulukalenterit","Boards & Advent calendars"],
@@ -2573,6 +2585,7 @@ const I18N_ROWS = [
   ["Kortene kan nu få en bagside. Slå Bagside på kortene til under print, og print dobbeltsidet.","Korten kan nu få en baksida. Slå på Baksida på korten under utskrift och skriv ut dubbelsidigt.","Kortene kan nå få en bakside. Slå på Bakside på kortene under utskrift, og skriv ut tosidig.","Kortteihin saa nyt kääntöpuolen. Valitse tulostuksessa Korteille kääntöpuoli ja tulosta kaksipuolisena.","The cards can now have a back. Turn on Card backs in the print section and print two-sided."],
   ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden.","Baksidan på beställningarna är nu mörkblå med en kungakrona, så att högarna är lätta att skilja åt.","Baksiden på bestillingene er nå mørkeblå med en kongekrone, så bunkene er lette å skille fra hverandre.","Tilausten kääntöpuoli on nyt tummansininen ja siinä on kuninkaankruunu, joten pinot erottaa helposti toisistaan.","The back of the orders is now dark blue with a royal crown, so the piles are easy to tell apart."],
   ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort.","Reglerna har fått den nya grafiken, och exemplen är större och visar de riktiga korten.","Reglene har fått den nye grafikken, og eksemplene er større og viser de riktige kortene.","Säännöissä on uusi grafiikka, ja esimerkit ovat suurempia ja näyttävät oikeat kortit.","The rules have the new artwork, and the examples are bigger and show the real cards."],
+  ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %.","Under utskrift kan du nu skala hela setet, t.ex. till 95 %, medan du fortfarande skriver ut i 100 %.","Under utskrift kan du nå skalere hele settet, f.eks. til 95 %, mens du fortsatt skriver ut i 100 %.","Tulostuksessa voit nyt skaalata koko setin, esim. 95 prosenttiin, ja tulostaa silti 100 prosentin koossa.","When printing, you can now scale the whole set, e.g. to 95%, while still printing at 100%."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2621,6 +2634,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.17.0", items: ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %."] },
   { v: "2.16.0", items: ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort."] },
   { v: "2.15.2", items: [] },
   { v: "2.15.1", items: ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden."] },
@@ -3875,8 +3889,15 @@ function importSettingsJSON(ev) {
 // Kortstørrelse: 30 x 45 mm eller Mini European, 44 x 68 mm. 1 af hver er altid i den lille størrelse, for pladerne er på A4 dér
 const isMini = () => prefs.size === 'mini' && !printSample;
 const cardsPerSheet = () => isMini() ? 16 : 36;
-// Tekster med mål er skrevet til den lille størrelse
-const sizeText = t => isMini() ? t.replace(/3([.,])0 × 4[.,]5/g, '4$14 × 6$18').replace(/^36 /, '16 ') : t;
+// Skalering af hele sættet. 1 af hver er altid i fuld størrelse
+const setScale = () => printSample ? 1 : prefs.scale / 100;
+// Tekster med mål er skrevet til den lille størrelse i 100 %
+const sizeText = t => t.replace(/3([.,])0 × 4[.,]5/g, (_, sep) => (isMini() ? [4.4, 6.8] : [3, 4.5]).map(cm => {
+  const v = String(Math.round(cm * 10 * Math.round(setScale() * 100) / 10) / 100);
+  return (v.includes('.') ? v : v + '.0').replace('.', sep);
+}).join(' × ')).replace(/^36 /, `${cardsPerSheet()} `);
+// Pak arkets indhold ind, så det kan skaleres på papir i fuld størrelse
+const scaleSheet = html => setScale() === 1 ? html : html.replace(/^<div class="(a\d-\w+-sheet)">/, `<div class="$1 scaled-sheet"><div class="sheet-body" style="--set-scale:${setScale()}">`) + '</div>';
 // 'portrait' og 'landscape' er A4. 'a3' er liggende A3 til spillepladerne i Mini European
 function getPrintOrient() {
   if (printSample) return 'portrait';
@@ -4578,7 +4599,7 @@ function toggleSample() {
   document.getElementById('pr-sample').setAttribute('aria-pressed', printSample);
   const bar = document.querySelector('.print-toolbar');
   bar.classList.toggle('sampling', printSample);
-  bar.querySelectorAll('input, #pr-board-count, #pref-size').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
+  bar.querySelectorAll('input, #pr-board-count, #pref-size, #pref-scale').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
   onPrintFilterChange();
 }
 function sampleSheets(bw, sheets, captions) {
@@ -4707,7 +4728,7 @@ function renderPrintSheets(all) {
 
   let out = '';
   for (let i = 0; i < sheets.length; i++) {
-    out += `<div class="sheet-caption no-print">${captions[i]}</div>${sheets[i]}`;
+    out += `<div class="sheet-caption no-print">${captions[i]}</div>${scaleSheet(sheets[i])}`;
   }
   stage.innerHTML = out;
   fitPreview();
@@ -5702,11 +5723,12 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard' }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100 }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
   if (['standard', 'mini'].includes(saved.size)) prefs.size = saved.size;
+  if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -5737,18 +5759,21 @@ function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
   document.getElementById('pref-art').value = prefs.art;
   document.getElementById('pref-size').value = prefs.size;
+  document.getElementById('pref-scale').value = prefs.scale;
+  document.querySelector('.print-toolbar').classList.toggle('scaled-set', prefs.scale !== 100);
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
 function setPref(key, val) {
+  if (key === 'scale') val = Math.min(105, Math.max(50, Math.round(+val) || 100));
   prefs[key] = val;
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
   if (key === 'art') { loadArt(); applyLang(); return; }
-  if (key === 'size') {
+  if (key === 'size' || key === 'scale') {
     // Bliv ved spillepladerne, når de skifter mellem A4 og A3
     const [from, to] = val === 'mini' ? ['landscape', 'a3'] : ['a3', 'landscape'];
-    if (getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
+    if (key === 'size' && getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
     onPrintFilterChange();
     updateSummaryPills();
     translateStatic();
