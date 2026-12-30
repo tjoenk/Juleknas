@@ -658,6 +658,7 @@
     align-items: flex-end;
   }
 
+  @font-face { font-family: Juleskrift; src: url(assets/juleskrift.woff2) format('woff2'); font-display: block; }
   /* Advent Calendar on 1 Landscape A4 Sheet */
   .cal-frame {
     width: 100%;
@@ -671,6 +672,26 @@
     justify-content: space-between;
     box-sizing: border-box;
   }
+  .cal-frame.has-art { position: relative; isolation: isolate; border-color: transparent !important; background: none !important; padding: 10.2mm 7.6mm 9.6mm; }
+  .cal-frame.has-art .board-art { left: -13.4mm; top: -9.9mm; }
+  .has-art .cal-header { height: 20mm; gap: 6mm; }
+  .has-art .cal-grid { gap: 2.4mm; }
+  .has-art .cal-tile:not(.advent-day, .xmas-day) { background: #fffdf6; }
+  .bw-mode .has-art .cal-tile:not(.xmas-day) { background: #ffffff; }
+  .cal-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .has-art .cal-tile.xmas-day { background: #9e2a2b; border-color: #7c1d1f; }
+  .xmas-day .cal-digits { filter: invert(1) hue-rotate(180deg) sepia(0.5) brightness(1.2) !important; }
+  .cal-eve { filter: brightness(0) invert(1) sepia(0.2) !important; }
+  .bw-mode .xmas-day .cal-digits, .bw-mode .cal-eve { filter: grayscale(1) invert(1) brightness(1.3) !important; }
+  .cal-eve { position: absolute; left: 0; bottom: 0.5mm; width: 100%; height: 7mm; }
+  .cal-plus { position: absolute; left: 0; right: 0; bottom: 0.9mm; margin: auto; width: 17.5mm; height: 5.6mm; }
+  .cal-advent { position: absolute; left: 0; right: 0; top: 1.3mm; margin: auto; width: 17.8mm; height: 6mm; }
+  /* Tallet er lige stort og står midt i feltet alle dage. Adventslysene står i hjørnerne */
+  .cal-digits { position: absolute; inset: 0; margin: auto; width: 18.9mm; height: 16.5mm; }
+  .cal-candle { position: absolute; width: 5.6mm; height: 15.1mm; }
+  .cal-title { height: 19mm; width: 54.9mm; flex: none; }
+  .cal-curl { width: 80mm; height: 9.0mm; flex: none; }
+  .cal-curl.right { transform: scaleX(-1); }
   .bw-mode .cal-frame {
     background: #ffffff !important;
     border-color: #111111 !important;
@@ -1755,7 +1776,7 @@
 
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">1 af hver</button>
-            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.</span>
+            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.</span>
           </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Begge udgaver samlet</strong></label>
@@ -2459,7 +2480,7 @@ const I18N_ROWS = [
   ["Tegninger:", "Teckningar:", "Tegninger:", "Piirrokset:", "Artwork:"], ["Enkle streger", "Enkla streck", "Enkle streker", "Yksinkertaiset viivat", "Simple lines"], ["Ny grafik", "Ny grafik", "Ny grafikk", "Uusi grafiikka", "New artwork"],
   ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger.", "Du kan nu välja mellan enkla streck och ny grafik under utskrift och i Spela. Den nya grafiken är inte klar, så vissa kort har fortfarande de enkla strecken.", "Du kan nå velge mellom enkle streker og ny grafikk under utskrift og i Spill. Den nye grafikken er ikke ferdig, så noen kort har fortsatt de enkle strekene.", "Voit nyt valita yksinkertaisten viivojen ja uuden grafiikan välillä tulostuksessa ja Pelaa-välilehdellä. Uusi grafiikka ei ole vielä valmis, joten joissakin korteissa on yhä yksinkertaiset viivat.", "You can now choose between simple lines and new artwork under print and in Play. The new artwork is not finished, so some cards still use the simple lines."],
   ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
-  ["Ét af hvert kort, én spilleplade til hver udgave og én kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, en spelplan för varje version och en kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, ett spillebrett til hver utgave og én kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, yksi pelilauta kumpaankin versioon ja yksi kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, one player board for each edition and one calendar in the same print. For working on the graphics."],
+  ["Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, spelplaner och kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, spillebrett og kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, pelilaudat ja kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, player boards and calendar in the same print. For working on the graphics."],
   ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
   ["Spilleplade", "Spelplan", "Spillebrett", "Pelilauta", "Player board"],
   ["Ny knap under print: 1 af hver viser ét af hvert kort, én spilleplade og én kalender i samme print.", "Ny knapp under utskrift: 1 av varje visar ett av varje kort, en spelplan och en kalender i samma utskrift.", "Ny knapp under utskrift: 1 av hver viser ett av hvert kort, ett spillebrett og én kalender i samme utskrift.", "Uusi painike tulostuksessa: 1 kutakin näyttää yhden kutakin korttia, yhden pelilaudan ja yhden kalenterin samassa tulosteessa.", "New button under print: 1 of each shows one of each card, one player board and one calendar in the same print."],
@@ -2485,6 +2506,19 @@ const I18N_ROWS = [
 const CHANGELOG = [
   { v: "2.13.1", items: [] },
   { v: "2.13.0", items: [] },
+  { v: "2.12.20", items: [] },
+  { v: "2.12.19", items: [] },
+  { v: "2.12.18", items: [] },
+  { v: "2.12.17", items: [] },
+  { v: "2.12.16", items: [] },
+  { v: "2.12.15", items: [] },
+  { v: "2.12.14", items: [] },
+  { v: "2.12.13", items: [] },
+  { v: "2.12.12", items: [] },
+  { v: "2.12.11", items: [] },
+  { v: "2.12.10", items: [] },
+  { v: "2.12.9", items: [] },
+  { v: "2.12.8", items: [] },
   { v: "2.12.7", items: [] },
   { v: "2.12.6", items: [] },
   { v: "2.12.5", items: [] },
@@ -2720,7 +2754,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_OVN", "BRÆNDT_PÅ", "SPILLEPLADE", "PLADE_HJERTE", "TITEL_JULEKNAS", "TITEL_SMÅKNAS", "PLADE_KANT", "PLADE_PAPIR", "ADVENTSLYS", "TAL", "JULEAFTEN", "ADVENT", "PLUS_KORT", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS", "SNIRKEL"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2730,6 +2764,7 @@ const ART_NAMES = {
   PEBERNØDDER: "pebernoedder", FINSKBRØD: "finskbroed", VANILJEKRANSE: "vaniljekranse", BRUNKAGER: "brunkager",
   OVN: "ovn", OVN_0: "ovn-aaben", UR: "ur", // OVN: lukket ovn uden ure. Urene (UR) tegnes ovenpå
   SPILLEPLADE: "spilleplade", PLADE_HJERTE: "spilleplade-hjerte", TITEL_JULEKNAS: "titel-juleknas", TITEL_SMÅKNAS: "titel-smaaknas", PLADE_KANT: "spilleplade-kant", PLADE_PAPIR: "spilleplade-papir", ADVENTSLYS: "adventslys",
+  TAL: "kal-tal", JULEAFTEN: "kal-juleaften", ADVENT: "kal-advent", PLUS_KORT: "kal-plus-kort", TITEL_FLAD: "titel-juleknas-flad", TITEL_FLAD_SMÅKNAS: "titel-smaaknas-flad", SNIRKEL: "snirkel",
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
@@ -4190,6 +4225,11 @@ function buildScoreBoardHTML(all) {
 
 // Spillepladens baggrund med ny grafik: papir, kant, titel, hjerte og nisse. Dækker hele siden, 10 enheder = 1 mm
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].every(hasArt);
+// Papir og kant ud til sidens kant. Sort/hvid er uden papir. Bruges også af kalenderen
+function boardPaperHTML(bw) {
+  const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
+  return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}">${page('PLADE_KANT')}</g>`;
+}
 function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
   const painted = { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name]; // malede titler. Andre navne skrives samme sted
@@ -4198,10 +4238,9 @@ function boardArtHTML(bw) {
   const size = Math.min(210, 92000 / bannerCtx.measureText(name).width); // titlen må fylde 92 mm
   // Titlen ligger foran nissens hue. De to clipPath fjerner titlens røde dråbe oven på huen og den flig af kvasten, der stikker ud ved s'et
   const elf = artImage('SPILLEPLADE', 2080, 395, 629, 692);
-  const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   return `<svg class="board-art" viewBox="0 0 2970 2095">
-    ${bw ? '' : page('PLADE_PAPIR')}
-    <g style="${artGray(bw)}">${page('PLADE_KANT')}${painted ? `<clipPath id="${arc}-hue"><path d="M2050 380H2655V411H2800V1120H2050Z"/></clipPath><g clip-path="url(#${arc}-hue)">${elf}</g>` : elf}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? `<clipPath id="${arc}"><path clip-rule="evenodd" d="M1700 100H2900V700H1700ZM2520 486V502H2529V521H2589V486Z"/></clipPath><g clip-path="url(#${arc})">${artImage(painted, 1767, 192, 1016, 352)}</g>` : ''}</g>
+    ${boardPaperHTML(bw)}
+    <g style="${artGray(bw)}">${painted ? `<clipPath id="${arc}-hue"><path d="M2050 380H2655V411H2800V1120H2050Z"/></clipPath><g clip-path="url(#${arc}-hue)">${elf}</g>` : elf}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? `<clipPath id="${arc}"><path clip-rule="evenodd" d="M1700 100H2900V700H1700ZM2520 486V502H2529V521H2589V486Z"/></clipPath><g clip-path="url(#${arc})">${artImage(painted, 1767, 192, 1016, 352)}</g>` : ''}</g>
     ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/><text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
   </svg>`;
 }
@@ -4259,52 +4298,79 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
 }
 
 function renderCandlesSVG(count, bw) {
-  const w = count * 14, art = hasArt('ADVENTSLYS');
+  // Med ny grafik får hvert lys sit eget hjørne: øverst til venstre, øverst til højre, nederst til venstre, nederst til højre
+  if (hasArt('ADVENTSLYS')) return Array.from({ length: count }, (_, i) =>
+    `<svg class="cal-candle" viewBox="0 0 11.5 31" style="${i % 2 ? 'right' : 'left'}:1.9mm; ${i > 1 ? 'bottom' : 'top'}:1.2mm; ${artGray(bw)}">${artImage('ADVENTSLYS', 0, 0, 11.5, 31)}</svg>`).join('');
+  const w = count * 14;
   let items = '';
   for (let i = 0; i < count; i++) {
     const x = i * 14 + 3;
-    if (art) { items += artImage('ADVENTSLYS', i * 14 + 1, 1, 12, 29); continue; }
     items += `<rect x="${x}" y="12" width="8" height="17" rx="1" fill="#ffffff" stroke="#181818" stroke-width="1.6"/>
       <path d="M${x+4} 3 C${x+1} 7 ${x+1} 10 ${x+4} 11 C${x+7} 10 ${x+7} 7 ${x+4} 3 Z" fill="${bw ? '#181818' : '#f08c1d'}" stroke="#181818" stroke-width="1.1"/>`;
   }
-  return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block; ${art ? artGray(bw) : ''}">${items}</svg>`;
+  return `<svg viewBox="0 0 ${w} 31" style="height:12.5mm; width:auto; margin:0 auto; display:block; ">${items}</svg>`;
 }
 
+const calendarArtReady = () => ['ADVENTSLYS', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_FLAD', 'TITEL_FLAD_SMÅKNAS'].every(hasArt);
 function buildCalendarSheetHTML(bw) {
   const rules = calRules();
   const advMap = { 2: { c: 1, b: rules.advent[2] }, 9: { c: 2, b: rules.advent[9] }, 16: { c: 3, b: rules.advent[16] }, 23: { c: 4, b: rules.advent[23] } };
+
+  // Med ny grafik: samme papir og kant som spillepladen, og den malede titel, hvor spillet hedder Juleknas
+  const framed = calendarArtReady(), name = framed ? boardName() : L('Juleknas');
+  const title = { Juleknas: 'TITEL_FLAD', 'Småknas': 'TITEL_FLAD_SMÅKNAS' }[name];
+  // Pynten på hver side af titlen. Den højre er spejlet
+  const curl = side => framed && hasArt('SNIRKEL') ? `<svg class="cal-curl ${side}" viewBox="0 0 1200 135" style="${artGray(bw)}">${artImage('SNIRKEL', 0, 0, 1200, 135)}</svg>` : '';
+  // De malede tal ligger i ét billede med 6 × 4 lige store felter
+  const num = d => framed && hasArt('TAL') ? `<svg class="cal-digits" viewBox="${(d - 1) % 6 * 160} ${Math.floor((d - 1) / 6) * 140} 160 140" role="img" aria-label="${d}" style="${artGray(bw)}">${artImage('TAL', 0, 0, 960, 560)}</svg>` : d;
+
+  // Ordene er malet, hvor de findes. På andre sprog og ved andre antal skrives de med samme håndskrift (Juleskrift)
+  const words = t => t.toLowerCase().replace(/(^| )\S/g, c => c.toUpperCase());
+  const word = (cls, w, h, id, text, size, y, n = 0) => `<svg class="${cls}" viewBox="${n % 2 * w} ${n > 1 ? h : 0} ${w} ${h}" role="img" aria-label="${text}" style="${id ? artGray(bw) : 'overflow:visible;'}">${id
+    ? artImage(id, 0, 0, id === 'PLUS_KORT' ? w * 2 : w, id === 'PLUS_KORT' ? h * 2 : h)
+    : `<text x="${w / 2}" y="${y}" text-anchor="middle" font-family="Juleskrift, Georgia, serif" font-size="${size}" fill="${bw ? '#181818' : '#4f2e1f'}">${text}</text>`}</svg>`;
+  const plusWord = b => {
+    const text = L("+{0} KORT", b).toLowerCase(), painted = text === `+${b} kort` && b >= 1 && b <= 4;
+    return word('cal-plus', 400, 128, painted ? 'PLUS_KORT' : '', text, 160, 112, painted ? b - 1 : 0);
+  };
+
+  // Små stjerner på juleaften: [x, y, størrelse]
+  const stars = `<svg class="cal-stars" viewBox="0 0 383 338" aria-hidden="true">${[[46, 62, 21], [98, 30, 10], [192, 40, 14], [292, 32, 10], [336, 78, 21], [66, 146, 9], [36, 232, 15], [322, 168, 9], [348, 248, 15], [26, 302, 9], [357, 302, 9]].map(([x, y, r]) => {
+    const k = r * 0.14;
+    return `<path d="M${x} ${y - r} Q${x + k} ${y - k} ${x + r * 0.7} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r * 0.7} ${y} Q${x - k} ${y - k} ${x} ${y - r} Z" fill="${bw ? '#ffffff' : '#e9bd62'}"/>`;
+  }).join('')}</svg>`;
 
   let tiles = '';
   for (let d = 1; d <= 24; d++) {
     if (d === 24) {
       tiles += `<div class="cal-tile xmas-day">
-        <div class="cal-num">24</div>
-        <div style="text-align:center; font-size:15pt;">🎄</div>
-        <div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>
+        <div class="cal-num">${num(24)}</div>
+        ${framed ? stars : '<div style="text-align:center; font-size:15pt;">🎄</div>'}
+        ${framed ? word('cal-eve', 700, 252, L("JULEAFTEN") === "JULEAFTEN" ? 'JULEAFTEN' : '', words(L("JULEAFTEN")), 220, 172) : `<div class="cal-bonus" style="letter-spacing:0.5px;">${L("JULEAFTEN")}</div>`}
       </div>`;
     } else if (advMap[d]) {
       const info = advMap[d];
       tiles += `<div class="cal-tile advent-day">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="cal-num">${d}</span>
-          <span style="font-size:7.5pt; font-weight:700;">${L("ADVENT")}</span>
+          <span class="cal-num">${num(d)}</span>
+          ${framed ? word('cal-advent', 700, 235, L("ADVENT") === "ADVENT" ? 'ADVENT' : '', words(L("ADVENT")), 250, 165) : `<span style="font-size:7.5pt; font-weight:700;">${L("ADVENT")}</span>`}
         </div>
         <div>${renderCandlesSVG(info.c, bw)}</div>
-        <div class="cal-bonus">${L("+{0} KORT", info.b)}</div>
+        ${framed ? plusWord(info.b) : `<div class="cal-bonus">${L("+{0} KORT", info.b)}</div>`}
       </div>`;
     } else {
       tiles += `<div class="cal-tile ${d % 2 === 0 ? 'even-day' : ''}">
-        <div class="cal-num">${d}</div>
+        <div class="cal-num">${num(d)}</div>
         <div></div>
       </div>`;
     }
   }
 
   return `<div class="a4-landscape-sheet">
-    <div class="cal-frame">
+    <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>` : ''}
       <div class="cal-header">
-        <h2>${L('Juleknas')}</h2>
-        <span class="cal-sub-badge">${calendarNote()}</span>
+        ${curl('left')}${framed && title ? `<svg class="cal-title" viewBox="0 0 1100 381" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}${curl('right')}${framed ? '' : `
+        <span class="cal-sub-badge">${calendarNote()}</span>`}
       </div>
       <div class="cal-grid">${tiles}</div>
     </div>
@@ -4335,8 +4401,10 @@ function sampleSheets(bw, sheets, captions) {
   const cards = CARD_DEFS.map(c => renderCardHTML(c, !BASE_COUNTS[c.id], bw));
   chunkCardsToSheets([...cards, ...ORDER_CARDS.map(o => renderOrderCardHTML(o, bw)), ...COOKIE_DEFS.map(c => renderRecipeCardHTML(c, bw))], L("Ét af hvert kort"), sheets, captions);
   const boards = ["generous_base", "optimized"];
-  captions.push(...boards.map(k => L("Spilleplade") + ' · ' + L(EDITIONS[k].short)), L("Adventskalender"));
-  sheets.push(...[...boards.map(k => withEdition(k, () => buildPlayerBoardSheetHTML(1, bw))), buildCalendarSheetHTML(bw)].map(html => `<div class="turn-page">${html}</div>`));
+  const both = calendarArtReady(); // i den nye grafik har kalenderen udgavens navn
+  captions.push(...boards.map(k => L("Spilleplade") + ' · ' + L(EDITIONS[k].short)), ...(both ? boards.map(k => L("Adventskalender") + ' · ' + L(EDITIONS[k].short)) : [L("Adventskalender")]));
+  const calendars = both ? boards.map(k => withEdition(k, () => buildCalendarSheetHTML(bw))) : [buildCalendarSheetHTML(bw)];
+  sheets.push(...[...boards.map(k => withEdition(k, () => buildPlayerBoardSheetHTML(1, bw))), ...calendars].map(html => `<div class="turn-page">${html}</div>`));
 }
 function renderPrintPreview() {
   // Det samlede print tager udgangspunkt i Juleknas
