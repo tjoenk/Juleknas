@@ -559,7 +559,7 @@
     max-height: 15.5mm;
   }
   /* Ny grafik har flere detaljer og må fylde al den plads, teksten ikke bruger */
-  .p-card.has-text .p-card-art svg.art-img { max-width: 24mm; max-height: 24mm; }
+  .p-card.has-text .p-card-art svg.art-img:not(.art-big) { max-width: 24mm; max-height: 24mm; }
   .p-card .p-card-art svg.art-big { flex: none; width: var(--art); height: var(--art); max-width: none; max-height: none; margin: -6mm; position: relative; top: var(--down, 0); } /* ART_SIZE */
   .p-card-desc {
     font-size: 5.3pt;
@@ -2471,6 +2471,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.11.8", items: [] },
   { v: "2.11.7", items: [] },
   { v: "2.11.6", items: [] },
   { v: "2.11.5", items: [] },
@@ -2694,7 +2695,7 @@ Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
    Vises, når Tegninger står på Ny grafik (prefs.art).
    Nyt motiv: læg filen i assets, og skriv motivets id i ART_READY. De andre motiver bruger tegningerne i getCardSVG.
    Et motiv skiftes ved at erstatte filen. Krav til billederne står i assets/README.md */
-const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD"];
+const ART_READY = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "NISSEN_STJÆLER", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "BANNER", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG"];
 const ART_NAMES = {
   MEL: "mel", SUKKER: "sukker", SMØR: "smoer", MANDLER: "mandler", KRYDDERI: "krydderi", ÆG: "aeg",
   MORMOR: "bedstes-hjaelp", VARMLUFT: "varmluft", TURBO: "turbo-bagning", DØREN_LUKKET: "doeren-er-lukket", RISENGRØD: "risengroed",
@@ -2707,7 +2708,7 @@ const ART_NAMES = {
   BANNER: "banner" // bag titlen på kortene
 };
 // Brede motiver kan få en fast bredde på kortene, i mm (ellers højst 21). Over 25 går kanterne ind bag kortets ramme
-const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 25, OVN_0: 26.5, MORMOR: 22.4, VARMLUFT: 22, TURBO: 23, DØREN_LUKKET: 22, RISENGRØD: 22 };
+const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, ÆG: 25, PEBERNØDDER: 23, FINSKBRØD: 23, VANILJEKRANSE: 23, BRUNKAGER: 23, OVN: 25, OVN_0: 26.5, MORMOR: 22.4, VARMLUFT: 22, TURBO: 23, DØREN_LUKKET: 22, RISENGRØD: 22, PAKKELEG: 25.5 };
 // Så mange mm flyttes motivet ned på kortet
 const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3 };
 const artMissing = new Set(); // filer, der ikke kunne hentes
