@@ -2484,7 +2484,10 @@ const I18N_ROWS = [
   ["Det ændrer sig", "Det här ändras", "Dette endrer seg", "Tämä muuttuu", "What changes"],
   ["Nye regler", "Nya regler", "Nye regler", "Uudet säännöt", "New rules"],
   ["Nye kort", "Nya kort", "Nye kort", "Uudet kortit", "New cards"],
-  ["Brug alle kort, og vend spillepladens ★-side opad.", "Använd alla kort och vänd spelplanens ★-sida uppåt.", "Bruk alle kortene, og vend brettets ★-side opp.", "Käyttäkää kaikkia kortteja ja kääntäkää pelilaudan ★-puoli ylöspäin.", "Use all the cards and turn the ★ side of the board up."],
+  ["Brug også kortene med ★, og vend spillepladens ★-side opad.", "Använd också korten med ★ och vänd spelplanens ★-sida uppåt.", "Bruk også kortene med ★, og vend brettets ★-side opp.", "Käyttäkää myös ★-kortteja ja kääntäkää pelilaudan ★-puoli ylöspäin.", "Use the cards with ★ too, and turn the ★ side of the board up."],
+  ["Spring derfor trin 4 i turen over.", "Hoppa därför över steg 4 i turen.", "Hopp derfor over trinn 4 i turen.", "Ohittakaa siksi vuoron vaihe 4.", "So skip step 4 of the turn."],
+  ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Paketlek är inte längre med i Julknas, men finns kvar i Småknas.", "Pakkelek er ikke lenger med i Juleknas, men fortsatt i Småknas.", "Pakettileikki ei ole enää mukana Meni pipariksi -pelissä, mutta on yhä Pikku piparissa.", "Pass the Parcel is no longer in Christmas Crunch, but still in Little Crunch."],
+  ["Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød.", "Ett kort som har skickats tillbaka med Gröt kan nu stoppas med Dörren är stängd! eller skickas vidare med en ny Gröt.", "Et kort som er sendt i retur med Grøt, kan nå stoppes med Døren er stengt! eller sendes videre med en ny Grøt.", "Puurolla palautetun kortin voi nyt pysäyttää kortilla Ovi on kiinni! tai lähettää eteenpäin uudella Puurolla.", "A card returned with Porridge can now be stopped with The Door Is Shut! or sent on with another Porridge."],
   ["Juleaften", "Julafton", "Julaften", "Jouluaatto", "Christmas Eve"],
   ["Juleknas Light hedder nu Småknas.", "Julknas Light heter nu Småknas.", "Juleknas Light heter nå Småknas.", "Meni pipariksi Light on nyt nimeltään Pikku pipari.", "Christmas Crunch Light is now called Little Crunch."],
   ["Ny regel i Juleknas: Kassér 2 ens ingredienser fra hånden, og træk 1 nyt kort. Højst 1 gang pr. tur.", "Ny regel i Julknas: Släng 2 likadana ingredienser från handen och dra 1 nytt kort. Högst 1 gång per tur.", "Ny regel i Juleknas: Kast 2 like ingredienser fra hånden, og trekk 1 nytt kort. Høyst 1 gang per tur.", "Uusi sääntö Meni pipariksi -versiossa: Hylkää kädestäsi 2 samanlaista ainesta ja nosta 1 uusi kortti. Enintään kerran vuorossa.", "New rule in Christmas Crunch: Discard 2 matching ingredients from your hand and draw 1 new card. Once per turn at most."],
@@ -2501,6 +2504,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.3.0", items: ["Pakkeleg er ikke længere med i Juleknas, men stadig i Småknas.", "Et kort, der er sendt retur med Risengrød, kan nu stoppes med Døren er lukket! eller sendes videre med en ny Risengrød."] },
   { v: "2.2.0", items: ["Juleknas Light hedder nu Småknas."] },
   { v: "2.1.0", items: ["Ny regel i Juleknas: Kassér 2 ens ingredienser fra hånden, og træk 1 nyt kort. Højst 1 gang pr. tur.", "Én fælles adventskalender til begge udgaver: +1, +2, +3 og +4 kort.", "Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først."] },
   { v: "2.0.0", items: ["Nu er der to udgaver: Juleknas Light og Juleknas. Ekstra er lagt sammen med Juleknas.", "Hemmelige bestillinger er altid med i Juleknas. Årets bager er taget ud.", "Varmluft fjerner nu alle bagetider fra en kage.", "Print spillepladerne på begge sider: Juleknas foran og Light bagpå."] },
@@ -2947,8 +2951,8 @@ const RECIPE_COUNTS = { PEBERNØDDER: 20, FINSKBRØD: 20, VANILJEKRANSE: 20, BRU
 const PRESETS = {
   optimized: { // fundet med simulerede partier (v2.0.0): mest lige vinderchancer mellem strategierne
     name: "Juleknas",
-    baseRules: BASE_RULES, expRules: EXP_RULES, smokeRule: true,
-    baseCounts: BASE_COUNTS,
+    baseRules: BASE_RULES, expRules: EXP_RULES, smokeRule: true, risenDoor: true, risenChain: true,
+    baseCounts: { ...BASE_COUNTS, PAKKELEG: 0 }, // Pakkeleg er kun med i Småknas
     expCounts: { ...NO_COUNTS, MEL: 6, SUKKER: 6, SMØR: 5, MANDLER: 5, KRYDDERI: 6, ÆG: 2,
       RISENGRØD: 2, HOFLEVERANDØR: 1, BRÆNDT_PÅ: 1, SPRÆNGT_SIKRING: 1, FORVEKSLEDE: 1 },
     recipeCounts: RECIPE_COUNTS,
@@ -3081,7 +3085,7 @@ function deckChanged(key) {
 function editionChanged(key) {
   const rk = key === 'generous_base' ? 'baseRules' : 'expRules', a = state[rk], b = PRESETS[key][rk];
   return deckChanged(key) || a.startHand !== b.startHand || a.drawPerTurn !== b.drawPerTurn || a.trade24 !== b.trade24 || !sameMap(a.advent, b.advent)
-    || (rk === 'expRules' && (!state.smokeRule || !!state.risenDoor || !!state.risenChain));
+    || (rk === 'expRules' && (!state.smokeRule || !state.risenDoor || !state.risenChain));
 }
 function selectEdition(key) {
   const cur = currentPreset();
@@ -3098,7 +3102,7 @@ function resetEdition() {
   if (!resetArmed) { resetArmed = true; renderEditions(); return; }
   const key = currentPreset(), p = clone(PRESETS[key]);
   Object.assign(state, presetDeck(key), key === 'generous_base' ? { baseRules: p.baseRules }
-    : { expRules: p.expRules, smokeRule: true, risenDoor: false, risenChain: false });
+    : { expRules: p.expRules, smokeRule: true, risenDoor: true, risenChain: true });
   editionUpdated();
 }
 function editionUpdated() {
@@ -3430,7 +3434,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 11 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 12 })); } catch (e) {}
 }
 
 // Standardkort før v10, i de tidligere udgaver Simpel, Juleknas og Ekstra. Har man ikke ændret i dem, følger man med til de nye
@@ -3443,7 +3447,7 @@ OLD_EXP.push({ ...OLD_EXP[0], KRYDDERI: 4, TURBO: 0, BRÆNDT_PÅ: 2 }, { ...OLD_
 const OLD_HEARTS = [DEFAULT_HEARTS, { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 }];
 function upgradeDeck(deck) {
   const p = PRESETS.optimized;
-  if (sameMap(deck.baseCounts, OLD_BASE)) deck.baseCounts = clone(p.baseCounts);
+  if (sameMap(deck.baseCounts, OLD_BASE)) deck.baseCounts = clone(BASE_COUNTS);
   if (sumObj(deck.expCounts) === 0) return; // Småknas har stadig de samme ❤
   if (OLD_EXP.some(x => sameMap(deck.expCounts, x))) deck.expCounts = clone(p.expCounts);
   if (OLD_HEARTS.some(x => sameMap(deck.recipeHearts, x))) deck.recipeHearts = clone(p.recipeHearts);
@@ -3507,8 +3511,10 @@ function normalizeState(p) {
   if (!(p.v >= 7) && p.edition === 'wild' && d.expCounts.BRÆNDT_PÅ === 0) d.expCounts.BRÆNDT_PÅ = 2;
   if (!(p.v >= 11) && sameMap(d.baseRules.advent, { 2: 2, 9: 3, 16: 4, 23: 5 })) d.baseRules.advent = clone(BASE_RULES.advent); // samme kalender i begge udgaver
   if (!(p.v >= 10)) [d, ...Object.values(d.editions)].forEach(upgradeDeck); // to udgaver i stedet for tre
-  d.risenDoor = p.risenDoor === true;
-  d.risenChain = p.risenChain === true;
+  if (!(p.v >= 12)) [d, ...Object.values(d.editions)].forEach(x => { if (sumObj(x.expCounts) > 0 && x.baseCounts.PAKKELEG === 2) x.baseCounts.PAKKELEG = 0; }); // standard i Juleknas blev ændret fra 2 til 0
+  const oldRisen = !(p.v >= 12) && !p.risenDoor && !p.risenChain; // før v12 var begge slået fra som standard
+  d.risenDoor = oldRisen || p.risenDoor === true;
+  d.risenChain = oldRisen || p.risenChain === true;
   return d;
 }
 
@@ -3527,7 +3533,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 11 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 12 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
@@ -4005,6 +4011,7 @@ function fullRuleParts(bw, all) {
   const br = state.baseRules, er = state.expRules, light = all.decks.generous_base, full = all.decks.optimized;
   const count = (d, id) => (d.baseCounts[id] || 0) + (d.expCounts[id] || 0);
   const isNew = id => count(full, id) && !count(light, id), orders = ordersOn(), smoke = state.smokeRule;
+  const takenOut = CARD_DEFS.filter(c => count(light, c.id) > count(full, c.id)).map(c => `${count(light, c.id) - count(full, c.id)} × ${c.title}`).join(', ');
   const locks = ["SPRÆNGT_SIKRING", "KLISTRET"].some(isNew);
   const intro = `<div class="rules-intro">
           <p class="hook">${L("Nogen ved dette bord har tænkt sig at brænde dine kager på.")}</p>
@@ -4025,13 +4032,13 @@ function fullRuleParts(bw, all) {
         <table class="mini-rule-table cmp-table"><thead><tr><th></th><th><span class="ed-pill light">${L("Småknas")}</span></th><th><span class="ed-pill">${L("Juleknas")}</span></th></tr></thead><tbody>
           ${changes.map(x => `<tr><th scope="row">${x[0]}</th><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join('')}</tbody></table>` : '';
   const setup = `<h2>${L("Gør klar")}</h2>
-        <ul>${li([L("Brug alle kort, og vend spillepladens ★-side opad."), orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
+        <ul>${li([L("Brug også kortene med ★, og vend spillepladens ★-side opad."), takenOut && `${L("Tag disse kort fra")}: ${takenOut}.${count(light, "PAKKELEG") && !count(full, "PAKKELEG") ? ' ' + L("Spring derfor trin 4 i turen over.") : ''}`, orders && L("Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.")])}</ul>
         <h2>${L("Juleaften")}</h2>
         <ul>${li([er.trade24 !== br.trade24 && trade(er), orders && L("Vis jeres bestillinger, og læg ❤ til for dem, der er klaret."), isNew("SPRÆNGT_SIKRING") && L("En fuld række med låst ovn tæller ikke med.")])}</ul>`;
   const swap = `<h2>${L("Nye regler")}</h2><div class="turn-step"><h3>♻ ${L("Kassér 2 ens, træk 1")}</h3><p>${L("Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.")}</p></div>`;
   const smokeBox = smoke ? `<div class="turn-step two-col"><h3>🔥 ${L("Røg i køkkenet!")}</h3><ul>${li([L("Har du trukket kort uden at tjekke ovnen, er det for sent at nå det. Indtil din tur er slut, må alle andre råbe <em>\"Røg i køkkenet!\"</em>"), L("Kager, der kun manglede 1 ur, brænder på og giver ingen ❤."), L("Kager med 2 eller flere ure overlever, men beholder alle deres ure i denne tur."), (has("VARMLUFT") || has("TURBO")) && L("Gør du kagen færdig med et hjælpekort, før nogen råber, er den reddet."), L("Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned."), L("Råber nogen, uden at du har glemt noget, sker der ikke noget. I må gerne grine.")])}</ul></div>` : '';
   const fresh = CARD_DEFS.filter(c => !INGREDIENT_SET.has(c.id) && isNew(c.id)), more = id => { const n = count(full, id) - count(light, id); return n > 0 ? `+${n}${full.expCounts[id] ? ' ★' : ''}` : ''; };
-  const starSum = sumObj(full.baseCounts) + sumObj(full.expCounts) - sumObj(light.baseCounts) - sumObj(light.expCounts);
+  const starSum = CARD_DEFS.reduce((n, c) => n + Math.max(0, count(full, c.id) - count(light, c.id)), 0);
   const cards = `<h2>${L("Nye kort")}${starSum > 0 ? ` (${starSum} ★)` : ''}</h2>${ingRow(more)}${fresh.length ? cardTable(id => isNew(id) || !INGREDIENT_SET.has(id) && more(id) ? more(id) : '') : ''}
         <ul>${li([has("MORMOR") && L("Bedstes hjælp beskytter også mod bytte og kan ikke bruges som betaling."), locks && L("Også låse lægges i afkastbunken. Brug en brik til at vise, hvad der er spærret."), has("SPRÆNGT_SIKRING") && has("KLISTRET") && L("En opskrift kan ikke være låst og klistret på samme tid.")])}</ul>`;
   const ordersBlock = orders && `<h2>${L("Hemmelige bestillinger")}</h2>
