@@ -366,6 +366,9 @@
     cursor: pointer;
     user-select: none;
   }
+  /* Mini European: spillepladerne har deres eget A3-print, og resten bliver på A4 */
+  .print-toolbar.mini-size .no-mini, .print-toolbar:not(.mini-size) .only-mini,
+  .mini-size #landscape-filters:not(.a3) .for-boards, #landscape-filters.a3 .not-boards { display: none; }
   .print-notice {
     background: #fff8e6;
     border: 1px solid #e6c875;
@@ -417,6 +420,16 @@
     height: 209.5mm;
     background: #ffffff;
     padding: 8.5mm 12mm;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .a3-landscape-sheet {
+    width: 420mm;
+    height: 296.5mm;
+    background: #ffffff;
     box-sizing: border-box;
     box-shadow: 0 4px 18px rgba(0,0,0,0.22);
     position: relative;
@@ -623,6 +636,31 @@
     padding: 0 1.1mm 0.35mm 1.1mm;
     flex-shrink: 0;
   }
+
+  /* Mini European: kortet på 30 mm tegnes 46,3636 mm højt og forstørres 22/15 gange til præcis 44 x 68 mm */
+  .mini-cards .p-card, .mini-cards .p-card-empty { height: 46.3636mm; }
+  .card-grid-6x6.mini-cards {
+    grid-template-columns: repeat(4, 30mm);
+    grid-template-rows: repeat(4, 46.3636mm);
+    width: 120mm;
+    height: 185.4544mm;
+    margin: -1mm 0 0 2mm; /* 176 x 272 mm midt på arket */
+    transform: scale(1.466667);
+    transform-origin: 0 0;
+  }
+  /* Spillepladen til A3: A4-pladen forstørret lige så meget som kortene. Det yderste papir uden for kanten skæres af */
+  .board-a3 {
+    position: absolute;
+    left: 61.5mm;
+    top: 43.5mm;
+    width: 297mm;
+    height: 209.5mm;
+    padding: 8.5mm 12mm;
+    box-sizing: border-box;
+    transform: scale(1.466667);
+  }
+  .board-a3 .board-frame { padding-top: 1.2mm; padding-bottom: 1.2mm; }
+  .board-a3 .board-row { height: 46.3636mm; }
 
   /* Player Board (Spilleplade) on 1 Landscape A4 Sheet */
   .board-frame {
@@ -1407,13 +1445,20 @@
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
+    .a3-landscape-sheet {
+      margin: 0 !important;
+      box-shadow: none !important;
+      break-after: page !important;
+      break-inside: avoid !important;
+    }
     /* Hvert ark er én fast blok. Ellers skubber Safari indholdet ned og laver ekstra, næsten tomme sider */
-    .a4-portrait-sheet, .a4-landscape-sheet { contain: size layout; }
+    .a4-portrait-sheet, .a4-landscape-sheet, .a3-landscape-sheet { contain: size layout; }
     /* 1 af hver: de liggende ark drejes, så hele printet kan være på stående A4 */
     .turn-page { display: block; position: relative; width: 210mm; height: 296.5mm; overflow: hidden; contain: size layout; break-after: page; break-inside: avoid; }
     .turn-page .a4-landscape-sheet { position: absolute; left: 210mm; top: 0; transform: rotate(90deg); transform-origin: 0 0; }
     .turn-page:last-child { break-after: auto; }
     .a4-portrait-sheet:last-child,
+    .a3-landscape-sheet:last-child,
     .a4-landscape-sheet:last-child {
       page-break-after: auto !important;
       break-after: auto !important;
@@ -1438,7 +1483,8 @@
        Negative margener fjerner den plads, det uskalerede ark ellers ville optage */
     .preview-stage .a4-portrait-sheet  { --z: var(--zoom-portrait, 1);  align-self: flex-start; margin: 0 calc(210mm * (var(--z) - 1)) calc(296.5mm * (var(--z) - 1)) var(--sheet-x-portrait, 0); }
     .preview-stage .a4-landscape-sheet { --z: var(--zoom-landscape, 1); align-self: flex-start; margin: 0 calc(297mm * (var(--z) - 1)) calc(209.5mm * (var(--z) - 1)) var(--sheet-x-landscape, 0); }
-    .preview-stage .a4-portrait-sheet, .preview-stage .a4-landscape-sheet { transform: scale(var(--z)); transform-origin: 0 0; }
+    .preview-stage .a3-landscape-sheet { --z: var(--zoom-a3, 1); align-self: flex-start; margin: 0 calc(420mm * (var(--z) - 1)) calc(296.5mm * (var(--z) - 1)) var(--sheet-x-a3, 0); }
+    .preview-stage .a4-portrait-sheet, .preview-stage .a4-landscape-sheet, .preview-stage .a3-landscape-sheet { transform: scale(var(--z)); transform-origin: 0 0; }
   }
   @media screen and (max-width: 1080px) {
     .workshop-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1785,7 +1831,7 @@
               <div style="font-size:12.5px; color:var(--muted);">Opdaterer øjeblikkeligt kortark, regler og kalendere ud fra dine indstillinger</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="triggerDirectPrint()">🖨️ Udskriv / Gem som PDF (A4)</button>
+              <button class="btn btn-primary" onclick="triggerDirectPrint()">🖨️ Udskriv / Gem som PDF</button>
               <button class="btn btn-green" onclick="openCleanPrintWindow()">🗗 Åbn ren print-side i ny fane</button>
             </div>
           </div>
@@ -1796,17 +1842,30 @@
           </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
             <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Begge udgaver samlet</strong></label>
-            <span style="font-size:12.5px; color:var(--muted);">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print liggende A4 på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
+            <span style="font-size:12.5px; color:var(--muted);">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print de liggende ark på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
           </div>
           <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-            <strong style="font-size:12.5px;">1. Vælg A4-format:</strong>
+            <label class="chk-label"><strong>Kortstørrelse:</strong>
+              <select id="pref-size" onchange="setPref('size', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
+                <option value="standard">Lille – 30 × 45 mm</option>
+                <option value="mini">Mini European – 44 × 68 mm</option>
+              </select>
+            </label>
+            <span class="only-mini" style="font-size:12.5px; color:var(--muted);">Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.</span>
+          </div>
+          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
+            <strong style="font-size:12.5px;">1. Vælg format:</strong>
             <label class="chk-label">
               <input type="radio" name="print-orient" value="portrait" checked onchange="onPrintFilterChange()">
               <strong>Stående A4:</strong> Kortark (3,0 × 4,5 cm) &amp; Regelbog
             </label>
             <label class="chk-label">
               <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
-              <strong>Liggende A4:</strong> Spilleplader &amp; Adventskalendere
+              <strong>Liggende A4:</strong> <span class="no-mini">Spilleplader &amp; Adventskalendere</span><span class="only-mini">Adventskalendere</span>
+            </label>
+            <label class="chk-label only-mini">
+              <input type="radio" name="print-orient" value="a3" onchange="onPrintFilterChange()">
+              <strong>Liggende A3:</strong> Spilleplader
             </label>
             <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px 14px;">
               <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Tegninger:</strong>
@@ -1837,7 +1896,7 @@
           <!-- Landscape Checkboxes -->
           <div id="landscape-filters" class="print-options-grid" style="margin-top:6px; display:none;">
             <strong style="font-size:12.5px;">2. Inkluder liggende ark:</strong>
-            <label class="chk-label">
+            <label class="chk-label for-boards">
               <input type="checkbox" id="pr-inc-boards" checked onchange="renderPrintPreview()"> Spilleplader:
               <select id="pr-board-count" onchange="renderPrintPreview()" style="padding:2px 5px; border-radius:4px;">
                 <option value="1">1 stk.</option>
@@ -1845,8 +1904,8 @@
                 <option value="4" selected>4 stk.</option>
               </select>
             </label>
-            <label class="chk-label" id="lbl-inc-board" data-ed="" hidden><input type="checkbox" id="pr-inc-board" checked onchange="renderPrintPreview()"> Scoreboard</label>
-            <label class="chk-label"><input type="checkbox" id="pr-inc-cal" checked onchange="renderPrintPreview()"> Adventskalender</label>
+            <label class="chk-label not-boards" id="lbl-inc-board" data-ed="" hidden><input type="checkbox" id="pr-inc-board" checked onchange="renderPrintPreview()"> Scoreboard</label>
+            <label class="chk-label not-boards"><input type="checkbox" id="pr-inc-cal" checked onchange="renderPrintPreview()"> Adventskalender</label>
           </div>
 
           <div class="print-notice">
@@ -2036,7 +2095,7 @@ const I18N_ROWS = [
   // Småknas og Juleknas
   ["Småknas", "Småknas", "Småknas", "Pikku pipari", "Little Crunch"],
   ["Begge udgaver samlet", "Båda versionerna samlade", "Begge utgavene samlet", "Molemmat versiot yhdessä", "Both editions together"],
-  ["Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print liggende A4 på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.", "En regeluppsättning och en uppsättning kort till Julknas och Småknas. Skriv ut liggande A4 på båda sidor och vänd längs kortsidan: Julknas på framsidan och Småknas på baksidan.", "Ett regelsett og ett sett kort til Juleknas og Småknas. Skriv ut liggende A4 på begge sider, og vend langs kortsiden: Juleknas foran og Småknas bak.", "Yhdet säännöt ja yhdet kortit versioihin Meni pipariksi ja Pikku pipari. Tulosta vaaka-A4 kaksipuolisena ja käännä lyhyen reunan ympäri: Meni pipariksi edessä ja Pikku pipari takana.", "One set of rules and one set of cards for Christmas Crunch and Little Crunch. Print landscape A4 on both sides, flipped on the short edge: Christmas Crunch on the front and Little Crunch on the back."],
+  ["Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print de liggende ark på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.", "En regeluppsättning och en uppsättning kort till Julknas och Småknas. Skriv ut de liggande arken på båda sidor och vänd längs kortsidan: Julknas på framsidan och Småknas på baksidan.", "Ett regelsett og ett sett kort til Juleknas og Småknas. Skriv ut de liggende arkene på begge sider, og vend langs kortsiden: Juleknas foran og Småknas bak.", "Yhdet säännöt ja yhdet kortit versioihin Meni pipariksi ja Pikku pipari. Tulosta vaaka-arkit kaksipuolisina ja käännä lyhyen reunan ympäri: Meni pipariksi edessä ja Pikku pipari takana.", "One set of rules and one set of cards for Christmas Crunch and Little Crunch. Print the landscape sheets on both sides, flipped on the short edge: Christmas Crunch on the front and Little Crunch on the back."],
   ["Juleknas og Småknas – Regler", "Julknas och Småknas – Regler", "Juleknas og Småknas – Regler", "Meni pipariksi ja Pikku pipari – Säännöt", "Christmas Crunch and Little Crunch – Rules"],
   ["Giv hver spiller 2 hemmelige bestillinger. Behold 1, og læg den anden tilbage uden at vise den.", "Ge varje spelare 2 hemliga beställningar. Behåll 1 och lägg tillbaka den andra utan att visa den.", "Gi hver spiller 2 hemmelige bestillinger. Behold 1, og legg den andre tilbake uten å vise den.", "Jakakaa jokaiselle 2 salaista tilausta. Pidä 1 ja palauta toinen näyttämättä sitä.", "Give each player 2 secret orders. Keep 1 and put the other back without showing it."],
   ["Vis jeres bestillinger, og læg ❤ til for dem, der er klaret.", "Visa era beställningar och lägg till ❤ för dem som är klarade.", "Vis bestillingene deres, og legg til ❤ for dem som er klart.", "Näyttäkää tilauksenne ja lisätkää täytettyjen tilausten ❤.", "Show your orders and add the ❤ for those that are completed."],
@@ -2382,8 +2441,11 @@ const I18N_ROWS = [
   // Print
   ["Playtest A4 Print-Generator","Skriv ut speltest på A4","Skriv ut spilltest på A4","Tulosta testipeli A4-arkeille","Playtest A4 print generator"],
   ["Opdaterer øjeblikkeligt kortark, regler og kalendere ud fra dine indstillinger","Kortark, regler och kalendrar uppdateras direkt efter dina inställningar","Kortark, regler og kalendere oppdateres straks etter innstillingene dine","Korttiarkit, säännöt ja kalenterit päivittyvät heti asetustesi mukaan","Card sheets, rules and calendars update instantly from your settings"],
-  ["🖨️ Udskriv / Gem som PDF (A4)","🖨️ Skriv ut / Spara som PDF (A4)","🖨️ Skriv ut / Lagre som PDF (A4)","🖨️ Tulosta / Tallenna PDF (A4)","🖨️ Print / Save as PDF (A4)"],["🗗 Åbn ren print-side i ny fane","🗗 Öppna utskriftssidan i ny flik","🗗 Åpne utskriftssiden i ny fane","🗗 Avaa tulostussivu uuteen välilehteen","🗗 Open print page in new tab"],
-  ["1. Vælg A4-format:","1. Välj A4-format:","1. Velg A4-format:","1. Valitse A4-muoto:","1. Choose A4 format:"],
+  ["🖨️ Udskriv / Gem som PDF","🖨️ Skriv ut / Spara som PDF","🖨️ Skriv ut / Lagre som PDF","🖨️ Tulosta / Tallenna PDF","🖨️ Print / Save as PDF"],["🗗 Åbn ren print-side i ny fane","🗗 Öppna utskriftssidan i ny flik","🗗 Åpne utskriftssiden i ny fane","🗗 Avaa tulostussivu uuteen välilehteen","🗗 Open print page in new tab"],
+  ["1. Vælg format:","1. Välj format:","1. Velg format:","1. Valitse muoto:","1. Choose format:"],
+  ["Kortstørrelse:","Kortstorlek:","Kortstørrelse:","Korttien koko:","Card size:"],["Lille – 30 × 45 mm","Liten – 30 × 45 mm","Liten – 30 × 45 mm","Pieni – 30 × 45 mm","Small – 30 × 45 mm"],["Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm"],
+  ["Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.","Korten passar i Mini European-fickor. Spelplanerna blir större och ska skrivas ut på liggande A3.","Kortene passer i Mini European-lommer. Spillebrettene blir større og må skrives ut på liggende A3.","Kortit sopivat Mini European -suojataskuihin. Pelilaudat suurenevat, ja ne tulostetaan vaaka-A3:lle.","The cards fit Mini European sleeves. The boards get bigger and must be printed on landscape A3."],
+  ["Liggende A3:","Liggande A3:","Liggende A3:","Vaaka-A3:","Landscape A3:"],["Spilleplader","Spelplaner","Spillebrett","Pelilaudat","Boards"],["Adventskalendere","Adventskalendrar","Adventskalendere","Joulukalenterit","Advent calendars"],
   ["Stående A4:","Stående A4:","Stående A4:","Pysty-A4:","Portrait A4:"],["Kortark (3,0 × 4,5 cm) & Regelbog","Kortark (3,0 × 4,5 cm) och regler","Kortark (3,0 × 4,5 cm) og regler","Korttiarkit (3,0 × 4,5 cm) ja säännöt","Card sheets (3.0 × 4.5 cm) & rules"],
   ["Liggende A4:","Liggande A4:","Liggende A4:","Vaaka-A4:","Landscape A4:"],["Spilleplader & Adventskalendere","Spelplaner och adventskalendrar","Spillebrett og adventskalendere","Pelilaudat ja joulukalenterit","Boards & Advent calendars"],
   ["Grafik:","Grafik:","Grafikk:","Grafiikka:","Graphics:"],["Farve (Playtest-farver)","Färg","Farge","Väri","Colour"],["Sort/Hvid (Toner-venlig)","Svartvitt (sparar toner)","Svart-hvitt (sparer toner)","Mustavalkoinen (säästää mustetta)","Black & white (saves toner)"],
@@ -2474,6 +2536,7 @@ const I18N_ROWS = [
   ["Tom bagside til kalenderen", "Tom baksida till kalendern", "Tom bakside til kalenderen", "Kalenterin tyhjä kääntöpuoli", "Blank back of the calendar"],
   ["Træk {0} kort/tur (Småknas: {1}) · Juleknas: Kassér 2 ens, træk 1", "Dra {0} kort/tur (Småknas: {1}) · Julknas: Släng 2 likadana, dra 1", "Trekk {0} kort/tur (Småknas: {1}) · Juleknas: Kast 2 like, trekk 1", "Nosta {0} korttia/vuoro (Pikku pipari: {1}) · Meni pipariksi: Hylkää 2 samaa, nosta 1", "Draw {0} cards/turn (Little Crunch: {1}) · Christmas Crunch: Discard 2 matching, draw 1"],
   ["Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.", "Ställ kalenderpjäsen på <strong>{0} december</strong> och ta fram brickor för gräddningstid.", "Sett kalenderbrikken på <strong>{0}. desember</strong>, og finn brikker til steketid.", "Aseta kalenterinappula kohtaan <strong>{0}.12.</strong> ja ota esiin paistoaikamerkit.", "Put the marker on <strong>{0} December</strong>. Find baking time tokens."],
+  ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3.","Under utskrift kan du nu välja kort i Mini European-storlek (44 × 68 mm). Spelplanerna blir större i samma mån och skrivs ut på A3.","Under utskrift kan du nå velge kort i Mini European-størrelse (44 × 68 mm). Spillebrettene blir tilsvarende større og skrives ut på A3.","Voit nyt valita tulostukseen Mini European -kokoiset kortit (44 × 68 mm). Pelilaudat suurenevat samassa suhteessa ja tulostetaan A3:lle.","When printing, you can now choose Mini European size cards (44 × 68 mm). The boards are scaled up to match and print on A3."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2522,6 +2585,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.14.0", items: ["Under print kan du nu vælge kort i Mini European-størrelse (44 × 68 mm). Spillepladerne følger med op i størrelse og printes på A3."] },
   { v: "2.13.14", items: [] },
   { v: "2.13.13", items: [] },
   { v: "2.13.12", items: [] },
@@ -2694,7 +2758,7 @@ function translateStatic() {
       staticTexts.push({ node: n, da: t, pre: pre ? ' ' : '', post: post ? ' ' : '' });
     }
   }
-  staticTexts.forEach(x => { if (x.html) x.html.innerHTML = L(x.da); else x.node.nodeValue = x.pre + L(x.da) + x.post; });
+  staticTexts.forEach(x => { if (x.html) x.html.innerHTML = sizeText(L(x.da)); else x.node.nodeValue = x.pre + sizeText(L(x.da)) + x.post; });
 }
 function renderLangBar() {
   document.getElementById('lang-bar').innerHTML = LANGS.map(([id, flag, name]) =>
@@ -3151,7 +3215,7 @@ function fitPreview() {
   const avail = w - (window.innerWidth <= 700 ? 20 : 40);
   const mm = 96 / 25.4;
   const root = document.documentElement.style;
-  [['portrait', 210 * mm], ['landscape', 297 * mm]].forEach(([k, width]) => {
+  [['portrait', 210 * mm], ['landscape', 297 * mm], ['a3', 420 * mm]].forEach(([k, width]) => {
     const z = Math.min(1, avail / width);
     root.setProperty('--zoom-' + k, z.toFixed(4));
     root.setProperty('--sheet-x-' + k, Math.max(0, (avail - width * z) / 2).toFixed(1) + 'px'); // midt på fladen
@@ -3605,8 +3669,8 @@ function sumObj(o) {
 }
 
 function sheetInfoText(cnt) {
-  const sheets = Math.ceil(cnt / 36);
-  const rem = (sheets * 36) - cnt;
+  const sheets = Math.ceil(cnt / cardsPerSheet());
+  const rem = (sheets * cardsPerSheet()) - cnt;
   return rem > 0 ? L("{0} ark ({1} fri)", sheets, rem) : L("{0} ark (fyldt)", sheets);
 }
 
@@ -3767,6 +3831,12 @@ function importSettingsJSON(ev) {
 /* =========================================================================
    3. A4 PLAYTEST PRINT GENERATOR (CARDS, RULES, BOARDS, CALENDARS)
    ========================================================================= */
+// Kortstørrelse: 30 x 45 mm eller Mini European, 44 x 68 mm. 1 af hver er altid i den lille størrelse, for pladerne er på A4 dér
+const isMini = () => prefs.size === 'mini' && !printSample;
+const cardsPerSheet = () => isMini() ? 16 : 36;
+// Tekster med mål er skrevet til den lille størrelse
+const sizeText = t => isMini() ? t.replace(/3([.,])0 × 4[.,]5/g, '4$14 × 6$18').replace(/^36 /, '16 ') : t;
+// 'portrait' og 'landscape' er A4. 'a3' er liggende A3 til spillepladerne i Mini European
 function getPrintOrient() {
   if (printSample) return 'portrait';
   const el = document.querySelector('input[name="print-orient"]:checked');
@@ -3776,11 +3846,10 @@ function getPrintOrient() {
 function onPrintFilterChange() {
   const orient = getPrintOrient();
   document.getElementById('portrait-filters').style.display  = orient === 'portrait' ? 'flex' : 'none';
-  document.getElementById('landscape-filters').style.display = orient === 'landscape' ? 'flex' : 'none';
+  document.getElementById('landscape-filters').style.display = orient === 'portrait' ? 'none' : 'flex';
+  document.getElementById('landscape-filters').classList.toggle('a3', orient === 'a3');
   document.getElementById('dynamic-page-css').textContent =
-    orient === 'portrait'
-      ? '@page { size: A4 portrait; margin: 0; }'
-      : '@page { size: A4 landscape; margin: 0; }';
+    `@page { size: ${orient === 'a3' ? 'A3 landscape' : 'A4 ' + orient}; margin: 0; }`;
   renderPrintPreview();
 }
 
@@ -3911,21 +3980,22 @@ function renderOvenSlotHTML(clocks, bw) {
 }
 
 function chunkCardsToSheets(items, labelPrefix, sheetsOut, captionsOut) {
-  for (let i = 0; i < items.length; i += 36) {
-    const slice = items.slice(i, i + 36);
-    const sheetIdx = Math.floor(i / 36) + 1;
-    const totalIdx = Math.ceil(items.length / 36);
+  const per = cardsPerSheet();
+  for (let i = 0; i < items.length; i += per) {
+    const slice = items.slice(i, i + per);
+    const sheetIdx = Math.floor(i / per) + 1;
+    const totalIdx = Math.ceil(items.length / per);
     let cells = slice.join('');
-    for (let k = slice.length; k < 36; k++) {
+    for (let k = slice.length; k < per; k++) {
       cells += `<div class="p-card-empty"></div>`;
     }
-    captionsOut.push(L("{0} – Ark {1} af {2} ({3} kort · 3,0 × 4,5 cm)", labelPrefix, sheetIdx, totalIdx, slice.length));
+    captionsOut.push(sizeText(L("{0} – Ark {1} af {2} ({3} kort · 3,0 × 4,5 cm)", labelPrefix, sheetIdx, totalIdx, slice.length)));
     sheetsOut.push(`<div class="a4-portrait-sheet">
       <div class="sheet-header-tag">
         <span><strong>${labelPrefix}</strong> (${L("Ark {0}/{1}", sheetIdx, totalIdx)})</span>
-        <span>${L("Print i 100 % / Faktisk størrelse · Kortmål: 3,0 × 4,5 cm")}</span>
+        <span>${sizeText(L("Print i 100 % / Faktisk størrelse · Kortmål: 3,0 × 4,5 cm"))}</span>
       </div>
-      <div class="card-grid-6x6">${cells}</div>
+      <div class="card-grid-6x6 ${isMini() ? 'mini-cards' : ''}">${cells}</div>
     </div>`);
   }
 }
@@ -4284,19 +4354,19 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
     return `<div class="board-row">${recHTML}${ingHTML}${ovnHTML}</div>`;
   }).join('');
 
-  if (boardArtReady()) return `<div class="a4-landscape-sheet"><div class="board-frame has-art">${boardArtHTML(bw)}${rowsHTML}</div></div>`;
+  const page = html => isMini() ? `<div class="a3-landscape-sheet"><div class="board-a3 mini-cards">${html}</div></div>` : `<div class="a4-landscape-sheet">${html}</div>`;
+  if (boardArtReady()) return page(`<div class="board-frame has-art">${boardArtHTML(bw)}${rowsHTML}</div>`);
 
   const heroColor = bw ? '#111111' : '#9e2a2b';
   const pineColor = bw ? '#222222' : '#23533a';
   const goldColor = bw ? '#444444' : '#c68b2c';
 
-  return `<div class="a4-landscape-sheet">
-    <div class="board-frame">
+  return page(`<div class="board-frame">
       ${rowsHTML}
       <div class="board-hero-art">
         <div style="text-align:right; padding-right:2mm;">
           <div style="font-family:Georgia,serif; font-size:31pt; font-weight:900; color:${heroColor}; letter-spacing:0.5px; line-height:1;">${boardName()}</div>
-          <div style="font-size:9pt; font-weight:700; color:${pineColor}; margin-top:1mm;">${isSimple() ? '' : '★ · '}${L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum)}</div>
+          <div style="font-size:9pt; font-weight:700; color:${pineColor}; margin-top:1mm;">${isSimple() ? '' : '★ · '}${sizeText(L("Spilleplade {0} · Felter: 3,0 × 4,5 cm", playerNum))}</div>
         </div>
         <svg viewBox="0 0 220 190" style="width:74mm; height:64mm; margin-top:2mm;">
           <!-- Braided Danish Christmas Heart & Nisse with Cookie Tin -->
@@ -4322,8 +4392,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
           </g>
         </svg>
       </div>
-    </div>
-  </div>`;
+    </div>`);
 }
 
 function renderCandlesSVG(count, bw) {
@@ -4422,7 +4491,7 @@ function toggleSample() {
   document.getElementById('pr-sample').setAttribute('aria-pressed', printSample);
   const bar = document.querySelector('.print-toolbar');
   bar.classList.toggle('sampling', printSample);
-  bar.querySelectorAll('input, #pr-board-count').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
+  bar.querySelectorAll('input, #pr-board-count, #pref-size').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
   onPrintFilterChange();
 }
 function sampleSheets(bw, sheets, captions) {
@@ -4447,6 +4516,7 @@ function renderPrintSheets(all) {
   stage.classList.toggle('bw-mode', bw);
 
   const orient = getPrintOrient();
+  const pageText = t => orient === 'a3' ? t.replace('A4', 'A3') : t;
   const sheets = [];
   const captions = [];
 
@@ -4514,16 +4584,16 @@ function renderPrintSheets(all) {
     const incBoards  = document.getElementById('pr-inc-boards').checked;
     const boardCount = parseInt(document.getElementById('pr-board-count').value, 10) || 1;
 
-    if (incBoards) {
+    if (incBoards && isMini() === (orient === 'a3')) {
       for (let b = 1; b <= boardCount; b++) {
         // Samlet print: Juleknas på forsiden og Småknas på bagsiden
         (all ? ["optimized", "generous_base"] : [currentPreset()]).forEach(k => {
-          captions.push(L("Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)", b, boardCount) + ' · ' + L(EDITIONS[k].short));
+          captions.push(pageText(sizeText(L("Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)", b, boardCount))) + ' · ' + L(EDITIONS[k].short));
           sheets.push(withEdition(k, () => buildPlayerBoardSheetHTML(b, bw)));
         });
       }
     }
-    if (document.getElementById('pr-inc-cal').checked) {
+    if (orient === 'landscape' && document.getElementById('pr-inc-cal').checked) {
       captions.push(L("Adventskalender"));
       sheets.push(buildCalendarSheetHTML(bw));
       if (all && usesSheet() && document.getElementById('pr-inc-board').checked) { // scoreboardet må ikke havne på kalenderens bagside
@@ -4531,16 +4601,16 @@ function renderPrintSheets(all) {
         sheets.push('<div class="a4-landscape-sheet"></div>');
       }
     }
-    if (usesSheet() && document.getElementById('pr-inc-board').checked) { // til sidst, så for- og bagsider passer sammen
+    if (orient === 'landscape' && usesSheet() && document.getElementById('pr-inc-board').checked) { // til sidst, så for- og bagsider passer sammen
       captions.push(L("Scoreboard (1 pr. spil)"));
       sheets.push(buildScoreBoardHTML(all));
     }
   }
 
-  document.getElementById('sheet-count-badge').textContent = L("Klar til print: {0} A4-sider.", sheets.length);
+  document.getElementById('sheet-count-badge').textContent = pageText(L("Klar til print: {0} A4-sider.", sheets.length));
 
   if (sheets.length === 0) {
-    stage.innerHTML = `<div class="card-box" style="max-width:480px; text-align:center;">${L("Vælg mindst én kategori ovenfor for at generere A4-printark.")}</div>`;
+    stage.innerHTML = `<div class="card-box" style="max-width:480px; text-align:center;">${pageText(L("Vælg mindst én kategori ovenfor for at generere A4-printark."))}</div>`;
     return;
   }
 
@@ -4573,7 +4643,7 @@ function openCleanPrintWindow() {
     notify("Pop-up blev blokeret af browseren – brug knappen 'Udskriv / Gem som PDF' eller tillad ny fane.");
     return;
   }
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} A4 (${orient})</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'a3' ? 'A3' : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
@@ -5541,10 +5611,11 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple' }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard' }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
+  if (['standard', 'mini'].includes(saved.size)) prefs.size = saved.size;
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -5574,6 +5645,8 @@ function toggleFold(btn) {
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
   document.getElementById('pref-art').value = prefs.art;
+  document.getElementById('pref-size').value = prefs.size;
+  document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
 function setPref(key, val) {
@@ -5581,6 +5654,15 @@ function setPref(key, val) {
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
   if (key === 'art') { loadArt(); applyLang(); return; }
+  if (key === 'size') {
+    // Bliv ved spillepladerne, når de skifter mellem A4 og A3
+    const [from, to] = val === 'mini' ? ['landscape', 'a3'] : ['a3', 'landscape'];
+    if (getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
+    onPrintFilterChange();
+    updateSummaryPills();
+    translateStatic();
+    return;
+  }
   if (!G) return;
   // Slås autoplacering til midt i din tur, lægges kortene med det samme (men ikke midt i et målvalg)
   if (key === 'auto' && val && G.turnIdx === 0 && G.phase === "ACTION" && !G.target) {
