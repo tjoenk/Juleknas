@@ -53,7 +53,7 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
 | `PEBERNØDDER` | `pebernoedder.webp` | a pile of small round brown cookies on the same plate with a red bow |
 | `FINSKBRØD` | `finskbroed.webp` | golden shortbread fingers with chopped almonds and pearl sugar on the same plate with a red bow |
-| `VANILJEKRANSE` | `vaniljekranse.webp` | ring-shaped, ridged Danish vanilla butter cookies |
+| `VANILJEKRANSE` | `vaniljekranse.webp` | golden ridged ring-shaped butter cookies on the same plate with a red bow |
 | `BRUNKAGER` | `brunkager.webp` | a plate of round brown cookies with almonds, with a red and green rim and a red bow |
 | `OVN` | `ovn.webp` | a closed cast-iron stove seen from the front with a large, empty, glowing window |
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
