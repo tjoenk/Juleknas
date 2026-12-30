@@ -36,18 +36,18 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `MANDLER` | `mandler.webp` | a small pile of almonds, two of them blanched |
 | `KRYDDERI` | `krydderi.webp` | two cinnamon sticks, a star anise and a few cloves |
 | `ÆG` | `aeg.webp` | a brown egg on a little straw |
-| `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun |
+| `MORMOR` | `bedstes-hjaelp.webp` | a kind grandmother with glasses and a bun, rolling out dough |
 | `VARMLUFT` | `varmluft.webp` | an oven fan blowing hot air |
-| `TURBO` | `turbo-bagning.webp` | a kitchen timer racing at full speed |
-| `DØREN_LUKKET` | `doeren-er-lukket.webp` | a firmly closed wooden door |
-| `RISENGRØD` | `risengroed.webp` | a steaming bowl of rice porridge with butter and a spoon |
-| `PAKKELEG` | `pakkeleg.webp` | a wrapped Christmas present with a bow |
-| `HOFLEVERANDØR` | `hofleverandoer.webp` | a golden royal crown with a rosette |
+| `TURBO` | `turbo-bagning.webp` | two winged clocks flying away: time flies |
+| `DØREN_LUKKET` | `doeren-er-lukket.webp` | a barred and locked door with a wreath, and an elf hat caught in it |
+| `RISENGRØD` | `risengroed.webp` | a happy elf behind a big bowl of rice porridge with butter and cinnamon |
+| `PAKKELEG` | `pakkeleg.webp` | a present passed from hand to hand, with an arrow pointing left (the direction of play) |
+| `HOFLEVERANDØR` | `hofleverandoer.webp` | a royal crown on a gold medal with a gingerbread heart and two recipe scrolls |
 | `NISSEN_STJÆLER` | `nissen-stjaeler.webp` | a cheeky Danish Christmas elf sneaking off with flour, butter and cinnamon |
-| `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | a cheeky Danish Christmas elf opening an oven door |
+| `NISSEN_OVN` | `nissen-aabner-ovnen.webp` | the elf opens the stove door and lets cold air in to the cookies |
 | `ROD_OPSKRIFT` | `rod-i-opskriften.webp` | recipe pages thrown into a mess |
 | `LOMMETYV` | `lommetyv-nissen.webp` | an elf's hand stealing playing cards |
-| `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of burnt, smoking cookies |
+| `BRÆNDT_PÅ` | `braendt-paa.webp` | a tray of charred cookies with smoke and a flame, held in oven mitts |
 | `SPRÆNGT_SIKRING` | `spraengt-sikring.webp` | a blown fuse with a spark and a padlock |
 | `KLISTRET` | `klistrede-sider.webp` | an open cookbook with syrup dripping over the pages |
 | `FORVEKSLEDE` | `forvekslede-plader.webp` | two baking trays with cookies, with arrows swapping them |
@@ -59,7 +59,12 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
-| `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
+| `SPILLEPLADE` | `spilleplade.webp` | the elf with the open cookie tins, on the player board |
+| `PLADE_HJERTE` | `spilleplade-hjerte.webp` | the braided paper heart with fir branches, on the player board |
+| `TITEL_JULEKNAS` | `titel-juleknas.webp` | the painted title "Juleknas" at the top of the board |
+| `TITEL_SMÅKNAS` | `titel-smaaknas.webp` | the painted title "Småknas". Names in other languages are written by the page |
+| `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (the whole A4 page, transparent inside and outside) |
+| `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
 Some files have other proportions:
