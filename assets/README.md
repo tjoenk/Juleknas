@@ -59,7 +59,10 @@ Attach `mel.webp`, `nissen-stjaeler.webp` or `brunkager.webp` as style reference
 | `OVN_0` | `ovn-aaben.webp` | the same stove with the door open and an empty rack |
 | `UR` | `ur.webp` | a round gold clock with a cream dial, drawn 1–6 times in the window of `ovn.webp` |
 | `BANNER` | `banner.webp` | an empty cream ribbon with a slight arch, behind the title on all cards |
-| `SPILLEPLADE` | `spilleplade.webp` | a Danish Christmas elf peeking out from behind an open cookie tin, with a braided paper heart |
+| `SPILLEPLADE` | `spilleplade.webp` | the elf with two open cookie tins, on the player board |
+| `PLADE_GREN` | `spilleplade-gren.webp` | fir branches, holly and a braided paper heart, top right on the board |
+| `PLADE_KANT` | `spilleplade-kant.webp` | the green border around the board (279.8 × 199.3 mm, 6 mm wide, transparent inside) |
+| `PLADE_PAPIR` | `spilleplade-papir.webp` | the paper behind the board, left out in black and white |
 | `ADVENTSLYS` | `adventslys.webp` | a single lit candle |
 
 Some files have other proportions:
