@@ -1409,6 +1409,10 @@
   .card-pick.both { display: flex; flex-direction: column; align-items: center; width: 82px; height: 88px; padding: 4px 2px 2px; font-family: inherit; }
   .card-pick.both svg { flex: none; width: 46px; height: 46px; }
   .ui-slot.icon .slot-text { display: block; margin-top: 2px; font-size: 11px; line-height: 1.1; }
+  /* Angreb: drillekortets tegning med en pil hen mod det, det rammer */
+  .hit-pics { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .hit-pics svg { flex: none; width: 88px; height: 88px; }
+  .hit-pics .hit-arrow { width: 48px; height: 32px; }
   #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
   /* ---- Som det printede spil: de rigtige ark og kort, skaleret ned ---- */
   .look-table .view-prefs > .app-only { display: none; }
@@ -3471,6 +3475,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.39.4", items: [] }, // tegninger af drillekortet og det, det rammer, når du kan forsvare dig
   { v: "2.39.3", items: ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver."] },
   { v: "2.39.2", items: [] }, // billede og tekst, når linket deles på fx Facebook
   { v: "2.39.1", items: [] }, // "uden aftale med ophavsmanden" nederst på siden og i de printede regler
@@ -7343,6 +7348,12 @@ function showAsk() {
   const p = me(), q = p.ask;
   if (q) ASK_UI[q.kind](p, q, val => { G.answered = q.id; send({ t: 'answer', id: q.id, val }); });
 }
+// Tegninger af drillekortet og det, det rammer, med en pil imellem
+function hitPicsHTML(ids) {
+  const arrow = '<svg class="hit-arrow" viewBox="0 0 48 32"><path d="M3 16H41M29 4L42 16L29 28" fill="none" stroke="#a3262a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const pics = (ids || []).filter(id => CARD_BY_ID[id] || COOKIE_BY_ID[id]).map(id => getCardSVG(id, false));
+  return pics.length ? `<div class="hit-pics" aria-hidden="true">${pics.join(arrow)}</div>` : '';
+}
 const ASK_UI = {
   gift(p, q, reply) {
     const count = c => p.hand.filter(x => x === c).length;
@@ -7353,7 +7364,7 @@ const ASK_UI = {
   defend(p, q, reply) {
     const can = c => p.hand.includes(c) && q.cards.includes(c);
     const pick = val => () => { closeModal(); reply(val); };
-    openModal(q.returned ? L("Risengrød på loftet!") : L("Drillekort mod dig!"), `<p>${L(q.text)}</p>`, [
+    openModal(q.returned ? L("Risengrød på loftet!") : L("Drillekort mod dig!"), `<p>${L(q.text)}</p>${hitPicsHTML(q.pics)}`, [
       { card: "RISENGRØD", label: "🥣 Spil Risengrød på loftet (Send tilbage!)", fn: pick("RISENGRØD") },
       { card: "DØREN_LUKKET", label: "🚪 Spil Døren er lukket! (Stop kortet)", fn: pick("DØREN_LUKKET") }
     ].filter(a => can(a.card)).concat([{ label: "Tag imod drillekortet", fn: pick(null) }]));
@@ -7910,7 +7921,8 @@ function launchAttack(att, a, returned, next) {
   }
   if (!["RISENGRØD", "DØREN_LUKKET"].some(c => o.hand.includes(c) && mayDefend(c, returned))) { hit(false); return; }
   const text = [returned ? "{0} sender <strong>{1}</strong> tilbage med Risengrød for at {2}!" : "{0} spiller <strong>{1}</strong> for at {2}!", { p: att }, { c: card }, ownRod ? ["skabe rod på din plade"] : [aimKey, ...args]];
-  ask(o, { kind: 'defend', text, returned, cards: ["RISENGRØD", "DØREN_LUKKET"].filter(c => mayDefend(c, returned)) }, def => {
+  const pics = [card, si !== undefined ? o.rows[cid][si] : cid].filter(Boolean);
+  ask(o, { kind: 'defend', text, pics, returned, cards: ["RISENGRØD", "DØREN_LUKKET"].filter(c => mayDefend(c, returned)) }, def => {
     if (!def) { hit(true); return; }
     spendCard(o, def);
     if (def === "RISENGRØD") {
