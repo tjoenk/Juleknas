@@ -3,15 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Ikon: SVG til browserfanen, PNG til ældre browsere og til hjemmeskærmen -->
-<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323533a'/%3E%3Crect x='13' y='55' width='7' height='5' rx='1.5' fill='%238a5a2b'/%3E%3Crect x='44' y='55' width='7' height='5' rx='1.5' fill='%238a5a2b'/%3E%3Crect x='9' y='20' width='46' height='37' rx='6' fill='%23d39a5c'/%3E%3Ccircle cx='23' cy='27.6' r='3' fill='%232b2521'/%3E%3Ccircle cx='41' cy='27.6' r='3' fill='%232b2521'/%3E%3Cpath d='M14 36 a3 3 0 0 1 3-3 H47 a3 3 0 0 1 3 3 C50 48 42 54 32 54 C22 54 14 48 14 36Z' fill='%232b2521'/%3E%3CclipPath id='g'%3E%3Cpath d='M14 36 a3 3 0 0 1 3-3 H47 a3 3 0 0 1 3 3 C50 48 42 54 32 54 C22 54 14 48 14 36Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23g)'%3E%3Cg transform='translate(23 45) scale(.55)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3Cg transform='translate(41 45) scale(-.55 .55)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3Cg transform='translate(32 45) scale(.72)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(31 20) scale(1.02 .92)'%3E%3Cpath d='M-14 0 C-13 -17 3 -23 17 -13 C12 -11 12 -6 14 0Z' fill='%23a3282b'/%3E%3Crect x='-17' y='-4' width='34' height='8' rx='4' fill='%23fff'/%3E%3Ccircle cx='17.5' cy='-12' r='4.6' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Ikon: SVG til browserfanen, PNG til ældre browsere og til hjemmeskærmen. Tegnes af assets/kilder/logo.js -->
+<link rel="icon" href="favicon.png?v=2" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1e4631">
 <meta name="apple-mobile-web-app-title" content="Juleknas">
 <title>Juleknas – kortspil til print og computer</title>
 <style>
   /* iPhone må ikke selv gøre teksten større. Det ødelægger arkenes mål */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* Sidens ikoner er emojier, der tegnes af vores egen farveskrift (assets/kilder/ikoner.py). Kan den ikke hentes, vises de almindelige emojier */
+  @font-face { font-family: Juleikoner; src: url(assets/juleikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+25B6, U+267B, U+2699, U+26A0, U+26A1, U+2702, U+270B, U+2714, U+FE0F, U+1F0CF, U+1F1E7, U+1F1E9, U+1F1EA, U+1F1EB, U+1F1EC, U+1F1EE, U+1F1F0, U+1F1F3, U+1F1F4, U+1F1F8, U+1F300, U+1F36A, U+1F36F, U+1F381, U+1F384, U+1F385, U+1F3B2, U+1F3C6, U+1F41E, U+1F446, U+1F451, U+1F465, U+1F475, U+1F4A1, U+1F4A8, U+1F4C5, U+1F4CB, U+1F4CC, U+1F4D6, U+1F4DC, U+1F4E5, U+1F504, U+1F512, U+1F513, U+1F517, U+1F525, U+1F5A8, U+1F608, U+1F648, U+1F6AA, U+1F916, U+1F963, U+1F96B; }
+  @font-face { font-family: Juletitel; font-weight: 700; src: url(assets/juleknas-bold.woff2) format('woff2'); }
   :root {
     --bg: #f6f1e7;
     --panel: #ffffff;
@@ -30,7 +35,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--ink);
     font-size: 14px;
@@ -58,12 +63,15 @@
     align-items: center;
     gap: 10px;
   }
+  .brand-title img { flex: none; width: 50px; height: 50px; margin: -4px 0; }
+  /* Navnet er skrevet som på kortene, i guld med blækkant */
   .brand-title h1 {
     margin: 0;
-    font-size: 20px;
-    font-family: Georgia, "Times New Roman", serif;
+    font: 700 23px/1.1 Juletitel, Georgia, serif;
     letter-spacing: 0.5px;
-    color: #ffe8b3;
+    white-space: nowrap;
+    color: #f3c05a;
+    text-shadow: 0 0 1px #0d1a12, 0 1px 0 #0d1a12, 0 2px 0 #0d1a12;
   }
   .brand-sub {
     font-size: 12px;
@@ -182,7 +190,7 @@
   .ed-card:hover { border-color: rgb(var(--pick)); }
   .ed-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .ed-card[aria-pressed="true"] { border-color: var(--green); background: var(--pick-bg); }
-  .ed-icon { grid-row: span 2; font-size: 24px; line-height: 1; }
+  .ed-icon { grid-row: span 2; font-size: 28px; line-height: 1; }
   .ed-name { font-size: 15px; font-weight: 800; color: var(--green); }
   .ed-badge { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 9px; background: #ffe7b0; color: #5c4308; font-size: 11px; font-weight: 700; }
   .ed-count { grid-row: 1; grid-column: 3; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
@@ -344,7 +352,7 @@
   }
 
   /* Navngivne rækker, felter med navnet over og knaprækker. Bruges i alle faner */
-  .btn, .tab-btn, .seg button, .view-switch button, .ed-card, select, input { font-family: inherit; }
+  .btn, .tab-btn, .lang-bar button, .welcome-langs button, .seg button, .view-switch button, .ed-card, select, input { font-family: inherit; }
   select { background-color: #fff; color: var(--ink); border: 1px solid #b9ab94; border-radius: 6px; padding: 7px 8px; font-size: 13.5px; }
   .btn:focus-visible, .tab-btn:focus-visible, .seg button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .group-title { margin: 20px 2px 0; font-size: 16px; color: var(--green); }
@@ -487,7 +495,7 @@
     justify-content: space-between;
     font-size: 8.5pt;
     color: #555;
-    font-family: sans-serif;
+    font-family: Juleikoner, sans-serif;
   }
 
   /* 6 x 6 Edge-to-Edge Card Grid: 6 * 30mm = 180mm, 6 * 45mm = 270mm */
@@ -810,7 +818,7 @@
   }
   .cal-header h2 {
     margin: 0;
-    font-family: Georgia, serif;
+    font-family: Juleikoner, Georgia, serif;
     font-size: 24pt;
     color: #8f2424;
     letter-spacing: 0.5px;
@@ -869,7 +877,7 @@
   .cal-num {
     font-size: 16pt;
     font-weight: 800;
-    font-family: Georgia, serif;
+    font-family: Juleikoner, Georgia, serif;
     line-height: 1;
   }
   .cal-bonus {
@@ -902,11 +910,11 @@
     margin: 0 0 1.5mm 0;
     font-size: 16pt;
     color: #23533a;
-    font-family: Georgia, serif;
+    font-family: Juleikoner, Georgia, serif;
   }
   .rules-intro { margin-top: 2.5mm; padding: 2.5mm 3.5mm; border-left: 1.2mm solid #a3282b; background: #fbf4e6; line-height: 1.35; }
   .rules-intro p { margin: 0 0 1mm; }
-  .rules-intro .hook { font-family: Georgia, serif; font-size: 13pt; font-weight: 700; line-height: 1.15; color: #a3282b; margin-bottom: 1.5mm; }
+  .rules-intro .hook { font-family: Juleikoner, Georgia, serif; font-size: 13pt; font-weight: 700; line-height: 1.15; color: #a3282b; margin-bottom: 1.5mm; }
   .rules-intro p:last-child { margin-bottom: 0; }
   .bw-mode .rules-intro { background: #fff; border-color: #000; }
   .bw-mode .rules-intro .hook { color: #000; }
@@ -936,7 +944,7 @@
   .field input { width: 100%; min-height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #c9bda6; border-radius: 6px; background: #fff; font-size: inherit; color: inherit; }
   #report-filters { flex: 1 1 100%; min-width: 0; }
   .rep { font-size: 9.5pt; line-height: 1.35; color: #1d1a16; }
-  .rep h1 { margin: 0 0 1mm; font: 700 20pt/1.15 Georgia, serif; color: #23533a; }
+  .rep h1 { margin: 0 0 1mm; font: 700 20pt/1.15 Juleikoner, Georgia, serif; color: #23533a; }
   .rep h2 { margin: 5mm 0 1.5mm; font-size: 12pt; color: #9e2a2b; border-bottom: 0.3mm solid #ccc; padding-bottom: 0.7mm; }
   .rep > :first-child > h2 { margin-top: 0; }
   .rep p { margin: 0 0 1.5mm; }
@@ -960,12 +968,12 @@
   .score-row select { width: 100%; min-width: 0; padding: 7px 8px; border-radius: 6px; font-weight: 600; }
   .sb-frame { padding: 4mm 5mm; box-sizing: border-box; display: flex; flex-direction: column; }
   .sb-head { display: flex; align-items: center; gap: 6mm; margin-bottom: 2.5mm; }
-  .sb-head h2 { margin: 0; font-family: Georgia, serif; font-size: 22pt; color: #9e2a2b; line-height: 1; }
+  .sb-head h2 { margin: 0; font-family: Juleikoner, Georgia, serif; font-size: 22pt; color: #9e2a2b; line-height: 1; }
   .sb-start { width: 44mm; height: 14mm; border: 0.7mm solid #23533a; border-radius: 2mm; background: #e4f0e6; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; letter-spacing: 1px; color: #23533a; }
   .sb-help { margin-left: auto; text-align: right; font-size: 9pt; line-height: 1.4; }
   .sb-grid { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); gap: 1mm; }
   .sb-cell { border: 0.35mm solid #7a6040; border-radius: 1.2mm; background: #fffdf8; position: relative; }
-  .sb-cell b { position: absolute; left: 1.2mm; top: 0.7mm; font-size: 9.5pt; font-family: Georgia, serif; color: #333; }
+  .sb-cell b { position: absolute; left: 1.2mm; top: 0.7mm; font-size: 9.5pt; font-family: Juleikoner, Georgia, serif; color: #333; }
   .sb-cell.five { background: #edf4ee; }
   /* Ny grafik: samme papir, kant og felter som kalenderen */
   .cal-frame.sb-art { padding: 10mm 7.6mm 7.6mm; }
@@ -1091,8 +1099,8 @@
   .rules-art .order-pics .r-pic { width: 2.6em; height: 2.6em; }
   /* Regelbog i A5: siderne ombrydes til formatet. I et hæfte ligger de to og to på liggende A4 */
   .cover-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-  .cover-art .cover-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 900; }
-  .cover-art .cover-text { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+  .cover-art .cover-name { font-family: Juleikoner, Georgia, 'Times New Roman', serif; font-weight: 900; }
+  .cover-art .cover-text { font-family: Juleikoner, Georgia, 'Times New Roman', serif; font-weight: 700; }
   .cover-art.painted .cover-text { font-family: Juleknas, Georgia, serif; }
   .a5-portrait-sheet { width: 148mm; height: 209.5mm; padding: 8mm; box-sizing: border-box; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.22); position: relative; overflow: hidden; flex-shrink: 0; }
   .a5-portrait-sheet > .sheet-body { padding: 8mm; }
@@ -1120,7 +1128,7 @@
   .a5-portrait-sheet .sheet-credit { left: 8mm; right: 8mm; bottom: 2.2mm; font-size: 5.5pt; }
   .print-toolbar.a5-rules .no-a5, .print-toolbar:not(.a5-rules) .only-a5, .print-toolbar:not(.a5-booklet) .only-booklet, .print-toolbar.a5-booklet .no-booklet { display: none; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
-  .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Georgia, serif; font-size: 1.42em; line-height: 1.15; }
+  .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Juleikoner, Georgia, serif; font-size: 1.42em; line-height: 1.15; }
   .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 1.02em; color: #23533a; text-transform: none; letter-spacing: 0; }
   .bw-mode .rules-long h3 { color: #000; }
   .rules-long .mini-rule-table { font-size: 1em; }
@@ -1387,13 +1395,13 @@
   .t-cell.laid { filter: drop-shadow(0 .8mm .9mm rgba(30,12,0,.4)); }
   button.t-cell { cursor: pointer; }
   .t-over { position: absolute; left: 0; top: 0; transform: rotate(-7deg) scale(.86); filter: drop-shadow(0 .9mm 1.2mm rgba(30,12,0,.55)); }
-  .t-token { position: absolute; left: 50%; top: 50%; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1mm solid #fff4d2; background: radial-gradient(circle at 35% 30%, #d8434a, #96191f); box-shadow: 0 1mm 2mm rgba(30,12,0,.6); color: #fff; font: 800 29pt/1 Georgia, serif; }
-  .t-token small { position: absolute; right: -6mm; top: -5mm; padding: 1mm 1.6mm; border-radius: 4mm; background: #e3a93c; color: #2b1510; font: 800 12pt/1 Inter, sans-serif; }
+  .t-token { position: absolute; left: 50%; top: 50%; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1mm solid #fff4d2; background: radial-gradient(circle at 35% 30%, #d8434a, #96191f); box-shadow: 0 1mm 2mm rgba(30,12,0,.6); color: #fff; font: 800 29pt/1 Juleikoner, Georgia, serif; }
+  .t-token small { position: absolute; right: -6mm; top: -5mm; padding: 1mm 1.6mm; border-radius: 4mm; background: #e3a93c; color: #2b1510; font: 800 12pt/1 Juleikoner, Inter, sans-serif; }
   .table-on .t-row.tgt, .table-on .t-cell.tgt, .t-cell.hint { --ring: 1.3mm; border-radius: 1.5mm; }
   .t-cell.hint { box-shadow: 0 0 0 1mm rgba(var(--pick), .75); }
   .t-cell.hint .board-slot-gray .p-card { opacity: .75; filter: none; }
   .t-cell.picked { outline: 1.6mm solid var(--ink); }
-  .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Georgia, serif; transition: left .5s, top .5s; }
+  .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Juleikoner, Georgia, serif; transition: left .5s, top .5s; }
   .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
   @media (prefers-reduced-motion: reduce) { .t-mark { transition: none; } }
   .t-card { position: relative; display: block; flex: none; width: calc(30mm * var(--k, .7)); height: calc(45mm * var(--k, .7)); overflow: hidden; border-radius: calc(1.6mm * var(--k, .7)); box-shadow: 0 1px 4px rgba(30,12,0,.45); text-align: left; }
@@ -1515,7 +1523,7 @@
   #room h4 { margin: 14px 0 0; font-size: 14px; }
   .room-join { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .room-join input { min-width: 0; padding: 8px; text-transform: uppercase; letter-spacing: 3px; font-size: 18px; font-weight: 800; text-align: center; border: 1px solid var(--border); border-radius: 8px; }
-  .room-code { margin: 8px 0; font: 800 38px/1.1 Georgia, serif; letter-spacing: 7px; text-align: center; color: var(--accent); user-select: all; }
+  .room-code { margin: 8px 0; font: 800 38px/1.1 Juleikoner, Georgia, serif; letter-spacing: 7px; text-align: center; color: var(--accent); user-select: all; }
   .room-list { margin: 10px 0; padding: 0; list-style: none; font-size: 15px; }
   .room-list li { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
   .room-list li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #3c9a5f; }
@@ -1541,7 +1549,8 @@
   .info-dlg h3:focus { outline: none; }
   /* Velkomst */
   #welcome { max-height: 94vh; --c: var(--accent); width: min(94vw, 500px); }
-  #welcome h3 { font-family: Georgia, serif; font-size: 23px; color: var(--green); }
+  #welcome h3 { font-family: Juleikoner, Georgia, serif; font-size: 23px; line-height: 1.15; color: var(--green); display: flex; align-items: center; gap: 10px; }
+  #welcome h3 img { flex: none; margin: -4px 0; }
   #welcome p, #welcome ul { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
   #welcome h4 { margin: 14px 0 0; font-size: 14px; }
   #welcome ul { margin-top: 4px; padding-left: 20px; }
@@ -2023,6 +2032,7 @@
 <div class="lang-bar no-print" id="lang-bar" role="group" aria-label="Language"></div>
 <header class="app-header no-print">
   <div class="brand-title">
+    <img src="assets/logo.webp" alt="" width="50" height="50">
     <div>
       <h1>Juleknas</h1>
       <div class="brand-sub">Kortspil for 2–4 spillere</div>
@@ -2501,6 +2511,7 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Onlinespil
@@ -3216,6 +3227,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.25.0", items: ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene."] },
   { v: "2.24.0", items: ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større."] },
   { v: "2.23.1", items: ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede."] },
   { v: "2.23.0", items: ["Spil online med 1–3 andre: Åbn ⚙️ under Spil, opret et rum, og del linket. Computeren kan tage de tomme pladser.", "Spillet kan nu ligne det printede spil med de rigtige plader, kort og kalender. Vælg Det printede spil under ⚙️."] },
@@ -7918,7 +7930,7 @@ function openWelcome() {
   el.innerHTML = `
     <div class="welcome-langs" role="group" aria-label="Language">${LANGS.map(([id, flag, name]) =>
       `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
-    <h3 id="welcome-title" tabindex="-1" autofocus>🎄 ${L("Velkommen til Juleknas!")}</h3>
+    <h3 id="welcome-title" tabindex="-1" autofocus><img src="assets/logo.webp" alt="" width="58" height="58">${L("Velkommen til Juleknas!")}</h3>
     <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")}</p>
     <p class="first-time">${L("<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
     <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>

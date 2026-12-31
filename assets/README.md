@@ -86,6 +86,24 @@ Some files have other proportions:
 - **`spilleplade.webp`:** 1760 × 1520 px (74 × 64 mm in print). It can be up to about 300 KB.
 - **`adventslys.webp`:** 240 × 580 px.
 
+## Logo and app icons
+
+The mark is a brown cookie with a bite taken out, wearing the elf's hat. `kilder/logo.js` draws all of these files. Run it with `node assets/kilder/logo.js` (needs Playwright and Pillow).
+
+| File | Use |
+|---|---|
+| `logo.webp` | the mark, in the menu and the welcome dialog |
+| `logo-bred.webp` | the mark with the painted name, for the README and posts |
+| `../favicon.svg`, `../favicon.png` | the browser tab: a simpler drawing for small sizes |
+| `../apple-touch-icon.png` | the home screen on iPhone and iPad |
+| `app-192.png`, `app-512.png`, `app-maskable.png` | the home screen on Android, listed in `site.webmanifest` |
+
+## Icons
+
+The page writes its icons as emoji, for example 🔥. `juleikoner.woff2` is a colour font that draws those emoji in the style of the cards, so texts and translations stay plain text. An emoji that is not in the font looks as it does on the device.
+
+To add or change one, edit `ICONS` in `kilder/ikoner.py` and run `python3 assets/kilder/ikoner.py`. For a new emoji, copy the printed `unicode-range` to the `Juleikoner` font in `index.html`. ❤ and ★ are ordinary characters, because they take the colour of the text.
+
 ## Title font
 
 `juleknas-bold.woff2` is the hand-drawn font for the card titles on the banner. `juleknas-bold.ttf` is the same font for installing on a computer. It has A–Z, ÆØÅÄÖ and common punctuation. The letters are traced from a hand-painted alphabet. The digits and × are drawn to match.
