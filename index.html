@@ -1182,6 +1182,17 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .study { max-width: 720px; font-size: 14px; line-height: 1.5; }
+  .study h3 { margin: 22px 0 6px; font-size: 15px; color: var(--green); }
+  .study p { margin: 0 0 8px; }
+  .study ul, .study ol { margin: 0 0 8px; padding-left: 20px; }
+  .study li { margin-bottom: 4px; }
+  .study-table { overflow-x: auto; margin: 8px 0; }
+  .study-table td:not(:first-child), .study-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  .study-table th, .study-table td { overflow-wrap: normal; word-break: normal; }
+  .study-table td:not(:first-child) { white-space: nowrap; }
+  .study-table small { display: block; color: var(--muted); }
+  @media (max-width: 700px) { .study-table table { font-size: 12.5px; } .study-table th, .study-table td { padding: 6px 4px; } .study-table th { font-size: 10.5px; text-transform: none; } }
   .bar-track {
     width: 100%;
     height: 8px;
@@ -2451,6 +2462,11 @@
         Resultatet kommer her, når du trykker på <strong>Kør test</strong>.
       </div>
     </div>
+
+    <div class="card-box" data-fold="study">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Sådan er reglerne testet</button></h2>
+      <div id="study" class="study"></div>
+    </div>
   </section>
 
   <!-- ===================================================================
@@ -3371,10 +3387,54 @@ const I18N_ROWS = [
   ["Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.", "En gång under din tur får du slänga 2 likadana ingredienser från handen som inte passar på din spelplan och dra 1 kort.", "Én gang i turen din kan du kaste 2 like ingredienser fra hånden som ikke passer på brettet ditt, og trekke 1 kort.", "Kerran vuorollasi saat hylätä kädestäsi 2 samanlaista ainesta, jotka eivät sovi laudallesi, ja nostaa 1 kortin.", "Once on your turn you may discard 2 matching ingredients from your hand that don't fit on your board, and draw 1 card."],
   ["Nyt print: Vælg Julestik under Grafik, og få spilleplader, kalender og kort med gammeldags juletegninger.","Ny utskrift: Välj Julgravyr under Grafik och få spelplaner, kalender och kort med gammaldags julteckningar.","Ny utskrift: Velg Julestikk under Grafikk, og få spillebrett, kalender og kort med gammeldagse juletegninger.","Uusi tuloste: Valitse Grafiikka-kohdasta Joulukaiverrus, niin saat pelilaudat, kalenterin ja kortit vanhanaikaisin joulupiirroksin.","New print style: Choose Christmas engraving under Graphics for boards, calendar and cards with old-fashioned Christmas drawings."],
   ["Ingen kager","Inga kakor","Ingen kaker","Ei mitään","Nothing"],["🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!","🏆 JULAFTON ÄR SLUT! Vinnare: {0} med {1} ❤ ({2} kakor)!","🏆 JULAFTEN ER OVER! Vinner: {0} med {1} ❤ ({2} kaker)!","🏆 JOULUAATTO PÄÄTTYI! Voittaja: {0}, {1} ❤ ({2} leivottua)!","🏆 CHRISTMAS EVE IS OVER! Winner: {0} with {1} ❤ ({2} bakes)!"],["({0} kager)","({0} kakor)","({0} kaker)","({0} leivottua)","({0} bakes)"],["I kagedåsen: {0}","I kakburken: {0}","I kakeboksen: {0}","Keksipurkissa: {0}","In the cookie tin: {0}"],["🎄 Kagedåserne åbnes – Juleaften!","🎄 Kakburkarna öppnas – julafton!","🎄 Kakeboksene åpnes – julaften!","🎄 Keksipurkit avataan – jouluaatto!","🎄 The tins are opened – Christmas Eve!"],["Luk","Stäng","Lukk","Sulje","Close"],["OK","OK","OK","OK","OK"],["Juleknas","Julknas","Juleknas","Meni pipariksi","Christmas Crunch"],
+  ["Sådan er reglerne testet", "Så har reglerna testats", "Slik er reglene testet", "Näin säännöt on testattu", "How the rules were tested"],
+  ["Under Test kan du nu læse, hvordan reglerne er testet: 285.000 partier, med tal for startplads, strategier, regler og bestillinger.", "Under Test kan du nu läsa hur reglerna har testats: 285 000 partier, med siffror för startplats, strategier, regler och beställningar.", "Under Test kan du nå lese hvordan reglene er testet: 285 000 partier, med tall for startplass, strategier, regler og bestillinger.", "Testi-välilehdellä voit nyt lukea, miten säännöt on testattu: 285 000 peliä ja luvut aloituspaikoista, strategioista, säännöistä ja tilauksista.", "Under Test you can now read how the rules were tested: 285,000 games, with figures for seats, strategies, rules and orders."],
+  ["Standardreglerne i Småknas og Juleknas er prøvet med 285.000 partier, som computeren har spillet mod sig selv. Tallene herunder er målt på reglerne i version 2.35.5.", "Standardreglerna i Småknas och Julknas har prövats med 285 000 partier som datorn har spelat mot sig själv. Siffrorna nedan är uppmätta på reglerna i version 2.35.5.", "Standardreglene i Småknas og Juleknas er prøvd med 285 000 partier som datamaskinen har spilt mot seg selv. Tallene under er målt på reglene i versjon 2.35.5.", "Pikku piparin ja Meni pipariksi -pelin vakiosääntöjä on kokeiltu 285 000 pelillä, jotka tietokone on pelannut itseään vastaan. Alla olevat luvut on mitattu version 2.35.5 säännöillä.", "The standard rules of Little Crunch and Christmas Crunch have been tried in 285,000 games that the computer played against itself. The figures below were measured on the rules in version 2.35.5."],
+  ["Det betyder næsten intet, hvem der begynder.", "Det spelar nästan ingen roll vem som börjar.", "Det betyr nesten ingenting hvem som begynner.", "Aloittajalla ei ole juuri merkitystä.", "It hardly matters who starts."],
+  ["I Juleknas er fire af de seks strategier næsten lige gode. Kun at bage små kager er for svagt.", "I Julknas är fyra av de sex strategierna nästan lika bra. Att bara baka små kakor är för svagt.", "I Juleknas er fire av de seks strategiene nesten like gode. Å bare bake små kaker er for svakt.", "Meni pipariksi -pelissä neljä kuudesta strategiasta on lähes yhtä hyviä. Pelkkien pikkuleipien leipominen on liian heikkoa.", "In Christmas Crunch four of the six strategies are almost equally good. Baking only small cookies is too weak."],
+  ["Man sidder næsten aldrig fast: Højst 3 ud af 100 ture går uden fremskridt, når alle spiller Balanceret.", "Man kör nästan aldrig fast: Högst 3 av 100 turer går utan framsteg när alla spelar Balanserad.", "Man står nesten aldri fast: Høyst 3 av 100 turer går uten fremgang når alle spiller Balansert.", "Peli ei juuri koskaan jumitu: enintään 3 vuoroa sadasta kuluu ilman edistystä, kun kaikki pelaavat Tasapainoista.", "You are almost never stuck: at most 3 in 100 turns pass without progress when everyone plays Balanced."],
+  ["Sådan foregår det", "Så går det till", "Slik foregår det", "Näin se tehdään", "How it works"],
+  ["Kortene blandes, og hver spiller får 7 kort. I Juleknas får alle også 2 hemmelige bestillinger og beholder 1.", "Korten blandas och varje spelare får 7 kort. I Julknas får alla också 2 hemliga beställningar och behåller 1.", "Kortene stokkes, og hver spiller får 7 kort. I Juleknas får alle også 2 hemmelige bestillinger og beholder 1.", "Kortit sekoitetaan, ja jokainen pelaaja saa 7 korttia. Meni pipariksi -pelissä kaikki saavat myös 2 salaista tilausta ja pitävät niistä yhden.", "The cards are shuffled and each player gets 7. In Christmas Crunch everyone also gets 2 secret orders and keeps 1."],
+  ["Computeren spiller alle 24 dage efter de samme regler som jer, med adventskort, ovn, drillekort og forsvar.", "Datorn spelar alla 24 dagar efter samma regler som ni, med adventskort, ugn, busekort och försvar.", "Datamaskinen spiller alle 24 dagene etter de samme reglene som dere, med adventskort, ovn, rampekort og forsvar.", "Tietokone pelaa kaikki 24 päivää samoilla säännöillä kuin te: adventtikortit, uuni, jekkukortit ja puolustus ovat mukana.", "The computer plays all 24 days by the same rules as you, with Advent cards, oven, mischief cards and defence."],
+  ["Hver spiller følger en af de 6 strategier under Strategi. Det er de samme valg, som computeren træffer, når du spiller mod den.", "Varje spelare följer en av de 6 strategierna under Strategi. Det är samma val som datorn gör när du spelar mot den.", "Hver spiller følger en av de 6 strategiene under Strategi. Det er de samme valgene som datamaskinen tar når du spiller mot den.", "Jokainen pelaaja noudattaa yhtä Strategia-välilehden 6 strategiasta. Tietokone tekee samat valinnat, kun pelaat sitä vastaan.", "Each player follows one of the 6 strategies under Strategy. These are the same choices the computer makes when you play against it."],
+  ["Juleaften tælles ❤ op, og vinderen skrives ned. Står to lige, vinder den med flest kager, og derefter trækkes der lod.", "På julafton räknas ❤ och vinnaren skrivs upp. Står två lika vinner den med flest kakor, och därefter avgör lotten.", "Julaften telles ❤ opp, og vinneren skrives ned. Står to likt, vinner den med flest kaker, og deretter trekkes det lodd.", "Jouluaattona ❤ lasketaan ja voittaja kirjataan. Tasatilanteessa voittaa se, jolla on eniten leivonnaisia, ja sen jälkeen ratkaisee arpa.", "On Christmas Eve the ❤ are counted and the winner is noted. In a tie the player with the most cookies wins, and after that it is decided by lot."],
+  ["Strategierne skifter plads fra parti til parti, så ingen får fordel af at sidde et bestemt sted.", "Strategierna byter plats från parti till parti, så att ingen får fördel av att sitta på en viss plats.", "Strategiene bytter plass fra parti til parti, så ingen får fordel av å sitte et bestemt sted.", "Strategiat vaihtavat paikkaa pelistä toiseen, joten kukaan ei hyödy tietystä paikasta.", "The strategies change seats from game to game, so none of them benefits from sitting in a certain place."],
+  ["Tilfældet spiller ind, så tallene for, hvor ofte nogen vinder, kan være cirka 1 procentpoint forkerte.", "Slumpen spelar in, så siffrorna för hur ofta någon vinner kan slå fel på ungefär 1 procentenhet.", "Tilfeldigheter spiller inn, så tallene for hvor ofte noen vinner, kan bomme med omtrent 1 prosentpoeng.", "Sattuma vaikuttaa, joten voitto-osuudet voivat heittää noin yhden prosenttiyksikön.", "Chance plays a part, so the figures for how often someone wins may be off by about 1 percentage point."],
+  ["Er det en fordel at begynde?", "Är det en fördel att börja?", "Er det en fordel å begynne?", "Onko aloittamisesta etua?", "Is it an advantage to start?"],
+  ["Her spiller alle ens (Balanceret), så kun kort og plads gør en forskel. Hver linje er 10.000 partier. En død tur er en tur, hvor man hverken kan lægge, bage eller spille noget.", "Här spelar alla likadant (Balanserad), så bara kort och plats gör skillnad. Varje rad är 10 000 partier. En död tur är en tur då man varken kan lägga, baka eller spela något.", "Her spiller alle likt (Balansert), så bare kort og plass gjør en forskjell. Hver linje er 10 000 partier. En død tur er en tur der man verken kan legge, bake eller spille noe.", "Tässä kaikki pelaavat samalla tavalla (Tasapainoinen), joten vain kortit ja paikka ratkaisevat. Jokainen rivi on 10 000 peliä. Tyhjä vuoro on vuoro, jolla ei voi asettaa, leipoa eikä pelata mitään.", "Here everyone plays alike (Balanced), so only cards and seat make a difference. Each line is 10,000 games. A dead turn is one where you cannot place, bake or play anything."],
+  ["Døde ture", "Döda turer", "Døde turer", "Tyhjät vuorot", "Dead turns"],
+  ["Vinder, 1. plads og frem", "Vinner, från 1:a plats", "Vinner, fra 1. plass", "Voittaa, 1. paikasta alkaen", "Wins, from 1st seat"],
+  ["Med 4 spillere i Juleknas har den sidste plads en lille fordel: 27 % mod 23 % til den første. Helt lige ville være 25 %.", "Med 4 spelare i Julknas har sista platsen en liten fördel: 27 % mot 23 % för den första. Helt lika vore 25 %.", "Med 4 spillere i Juleknas har den siste plassen en liten fordel: 27 % mot 23 % for den første. Helt likt ville vært 25 %.", "Neljän pelaajan Meni pipariksi -pelissä viimeisellä paikalla on pieni etu: 27 % ja ensimmäisellä 23 %. Täysin tasan olisi 25 %.", "With 4 players in Christmas Crunch the last seat has a small advantage: 27% against 23% for the first. Exactly even would be 25%."],
+  ["Er der én bedste måde at spille på?", "Finns det ett bästa sätt att spela?", "Finnes det én beste måte å spille på?", "Onko yhtä parasta tapaa pelata?", "Is there one best way to play?"],
+  ["Her mødes 4 forskellige strategier. Alle 15 mulige hold er prøvet med 2.000 partier hver i begge udgaver. Tallet viser, hvor ofte strategien vinder. 25 % er helt lige.", "Här möts 4 olika strategier. Alla 15 möjliga lag har prövats med 2 000 partier vardera i båda utgåvorna. Siffran visar hur ofta strategin vinner. 25 % är helt lika.", "Her møtes 4 forskjellige strategier. Alle 15 mulige lag er prøvd med 2000 partier hver i begge utgavene. Tallet viser hvor ofte strategien vinner. 25 % er helt likt.", "Tässä kohtaa 4 eri strategiaa. Kaikkia 15 mahdollista kokoonpanoa on kokeiltu 2 000 pelillä kummassakin versiossa. Luku kertoo, kuinka usein strategia voittaa. 25 % on täysin tasan.", "Here 4 different strategies meet. All 15 possible line-ups were tried in 2,000 games each in both editions. The figure shows how often the strategy wins. 25% is exactly even."],
+  ["I Juleknas ligger de fire bedste mellem 32 og 34 %. I Småknas er forskellen større. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.", "I Julknas ligger de fyra bästa mellan 32 och 34 %. I Småknas är skillnaden större. Fredlig använder aldrig busekort och vinner mer sällan, så det lönar sig att busa. Snabba småkakor vinner nästan aldrig.", "I Juleknas ligger de fire beste mellom 32 og 34 %. I Småknas er forskjellen større. Fredelig bruker aldri rampekort og vinner sjeldnere, så det lønner seg å drive med rampestreker. Raske småkaker vinner nesten aldri.", "Meni pipariksi -pelissä neljä parasta ovat 32 ja 34 prosentin välillä. Pikku piparissa ero on suurempi. Rauhallinen ei koskaan käytä jekkukortteja ja voittaa harvemmin, joten jekut kannattavat. Nopeat pikkuleivät ei voita juuri koskaan.", "In Christmas Crunch the best four are between 32 and 34%. In Little Crunch the gap is wider. Peaceful never uses mischief cards and wins less often, so mischief pays off. Quick cookies almost never wins."],
+  ["Hvad gør de enkelte regler?", "Vad gör de enskilda reglerna?", "Hva gjør de enkelte reglene?", "Mitä yksittäiset säännöt tekevät?", "What does each rule do?"],
+  ["Her er én regel ændret ad gangen i Juleknas med 4 spillere og de samme 15 hold. Jo lavere tallet for den bedste strategi er, jo mere lige er spillet. Hver ændring er prøvet med 9.000 partier.", "Här har en regel i taget ändrats i Julknas med 4 spelare och samma 15 lag. Ju lägre siffran för den bästa strategin är, desto jämnare är spelet. Varje ändring har prövats med 9 000 partier.", "Her er én regel endret om gangen i Juleknas med 4 spillere og de samme 15 lagene. Jo lavere tallet for den beste strategien er, jo jevnere er spillet. Hver endring er prøvd med 9000 partier.", "Tässä on muutettu yhtä sääntöä kerrallaan neljän pelaajan Meni pipariksi -pelissä samoilla 15 kokoonpanolla. Mitä pienempi parhaan strategian luku on, sitä tasaisempi peli on. Jokaista muutosta on kokeiltu 9 000 pelillä.", "Here one rule at a time was changed in Christmas Crunch with 4 players and the same 15 line-ups. The lower the figure for the best strategy, the more even the game. Each change was tried in 9,000 games."],
+  ["Bedste strategi vinder", "Bästa strategin vinner", "Beste strategi vinner", "Paras strategia voittaa", "Best strategy wins"],
+  ["Standardreglerne", "Standardreglerna", "Standardreglene", "Vakiosäännöt", "Standard rules"],
+  ["Uden hemmelige bestillinger", "Utan hemliga beställningar", "Uten hemmelige bestillinger", "Ilman salaisia tilauksia", "Without secret orders"],
+  ["Uden at kunne kassere 2 ens", "Utan att kunna slänga 2 likadana", "Uten å kunne kaste 2 like", "Ilman 2 samanlaisen hylkäämistä", "Without discarding 2 matching"],
+  ["Uden drillekort", "Utan busekort", "Uten rampekort", "Ilman jekkukortteja", "Without mischief cards"],
+  ["2 kort pr. tur i stedet for 3", "2 kort per tur i stället för 3", "2 kort per tur i stedet for 3", "2 korttia vuorossa 3:n sijaan", "2 cards per turn instead of 3"],
+  ["4 kort pr. tur i stedet for 3", "4 kort per tur i stället för 3", "4 kort per tur i stedet for 3", "4 korttia vuorossa 3:n sijaan", "4 cards per turn instead of 3"],
+  ["3 kort pr. tur er vigtigst. Med 2 kort vinder Store kager næsten halvdelen af partierne. At kassere 2 ens halverer antallet af døde ture. Uden drillekort er spillet lidt mere lige, men så påvirker I næsten ikke hinanden.", "3 kort per tur är viktigast. Med 2 kort vinner Stora kakor nästan hälften av partierna. Att slänga 2 likadana halverar antalet döda turer. Utan busekort är spelet lite jämnare, men då påverkar ni knappt varandra.", "3 kort per tur er viktigst. Med 2 kort vinner Store kaker nesten halvparten av partiene. Å kaste 2 like halverer antallet døde turer. Uten rampekort er spillet litt jevnere, men da påvirker dere nesten ikke hverandre.", "Tärkeintä on 3 korttia vuorossa. Kahdella kortilla Isot leivonnaiset voittaa lähes puolet peleistä. Kahden samanlaisen hylkääminen puolittaa tyhjät vuorot. Ilman jekkukortteja peli on hieman tasaisempi, mutta silloin ette juuri vaikuta toisiinne.", "3 cards per turn matters most. With 2 cards, Big bakes wins almost half of the games it is in. Discarding 2 matching cards halves the number of dead turns. Without mischief cards the game is slightly more even, but then you hardly affect each other."],
+  ["Hvor svære er bestillingerne?", "Hur svåra är beställningarna?", "Hvor vanskelige er bestillingene?", "Kuinka vaikeita tilaukset ovat?", "How hard are the orders?"],
+  ["Så ofte klarede computeren bestillingen, når den havde valgt den, i partierne med 4 forskellige strategier. De svære bliver sjældent valgt, så deres tal er mere usikre.", "Så ofta klarade datorn beställningen när den hade valt den, i partierna med 4 olika strategier. De svåra väljs sällan, så deras siffror är osäkrare.", "Så ofte klarte datamaskinen bestillingen når den hadde valgt den, i partiene med 4 forskjellige strategier. De vanskelige blir sjelden valgt, så tallene deres er mer usikre.", "Näin usein tietokone täytti valitsemansa tilauksen peleissä, joissa oli 4 eri strategiaa. Vaikeat valitaan harvoin, joten niiden luvut ovat epävarmempia.", "This is how often the computer completed the order once it had chosen it, in the games with 4 different strategies. The hard ones are rarely chosen, so their figures are less certain."],
+  ["Bestilling", "Beställning", "Bestilling", "Tilaus", "Order"],
+  ["Værdi", "Värde", "Verdi", "Arvo", "Value"],
+  ["Klaret", "Klarad", "Klart", "Täytetty", "Completed"],
+  ["Det har testene ændret", "Det har testerna ändrat", "Dette har testene endret", "Mitä testit ovat muuttaneet", "What the tests have changed"],
+  ["<strong>Færre drillekort:</strong> I version 1.9.0 faldt antallet af angreb fra 19 til 11 pr. spiller med 4 spillere. I dag er det omkring 8 i Juleknas og 6 i Småknas.", "<strong>Färre busekort:</strong> I version 1.9.0 sjönk antalet attacker från 19 till 11 per spelare med 4 spelare. I dag är det omkring 8 i Julknas och 6 i Småknas.", "<strong>Færre rampekort:</strong> I versjon 1.9.0 falt antallet angrep fra 19 til 11 per spiller med 4 spillere. I dag er det omkring 8 i Juleknas og 6 i Småknas.", "<strong>Vähemmän jekkukortteja:</strong> Versiossa 1.9.0 hyökkäykset vähenivät 19:stä 11:een pelaajaa kohti neljän pelaajan pelissä. Nykyään niitä on noin 8 Meni pipariksi -pelissä ja 6 Pikku piparissa.", "<strong>Fewer mischief cards:</strong> In version 1.9.0 the number of attacks fell from 19 to 11 per player with 4 players. Today it is about 8 in Christmas Crunch and 6 in Little Crunch."],
+  ["<strong>Kortene i Juleknas:</strong> Fordelingen er fra version 2.0.0 og blev valgt, fordi den gav strategierne de mest lige chancer.", "<strong>Korten i Julknas:</strong> Fördelningen är från version 2.0.0 och valdes för att den gav strategierna de jämnaste chanserna.", "<strong>Kortene i Juleknas:</strong> Fordelingen er fra versjon 2.0.0 og ble valgt fordi den ga strategiene de jevneste sjansene.", "<strong>Meni pipariksi -pelin kortit:</strong> Jakauma on versiosta 2.0.0, ja se valittiin, koska se antoi strategioille tasaisimmat mahdollisuudet.", "<strong>The cards in Christmas Crunch:</strong> The mix dates from version 2.0.0 and was chosen because it gave the strategies the most even chances."],
+  ["<strong>Fair modstandere:</strong> Computeren drillede oftest dem, der begyndte. I version 2.34.0 blev det rettet, så den sammenligner ❤ pr. tur.", "<strong>Rättvisa motståndare:</strong> Datorn busade oftast med dem som började. I version 2.34.0 rättades det, så att den jämför ❤ per tur.", "<strong>Rettferdige motstandere:</strong> Datamaskinen gikk oftest etter dem som begynte. I versjon 2.34.0 ble det rettet, så den sammenligner ❤ per tur.", "<strong>Reilut vastustajat:</strong> Tietokone jekutti useimmin aloittajia. Versiossa 2.34.0 se korjattiin vertaamaan ❤ vuoroa kohti.", "<strong>Fair opponents:</strong> The computer mostly went after the players who started. This was fixed in version 2.34.0, so it now compares ❤ per turn."],
+  ["Det viser testene ikke", "Det visar testerna inte", "Dette viser testene ikke", "Mitä testit eivät kerro", "What the tests do not show"],
+  ["Computeren følger faste strategier. Den bluffer ikke, laver ikke aftaler og lærer ikke af sine fejl. Testene siger derfor noget om balancen, men ikke om, hvor sjovt spillet er, hvor lang tid det tager, eller om mennesker finder en bedre strategi.", "Datorn följer fasta strategier. Den bluffar inte, gör inga överenskommelser och lär sig inte av sina misstag. Testerna säger därför något om balansen, men inte om hur roligt spelet är, hur lång tid det tar eller om människor hittar en bättre strategi.", "Datamaskinen følger faste strategier. Den bløffer ikke, gjør ikke avtaler og lærer ikke av feilene sine. Testene sier derfor noe om balansen, men ikke om hvor gøy spillet er, hvor lang tid det tar, eller om mennesker finner en bedre strategi.", "Tietokone noudattaa kiinteitä strategioita. Se ei bluffaa, ei tee sopimuksia eikä opi virheistään. Testit kertovat siis tasapainosta, mutta eivät siitä, kuinka hauska peli on, kauanko se kestää tai löytävätkö ihmiset paremman strategian.", "The computer follows fixed strategies. It does not bluff, make deals or learn from its mistakes. So the tests say something about the balance, but not about how fun the game is, how long it takes or whether people find a better strategy."],
+  ["Du kan selv prøve efter øverst på siden. Dine tal bliver lidt anderledes, fordi kortene blandes forfra hver gang.", "Du kan själv prova högst upp på sidan. Dina siffror blir lite annorlunda eftersom korten blandas på nytt varje gång.", "Du kan prøve selv øverst på siden. Tallene dine blir litt annerledes fordi kortene stokkes på nytt hver gang.", "Voit kokeilla itse sivun yläosassa. Lukusi ovat hieman erilaisia, koska kortit sekoitetaan joka kerta uudelleen.", "You can check for yourself at the top of the page. Your figures will differ slightly because the cards are reshuffled every time."]
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.36.0", items: ["Under Test kan du nu læse, hvordan reglerne er testet: 285.000 partier, med tal for startplads, strategier, regler og bestillinger."] },
   { v: "2.35.5", items: [] }, // hver kage på sin egen linje, når du vælger bestilling, og rødt ❤ på den valgte
   { v: "2.35.4", items: [] }, // røde point på spillepladerne og centreret tekst, når du vælger bestilling
   { v: "2.35.3", items: [] }, // rødt ❤ og tal, når du vælger bestilling
@@ -3571,7 +3631,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #message, script, style';
+    const dynamic = '#study, #more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #message, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -3603,6 +3663,7 @@ function applyLang() {
   buildDistTable();
   renderPrintPreview();
   if (lastSimResult) renderSimResults();
+  renderStudy();
   renderBaselineInfo();
   renderGamesPlayed();
   if (G) renderGameUI();
@@ -4022,7 +4083,7 @@ const BASE_COUNTS = {
 };
 const NO_COUNTS = Object.fromEntries(Object.keys(BASE_COUNTS).map(id => [id, 0]));
 const RECIPE_COUNTS = { PEBERNØDDER: 20, FINSKBRØD: 20, VANILJEKRANSE: 20, BRUNKAGER: 20 };
-// Nøglerne er de samme som i gemte indstillinger
+// Nøglerne er de samme som i gemte indstillinger. Ændres standardreglerne, skal tallene i STUDY måles igen
 const PRESETS = {
   optimized: { // fundet med simulerede partier (v2.0.0): mest lige vinderchancer mellem strategierne
     name: "Juleknas", scoring: 'sheet', openUntil: 24, // fælles for udgaverne
@@ -6776,6 +6837,77 @@ function renderSimResults() {
     </div>
   `;
   applyFolds();
+}
+
+/* ---- Sådan er reglerne testet ----
+   Faste tal, målt med runMonteCarlo på standardreglerne i version 2.35.5: 285.000 partier fra 1. december med åbne point.
+   seats: alle Balanceret, 10.000 partier pr. linje. strats: alle 15 hold med 4 af de 6 strategier, 2.000 partier pr. hold.
+   whatIf: samme 15 hold i Juleknas, 600 partier pr. hold (første linje er fra strats). orders: klaret i % i strats, som ORDER_CARDS */
+const STUDY = {
+  seats: [ // udgave, spillere, ❤, kager, døde ture i %, vinder pr. plads i %
+    ["generous_base", 2, 45.8, 9.4, 2.8, [52, 48]], ["generous_base", 3, 44.7, 9.1, 2.7, [34, 33, 33]], ["generous_base", 4, 43.9, 8.9, 2.5, [25, 24, 25, 26]],
+    ["optimized", 2, 90.9, 14.3, 1.2, [52, 48]], ["optimized", 3, 89.0, 14.1, 1.1, [33, 33, 33]], ["optimized", 4, 87.3, 13.9, 1.1, [23, 25, 25, 27]]
+  ],
+  strats: { balanced: [38.5, 31.7], big: [27.7, 34.3], hofbager: [27.8, 33.9], saboteur: [34.8, 32.2], peaceful: [21.1, 17.1], fast: [0.1, 0.7] }, // vinder i %: Småknas, Juleknas
+  whatIf: [ // ❤, døde ture i %, bedste strategi i %
+    ["Standardreglerne", 84.8, 1.5, 34.3], ["Uden hemmelige bestillinger", 74.5, 1.7, 36.4], ["Uden at kunne kassere 2 ens", 83.4, 2.9, 35.5],
+    ["Uden drillekort", 98.8, 1.4, 31.8], ["2 kort pr. tur i stedet for 3", 56.2, 4.9, 47.6], ["4 kort pr. tur i stedet for 3", 109.5, 0.5, 37.1]
+  ],
+  orders: [78, 48, 56, 89, 73, 78, 95, 40, 69, 92]
+};
+function renderStudy() {
+  const num = (x, d = 1) => x.toLocaleString(document.documentElement.lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const table = (head, rows) => `<div class="study-table"><table class="data-table"><thead><tr>${head.map(h => `<th>${L(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const list = (tag, items) => `<${tag}>${items.map(t => `<li>${L(t)}</li>`).join('')}</${tag}>`;
+  const pc = x => x + (lang === 'en' ? '%' : ' %');
+  const strats = Object.entries(STUDY.strats).sort((a, b) => b[1][1] - a[1][1]);
+  document.getElementById('study').innerHTML = `
+    <p>${L("Standardreglerne i Småknas og Juleknas er prøvet med 285.000 partier, som computeren har spillet mod sig selv. Tallene herunder er målt på reglerne i version 2.35.5.")}</p>
+    ${list('ul', [
+      "Det betyder næsten intet, hvem der begynder.",
+      "I Juleknas er fire af de seks strategier næsten lige gode. Kun at bage små kager er for svagt.",
+      "Man sidder næsten aldrig fast: Højst 3 ud af 100 ture går uden fremskridt, når alle spiller Balanceret."
+    ])}
+
+    <h3>${L("Sådan foregår det")}</h3>
+    ${list('ol', [
+      "Kortene blandes, og hver spiller får 7 kort. I Juleknas får alle også 2 hemmelige bestillinger og beholder 1.",
+      "Computeren spiller alle 24 dage efter de samme regler som jer, med adventskort, ovn, drillekort og forsvar.",
+      "Hver spiller følger en af de 6 strategier under Strategi. Det er de samme valg, som computeren træffer, når du spiller mod den.",
+      "Juleaften tælles ❤ op, og vinderen skrives ned. Står to lige, vinder den med flest kager, og derefter trækkes der lod.",
+      "Strategierne skifter plads fra parti til parti, så ingen får fordel af at sidde et bestemt sted."
+    ])}
+    <p>${L("Tilfældet spiller ind, så tallene for, hvor ofte nogen vinder, kan være cirka 1 procentpoint forkerte.")}</p>
+
+    <h3>${L("Er det en fordel at begynde?")}</h3>
+    <p>${L("Her spiller alle ens (Balanceret), så kun kort og plads gør en forskel. Hver linje er 10.000 partier. En død tur er en tur, hvor man hverken kan lægge, bage eller spille noget.")}</p>
+    ${table(["Spillere", "Gns. ❤", "Kager", "Døde ture", "Vinder, 1. plads og frem"], STUDY.seats.map(([ed, n, h, c, d, w]) => [`<strong>${L(PRESETS[ed].name)}</strong><small>${L(n + " spillere")}</small>`, num(h), num(c), pc(num(d)), pc(w.join(' · '))]))}
+    <p>${L("Med 4 spillere i Juleknas har den sidste plads en lille fordel: 27 % mod 23 % til den første. Helt lige ville være 25 %.")}</p>
+
+    <h3>${L("Er der én bedste måde at spille på?")}</h3>
+    <p>${L("Her mødes 4 forskellige strategier. Alle 15 mulige hold er prøvet med 2.000 partier hver i begge udgaver. Tallet viser, hvor ofte strategien vinder. 25 % er helt lige.")}</p>
+    ${table(["Strategi", "Småknas", "Juleknas"], strats.map(([id, w]) => [`<strong>${getStrat(id).name}</strong>`, ...w.map(x => pc(num(x)))]))}
+    <p>${L("I Juleknas ligger de fire bedste mellem 32 og 34 %. I Småknas er forskellen større. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.")}</p>
+
+    <h3>${L("Hvad gør de enkelte regler?")}</h3>
+    <p>${L("Her er én regel ændret ad gangen i Juleknas med 4 spillere og de samme 15 hold. Jo lavere tallet for den bedste strategi er, jo mere lige er spillet. Hver ændring er prøvet med 9.000 partier.")}</p>
+    ${table(["Regler", "Gns. ❤", "Døde ture", "Bedste strategi vinder"], STUDY.whatIf.map(([t, h, d, w], i) => [i ? L(t) : `<strong>${L(t)}</strong>`, num(h), pc(num(d)), pc(num(w))]))}
+    <p>${L("3 kort pr. tur er vigtigst. Med 2 kort vinder Store kager næsten halvdelen af partierne. At kassere 2 ens halverer antallet af døde ture. Uden drillekort er spillet lidt mere lige, men så påvirker I næsten ikke hinanden.")}</p>
+
+    <h3>${L("Hvor svære er bestillingerne?")}</h3>
+    <p>${L("Så ofte klarede computeren bestillingen, når den havde valgt den, i partierne med 4 forskellige strategier. De svære bliver sjældent valgt, så deres tal er mere usikre.")}</p>
+    ${table(["Bestilling", "Værdi", "Klaret"], ORDER_CARDS.map((o, i) => [o, STUDY.orders[i]]).sort((a, b) => b[1] - a[1]).map(([o, pct]) => [`<strong>${o.name}</strong><small>${orderText(o)}</small>`, `${o.hearts} ❤`, pc(pct)]))}
+
+    <h3>${L("Det har testene ændret")}</h3>
+    ${list('ul', [
+      "<strong>Færre drillekort:</strong> I version 1.9.0 faldt antallet af angreb fra 19 til 11 pr. spiller med 4 spillere. I dag er det omkring 8 i Juleknas og 6 i Småknas.",
+      "<strong>Kortene i Juleknas:</strong> Fordelingen er fra version 2.0.0 og blev valgt, fordi den gav strategierne de mest lige chancer.",
+      "<strong>Fair modstandere:</strong> Computeren drillede oftest dem, der begyndte. I version 2.34.0 blev det rettet, så den sammenligner ❤ pr. tur."
+    ])}
+
+    <h3>${L("Det viser testene ikke")}</h3>
+    <p>${L("Computeren følger faste strategier. Den bluffer ikke, laver ikke aftaler og lærer ikke af sine fejl. Testene siger derfor noget om balancen, men ikke om, hvor sjovt spillet er, hvor lang tid det tager, eller om mennesker finder en bedre strategi.")}</p>
+    <p>${L("Du kan selv prøve efter øverst på siden. Dine tal bliver lidt anderledes, fordi kortene blandes forfra hver gang.")}</p>`.replace(/ %/g, '\u00a0%');
 }
 
 function lockSimBaseline() {
