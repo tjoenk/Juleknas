@@ -1012,6 +1012,36 @@
   .rules-art .ing-row .r-pic { width: 3.6em; height: 3.6em; }
   .rules-art .card-rules td:first-child { width: 4em; } .rules-art .card-rules .r-pic { width: 3.6em; height: 3.6em; }
   .rules-art .order-pics .r-pic { width: 2.6em; height: 2.6em; }
+  /* Regelbog i A5: siderne ombrydes til formatet. I et hæfte ligger de to og to på liggende A4 */
+  .cover-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .cover-art .cover-name { font-family: Georgia, 'Times New Roman', serif; font-weight: 900; }
+  .cover-art .cover-text { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+  .cover-art.painted .cover-text { font-family: Juleknas, Georgia, serif; }
+  .a5-portrait-sheet { width: 148mm; height: 209.5mm; padding: 8mm; box-sizing: border-box; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.22); position: relative; overflow: hidden; flex-shrink: 0; }
+  .a5-portrait-sheet > .sheet-body { padding: 8mm; }
+  .a4-landscape-sheet.booklet, .booklet > .sheet-body { padding: 0 !important; }
+  .spread { display: grid; grid-template-columns: 148.5mm 148.5mm; justify-items: center; }
+  .spread .a5-portrait-sheet { box-shadow: none; }
+  .a5-portrait-sheet .rules-text { font-size: 9pt; }
+  .a5-portrait-sheet .rules-sheet-inner { padding: 3.6mm 4.2mm; }
+  .a5-portrait-sheet .rules-paper { width: 148mm; height: 209.5mm; }
+  .a5-portrait-sheet .rules-sheet-inner.framed { padding: 6mm 6.2mm; }
+  .a5-portrait-sheet .r-head { font-size: 7.5pt; }
+  .a5-portrait-sheet .r-head.first { margin: -3.6mm -4.2mm 0; padding: 3mm 4.2mm; }
+  .a5-portrait-sheet .framed .r-head.first { margin: 0; padding: 0; }
+  .a5-portrait-sheet .r-head.first h1, .a5-portrait-sheet .framed.rules-sheet-inner .r-head.first h1, .a5-portrait-sheet .framed .r-head h1 span { font-size: 15pt; }
+  .a5-portrait-sheet .framed .r-head h1 svg { width: 33mm; height: 11.4mm; }
+  .a5-portrait-sheet .rules-intro .hook { font-size: 11.5pt; }
+  .a5-portrait-sheet .intro-art { width: 20mm; height: 20mm; }
+  .a5-portrait-sheet .cake-row, .a5-portrait-sheet .adv-row { gap: 0.5em; }
+  .a5-portrait-sheet .cake { padding: 0.3em 0.2em; }
+  .a5-portrait-sheet .cake-top { gap: 0.2em; } .a5-portrait-sheet .cake-top .r-pic { width: 3.8em; height: 3.8em; } .a5-portrait-sheet .cake-top b { font-size: 1.25em; }
+  .a5-portrait-sheet .turn-list .turn-step { grid-template-columns: 9.5em 1fr; }
+  .a5-portrait-sheet .ex-step { grid-template-columns: 77mm 1fr; gap: 0 3mm; padding: 1.2mm 1.8mm; }
+  .a5-portrait-sheet .swap-step { grid-template-columns: 1fr 52mm; }
+  .a5-portrait-sheet .order-list { grid-template-columns: 1fr; }
+  .a5-portrait-sheet .sheet-credit { left: 8mm; right: 8mm; bottom: 2.2mm; font-size: 5.5pt; }
+  .print-toolbar.a5-rules .no-a5, .print-toolbar:not(.a5-rules) .only-a5, .print-toolbar:not(.a5-booklet) .only-booklet { display: none; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Georgia, serif; font-size: 1.42em; line-height: 1.15; }
   .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 1.02em; color: #23533a; text-transform: none; letter-spacing: 0; }
@@ -1485,8 +1515,10 @@
       break-after: page !important;
       break-inside: avoid !important;
     }
+    .a5-portrait-sheet { margin: 0; box-shadow: none; break-after: page; break-inside: avoid; }
+    .spread .a5-portrait-sheet, .a5-portrait-sheet:last-child { break-after: auto; }
     /* Hvert ark er én fast blok. Ellers skubber Safari indholdet ned og laver ekstra, næsten tomme sider */
-    .a4-portrait-sheet, .a4-landscape-sheet, .a3-landscape-sheet { contain: size layout; }
+    .a4-portrait-sheet, .a4-landscape-sheet, .a3-landscape-sheet, .a5-portrait-sheet { contain: size layout; }
     /* 1 af hver: de liggende ark drejes, så hele printet kan være på stående A4 */
     .turn-page { display: block; position: relative; width: 210mm; height: 296.5mm; overflow: hidden; contain: size layout; break-after: page; break-inside: avoid; }
     .turn-page .a4-landscape-sheet { position: absolute; left: 210mm; top: 0; transform: rotate(90deg); transform-origin: 0 0; }
@@ -1518,7 +1550,8 @@
     .preview-stage .a4-portrait-sheet  { --z: var(--zoom-portrait, 1);  align-self: flex-start; margin: 0 calc(210mm * (var(--z) - 1)) calc(296.5mm * (var(--z) - 1)) var(--sheet-x-portrait, 0); }
     .preview-stage .a4-landscape-sheet { --z: var(--zoom-landscape, 1); align-self: flex-start; margin: 0 calc(297mm * (var(--z) - 1)) calc(209.5mm * (var(--z) - 1)) var(--sheet-x-landscape, 0); }
     .preview-stage .a3-landscape-sheet { --z: var(--zoom-a3, 1); align-self: flex-start; margin: 0 calc(420mm * (var(--z) - 1)) calc(296.5mm * (var(--z) - 1)) var(--sheet-x-a3, 0); }
-    .preview-stage .a4-portrait-sheet, .preview-stage .a4-landscape-sheet, .preview-stage .a3-landscape-sheet { transform: scale(var(--z)); transform-origin: 0 0; }
+    .preview-stage > .a5-portrait-sheet { --z: var(--zoom-a5, 1); align-self: flex-start; margin: 0 calc(148mm * (var(--z) - 1)) calc(209.5mm * (var(--z) - 1)) var(--sheet-x-a5, 0); }
+    .preview-stage .a4-portrait-sheet, .preview-stage .a4-landscape-sheet, .preview-stage .a3-landscape-sheet, .preview-stage > .a5-portrait-sheet { transform: scale(var(--z)); transform-origin: 0 0; }
   }
   @media screen and (max-width: 1080px) {
     .workshop-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1888,6 +1921,14 @@
             <label class="chk-label"><strong>Skalér sættet:</strong>
               <input type="number" id="pref-scale" min="50" max="105" step="1" value="100" inputmode="numeric" onchange="setPref('scale', this.value)" style="width:64px; height:auto; padding:4px 6px; border-radius:5px; font-weight:600;"> %
             </label>
+            <label class="chk-label"><strong>Regelbog:</strong>
+              <select id="pref-rules" onchange="setPref('rules', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
+                <option value="a4">A4</option>
+                <option value="booklet">A5-hæfte på A4-papir</option>
+                <option value="a5">A5-papir</option>
+              </select>
+            </label>
+            <label class="chk-label"><input type="checkbox" id="pref-cover" onchange="setPref('cover', this.checked)"> Forside på regelbogen</label>
             <span class="only-scaled" style="font-size:12.5px; color:var(--muted);">Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.</span>
             <span class="only-mini" style="font-size:12.5px; color:var(--muted);">Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.</span>
           </div>
@@ -1895,7 +1936,11 @@
             <strong style="font-size:12.5px;">1. Vælg format:</strong>
             <label class="chk-label">
               <input type="radio" name="print-orient" value="portrait" checked onchange="onPrintFilterChange()">
-              <strong>Stående A4:</strong> Kortark (3,0 × 4,5 cm) &amp; Regelbog
+              <strong>Stående A4:</strong> <span class="no-a5">Kortark (3,0 × 4,5 cm) &amp; Regelbog</span><span class="only-a5">Kortark (3,0 × 4,5 cm)</span>
+            </label>
+            <label class="chk-label only-a5">
+              <input type="radio" name="print-orient" value="rules" onchange="onPrintFilterChange()">
+              <strong>Regelbog i A5</strong>
             </label>
             <label class="chk-label">
               <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
@@ -1919,10 +1964,14 @@
             </span>
           </div>
 
+          <div id="rules-filters" class="print-options-grid" style="margin-top:6px; display:none;">
+            <span class="only-booklet" style="font-size:12.5px; color:var(--muted);">Print på begge sider, og vend på den korte kant. Læg arkene i den rækkefølge, de bliver printet, og fold dem på midten til et hæfte.</span>
+          </div>
+
           <!-- Portrait Checkboxes -->
           <div id="portrait-filters" class="print-options-grid" style="margin-top:6px;">
             <strong style="font-size:12.5px;">2. Inkluder ark:</strong>
-            <label class="chk-label"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt</label>
+            <label class="chk-label no-a5"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-base" checked onchange="renderPrintPreview()"> Kort uden ★</label>
             <label class="chk-label"><input type="checkbox" id="pr-inc-exp" checked onchange="renderPrintPreview()"> Kort med ★</label>
             <label class="chk-label" id="lbl-inc-orders" data-ed="" hidden><input type="checkbox" id="pr-inc-orders" checked onchange="renderPrintPreview()"> Bestillinger</label>
@@ -2487,6 +2536,11 @@ const I18N_ROWS = [
   ["Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.","Korten passar i Mini European-fickor. Spelplanerna blir större och ska skrivas ut på liggande A3.","Kortene passer i Mini European-lommer. Spillebrettene blir større og må skrives ut på liggende A3.","Kortit sopivat Mini European -suojataskuihin. Pelilaudat suurenevat, ja ne tulostetaan vaaka-A3:lle.","The cards fit Mini European sleeves. The boards get bigger and must be printed on landscape A3."],
   ["Skalér sættet:","Skala setet:","Skaler settet:","Skaalaa setti:","Scale the set:"],
   ["Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.","Kort, planer och alla andra ark skalas lika mycket, så att de fortfarande passar ihop. Behåll 100 % i utskriftsfönstret.","Kort, brett og alle andre ark skaleres like mye, så de fortsatt passer sammen. Behold 100 % i utskriftsvinduet.","Kortit, laudat ja kaikki muut arkit skaalataan yhtä paljon, joten ne sopivat edelleen yhteen. Pidä tulostusikkunassa 100 %.","Cards, boards and all other sheets are scaled by the same amount, so they still fit together. Keep 100% in the print dialog."],
+  ["Forside på regelbogen","Omslag på regelboken","Forside på regelboken","Sääntökirjalle kansi","Rulebook cover"],["Regler – forside","Regler – framsida","Regler – forside","Säännöt – kansi","Rules – front cover"],["Regelbog","Regelbok","Regelbok","Sääntökirja","Rulebook"],
+  ["Regelbog:","Regelbok:","Regelbok:","Sääntökirja:","Rulebook:"],["A5-hæfte på A4-papir","A5-häfte på A4-papper","A5-hefte på A4-papir","A5-vihko A4-paperille","A5 booklet on A4 paper"],["A5-papir","A5-papper","A5-papir","A5-paperi","A5 paper"],
+  ["Regelbog i A5","Regelbok i A5","Regelbok i A5","Sääntökirja A5-koossa","A5 rulebook"],["Kortark (3,0 × 4,5 cm)","Kortark (3,0 × 4,5 cm)","Kortark (3,0 × 4,5 cm)","Korttiarkit (3,0 × 4,5 cm)","Card sheets (3.0 × 4.5 cm)"],
+  ["Print på begge sider, og vend på den korte kant. Læg arkene i den rækkefølge, de bliver printet, og fold dem på midten til et hæfte.","Skriv ut på båda sidor och vänd längs kortsidan. Lägg arken i den ordning de skrivs ut och vik dem på mitten till ett häfte.","Skriv ut på begge sider, og vend langs kortsiden. Legg arkene i den rekkefølgen de skrives ut, og brett dem på midten til et hefte.","Tulosta kaksipuolisena ja käännä lyhyen reunan ympäri. Pidä arkit tulostusjärjestyksessä ja taita ne keskeltä vihkoksi.","Print two-sided, flipped on the short edge. Keep the sheets in the order they are printed and fold them in the middle into a booklet."],
+  ["Regelhæfte – ark {0} af {1}, forside","Regelhäfte – ark {0} av {1}, framsida","Regelhefte – ark {0} av {1}, forside","Sääntövihko – arkki {0}/{1}, etupuoli","Rules booklet – sheet {0} of {1}, front"],["Regelhæfte – ark {0} af {1}, bagside","Regelhäfte – ark {0} av {1}, baksida","Regelhefte – ark {0} av {1}, bakside","Sääntövihko – arkki {0}/{1}, kääntöpuoli","Rules booklet – sheet {0} of {1}, back"],
   ["Liggende A3:","Liggande A3:","Liggende A3:","Vaaka-A3:","Landscape A3:"],["Spilleplader","Spelplaner","Spillebrett","Pelilaudat","Boards"],["Adventskalendere","Adventskalendrar","Adventskalendere","Joulukalenterit","Advent calendars"],
   ["Stående A4:","Stående A4:","Stående A4:","Pysty-A4:","Portrait A4:"],["Kortark (3,0 × 4,5 cm) & Regelbog","Kortark (3,0 × 4,5 cm) och regler","Kortark (3,0 × 4,5 cm) og regler","Korttiarkit (3,0 × 4,5 cm) ja säännöt","Card sheets (3.0 × 4.5 cm) & rules"],
   ["Liggende A4:","Liggande A4:","Liggende A4:","Vaaka-A4:","Landscape A4:"],["Spilleplader & Adventskalendere","Spelplaner och adventskalendrar","Spillebrett og adventskalendere","Pelilaudat ja joulukalenterit","Boards & Advent calendars"],
@@ -2586,6 +2640,8 @@ const I18N_ROWS = [
   ["Bagsiden på bestillingerne er nu mørkeblå med en kongekrone, så bunkerne er lette at kende fra hinanden.","Baksidan på beställningarna är nu mörkblå med en kungakrona, så att högarna är lätta att skilja åt.","Baksiden på bestillingene er nå mørkeblå med en kongekrone, så bunkene er lette å skille fra hverandre.","Tilausten kääntöpuoli on nyt tummansininen ja siinä on kuninkaankruunu, joten pinot erottaa helposti toisistaan.","The back of the orders is now dark blue with a royal crown, so the piles are easy to tell apart."],
   ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort.","Reglerna har fått den nya grafiken, och exemplen är större och visar de riktiga korten.","Reglene har fått den nye grafikken, og eksemplene er større og viser de riktige kortene.","Säännöissä on uusi grafiikka, ja esimerkit ovat suurempia ja näyttävät oikeat kortit.","The rules have the new artwork, and the examples are bigger and show the real cards."],
   ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %.","Under utskrift kan du nu skala hela setet, t.ex. till 95 %, medan du fortfarande skriver ut i 100 %.","Under utskrift kan du nå skalere hele settet, f.eks. til 95 %, mens du fortsatt skriver ut i 100 %.","Tulostuksessa voit nyt skaalata koko setin, esim. 95 prosenttiin, ja tulostaa silti 100 prosentin koossa.","When printing, you can now scale the whole set, e.g. to 95%, while still printing at 100%."],
+  ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir.","Regelboken kan nu skrivas ut i A5, antingen som ett häfte som du viker av A4-ark eller på A5-papper.","Regelboken kan nå skrives ut i A5, enten som et hefte du bretter av A4-ark, eller på A5-papir.","Sääntökirjan voi nyt tulostaa A5-koossa joko A4-arkeista taitettavana vihkona tai A5-paperille.","The rulebook can now be printed in A5, either as a booklet you fold from A4 sheets or on A5 paper."],
+  ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads.","Regelboken kan få ett omslag. I ett A5-häfte får den också en baksida när det finns plats.","Regelboken kan få en forside. I et A5-hefte får den også en bakside når det er plass.","Sääntökirja voi saada kannen. A5-vihko saa myös takakannen, kun tilaa on.","The rulebook can have a front cover. An A5 booklet also gets a back cover when there is room."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2634,6 +2690,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.19.0", items: ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads."] },
+  { v: "2.18.0", items: ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir."] },
   { v: "2.17.0", items: ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %."] },
   { v: "2.16.0", items: ["Reglerne har fået den nye grafik, og eksemplerne er større og viser de rigtige kort."] },
   { v: "2.15.2", items: [] },
@@ -3270,7 +3328,7 @@ function fitPreview() {
   const avail = w - (window.innerWidth <= 700 ? 20 : 40);
   const mm = 96 / 25.4;
   const root = document.documentElement.style;
-  [['portrait', 210 * mm], ['landscape', 297 * mm], ['a3', 420 * mm]].forEach(([k, width]) => {
+  [['portrait', 210 * mm], ['landscape', 297 * mm], ['a3', 420 * mm], ['a5', 148 * mm]].forEach(([k, width]) => {
     const z = Math.min(1, avail / width);
     root.setProperty('--zoom-' + k, z.toFixed(4));
     root.setProperty('--sheet-x-' + k, Math.max(0, (avail - width * z) / 2).toFixed(1) + 'px'); // midt på fladen
@@ -3897,8 +3955,8 @@ const sizeText = t => t.replace(/3([.,])0 × 4[.,]5/g, (_, sep) => (isMini() ? [
   return (v.includes('.') ? v : v + '.0').replace('.', sep);
 }).join(' × ')).replace(/^36 /, `${cardsPerSheet()} `);
 // Pak arkets indhold ind, så det kan skaleres på papir i fuld størrelse
-const scaleSheet = html => setScale() === 1 ? html : html.replace(/^<div class="(a\d-\w+-sheet)">/, `<div class="$1 scaled-sheet"><div class="sheet-body" style="--set-scale:${setScale()}">`) + '</div>';
-// 'portrait' og 'landscape' er A4. 'a3' er liggende A3 til spillepladerne i Mini European
+const scaleSheet = html => setScale() === 1 ? html : html.replace(/^<div class="(a\d-\w+-sheet(?: booklet)?)">/, `<div class="$1 scaled-sheet"><div class="sheet-body" style="--set-scale:${setScale()}">`) + '</div>';
+// 'portrait' og 'landscape' er A4. 'a3' er liggende A3 til spillepladerne i Mini European. 'rules' er regelbogen i A5
 function getPrintOrient() {
   if (printSample) return 'portrait';
   const el = document.querySelector('input[name="print-orient"]:checked');
@@ -3908,10 +3966,11 @@ function getPrintOrient() {
 function onPrintFilterChange() {
   const orient = getPrintOrient();
   document.getElementById('portrait-filters').style.display  = orient === 'portrait' ? 'flex' : 'none';
-  document.getElementById('landscape-filters').style.display = orient === 'portrait' ? 'none' : 'flex';
+  document.getElementById('landscape-filters').style.display = ['landscape', 'a3'].includes(orient) ? 'flex' : 'none';
+  document.getElementById('rules-filters').style.display = orient === 'rules' ? 'flex' : 'none';
   document.getElementById('landscape-filters').classList.toggle('a3', orient === 'a3');
   document.getElementById('dynamic-page-css').textContent =
-    `@page { size: ${orient === 'a3' ? 'A3 landscape' : 'A4 ' + orient}; margin: 0; }`;
+    `@page { size: ${orient === 'a3' ? 'A3 landscape' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
   renderPrintPreview();
 }
 
@@ -4339,14 +4398,39 @@ function fullRuleParts(bw, all, twoSets) {
   return [[intro, cakes, cols(table, setup), swap, smokeBox, cards, ordersBlock]];
 }
 
-function buildRulesSheetsHTML(bw, all) {
+// Del reglerne i små blokke, så de kan ombrydes til A5: overskrifter følger med det næste, og trin og tabelrækker må deles over to sider
+function splitRuleBlocks(html) {
+  const box = document.createElement('div'), out = [];
+  box.innerHTML = html;
+  let held = '';
+  const push = part => { out.push(held + part); held = ''; };
+  [...box.children].forEach(el => {
+    const next = el.nextElementSibling;
+    if (next && (el.tagName === 'H2' || held && el.tagName === 'P' && !el.className && next.tagName !== 'H2')) { held += el.outerHTML; return; }
+    if (el.matches('.turn-list')) { [...el.children].forEach(step => push(`<div class="turn-list">${step.outerHTML}</div>`)); return; }
+    if (el.matches('.card-rules')) {
+      let group = '';
+      el.querySelectorAll('tr').forEach(tr => {
+        if (tr.matches('.grp')) { group = tr.outerHTML; return; }
+        push(`<table class="mini-rule-table card-rules"><tbody>${group}${tr.outerHTML}</tbody></table>`);
+        group = '';
+      });
+      return;
+    }
+    push(el.outerHTML);
+  });
+  return out;
+}
+// a5: siderne er i A5, og hver af de to dele fortsætter uden sideskift
+function buildRulesSheetsHTML(bw, all, a5) {
   const simple = isSimple(), twoSets = !!all; // samlet print har opskriftskort til hver udgave
   if (!simple && !all) all = allEditions();
   // Kort uden ★, som er med i printet, men ikke i Småknas (kun hvis en udgave er ændret)
   const extra = simple ? '' : CARD_DEFS.map(c => [(all.union.baseCounts[c.id] || 0) - (all.decks.generous_base.baseCounts[c.id] || 0), c.title]).filter(x => x[0] > 0).map(x => `${x[0]} × ${x[1]}`).join(', ');
   const light = withEdition('generous_base', () => lightRuleParts(bw, !simple, extra ? ` (${L("Tag disse kort fra")}: ${extra})` : '', twoSets));
-  const parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all, twoSets).map(blocks => ({ blocks, full: true })))];
+  let parts = [...light.map(blocks => ({ blocks })), ...(simple ? [] : fullRuleParts(bw, all, twoSets).map(blocks => ({ blocks, full: true })))];
   parts.forEach(p => { p.blocks = p.blocks.filter(Boolean); });
+  if (a5) parts = [false, true].map(full => ({ full, blocks: splitRuleBlocks(parts.filter(p => !p.full === !full).flatMap(p => p.blocks).join('')) })).filter(p => p.blocks.length);
 
   // Ny grafik: første side i hver del har spillepladens papir, kant og malede titel. De andre har kortenes snirkler. Sort/hvid er uden kanten, som bruger meget toner
   const art = prefs.art === 'new', framed = calendarArtReady() && !bw;
@@ -4354,7 +4438,7 @@ function buildRulesSheetsHTML(bw, all) {
     const text = full ? L("Juleknas – Regler") : L("Småknas – Regler"), id = { Juleknas: 'TITEL_FLAD', 'Småknas': 'TITEL_FLAD_SMÅKNAS' }[full ? L("Juleknas") : L("Småknas")];
     return first && framed && id ? `<h1><svg viewBox="0 0 1100 381" role="img" aria-label="${text}" style="${artGray(bw)}">${artImage(id, 0, 0, 1100, 381)}</svg><span>${L("Regler")}</span></h1>` : `<h1>${text}</h1>`;
   };
-  const sheet = (page, total, body, full, first) => `<div class="a4-portrait-sheet">
+  const sheet = (page, total, body, full, first) => `<div class="${a5 ? 'a5' : 'a4'}-portrait-sheet">
     ${first && framed ? `<svg class="rules-paper" viewBox="0 0 2100 2965" preserveAspectRatio="none"><g transform="translate(2100 0) rotate(90)">${boardPaperHTML(bw)}</g></svg>` : ''}
     <div class="rules-sheet-inner rules-long rules-text ${art ? 'rules-art' : ''} ${first && framed ? 'framed' : ''}">${art && !(first && framed) ? cornersHTML() : ''}
       <div>
@@ -4389,6 +4473,54 @@ ${body.replace(/ ❤/g, '\u00a0❤')}
   const lightEnd = pages.filter(p => !p.full).length;
   probe.remove();
   return pages.map((p, i) => sheet(i + 1, pages.length, p.blocks.join('').replace('§', lightEnd), p.full, i === 0 || i === lightEnd));
+}
+
+// Forside til regelbogen: grøn som kortenes bagside, med titel, nisse og de 4 kager. 10 enheder = 1 mm på A4. back = hæftets bagside
+function buildRulesCoverHTML(bw, all, a5, back) {
+  const painted = boardArtReady() && ['BANNER', 'BAGSIDE', 'ADVENTSLYS'].every(hasArt);
+  const light = isSimple() && !all, name = L(light ? "Småknas" : "Juleknas"), title = painted && { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name];
+  const GOLD = bw ? '#111' : '#e3b04b', LINE = bw ? '#111' : '#2a1a0c', PAPER = bw ? '#fff' : '#fbf1da', id = `cover-${++bannerNo}`;
+  const text = (cls, y, size, max, t, fill, extra = '') => {
+    bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
+    bannerCtx.font = cls === 'cover-text' && painted ? '700 100px Juleknas, Georgia, serif' : "900 100px Georgia, 'Times New Roman', serif";
+    return `<text class="${cls}" x="1050" y="${y}" text-anchor="middle" font-size="${Math.min(size, max * 100 / bannerCtx.measureText(t).width).toFixed(1)}" fill="${fill}" ${extra}>${t}</text>`;
+  };
+  const star = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r * 0.7} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r * 0.7} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${GOLD}"/>`;
+  const stars = [[330, 890, 46], [1770, 890, 46], [250, 1130, 26], [1850, 1130, 26], [440, 1040, 20], [1660, 1040, 20], [300, 2010, 30], [1800, 2010, 30], [1050, 235, 30], [900, 250, 16], [1200, 250, 16]];
+  // Sort/hvid er uden bund og kant for at spare toner
+  const ground = bw ? `<g fill="none" stroke="#111"><rect x="90" y="90" width="1920" height="2785" rx="50" stroke-width="16"/><rect x="125" y="125" width="1850" height="2715" rx="34" stroke-width="5"/></g>`
+    : painted ? `<g transform="translate(2100 0) rotate(90)">${artImage('PLADE_PAPIR', 0, 0, 2970, 2100).replace('<image ', '<image preserveAspectRatio="none" ')}</g>
+      <clipPath id="${id}-in"><rect x="120" y="110" width="1860" height="2745"/></clipPath><g clip-path="url(#${id}-in)">${artImage('BAGSIDE', 120, -56.5, 1860, 3078)}<rect width="2100" height="2965" fill="url(#${id}-glow)"/></g>
+      <g transform="translate(2100 0) rotate(90)">${artImage('PLADE_KANT', 0, 0, 2965, 2100).replace('<image ', '<image preserveAspectRatio="none" ')}</g>`
+    : `<rect width="2100" height="2965" fill="#23533a"/><g fill="none" stroke="${GOLD}"><rect x="90" y="90" width="1920" height="2785" rx="50" stroke-width="16"/><rect x="125" y="125" width="1850" height="2715" rx="34" stroke-width="5"/></g>`;
+  const cakes = COOKIE_DEFS.map((c, i) => `<svg x="${265 + i * 400}" y="2195" width="370" height="370" viewBox="0 0 100 100">${hasArt(c.id) ? artImage(c.id, 0, 0, 100, 100) : `<circle cx="50" cy="50" r="47" fill="${PAPER}" stroke="${GOLD}" stroke-width="3"/>${getCardSVG(c.id, bw).replace('<svg ', '<svg x="16" y="16" width="68" height="68" ')}`}</svg>`).join('');
+  const ring = y => `<circle cx="1050" cy="${y}" r="575" fill="${GOLD}" stroke="${LINE}" stroke-width="8"/><circle cx="1050" cy="${y}" r="545" fill="${PAPER}" stroke="${LINE}" stroke-width="6"/>`;
+  const front = () => `${stars.map(a => star(...a)).join('')}
+    ${title ? artImage(title, 300, 270, 1500, 519) : text('cover-name', 640, 330, 1560, name, bw ? '#111' : GOLD, bw ? '' : `stroke="${LINE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"`)}
+    ${ring(1430)}
+    ${painted ? artImage('SPILLEPLADE', 655, 955, 790, 869) : `<svg x="680" y="970" width="740" height="850" viewBox="98 50 100 115"><g stroke="#181818" stroke-width="2" stroke-linejoin="round">${simpleElfSVG(bw).replace(/<circle cx="104"[^>]*>/, '')}</g></svg>`}
+    ${painted ? [235, 1665].map(x => artImage('ADVENTSLYS', x, 1430, 200, 555)).join('') : ''}
+    ${painted ? artImage('BANNER', 350, 1845, 1400, 307) : `<path d="M390 1880H1710L1650 1985L1710 2090H390L450 1985Z" fill="${bw ? '#fff' : '#a3282b'}" stroke="${bw ? '#111' : GOLD}" stroke-width="10" stroke-linejoin="round"/>`}
+    ${text('cover-text', painted ? 2018 : 2028, 130, 820, painted ? L("Regelbog").toUpperCase() : L("Regelbog"), painted || bw ? '#2b1510' : '#fff')}
+    ${cakes}
+    ${text('cover-text', 2700, 84, 1500, L(light ? "2–4 spillere · Fra 7 år" : "2–4 spillere"), bw ? '#111' : '#fbf1da')}`;
+  const rear = () => painted ? `<g transform="translate(-105 -148) scale(1.1)">${ring(1520)}${artImage('PLADE_HJERTE', 640, 1200, 820, 675)}</g>`
+    : `<svg x="650" y="846" width="800" height="1272" viewBox="0 0 254 404"><path d="${CARD_BACKS.card.shape}" fill="${bw ? '#fff' : GOLD}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/></svg>`;
+  return `<div class="${a5 ? 'a5' : 'a4'}-portrait-sheet"><svg class="cover-art ${painted ? 'painted' : ''}" viewBox="0 0 2100 2965" preserveAspectRatio="none" role="img" aria-label="${name} – ${L("Regelbog")}">
+    <defs><radialGradient id="${id}-glow"><stop offset="0.45" stop-color="#0d2a1a" stop-opacity="0"/><stop offset="1" stop-color="#0d2a1a" stop-opacity="0.55"/></radialGradient></defs>
+    ${ground}<g style="${painted ? artGray(bw) : ''}">${back ? rear() : front()}</g>
+  </svg></div>`;
+}
+
+// Siderne to og to på liggende A4, så arkene kan foldes til et hæfte. Siderne fyldes op til et antal, der går op i 4
+function buildBooklet(pages, sheetsOut, captionsOut) {
+  const n = Math.ceil(pages.length / 4) * 4, at = i => pages[i] || '<div class="a5-portrait-sheet"></div>';
+  for (let i = 0; i < n / 4; i++) {
+    [[n - 1 - 2 * i, 2 * i], [2 * i + 1, n - 2 - 2 * i]].forEach(([left, right], back) => {
+      captionsOut.push(L(back ? "Regelhæfte – ark {0} af {1}, bagside" : "Regelhæfte – ark {0} af {1}, forside", i + 1, n / 4));
+      sheetsOut.push(`<div class="a4-landscape-sheet booklet"><div class="spread">${at(left)}${at(right)}</div></div>`);
+    });
+  }
 }
 
 // Hemmelige sedler til skjulte point. Tallene er summen af ❤, så man slipper for at gange
@@ -4452,6 +4584,27 @@ function boardArtHTML(bw) {
   </svg>`;
 }
 
+// Den enkle nisse med kagedåse og julehjerte (220 × 190). Bruges på spillepladen og regelbogens forside
+const simpleElfSVG = bw => `
+    <line x1="58" y1="8" x2="58" y2="26" stroke-width="3"/>
+    <path d="M58 28 C45 15 26 24 33 41 L58 66 L83 41 C90 24 71 15 58 28 Z" fill="${bw ? '#ffffff' : '#c93030'}"/>
+    <polygon points="46,41 58,29 70,41 58,53" fill="#ffffff"/>
+    <!-- Cookie Tin & Nisse -->
+    <ellipse cx="148" cy="148" rx="44" ry="14" fill="${bw ? '#eeeeee' : '#d8b46a'}"/>
+    <path d="M104 124 V148 C104 156 192 156 192 148 V124" fill="${bw ? '#ffffff' : '#23533a'}"/>
+    <ellipse cx="148" cy="124" rx="44" ry="13" fill="${bw ? '#ffffff' : '#fbe6a2'}"/>
+    <circle cx="136" cy="123" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
+    <circle cx="150" cy="125" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
+    <circle cx="162" cy="122" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
+    <!-- Nisse peeking behind tin -->
+    <circle cx="154" cy="95" r="18" fill="${bw ? '#ffffff' : '#fbdcc4'}"/>
+    <path d="M135 88 C140 58 170 52 186 68 C175 71 172 80 173 88 Z" fill="${bw ? '#dddddd' : '#c93030'}"/>
+    <circle cx="187" cy="68" r="5" fill="#ffffff"/>
+    <circle cx="148" cy="94" r="2.2" fill="#111"/><circle cx="160" cy="94" r="2.2" fill="#111"/>
+    <path d="M148 102 Q154 107 161 102" fill="none" stroke-linecap="round"/>
+    <!-- Holly sprigs -->
+    <circle cx="104" cy="68" r="4" fill="${bw ? '#444444' : '#c68b2c'}"/>`;
+
 function buildPlayerBoardSheetHTML(playerNum, bw) {
   const rowsHTML = COOKIE_DEFS.map(ck => {
     const recHTML = renderRecipeCardHTML(ck, bw);
@@ -4479,24 +4632,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
         <svg viewBox="0 0 220 190" style="width:74mm; height:64mm; margin-top:2mm;">
           <!-- Braided Danish Christmas Heart & Nisse with Cookie Tin -->
           <g stroke="#181818" stroke-width="2.3" stroke-linejoin="round">
-            <line x1="58" y1="8" x2="58" y2="26" stroke-width="3"/>
-            <path d="M58 28 C45 15 26 24 33 41 L58 66 L83 41 C90 24 71 15 58 28 Z" fill="${bw ? '#ffffff' : '#c93030'}"/>
-            <polygon points="46,41 58,29 70,41 58,53" fill="#ffffff"/>
-            <!-- Cookie Tin & Nisse -->
-            <ellipse cx="148" cy="148" rx="44" ry="14" fill="${bw ? '#eeeeee' : '#d8b46a'}"/>
-            <path d="M104 124 V148 C104 156 192 156 192 148 V124" fill="${bw ? '#ffffff' : '#23533a'}"/>
-            <ellipse cx="148" cy="124" rx="44" ry="13" fill="${bw ? '#ffffff' : '#fbe6a2'}"/>
-            <circle cx="136" cy="123" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
-            <circle cx="150" cy="125" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
-            <circle cx="162" cy="122" r="5" fill="${bw ? '#cccccc' : '#b97338'}"/>
-            <!-- Nisse peeking behind tin -->
-            <circle cx="154" cy="95" r="18" fill="${bw ? '#ffffff' : '#fbdcc4'}"/>
-            <path d="M135 88 C140 58 170 52 186 68 C175 71 172 80 173 88 Z" fill="${bw ? '#dddddd' : '#c93030'}"/>
-            <circle cx="187" cy="68" r="5" fill="#ffffff"/>
-            <circle cx="148" cy="94" r="2.2" fill="#111"/><circle cx="160" cy="94" r="2.2" fill="#111"/>
-            <path d="M148 102 Q154 107 161 102" fill="none" stroke-linecap="round"/>
-            <!-- Holly sprigs -->
-            <circle cx="104" cy="68" r="4" fill="${goldColor}"/>
+${simpleElfSVG(bw)}
           </g>
         </svg>
       </div>
@@ -4599,7 +4735,7 @@ function toggleSample() {
   document.getElementById('pr-sample').setAttribute('aria-pressed', printSample);
   const bar = document.querySelector('.print-toolbar');
   bar.classList.toggle('sampling', printSample);
-  bar.querySelectorAll('input, #pr-board-count, #pref-size, #pref-scale').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
+  bar.querySelectorAll('input, #pr-board-count, #pref-size, #pref-scale, #pref-rules, #pref-cover').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
   onPrintFilterChange();
 }
 function sampleSheets(bw, sheets, captions) {
@@ -4626,19 +4762,31 @@ function renderPrintSheets(all) {
   stage.classList.toggle('bw-mode', bw);
 
   const orient = getPrintOrient();
-  const pageText = t => orient === 'a3' ? t.replace('A4', 'A3') : t;
+  const pageText = t => orient === 'a3' ? t.replace('A4', 'A3') : orient === 'rules' && prefs.rules === 'a5' ? t.replace('A4', 'A5') : t;
   const sheets = [];
   const captions = [];
 
   if (printSample) sampleSheets(bw, sheets, captions);
-  else if (orient === 'portrait') {
-    const incRules   = document.getElementById('pr-inc-rules').checked;
+  else if (orient === 'rules') {
+    const pages = buildRulesSheetsHTML(bw, all, true), cover = prefs.cover ? [buildRulesCoverHTML(bw, all, true)] : [];
+    if (prefs.rules === 'booklet') {
+      const book = [...cover, ...pages], last = Math.ceil(book.length / 4) * 4 - 1;
+      if (prefs.cover && !book[last]) book[last] = buildRulesCoverHTML(bw, all, true, true);
+      buildBooklet(book, sheets, captions);
+    } else if (prefs.cover) { captions.push(L("Regler – forside")); sheets.push(...cover); }
+    if (prefs.rules === 'a5') pages.forEach((html, i) => {
+      captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, pages.length));
+      sheets.push(html);
+    });
+  } else if (orient === 'portrait') {
+    const incRules   = prefs.rules === 'a4' && document.getElementById('pr-inc-rules').checked;
     const incBase    = document.getElementById('pr-inc-base').checked;
     const incExp     = document.getElementById('pr-inc-exp').checked;
     const incRecipes = !usesSheet() && document.getElementById('pr-inc-recipes').checked;
     const sepSheets  = document.getElementById('pr-sep-sheets').checked;
 
     if (incRules) {
+      if (prefs.cover) { captions.push(L("Regler – forside")); sheets.push(buildRulesCoverHTML(bw, all)); }
       buildRulesSheetsHTML(bw, all).forEach((html, i, pages) => {
         captions.push(L("Regler – side {0} af {1} (afstemt med dine indstillinger)", i + 1, pages.length));
         sheets.push(html);
@@ -4755,7 +4903,7 @@ function openCleanPrintWindow() {
     notify("Pop-up blev blokeret af browseren – brug knappen 'Udskriv / Gem som PDF' eller tillad ny fane.");
     return;
   }
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'a3' ? 'A3' : `A4 (${orient})`}</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
@@ -5723,12 +5871,14 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100 }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
   if (['standard', 'mini'].includes(saved.size)) prefs.size = saved.size;
   if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
+  if (['a4', 'booklet', 'a5'].includes(saved.rules)) prefs.rules = saved.rules;
+  prefs.cover = saved.cover === true;
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -5760,6 +5910,10 @@ function renderPrefs() {
   document.getElementById('pref-art').value = prefs.art;
   document.getElementById('pref-size').value = prefs.size;
   document.getElementById('pref-scale').value = prefs.scale;
+  document.getElementById('pref-rules').value = prefs.rules;
+  document.getElementById('pref-cover').checked = prefs.cover;
+  document.querySelector('.print-toolbar').classList.toggle('a5-rules', prefs.rules !== 'a4');
+  document.querySelector('.print-toolbar').classList.toggle('a5-booklet', prefs.rules === 'booklet');
   document.querySelector('.print-toolbar').classList.toggle('scaled-set', prefs.scale !== 100);
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
@@ -5770,10 +5924,10 @@ function setPref(key, val) {
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
   if (key === 'art') { loadArt(); applyLang(); return; }
-  if (key === 'size' || key === 'scale') {
-    // Bliv ved spillepladerne, når de skifter mellem A4 og A3
-    const [from, to] = val === 'mini' ? ['landscape', 'a3'] : ['a3', 'landscape'];
-    if (key === 'size' && getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
+  if (['size', 'scale', 'rules', 'cover'].includes(key)) {
+    // Bliv ved spillepladerne eller reglerne, når de skifter format
+    const [from, to] = { mini: ['landscape', 'a3'], standard: ['a3', 'landscape'], a4: ['rules', 'portrait'], booklet: ['portrait', 'rules'], a5: ['portrait', 'rules'] }[val] || [];
+    if (from && getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
     onPrintFilterChange();
     updateSummaryPills();
     translateStatic();
