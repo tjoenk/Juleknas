@@ -2571,7 +2571,7 @@
   <p id="visits" class="site-count" hidden></p>
   <p id="games-played" class="site-count" hidden></p>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span> · <span>Graphics by Nano Banana 3</span></p>
-  <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
+  <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives uden aftale med ophavsmanden.</p></footer>
 
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
 <div id="game-modal" class="modal-backdrop no-print">
@@ -2874,7 +2874,7 @@ const I18N_ROWS = [
   ["Ny valgfri regel: Hemmelige bestillinger giver ekstra ❤, når du bager de rigtige kager. Slå den til under Point.", "Ny valfri regel: Hemliga beställningar ger extra ❤ när du bakar rätt kakor. Slå på den under Poäng.", "Ny valgfri regel: Hemmelige bestillinger gir ekstra ❤ når du baker de riktige kakene. Slå den på under Poeng.", "Uusi valinnainen sääntö: Salaiset tilaukset tuovat lisää ❤, kun leivot oikeat leivonnaiset. Ota se käyttöön kohdassa Pisteet.", "New optional rule: Secret orders give extra ❤ when you bake the right things. Turn it on under Scoring."],
   ["Print alle tre udgaver samlet: ét regelsæt og alle kort på én gang.", "Skriv ut alla tre versioner samlade: en regeluppsättning och alla kort på en gång.", "Skriv ut alle tre utgaver samlet: ett regelsett og alle kort på én gang.", "Tulosta kaikki kolme versiota yhdessä: yhdet säännöt ja kaikki kortit kerralla.", "Print all three editions together: one set of rules and all cards at once."],
   ["Anbefalinger for 2, 3 og 4 spillere står nu i en tabel under Point og i reglerne.", "Rekommendationer för 2, 3 och 4 spelare finns nu i en tabell under Poäng och i reglerna.", "Anbefalinger for 2, 3 og 4 spillere står nå i en tabell under Poeng og i reglene.", "Suositukset 2, 3 ja 4 pelaajalle ovat nyt taulukossa kohdassa Pisteet ja säännöissä.", "Recommendations for 2, 3 and 4 players are now in a table under Scoring and in the rules."],
-  ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista.", "All rights reserved. May be printed for private use, but not sold or published."],
+  ["Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives uden aftale med ophavsmanden.", "Alla rättigheter förbehållna. Får skrivas ut för privat bruk men inte säljas eller ges ut utan avtal med upphovsmannen.", "Alle rettigheter forbeholdt. Kan skrives ut til privat bruk, men ikke selges eller utgis uten avtale med opphavsmannen.", "Kaikki oikeudet pidätetään. Saa tulostaa yksityiskäyttöön, mutta ei myydä eikä julkaista ilman tekijän lupaa.", "All rights reserved. May be printed for private use, but not sold or published without the author's agreement."],
   ["Idé og koncept:", "Idé och koncept:", "Idé og konsept:", "Idea ja konsepti:", "Idea and concept:"],
   ["Udgaven Vild hedder nu Juleknas Ekstra og har 2 Brændt på!-kort.", "Versionen Vild heter nu Julknas Extra och har 2 Vidbränt!-kort.", "Utgaven Vill heter nå Juleknas Ekstra og har 2 Svidd!-kort.", "Versio Hurja on nyt nimeltään Meni pipariksi Extra, ja siinä on 2 Paloi pohjaan!-korttia.", "The Wild version is now called Christmas Crunch Extra and has 2 Burnt! cards."],
   // Udgaver
@@ -3455,6 +3455,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.39.1", items: [] }, // "uden aftale med ophavsmanden" nederst på siden og i de printede regler
   { v: "2.39.0", items: ["Under Test kan du nu også læse om de mere end 9 millioner partier, computeren spillede, mens spillet blev udviklet."] },
   { v: "2.38.0", items: [] }, // antal besøg nederst på siden
   { v: "2.37.0", items: ["Bestillingerne giver nu ❤ efter, hvor svære de er. Den sværeste, Naboens kaffebord, giver 24 ❤, og den letteste, Bedstes kagefad, giver 14 ❤. Har du printet kortene, skal bestillingerne printes igen."] },
@@ -5287,7 +5288,7 @@ function buildRulesSheetsHTML(bw, all, a5) {
 ${body.replace(/ ❤/g, '\u00a0❤')}
       </div>
     </div>
-    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code · Graphics by Nano Banana 3<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
+    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code · Graphics by Nano Banana 3<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives uden aftale med ophavsmanden.")}</p>` : ''}
   </div>`;
   // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én.
   // Skriften er altid den samme (.rules-text) og må aldrig gøres mindre for at få plads
