@@ -945,9 +945,37 @@
   .sb-cell em { position: absolute; right: 1.2mm; top: 0.4mm; font-style: normal; font-size: 10pt; color: #c92a2a; }
   .sb-cell.five { background: #edf4ee; }
   .sb-cell.ten { background: #fbe6a2; border-color: #b98a1c; }
+  .sb-cell.last { background: #9e2a2b; border-color: #7c1d1f; }
+  .sb-cell.last b, .sb-cell.last em { color: #fff; }
+  /* Ny grafik: samme papir, kant og felter som kalenderen */
+  .cal-frame.sb-art { padding: 10mm 7.6mm 7.6mm; }
+  .sb-art .sb-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4mm; height: 18mm; margin-bottom: 1.6mm; }
+  .sb-art .sb-head h2 { font-size: 26pt; max-width: 80mm; text-align: center; }
+  .sb-art .cal-title { width: 52mm; height: 18mm; }
+  .sb-side { display: flex; align-items: center; gap: 4mm; min-width: 0; }
+  .sb-art .sb-start { flex: none; width: 40mm; height: 14.5mm; border: 0.5mm solid #23533a; font-family: Juleskrift, Georgia, serif; font-weight: 400; font-size: 27pt; letter-spacing: 0; line-height: 1; }
+  .sb-curl { flex: 1; min-width: 0; height: 6mm; }
+  .sb-cakes { justify-content: flex-end; gap: 2mm; }
+  .sb-cakes > div { width: 22mm; text-align: center; line-height: 1.1; }
+  .sb-cakes svg { display: block; width: 13mm; height: 12.4mm; margin: 0 auto; }
+  .sb-cakes div:has(small) svg { width: 10mm; height: 9.5mm; }
+  .sb-cakes strong { display: block; font-size: 10pt; color: #9e2a2b; }
+  .sb-cakes small { display: block; font-size: 6.5pt; font-weight: 600; white-space: nowrap; }
+  .sb-art .sb-grid { gap: 1.3mm; min-height: 0; }
+  .sb-art .sb-cell { background: #fffdf6; border: 0.4mm solid #8a6f50; border-radius: 1.6mm; }
+  .sb-art .sb-cell.five { background: #eef4ee; }
+  .sb-art .sb-cell.ten { background: #fbe6a2; border-color: #b98a1c; }
+  .sb-art .sb-cell.last { background: #9e2a2b; border-color: #7c1d1f; }
+  .sb-art .sb-cell b { inset: 0; display: flex; align-items: center; justify-content: center; font: 400 25pt/1 Juleskrift, Georgia, serif; color: #4f2e1f; }
+  .sb-art .sb-cell.last b { color: #fbf1da; }
+  .sb-heart { position: absolute; right: 1.1mm; top: 1.1mm; width: 3.4mm; height: 3.1mm; fill: #b3262b; }
+  .last .sb-heart { fill: #e9bd62; }
+  .sb-foot { margin: 1.4mm 0 0; font-size: 8.5pt; line-height: 1.2; text-align: center; color: #4f2e1f; }
   .bw-mode .sb-cell, .bw-mode .sb-start { background: #fff !important; border-color: #000; color: #000; }
   .bw-mode .sb-cell.ten { background: #e4e4e4 !important; }
-  .bw-mode .sb-cell em, .bw-mode .sb-head h2 { color: #000 !important; }
+  .bw-mode .sb-cell em, .bw-mode .sb-head h2, .bw-mode .sb-cell b, .bw-mode .sb-cakes strong, .bw-mode .sb-foot { color: #000 !important; }
+  .bw-mode .sb-heart { fill: #000 !important; }
+  .bw-mode .sb-cell.last { background: #000 !important; } .bw-mode .sb-cell.last :is(b, em) { color: #fff !important; } .bw-mode .last .sb-heart { fill: #fff !important; }
   #score-track { position: relative; height: 62px; margin: 0 0 10px; padding: 0 20px; background: #fff; border: 1px solid var(--border); border-radius: 9px; }
   #score-track[hidden] { display: none; }
   .track-line { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 5px; border-radius: 3px; background: #d8c9a6; }
@@ -2775,6 +2803,7 @@ const I18N_ROWS = [
   ["Juleknas – kortspil til print og computer", "Julknas – kortspel att skriva ut och spela på datorn", "Juleknas – kortspill til utskrift og datamaskin", "Meni pipariksi – tulostettava ja tietokoneella pelattava korttipeli", "Christmas Crunch – a card game to print and play online"],
   ["Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst.", "Spelet visas överst under Spela. Nytt spel och visning öppnas med ⚙️. Sidan öppnar den flik du använde senast.", "Spillet står øverst under Spill. Nytt spill og visning åpnes med ⚙️. Siden åpner den fanen du brukte sist.", "Peli on ylimpänä kohdassa Pelaa. Uusi peli ja näkymä avataan kohdasta ⚙️. Sivu avaa viimeksi käyttämäsi välilehden.", "The game is at the top under Play. Open new game and display with ⚙️. The page opens the tab you used last."],
   ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.","Sidan har blivit mer överskådlig: kortare meny, tydligare val för utskrift och de tekniska inställningarna är hopfällda från början.","Siden er blitt mer oversiktlig: kortere meny, tydeligere valg for utskrift, og de tekniske innstillingene er foldet sammen fra start.","Sivu on nyt selkeämpi: lyhyempi valikko, selvemmät tulostusvalinnat ja tekniset asetukset ovat aluksi suljettuina.","The page is easier to overview: a shorter menu, clearer print options, and the technical settings are folded from the start."],
+  ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik.", "Poängtavlan är ritad i samma stil som kalendern när du använder den nya grafiken.", "Poengtavlen er tegnet i samme stil som kalenderen når du bruker den nye grafikken.", "Pistetaulu on piirretty kalenterin tyyliin, kun käytät uutta grafiikkaa.", "The score board is drawn in the same style as the calendar when you use the new artwork."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2823,6 +2852,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.21.0", items: ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik."] },
   { v: "2.20.0", items: ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.", "Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst."] },
   { v: "2.19.1", items: ["Teksten på regelbogens forside følger nu bannerets bue."] },
   { v: "2.19.0", items: ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads."] },
@@ -4690,19 +4720,36 @@ function buildSecretSlipsHTML(all) {
 }
 
 // Fælles scoreboard (liggende): 100 felter med 10 i hver række, så +10 er én række ned
-function buildScoreBoardHTML(all) {
+function buildScoreBoardHTML(all, bw) {
+  // Med ny grafik er det i samme stil som kalenderen: papir, kant, malet titel og håndskrevne tal. Felt 100 ligner juleaften
+  const framed = calendarArtReady(), name = framed && !all ? boardName() : L("Juleknas"), title = framed && { Juleknas: 'TITEL_FLAD', 'Småknas': 'TITEL_FLAD_SMÅKNAS' }[name];
+  const heart = framed ? '<svg class="sb-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C4 14.5 1 11 1 6.8 1 3.4 3.6 1 6.7 1 9 1 11 2.3 12 4.5 13 2.3 15 1 17.3 1 20.4 1 23 3.4 23 6.8 23 11 20 14.5 12 21Z"/></svg>' : '<em>♥</em>';
   const cells = Array.from({ length: 100 }, (_, i) => {
     const n = i + 1;
-    return `<div class="sb-cell ${n % 10 === 0 ? 'ten' : n % 5 === 0 ? 'five' : ''}"><b>${n}</b>${n % 10 === 0 ? '<em>♥</em>' : ''}</div>`;
+    return `<div class="sb-cell ${n === 100 ? 'last' : n % 10 === 0 ? 'ten' : n % 5 === 0 ? 'five' : ''}">${n === 100 && framed ? calendarStars(bw, [[62, 78, 34], [118, 176, 18], [58, 268, 26], [500, 190, 18], [548, 268, 30]], 604) : ''}<b>${n}</b>${n % 10 === 0 ? heart : ''}</div>`;
   }).join('');
-  return `<div class="a4-landscape-sheet">
+  const worth = c => all ? perEdition(all.groups(d => d.recipeHearts[c.id])) : c.hearts;
+  const move = L("Ryk din brik 1 felt frem pr. ❤"), past = L("Forbi 100? Begynd forfra, og læg 100 til.");
+  if (!framed) return `<div class="a4-landscape-sheet">
     <div class="cal-frame sb-frame">
       <div class="sb-head">
         <div class="sb-start">${L("START")}</div>
-        <h2>${L("Juleknas")}</h2>
-        <div class="sb-help"><strong>${L("Ryk din brik 1 felt frem pr. ❤")}:</strong> ${COOKIE_DEFS.map(c => `${c.name} ${all ? perEdition(all.groups(d => d.recipeHearts[c.id])) : c.hearts}`).join(' · ')}<br>${L("Forbi 100? Begynd forfra, og læg 100 til.")}</div>
+        <h2>${name}</h2>
+        <div class="sb-help"><strong>${move}:</strong> ${COOKIE_DEFS.map(c => `${c.name} ${worth(c)}`).join(' · ')}<br>${past}</div>
       </div>
       <div class="sb-grid">${cells}</div>
+    </div>
+  </div>`;
+  const start = L("START");
+  return `<div class="a4-landscape-sheet">
+    <div class="cal-frame has-art sb-frame sb-art"><svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>
+      <div class="sb-head">
+        <div class="sb-side"><div class="sb-start">${start[0] + start.slice(1).toLowerCase()}</div>${hasArt('SNIRKEL') ? `<svg class="sb-curl" viewBox="0 0 1200 135" style="${artGray(bw)}">${artImage('SNIRKEL', 0, 0, 1200, 135)}</svg>` : ''}</div>
+        ${title ? `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name}" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}
+        <div class="sb-side sb-cakes">${COOKIE_DEFS.map(c => `<div title="${c.name}">${getCardSVG(c.id, bw)}<strong>${String(worth(c)).replace(/^(\d+)( \((.*)\))?$/, (m, n, x, more) => `${n} ❤${more ? `<small>${more} ❤</small>` : ''}`)}</strong></div>`).join('')}</div>
+      </div>
+      <div class="sb-grid">${cells}</div>
+      <p class="sb-foot"><strong>${move}.</strong> ${past}</p>
     </div>
   </div>`;
 }
@@ -4799,6 +4846,11 @@ function renderCandlesSVG(count, bw) {
 }
 
 const calendarArtReady = () => ['ADVENTSLYS', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_FLAD', 'TITEL_FLAD_SMÅKNAS'].every(hasArt);
+// Små stjerner på juleaften: [x, y, størrelse]
+const calendarStars = (bw, list, width = 383) => `<svg class="cal-stars" viewBox="0 0 ${width} 338" aria-hidden="true">${(list || [[46, 62, 21], [98, 30, 10], [192, 40, 14], [292, 32, 10], [336, 78, 21], [66, 146, 9], [36, 232, 15], [322, 168, 9], [348, 248, 15], [26, 302, 9], [357, 302, 9]]).map(([x, y, r]) => {
+  const k = r * 0.14;
+  return `<path d="M${x} ${y - r} Q${x + k} ${y - k} ${x + r * 0.7} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r * 0.7} ${y} Q${x - k} ${y - k} ${x} ${y - r} Z" fill="${bw ? '#ffffff' : '#e9bd62'}"/>`;
+}).join('')}</svg>`;
 function buildCalendarSheetHTML(bw) {
   const rules = calRules();
   const advMap = { 2: { c: 1, b: rules.advent[2] }, 9: { c: 2, b: rules.advent[9] }, 16: { c: 3, b: rules.advent[16] }, 23: { c: 4, b: rules.advent[23] } };
@@ -4821,11 +4873,7 @@ function buildCalendarSheetHTML(bw) {
     return word('cal-plus', 400, 128, painted ? 'PLUS_KORT' : '', text, 160, 112, painted ? b - 1 : 0);
   };
 
-  // Små stjerner på juleaften: [x, y, størrelse]
-  const stars = `<svg class="cal-stars" viewBox="0 0 383 338" aria-hidden="true">${[[46, 62, 21], [98, 30, 10], [192, 40, 14], [292, 32, 10], [336, 78, 21], [66, 146, 9], [36, 232, 15], [322, 168, 9], [348, 248, 15], [26, 302, 9], [357, 302, 9]].map(([x, y, r]) => {
-    const k = r * 0.14;
-    return `<path d="M${x} ${y - r} Q${x + k} ${y - k} ${x + r * 0.7} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r * 0.7} ${y} Q${x - k} ${y - k} ${x} ${y - r} Z" fill="${bw ? '#ffffff' : '#e9bd62'}"/>`;
-  }).join('')}</svg>`;
+  const stars = calendarStars(bw);
 
   let tiles = '';
   for (let d = 1; d <= 24; d++) {
@@ -5008,7 +5056,7 @@ function renderPrintSheets(all) {
     }
     if (orient === 'landscape' && usesSheet() && document.getElementById('pr-inc-board').checked) { // til sidst, så for- og bagsider passer sammen
       captions.push(L("Scoreboard (1 pr. spil)"));
-      sheets.push(buildScoreBoardHTML(all));
+      sheets.push(buildScoreBoardHTML(all, bw));
     }
   }
 
