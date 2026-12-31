@@ -1409,6 +1409,19 @@
   .card-pick.both { display: flex; flex-direction: column; align-items: center; width: 82px; height: 88px; padding: 4px 2px 2px; font-family: inherit; }
   .card-pick.both svg { flex: none; width: 46px; height: 46px; }
   .ui-slot.icon .slot-text { display: block; margin-top: 2px; font-size: 11px; line-height: 1.1; }
+  /* Angreb: drillekortets tegning med en pil hen mod det, det rammer */
+  .hit-pics { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .hit-pics svg { flex: none; width: 88px; height: 88px; }
+  .hit-pics .hit-arrow { width: 48px; height: 32px; }
+  .choice-q { flex: 1 0 100%; margin: 0; text-align: center; font-size: 16px; font-weight: 800; }
+  .choice-tiles { flex: 1 0 100%; display: flex; gap: 8px; }
+  .choice-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border: 3px solid #cfc5b2; border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; line-height: 1.2; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+  .choice-tile.go { border-color: var(--green); background: var(--pick-bg); }
+  .choice-tile:hover { box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .choice-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .choice-tile svg { width: 76px; height: 76px; }
+  .choice-tile strong { font-size: 15px; }
+  .choice-tile small { font-size: 12px; }
   #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
   /* ---- Som det printede spil: de rigtige ark og kort, skaleret ned ---- */
   .look-table .view-prefs > .app-only { display: none; }
@@ -1417,7 +1430,7 @@
   .table-on .game-layout { padding: 14px; border-radius: 14px; background: #7d5534 repeating-linear-gradient(91deg, rgba(40,20,6,.16) 0 2px, transparent 2px 26px, rgba(255,220,170,.06) 26px 29px, transparent 29px 61px); box-shadow: inset 0 0 50px rgba(30,12,0,.45); }
   .table-on .opponents-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .table-on .opp-panel { padding: 7px; font-size: 13px; background: #fdf8ec; }
-  .table-on button.opp-panel.tgt { background: var(--pick-bg); }
+  .table-on button.opp-panel.tgt { background: #c9e3cf; }
   .table-on .opp-panel .t-sheet { margin-top: 6px; }
   .table-on .player-board-ui { padding: 8px 10px 10px; background: #fdf8ec; }
   .t-sheet { position: relative; width: 100%; aspect-ratio: 297 / 209.5; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: 0 2px 7px rgba(30,12,0,.4); }
@@ -1441,6 +1454,9 @@
   /* Tomme felter, der kan lægges på: gråt motiv på grøn bund, så kun lagte kort har farver */
   .t-cell:is(.hint, .tgt) .board-slot-gray { background: #c9e3cf; }
   .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; mix-blend-mode: multiply; border-color: transparent; }
+  /* Mål for et angreb: lagte kort og hele rækker får samme grønne bund. Farverne kan stadig ses igennem */
+  .t-row.tgt { position: relative; isolation: isolate; }
+  .t-row.tgt::after, .t-cell.laid.tgt::after, .t-cell.act::after { content: ''; position: absolute; inset: 0; border-radius: 1.5mm; background: #b5dabd; mix-blend-mode: multiply; pointer-events: none; }
   .t-cell.picked { outline: 1.6mm solid var(--ink); }
   .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Juleikoner, Georgia, serif; transition: left .5s, top .5s; }
   .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
@@ -1454,6 +1470,8 @@
   #table-center .t-sheet + .t-sheet { margin-top: 12px; }
   .table-on .hand-cards { display: flex; flex-wrap: wrap; gap: 10px; }
   .table-on .hand-card-btn { --k: .78; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: calc(1.6mm * var(--k)); background: none; }
+  .hand-card-btn.back { pointer-events: none; }
+  .hand-card-btn.back .hand-art { display: flex; align-items: center; justify-content: center; font-size: 30px; }
   .table-on .hand-card-btn.dim { opacity: .8; }
   .table-on .hand-card-btn:not(.dim):hover { transform: translateY(-4px); }
   .table-on .hand-card-btn.many .t-card { box-shadow: 2px 2px 0 #fff, 3px 3px 0 #8d7a5c, 5px 5px 0 #fff, 6px 6px 0 #8d7a5c; }
@@ -2620,6 +2638,23 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur.", "När spelet börjar ligger dina kort med baksidan upp tills du börjar din första tur.", "Når spillet begynner, ligger kortene dine med baksiden opp til du starter din første tur.", "Pelin alussa korttisi ovat kuvapuoli alaspäin, kunnes aloitat ensimmäisen vuorosi.", "When the game begins, your cards are face down until you start your first turn."],
+  ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger.", "När någon spelar ett busekort mot dig kan du nu se vad det träffar och välja mellan stora rutor med teckningar.", "Når noen spiller et rampekort mot deg, kan du nå se hva det treffer, og velge mellom store felter med tegninger.", "Kun joku pelaa jekkukortin sinua vastaan, näet nyt mihin se osuu ja valitset suurista kuvallisista ruuduista.", "When someone plays a mischief card on you, you can now see what it hits and choose between big picture buttons."],
+  // Drillekort mod dig: de store valg
+  ["Hvad gør du?", "Vad gör du?", "Hva gjør du?", "Mitä teet?", "What do you do?"],
+  ["Luk døren", "Stäng dörren", "Lukk døren", "Sulje ovi", "Shut the door"],
+  ["Kortet stoppes", "Kortet stoppas", "Kortet stoppes", "Kortti pysähtyy", "Stops the card"],
+  ["Send tilbage", "Skicka tillbaka", "Send tilbake", "Palauta", "Send it back"],
+  ["til {0}", "till {0}", "til {0}", "Kohde: {0}", "to {0}"],
+  ["Tag imod", "Ta emot", "Ta imot", "Ota vastaan", "Accept it"],
+  ["Du mister {2}", "Du förlorar {2}", "Du mister {2}", "Menetät: {2}", "You lose {2}"],
+  ["1 ekstra bagetid", "1 extra gräddningstid", "1 ekstra steketid", "1 lisäpaistoaika", "1 extra baking time"],
+  ["Kagen brænder på", "Kakan bränns", "Kaken blir svidd", "Leivonnainen palaa", "The cookie burns"],
+  ["Rækkerne byttes", "Raderna byts", "Radene byttes", "Rivit vaihtuvat", "The rows are swapped"],
+  ["Du mister et kort", "Du förlorar ett kort", "Du mister et kort", "Menetät kortin", "You lose a card"],
+  ["Din ovn låses", "Din ugn låses", "Ovnen din låses", "Uunisi lukitaan", "Your oven is locked"],
+  ["Opskriften klistrer", "Receptet blir kladdigt", "Oppskriften klistrer", "Resepti tahmaantuu", "The recipe gets sticky"],
+  ["Rod på din plade", "Röra på din spelplan", "Rot på brettet ditt", "Sotku laudallasi", "A mess on your board"],
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
@@ -3269,7 +3304,7 @@ const I18N_ROWS = [
   ["Din Spilleplade","Din spelplan","Spillebrettet ditt","Pelilautasi","Your board"],["Din lukkede kagedåse: {0} færdige opskriftskort","Din stängda kakburk: {0} receptkort","Den lukkede kakeboksen din: {0} oppskriftskort","Suljettu keksipurkkisi: {0} reseptikorttia","Your closed cookie tin: {0} recipe cards"],["{0} kager i dåsen","{0} kakor i burken","{0} kaker i boksen","{0} purkissa","{0} in the tin"],["(åbnes 24. dec.)","(öppnas 24 dec)","(åpnes 24. des.)","(avataan 24.12.)","(opens 24 Dec)"],
   ["Færdig straks","Klar direkt","Ferdig straks","Heti valmis","Done at once"],["Ovn ({0} ur)","Ugn ({0} ⏲)","Ovn ({0} ⏲)","Uuni ({0} ⏲)","Oven ({0} ⏲)"],["🔥 I ovnen: {0} ur","🔥 I ugnen: {0} ⏲","🔥 I ovnen: {0} ⏲","🔥 Uunissa: {0} ⏲","🔥 Baking: {0} ⏲"],["🔥 I ovnen: {0} ur – vælg","🔥 I ugnen: {0} ⏲ – välj","🔥 I ovnen: {0} ⏲ – velg","🔥 Uunissa: {0} ⏲ – valitse","🔥 Baking: {0} ⏲ – choose"],["(★ Hof 2x)","(★ Hov 2x)","(★ Hoff 2x)","(★ Hovi 2x)","(★ Royal 2x)"],["🔒 Låst","🔒 Låst","🔒 Låst","🔒 Lukossa","🔒 Locked"],["🔒 Låst – Lås op (2 ens)","🔒 Låst – Lås upp (2 lika)","🔒 Låst – Lås opp (2 like)","🔒 Lukossa – Avaa (2 samaa)","🔒 Locked – Unlock (2 alike)"],["🍪 Bag færdig nu","🍪 Grädda klart nu","🍪 Stek ferdig nå","🍪 Paista valmiiksi","🍪 Finish now"],["🔥 Sæt i ovn ({0} ur)","🔥 In i ugnen ({0} ⏲)","🔥 Sett i ovnen ({0} ⏲)","🔥 Uuniin ({0} ⏲)","🔥 Bake ({0} ⏲)"],["👑 + Hofleverandør","👑 + Hovleverantör","👑 + Hoffleverandør","👑 + Hovihankkija","👑 + Royal warrant"],["Læg på {0}, felt {1}: {2}","Lägg på {0}, fält {1}: {2}","Legg på {0}, felt {1}: {2}","Aseta: {0}, ruutu {1}: {2}","Place on {0}, space {1}: {2}"],
   ["Din hånd ({0} kort)","Din hand ({0} kort)","Hånden din ({0} kort)","Kätesi ({0} korttia)","Your hand ({0} cards)"],["Rød kant: spilles først","Röd kant: spelas först","Rød kant: spilles først","Punainen reuna: pelaa ensin","Red edge: play first"],["Rød kant: skal lægges på pladen","Röd kant: måste läggas ut","Rød kant: må legges ut","Punainen reuna: aseta laudalle","Red edge: must be placed"],["Ingen kort på hånden.","Inga kort på handen.","Ingen kort på hånden.","Ei kortteja kädessä.","No cards in hand."],
-  ["🎲 Spil igen","🎲 Spela igen","🎲 Spill igjen","🎲 Pelaa uudelleen","🎲 Play again"],["Annuller","Avbryt","Avbryt","Peruuta","Cancel"],["⏳ {0} tager sin tur...","⏳ {0} spelar...","⏳ {0} spiller...","⏳ {0} pelaa...","⏳ {0} is playing..."],["Tjek ovnen (-1 bagetid)","Kolla ugnen (-1 tid)","Sjekk ovnen (-1 steketid)","Tarkista uuni (-1 aika)","Check the oven (-1 time)"],["Træk kort ({0} stk.)","Dra kort ({0} st.)","Trekk kort ({0} stk.)","Nosta kortit ({0} kpl)","Draw cards ({0})"],["🎁 Spil Pakkeleg (obligatorisk)","🎁 Spela Paketlek (obligatoriskt)","🎁 Spill Pakkelek (obligatorisk)","🎁 Pelaa Pakettileikki (pakollinen)","🎁 Play Pass the Parcel (mandatory)"],["👆 Tryk på et felt til <strong>{0}</strong>","👆 Tryck på ett fält för <strong>{0}</strong>","👆 Trykk på et felt til <strong>{0}</strong>","👆 Valitse ruutu kortille <strong>{0}</strong>","👆 Tap a space for <strong>{0}</strong>"],["✔ Afslut din tur","✔ Avsluta din tur","✔ Avslutt turen din","✔ Lopeta vuorosi","✔ End your turn"],
+  ["🎲 Spil igen","🎲 Spela igen","🎲 Spill igjen","🎲 Pelaa uudelleen","🎲 Play again"],["Annuller","Avbryt","Avbryt","Peruuta","Cancel"],["⏳ {0} tager sin tur...","⏳ {0} spelar...","⏳ {0} spiller...","⏳ {0} pelaa...","⏳ {0} is playing..."],["Tjek ovnen (-1 bagetid)","Kolla ugnen (-1 tid)","Sjekk ovnen (-1 steketid)","Tarkista uuni (-1 aika)","Check the oven (-1 time)"],["Træk {0} kort","Dra {0} kort","Trekk {0} kort","Nosta {0} korttia","Draw {0} cards"],["🎁 Spil Pakkeleg (obligatorisk)","🎁 Spela Paketlek (obligatoriskt)","🎁 Spill Pakkelek (obligatorisk)","🎁 Pelaa Pakettileikki (pakollinen)","🎁 Play Pass the Parcel (mandatory)"],["👆 Tryk på et felt til <strong>{0}</strong>","👆 Tryck på ett fält för <strong>{0}</strong>","👆 Trykk på et felt til <strong>{0}</strong>","👆 Valitse ruutu kortille <strong>{0}</strong>","👆 Tap a space for <strong>{0}</strong>"],["✔ Afslut din tur","✔ Avsluta din tur","✔ Avslutt turen din","✔ Lopeta vuorosi","✔ End your turn"],
   // Spil: log
   ["🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.","🎄 Nytt spel ({0}) med {1} spelare och {2} kort. {3}.","🎄 Nytt spill ({0}) med {1} spillere og {2} kort. {3}.","🎄 Uusi peli ({0}): {1} pelaajaa, {2} korttia. {3}.","🎄 New game ({0}) with {1} players and {2} cards. {3}."],["🔄 Afkastbunken blev blandet til ny trækbunke.","🔄 Slänghögen blandades till en ny kortlek.","🔄 Kastebunken ble stokket til ny trekkbunke.","🔄 Poistopakka sekoitettiin uudeksi nostopakaksi.","🔄 The discard pile was shuffled into a new draw pile."],["📅 Kalenderen rykker til {0}. december.","📅 Kalendern flyttas till {0} december.","📅 Kalenderen flyttes til {0}. desember.","📅 Kalenteri siirtyy: {0}.12.","📅 The calendar moves to {0} December."],["🎅 Det er 24. december! Alle får én sidste tur.","🎅 Det är 24 december! Alla får en sista tur.","🎅 Det er 24. desember! Alle får én siste tur.","🎅 On 24.12.! Kaikki saavat yhden viimeisen vuoron.","🎅 It is 24 December! Everyone gets one last turn."],
   ["🍪 Du bagte {0} færdig og lagde {1} opskriftskort i din kagedåse!","🍪 Du bakade klart {0} och lade {1} receptkort i din kakburk!","🍪 Du bakte ferdig {0} og la {1} oppskriftskort i kakeboksen din!","🍪 Sinulla valmistui: {0}. Laitoit purkkiisi {1} reseptikorttia!","🍪 You finished {0} and put {1} recipe cards in your tin!"],["🍪 {2} bagte {0} færdig og lagde {1} opskriftskort i sin kagedåse!","🍪 {2} bakade klart {0} och lade {1} receptkort i sin kakburk!","🍪 {2} bakte ferdig {0} og la {1} oppskriftskort i kakeboksen sin!","🍪 {2}: valmistui {0}, {1} reseptikorttia purkkiin!","🍪 {2} finished {0} and put {1} recipe cards in the tin!"],["🔥 RØG I KØKKENET! Du glemte at tjekke ovnen før korttræk – dine {0} brændte på!","🔥 RÖK I KÖKET! Du glömde kolla ugnen innan du drog – dina {0} brändes vid!","🔥 RØYK PÅ KJØKKENET! Du glemte å sjekke ovnen før du trakk – {0} ble svidd!","🔥 SAVUA KEITTIÖSSÄ! Unohdit tarkistaa uunin ennen nostamista – paloi: {0}!","🔥 SMOKE IN THE KITCHEN! You forgot to check the oven before drawing – your {0} burned!"],["⚠️ Du glemte ovnen til {0} – de {1} bagetider bliver liggende!","⚠️ Du glömde ugnen för {0} – {1} gräddningstider ligger kvar!","⚠️ Du glemte ovnen til {0} – {1} steketider blir liggende!","⚠️ Unohdit uunin ({0}) – {1} paistoaikaa jää jäljelle!","⚠️ You forgot the oven for {0} – {1} baking times stay!"],["🃏 Du trak {0} kort.","🃏 Du drog {0} kort.","🃏 Du trakk {0} kort.","🃏 Nostit {0} korttia.","🃏 You drew {0} cards."],["🃏 Du trak {0} kort (inkl. +{1} adventsbonus).","🃏 Du drog {0} kort (inkl. +{1} adventsbonus).","🃏 Du trakk {0} kort (inkl. +{1} adventsbonus).","🃏 Nostit {0} korttia (sis. +{1} adventtibonus).","🃏 You drew {0} cards (incl. +{1} Advent bonus)."],
@@ -3289,7 +3324,7 @@ const I18N_ROWS = [
   ["Du flyttede <strong>{2}</strong> hos {1}: {3} → {4}.","Du flyttade <strong>{2}</strong> hos {1}: {3} → {4}.","Du flyttet <strong>{2}</strong> hos {1}: {3} → {4}.","Siirsit: <strong>{2}</strong> ({1}): {3} → {4}.","You moved <strong>{2}</strong> on {1}'s board: {3} → {4}."],["<strong>{0}</strong> flyttede <strong>{2}</strong> fra dine {3} til {4}.","<strong>{0}</strong> flyttade <strong>{2}</strong> från dina {3} till {4}.","<strong>{0}</strong> flyttet <strong>{2}</strong> fra {3} til {4} på brettet ditt.","<strong>{0}</strong> siirsi laudallasi: <strong>{2}</strong>, {3} → {4}.","<strong>{0}</strong> moved <strong>{2}</strong> from your {3} to {4}."],["<strong>{0}</strong> flyttede <strong>{2}</strong> hos {1}: {3} → {4}.","<strong>{0}</strong> flyttade <strong>{2}</strong> hos {1}: {3} → {4}.","<strong>{0}</strong> flyttet <strong>{2}</strong> hos {1}: {3} → {4}.","<strong>{0}</strong> siirsi: <strong>{2}</strong> ({1}): {3} → {4}.","<strong>{0}</strong> moved <strong>{2}</strong> on {1}'s board: {3} → {4}."],
   ["Du fik <strong>{0}</strong>.","Du fick <strong>{0}</strong>.","Du fikk <strong>{0}</strong>.","Sait: <strong>{0}</strong>.","You got <strong>{0}</strong>."],["Du mistede <strong>{0}</strong>.","Du förlorade <strong>{0}</strong>.","Du mistet <strong>{0}</strong>.","Menetit: <strong>{0}</strong>.","You lost <strong>{0}</strong>."],["Den låses op med 2 ens ingredienser.","Den låses upp med 2 lika ingredienser.","Den låses opp med 2 like ingredienser.","Se avataan 2 samanlaisella aineksella.","Unlock it with 2 matching ingredients."],["Risengrød på loftet!","Gröt på loftet!","Grøt på loftet!","Puuro ullakolla!","Attic Porridge!"],["Døren er lukket!","Dörren är stängd!","Døren er stengt!","Ovi on kiinni!","The Door Is Shut!"],["<strong>{0}</strong> sendte <strong>{1}</strong> tilbage mod dig.","<strong>{0}</strong> skickade tillbaka <strong>{1}</strong> mot dig.","<strong>{0}</strong> sendte <strong>{1}</strong> tilbake mot deg.","<strong>{0}</strong> palautti sinulle kortin <strong>{1}</strong>.","<strong>{0}</strong> sent <strong>{1}</strong> back at you."],["Kortet røg retur.","Kortet skickades tillbaka.","Kortet gikk i retur.","Kortti palautettiin.","The card went back."],["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>.","<strong>{0}</strong> stoppade ditt kort <strong>{1}</strong>.","<strong>{0}</strong> stoppet kortet ditt <strong>{1}</strong>.","<strong>{0}</strong> pysäytti korttisi <strong>{1}</strong>.","<strong>{0}</strong> stopped your card <strong>{1}</strong>."],["🚪 Du stoppede {0}s {1}.","🚪 Du stoppade {0}s {1}.","🚪 Du stoppet {0}s {1}.","🚪 Pysäytit kortin {1} ({0}).","🚪 You stopped {0}'s {1}."],["🥣 {0} spillede Risengrød på loftet mod {1}!","🥣 {0} spelade Gröt på loftet mot {1}!","🥣 {0} spilte Grøt på loftet mot {1}!","🥣 {0} pelasi Puuron korttia {1} vastaan!","🥣 {0} played Attic Porridge against {1}!"],["🚪 {0} stoppede {1} med Døren er lukket!","🚪 {0} stoppade {1} med Dörren är stängd!","🚪 {0} stoppet {1} med Døren er stengt!","🚪 {0} pysäytti kortin {1}: Ovi on kiinni!","🚪 {0} stopped {1} with The Door Is Shut!"],["🥣 Risengrød stoppede {0}. Der var intet at ramme.","🥣 Gröt stoppade {0}. Det fanns inget att träffa.","🥣 Grøt stoppet {0}. Det var ingenting å treffe.","🥣 Puuro pysäytti kortin {0}. Kohdetta ei ollut.","🥣 Porridge stopped {0}. There was nothing to hit."],["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>, men sendte ikke noget tilbage.","<strong>{0}</strong> stoppade ditt kort <strong>{1}</strong> men skickade inget tillbaka.","<strong>{0}</strong> stoppet kortet ditt <strong>{1}</strong>, men sendte ingenting tilbake.","<strong>{0}</strong> pysäytti korttisi <strong>{1}</strong>, mutta ei palauttanut mitään.","<strong>{0}</strong> stopped your card <strong>{1}</strong> but sent nothing back."],["Du stoppede <strong>{1}</strong>. Der var ikke noget at ramme hos <strong>{0}</strong>.","Du stoppade <strong>{1}</strong>. Det fanns inget att träffa hos <strong>{0}</strong>.","Du stoppet <strong>{1}</strong>. Det var ingenting å treffe hos <strong>{0}</strong>.","Pysäytit kortin <strong>{1}</strong>. Kohdetta ei ollut: <strong>{0}</strong>.","You stopped <strong>{1}</strong>. There was nothing to hit on <strong>{0}</strong>'s board."],
   ["{0} vender om! Tryk hos <strong>{1}</strong> på {2}.","{0} vänder! Tryck hos <strong>{1}</strong> på {2}.","{0} snur! Trykk hos <strong>{1}</strong> på {2}.","{0} kääntyy! Valitse (<strong>{1}</strong>): {2}.","{0} turns around! On <strong>{1}</strong>'s board, tap {2}."],["den ingrediens, du vil stjæle","den ingrediens du vill stjäla","ingrediensen du vil stjele","varastettava aines","the ingredient you want to steal"],["den kage, der skal have 1 ekstra bagetid","den kaka som ska få 1 extra gräddningstid","kaken som skal få 1 ekstra steketid","1 lisäpaistoajan saaja","the bake that gets 1 extra baking time"],["den kage, der skal brænde på","den kaka som ska brännas vid","kaken som skal svis","poltettava leivonnainen","the bake that should burn"],["den kage, hvis ovn skal låses","den kaka vars ugn ska låsas","kaken der ovnen skal låses","lukittava uuni","the bake whose oven should be locked"],["den række, du vil bytte med din egen","den rad du vill byta mot din egen","raden du vil bytte med din egen","omaasi vaihdettava rivi","the row you want to swap with your own"],["Byt ikke","Byt inte","Ikke bytt","Älä vaihda","Don't swap"],["Du har flyttet 2 kort.","Du har flyttat 2 kort.","Du har flyttet 2 kort.","Olet siirtänyt 2 korttia.","You have moved 2 cards."],["Tryk på en tom plads til <strong>{0}</strong>.","Tryck på en tom plats för <strong>{0}</strong>.","Trykk på en tom plass til <strong>{0}</strong>.","Valitse tyhjä ruutu: <strong>{0}</strong>.","Tap an empty space for <strong>{0}</strong>."],["Tryk på et kort hos {0}, der skal flyttes ({1} tilbage).","Tryck på ett kort hos {0} som ska flyttas ({1} kvar).","Trykk på et kort hos {0} som skal flyttes ({1} igjen).","Valitse siirrettävä kortti ({0}, {1} jäljellä).","Tap a card on {0}'s board to move ({1} left)."],["Der er ikke flere kort, der kan flyttes.","Det finns inga fler kort att flytta.","Det er ikke flere kort som kan flyttes.","Siirrettäviä kortteja ei ole enempää.","There are no more cards to move."],["Fortryd","Ångra","Angre","Kumoa","Undo"],["Færdig","Klar","Ferdig","Valmis","Done"],["🌀 Du skabte rod hos {0}: {1}.","🌀 Du rörde till det hos {0}: {1}.","🌀 Du laget rot hos {0}: {1}.","🌀 Sotkit reseptejä ({0}): {1}.","🌀 You mixed things up for {0}: {1}."],
-  ["{0} er obligatorisk – spil det, før du slutter din tur.","{0} är obligatoriskt – spela det innan du avslutar din tur.","{0} er obligatorisk – spill det før du avslutter turen.","{0} on pakollinen – pelaa se ennen vuorosi lopettamista.","{0} is mandatory – play it before you end your turn."],["Tvangsplacering: Du har stadig {0} på hånden, som passer på din plade. Tryk på kortet og derefter på et felt.","Tvångsplacering: Du har fortfarande {0} på handen som passar på din spelplan. Tryck på kortet och sedan på ett fält.","Tvangsplassering: Du har fortsatt {0} på hånden som passer på brettet ditt. Trykk på kortet og deretter på et felt.","Pakkoasetus: Kädessäsi on vielä {0}, joka sopii laudallesi. Valitse kortti ja sitten ruutu.","Forced placement: You still have {0} in hand that fits your board. Tap the card and then a space."],["🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!","🔥 DU ROPADE RÖK I KÖKET! {0}s {1} brändes vid och slängdes!","🔥 DU ROPTE RØYK PÅ KJØKKENET! {0}s {1} ble svidd og kastet!","🔥 HUUSIT SAVUA KEITTIÖSSÄ! Paloi ja hylättiin: {1} ({0})!","🔥 YOU SHOUTED SMOKE IN THE KITCHEN! {0}'s {1} burned and was discarded!"],["🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!","🔥 Rök i köket hos {0}! Gräddningstiderna på {1} låg kvar!","🔥 Røyk på kjøkkenet hos {0}! Steketidene på {1} ble liggende!","🔥 Savua keittiössä ({0})! Paistoajat jäivät: {1}!","🔥 Smoke in {0}'s kitchen! The baking times on {1} stay!"],["💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!","💨 {0} sträckte sig efter kortleken utan att kolla sin ugn!","💨 {0} strakte seg etter trekkbunken uten å sjekke ovnen sin!","💨 {0} kurotti nostopakkaa tarkistamatta uuniaan!","💨 {0} reached for the draw pile without checking the oven!"],["🥣 Spil Risengrød på loftet (Send tilbage!)","🥣 Spela Gröt på loftet (skicka tillbaka!)","🥣 Spill Grøt på loftet (send tilbake!)","🥣 Pelaa Puuro ullakolla (palauta!)","🥣 Play Attic Porridge (send it back!)"],["🚪 Spil Døren er lukket! (Stop kortet)","🚪 Spela Dörren är stängd! (stoppa kortet)","🚪 Spill Døren er stengt! (stopp kortet)","🚪 Pelaa Ovi on kiinni! (pysäytä kortti)","🚪 Play The Door Is Shut! (stop the card)"],["Tag imod drillekortet","Ta emot busekortet","Ta imot rampekortet","Ota jekkukortti vastaan","Accept the mischief card"],["Drillekort mod dig!","Busekort mot dig!","Rampekort mot deg!","Jekku sinua vastaan!","Mischief against you!"],["🔓 {0} låste sin ovn til {1} op.","🔓 {0} låste upp sin ugn för {1}.","🔓 {0} låste opp ovnen sin til {1}.","🔓 {0} avasi uuninsa: {1}.","🔓 {0} unlocked the oven for {1}."],["👵 {0} brugte Bedstes hjælp på {1}.","👵 {0} använde Mormors hjälp på {1}.","👵 {0} brukte Bestemors hjelp på {1}.","👵 {0} käytti Mummon apua: {1}.","👵 {0} used Grandma's Help on {1}."],["⚡ {0} brugte Turbo-bagning på {1}.","⚡ {0} använde Turbobakning på {1}.","⚡ {0} brukte Turbobaking på {1}.","⚡ {0} käytti Turbopaistoa: {1}.","⚡ {0} used Turbo Baking on {1}."],["💨 {0} brugte Varmluft på {1}.","💨 {0} använde Varmluft på {1}.","💨 {0} brukte Varmluft på {1}.","💨 {0} käytti Kiertoilmaa: {1}.","💨 {0} used Hot Air on {1}."],
+  ["{0} er obligatorisk – spil det, før du slutter din tur.","{0} är obligatoriskt – spela det innan du avslutar din tur.","{0} er obligatorisk – spill det før du avslutter turen.","{0} on pakollinen – pelaa se ennen vuorosi lopettamista.","{0} is mandatory – play it before you end your turn."],["Tvangsplacering: Du har stadig {0} på hånden, som passer på din plade. Tryk på kortet og derefter på et felt.","Tvångsplacering: Du har fortfarande {0} på handen som passar på din spelplan. Tryck på kortet och sedan på ett fält.","Tvangsplassering: Du har fortsatt {0} på hånden som passer på brettet ditt. Trykk på kortet og deretter på et felt.","Pakkoasetus: Kädessäsi on vielä {0}, joka sopii laudallesi. Valitse kortti ja sitten ruutu.","Forced placement: You still have {0} in hand that fits your board. Tap the card and then a space."],["🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!","🔥 DU ROPADE RÖK I KÖKET! {0}s {1} brändes vid och slängdes!","🔥 DU ROPTE RØYK PÅ KJØKKENET! {0}s {1} ble svidd og kastet!","🔥 HUUSIT SAVUA KEITTIÖSSÄ! Paloi ja hylättiin: {1} ({0})!","🔥 YOU SHOUTED SMOKE IN THE KITCHEN! {0}'s {1} burned and was discarded!"],["🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!","🔥 Rök i köket hos {0}! Gräddningstiderna på {1} låg kvar!","🔥 Røyk på kjøkkenet hos {0}! Steketidene på {1} ble liggende!","🔥 Savua keittiössä ({0})! Paistoajat jäivät: {1}!","🔥 Smoke in {0}'s kitchen! The baking times on {1} stay!"],["💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!","💨 {0} sträckte sig efter kortleken utan att kolla sin ugn!","💨 {0} strakte seg etter trekkbunken uten å sjekke ovnen sin!","💨 {0} kurotti nostopakkaa tarkistamatta uuniaan!","💨 {0} reached for the draw pile without checking the oven!"],["Drillekort mod dig!","Busekort mot dig!","Rampekort mot deg!","Jekku sinua vastaan!","Mischief against you!"],["🔓 {0} låste sin ovn til {1} op.","🔓 {0} låste upp sin ugn för {1}.","🔓 {0} låste opp ovnen sin til {1}.","🔓 {0} avasi uuninsa: {1}.","🔓 {0} unlocked the oven for {1}."],["👵 {0} brugte Bedstes hjælp på {1}.","👵 {0} använde Mormors hjälp på {1}.","👵 {0} brukte Bestemors hjelp på {1}.","👵 {0} käytti Mummon apua: {1}.","👵 {0} used Grandma's Help on {1}."],["⚡ {0} brugte Turbo-bagning på {1}.","⚡ {0} använde Turbobakning på {1}.","⚡ {0} brukte Turbobaking på {1}.","⚡ {0} käytti Turbopaistoa: {1}.","⚡ {0} used Turbo Baking on {1}."],["💨 {0} brugte Varmluft på {1}.","💨 {0} använde Varmluft på {1}.","💨 {0} brukte Varmluft på {1}.","💨 {0} käytti Kiertoilmaa: {1}.","💨 {0} used Hot Air on {1}."],
   ["Én fælles adventskalender til begge udgaver: +1, +2, +3 og +4 kort.", "En gemensam adventskalender för båda versionerna: +1, +2, +3 och +4 kort.", "Én felles adventskalender til begge utgavene: +1, +2, +3 og +4 kort.", "Yksi yhteinen joulukalenteri molempiin versioihin: +1, +2, +3 ja +4 korttia.", "One shared Advent calendar for both editions: +1, +2, +3 and +4 cards."],
   ["Adventskalender", "Adventskalender", "Adventskalender", "Joulukalenteri", "Advent calendar"],
   ["Tom bagside til kalenderen", "Tom baksida till kalendern", "Tom bakside til kalenderen", "Kalenterin tyhjä kääntöpuoli", "Blank back of the calendar"],
@@ -3471,6 +3506,10 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.41.0", items: ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur."] },
+  { v: "2.40.1", items: [] }, // grøn bund på de felter, rækker og plader, du kan angribe
+  { v: "2.40.0", items: ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger."] },
+  { v: "2.39.4", items: [] }, // tegninger af drillekortet og det, det rammer, når du kan forsvare dig
   { v: "2.39.3", items: ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver."] },
   { v: "2.39.2", items: [] }, // billede og tekst, når linket deles på fx Facebook
   { v: "2.39.1", items: [] }, // "uden aftale med ophavsmanden" nederst på siden og i de printede regler
@@ -3648,7 +3687,7 @@ const ONE = {
   da: [[/(?<![\d.,])1 kager/g, "1 kage"], [/(?<![\d.,])1 bagetider/g, "1 bagetid"]],
   sv: [[/(?<![\d.,])1 kakor/g, "1 kaka"], [/(?<![\d.,])1 gräddningstider/g, "1 gräddningstid"]],
   no: [[/(?<![\d.,])1 kaker/g, "1 kake"], [/(?<![\d.,])1 steketider/g, "1 steketid"]],
-  fi: [[/\(1 korttia\)/g, "(1 kortti)"], [/^1 korttia$/, "1 kortti"], [/^\+1 KORTTIA$/, "+1 KORTTI"], [/^\+1 korttia/, "+1 kortti"]],
+  fi: [[/\(1 korttia\)/g, "(1 kortti)"], [/^1 korttia$/, "1 kortti"], [/^Nosta 1 korttia$/, "Nosta 1 kortti"], [/^\+1 KORTTIA$/, "+1 KORTTI"], [/^\+1 korttia/, "+1 kortti"]],
   en: [[/^\+1 CARDS$/, "+1 CARD"], [/(?<![\d.,])1 (recipe card|card|bake|baking time)s/g, "1 $1"]]
 };
 function langArg(a) {
@@ -7343,6 +7382,17 @@ function showAsk() {
   const p = me(), q = p.ask;
   if (q) ASK_UI[q.kind](p, q, val => { G.answered = q.id; send({ t: 'answer', id: q.id, val }); });
 }
+// Tegninger af drillekortet og det, det rammer, med en pil imellem
+function hitPicsHTML(ids) {
+  const arrow = '<svg class="hit-arrow" viewBox="0 0 48 32"><path d="M3 16H41M29 4L42 16L29 28" fill="none" stroke="#a3262a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const pics = (ids || []).filter(id => CARD_BY_ID[id] || COOKIE_BY_ID[id]).map(id => getCardSVG(id, false));
+  return pics.length ? `<div class="hit-pics" aria-hidden="true">${pics.join(arrow)}</div>` : '';
+}
+// Hvad der sker, hvis du tager imod drillekortet. {2} er ingrediensen som i ATTACK_TEXT
+const HURT_TEXT = {
+  NISSEN_STJÆLER: "Du mister {2}", NISSEN_OVN: "1 ekstra bagetid", BRÆNDT_PÅ: "Kagen brænder på", FORVEKSLEDE: "Rækkerne byttes",
+  LOMMETYV: "Du mister et kort", SPRÆNGT_SIKRING: "Din ovn låses", KLISTRET: "Opskriften klistrer", ROD_OPSKRIFT: "Rod på din plade"
+};
 const ASK_UI = {
   gift(p, q, reply) {
     const count = c => p.hand.filter(x => x === c).length;
@@ -7352,11 +7402,12 @@ const ASK_UI = {
   },
   defend(p, q, reply) {
     const can = c => p.hand.includes(c) && q.cards.includes(c);
+    const [, { p: att }, { c: card }, [, ...args]] = q.text;
     const pick = val => () => { closeModal(); reply(val); };
-    openModal(q.returned ? L("Risengrød på loftet!") : L("Drillekort mod dig!"), `<p>${L(q.text)}</p>`, [
-      { card: "RISENGRØD", label: "🥣 Spil Risengrød på loftet (Send tilbage!)", fn: pick("RISENGRØD") },
-      { card: "DØREN_LUKKET", label: "🚪 Spil Døren er lukket! (Stop kortet)", fn: pick("DØREN_LUKKET") }
-    ].filter(a => can(a.card)).concat([{ label: "Tag imod drillekortet", fn: pick(null) }]));
+    openModal(q.returned ? L("Risengrød på loftet!") : L("Drillekort mod dig!"), `<p>${L(q.text)}</p>${hitPicsHTML(q.pics)}`, [
+      { card: "DØREN_LUKKET", label: "Luk døren", sub: "Kortet stoppes", primary: true, fn: pick("DØREN_LUKKET") },
+      { card: "RISENGRØD", label: "Send tilbage", sub: ["til {0}", { p: att }], primary: true, fn: pick("RISENGRØD") }
+    ].filter(a => can(a.card)).concat([{ card, label: "Tag imod", sub: [HURT_TEXT[card], ...args], fn: pick(null) }]));
   },
   // Risengrød: vælg, hvad kortet skal ramme hos afsenderen
   return(p, q, reply) {
@@ -7588,18 +7639,19 @@ function humanStartRowOven(cid, useHof) {
   send({ t: 'bake', cid, hof: useHof });
 }
 
+// Ingredienser, som p har mindst 2 af på hånden og pladen tilsammen: de kan låse en ovn op
+function unlockPairs(p) {
+  const all = p.hand.concat(...COOKIE_DEFS.map(ck => p.rows[ck.id])).filter(c => INGREDIENT_SET.has(c));
+  return [...new Set(all.filter((c, i) => all.indexOf(c) !== i))];
+}
+// Har p en ingrediens på hånden eller pladen, der kan få opskriften fri?
+const canFree = (p, cid) => COOKIE_BY_ID[cid].reqs.some(c => p.hand.includes(c) || COOKIE_DEFS.some(ck => p.rows[ck.id].includes(c)));
 function humanUnlockOven(cid) {
   const p = me();
   if (G.turnIdx !== mySeat || G.phase !== "ACTION") { notify("Du kan låse ovnen op, når du har trukket kort i din tur."); return; }
   if (mandatoryCard(p)) { notify("{0} skal spilles først.", { c: mandatoryCard(p) }); return; }
   if (!p.lock[cid]) return;
-  const counts = {};
-  p.hand.forEach(c => { if (INGREDIENT_SET.has(c)) counts[c] = (counts[c] || 0) + 1; });
-  COOKIE_DEFS.forEach(ck => {
-    p.rows[ck.id].forEach(v => { if (INGREDIENT_SET.has(v)) counts[v] = (counts[v] || 0) + 1; });
-  });
-  const pairs = Object.keys(counts).filter(k => counts[k] >= 2);
-  if (!pairs.length) {
+  if (!unlockPairs(p).length) {
     notify("Du skal have 2 ens ingredienskort (på hånden og/eller spillepladen) for at låse ovnen op.");
     return;
   }
@@ -7613,9 +7665,8 @@ function humanFreeRecipe(cid) {
   if (mandatoryCard(p)) { notify("{0} skal spilles først.", { c: mandatoryCard(p) }); return; }
   if (!p.stuck[cid]) return;
   const uses = [...new Set(COOKIE_BY_ID[cid].reqs)];
-  const onBoard = COOKIE_DEFS.some(ck => p.rows[ck.id].some(v => uses.includes(v)));
   const kinds = uses.filter(c => p.hand.includes(c));
-  if (!kinds.length && !onBoard) { notify("Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.", { list: uses.map(c => ({ c })) }); return; }
+  if (!canFree(p, cid)) { notify("Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.", { list: uses.map(c => ({ c })) }); return; }
   const pay = (ing, at) => { endTarget(); send({ t: 'free', cid, pay: [{ ing, ...at }] }); };
   startTarget({
     own: true, cancel: true, msg: ["Vælg 1 ingrediens, der skal kasseres for at få {0} fri.", { k: cid }],
@@ -7910,7 +7961,8 @@ function launchAttack(att, a, returned, next) {
   }
   if (!["RISENGRØD", "DØREN_LUKKET"].some(c => o.hand.includes(c) && mayDefend(c, returned))) { hit(false); return; }
   const text = [returned ? "{0} sender <strong>{1}</strong> tilbage med Risengrød for at {2}!" : "{0} spiller <strong>{1}</strong> for at {2}!", { p: att }, { c: card }, ownRod ? ["skabe rod på din plade"] : [aimKey, ...args]];
-  ask(o, { kind: 'defend', text, returned, cards: ["RISENGRØD", "DØREN_LUKKET"].filter(c => mayDefend(c, returned)) }, def => {
+  const pics = [card, si !== undefined ? o.rows[cid][si] : cid].filter(Boolean);
+  ask(o, { kind: 'defend', text, pics, returned, cards: ["RISENGRØD", "DØREN_LUKKET"].filter(c => mayDefend(c, returned)) }, def => {
     if (!def) { hit(true); return; }
     spendCard(o, def);
     if (def === "RISENGRØD") {
@@ -8653,6 +8705,7 @@ document.addEventListener('click', e => {
   swallowClick = false;
 }, true);
 
+const choiceTileHTML = a => `<button type="button" class="choice-tile ${a.primary ? 'go' : ''}" data-card="${a.card}">${getCardSVG(a.card, false)}<strong>${L(a.label)}</strong><small>${L(a.sub)}</small></button>`;
 function openModal(title, bodyHTML, actions) {
   box = 'other';
   renderNotes();
@@ -8661,7 +8714,9 @@ function openModal(title, bodyHTML, actions) {
   const actEl = document.getElementById('modal-actions');
   // Kort vælges med ikon eller tekst, øvrige handlinger med almindelige knapper
   const cards = actions.filter(a => a.card);
-  actEl.innerHTML = cards.length ? `<div class="card-picks">${cards.map(a => cardPickHTML(a)).join('')}</div>` : '';
+  const tiles = cards.some(a => a.sub); // store, ens felter med tegning, valg og følge
+  actEl.innerHTML = tiles ? `<p class="choice-q">${L("Hvad gør du?")}</p><div class="choice-tiles">${cards.map(choiceTileHTML).join('')}</div>`
+    : cards.length ? `<div class="card-picks">${cards.map(a => cardPickHTML(a)).join('')}</div>` : '';
   actEl.querySelectorAll('[data-card]').forEach((b, i) => { b.onclick = cards[i].fn; });
   actions.filter(a => !a.card).forEach(a => {
     const b = document.createElement('button');
@@ -8711,7 +8766,7 @@ function updateBox() {
       ? [{ label: "OK", primary: true, fn: go(() => {}) }]
       : [{ label: "Se bordet først", fn: closeModal },
         ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
-        { label: G.opening ? "▶ Start din tur" : ["Træk kort ({0} stk.)", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
+        { label: G.opening ? "▶ Start din tur" : ["Træk {0} kort", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
     box = 'turn';
   } else if (newNotes().length) {
     openModal('', '', [{ label: "OK", primary: true, fn: closeModal }]);
@@ -8924,6 +8979,7 @@ function fitTable() {
 // En spillers plade med de kort, der ligger på den. Felter og rækker kan være mål som i den enkle visning
 function tableBoardHTML(o, live) {
   const mine = o.id === mySeat, T = G.target;
+  const canAct = mine && !T && !G.placing && canActNow(); // ovne og opskrifter, du kan trykke på nu, bliver grønne
   const rows = COOKIE_DEFS.map(ck => {
     const cid = ck.id, rowHit = live && T && targetAction('row', o, cid);
     const cell = (html, x = {}) => {
@@ -8931,7 +8987,7 @@ function tableBoardHTML(o, live) {
       return `<${hit ? 'button type="button"' : 'span'} class="t-cell ${x.cls || ''}" ${x.card ? `data-card="${x.card}"` : ''} ${hit ? `onclick="${x.on}" aria-label="${x.label}"` : ''} title="${x.label || ''}">${html}</${hit ? 'button' : 'span'}>`;
     };
     const recipe = cell(face(`${cid}:${G.hearts[cid]}`, () => renderRecipeCardHTML({ ...ck, hearts: G.hearts[cid] }, false)) + (o.stuck[cid] ? cardFace("KLISTRET", 't-over') : ''),
-      o.stuck[cid] ? { card: "KLISTRET", label: L("🍯 Klistret – få fri (1 ingrediens)"), on: mine && !T ? `humanFreeRecipe('${cid}')` : '' } : { label: `${ck.name}: ${G.hearts[cid]} ❤` });
+      o.stuck[cid] ? { card: "KLISTRET", label: L("🍯 Klistret – få fri (1 ingrediens)"), cls: canAct && canFree(o, cid) ? 'tgt act' : '', on: mine && !T ? `humanFreeRecipe('${cid}')` : '' } : { label: `${ck.name}: ${G.hearts[cid]} ❤` });
     const slots = ck.reqs.map((req, k) => {
       const val = o.rows[cid][k], hit = live && T && targetAction('slot', o, cid, k);
       const mark = hit && T.picked && T.picked(o, cid, k) ? 'picked' : '';
@@ -8947,8 +9003,8 @@ function tableBoardHTML(o, live) {
       + (n > 0 ? `<span class="t-token">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : '')
       + (o.lock[cid] ? cardFace("SPRÆNGT_SIKRING", 't-over') : ''),
       n > 0 ? { label: L("🔥 I ovnen: {0} ur", n) }
-        : o.lock[cid] ? { card: "SPRÆNGT_SIKRING", label: L("🔒 Låst – Lås op (2 ens)"), on: mine && !T ? `humanUnlockOven('${cid}')` : '' }
-        : full && mine && !T && canActNow() ? { cls: 'tgt', label: ovenButtonText(cid), on: `humanStartRowOven('${cid}', false)` } : { label: ovenText(cid) });
+        : o.lock[cid] ? { card: "SPRÆNGT_SIKRING", label: L("🔒 Låst – Lås op (2 ens)"), cls: canAct && unlockPairs(o).length ? 'tgt act' : '', on: mine && !T ? `humanUnlockOven('${cid}')` : '' }
+        : full && mine && !T && canActNow() ? { cls: canAct ? 'tgt act' : '', label: ovenButtonText(cid), on: `humanStartRowOven('${cid}', false)` } : { label: ovenText(cid) });
     const tag = rowHit ? 'button' : 'div';
     return `<${tag} ${rowHit ? `type="button" onclick="hitTarget('row', ${o.id}, '${cid}')" aria-label="${ck.name}"` : ''} class="t-row ${rowHit ? 'tgt' : ''}">${recipe}${slots}${oven}</${tag}>`;
   }).join('');
@@ -9106,6 +9162,10 @@ function renderGameUI() {
     </button>`;
   }).join('');
 
+  // I første runde ligger kortene med bagsiden opad, til du starter din tur
+  const faceDown = G.opening && (G.turnIdx < mySeat || (G.turnIdx === mySeat && G.phase !== 'ACTION'));
+  const backsHTML = h.hand.map(() => `<span class="hand-card-btn back">${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="hand-art">🃏</span>'}</span>`).join('');
+
   const boardHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
@@ -9119,7 +9179,7 @@ function renderGameUI() {
   const handScroll = oldHand ? oldHand.scrollTop : 0;
   document.getElementById('hand-area').innerHTML = `
     <strong>${L("Din hånd ({0} kort)", h.hand.length)}</strong>${anyMust ? `<span class="hand-hint">${firstCard ? L("Rød kant: spilles først") : L("Rød kant: skal lægges på pladen")}</span>` : ''}
-    <div class="hand-cards">${handHTML || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
+    <div class="hand-cards">${(faceDown ? backsHTML : handHTML) || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
   `;
   document.querySelector('#hand-area .hand-cards').scrollTop = handScroll;
   document.getElementById('last-events').innerHTML = visibleLogs().slice(0, 2).map(l => `<div>${stripTags(logText(l))}</div>`).join('');
@@ -9152,7 +9212,7 @@ function renderGameUI() {
     }).join('') : '';
     ctrl.innerHTML = `${rowActs}
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("Tjek ovnen (-1 bagetid)")}</button>` : ''}
-      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
+      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk {0} kort", cardsToDraw())}</button>` : ''}
       ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
       ${G.placing ? `<span class="place-msg">${L("👆 Tryk på et felt til <strong>{0}</strong>", { c: G.placing.card })}</span>
         <button class="btn" onclick="togglePlacing(${G.placing.idx})">${L("Annuller")}</button>` : ''}
