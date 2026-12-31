@@ -1,4 +1,6 @@
-# 🎄 Juleknas
+<img src="assets/logo-bred.webp" alt="" width="460">
+
+# Juleknas
 
 **▶️ Play and print here: https://tjoenk.github.io/Juleknas/**
 
