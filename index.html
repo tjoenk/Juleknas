@@ -1471,7 +1471,7 @@
   .t-piles .pile .t-card { box-shadow: 1px 1px 0 #efe3c6, 3px 3px 0 #b9a785, 5px 5px 0 #efe3c6, 6px 7px 8px rgba(30,12,0,.5); }
   .t-piles .none { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.3); }
   #table-center .t-sheet + .t-sheet { margin-top: 12px; }
-  .table-on .hand-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .table-on .hand-cards { gap: 10px; }
   .table-on .hand-card-btn { --k: .78; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: calc(1.6mm * var(--k)); background: none; }
   .hand-card-btn.back { pointer-events: none; }
   .hand-card-btn.back .hand-art { display: flex; align-items: center; justify-content: center; font-size: 30px; }
@@ -1770,8 +1770,9 @@
   .hand-card-btn.selected { outline: 4px solid var(--gold) !important; background: #fff3c9; }
   .place-msg { font-size: 14px; }
   .hand-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: safe center;
     gap: 8px;
     margin-top: 8px;
   }
@@ -1781,9 +1782,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    min-width: 0;
+    box-sizing: border-box;
+    width: 78px;
     height: 92px;
-    max-width: 110px;
     padding: 5px 2px 2px;
     border: 2px solid var(--c, #444);
     border-radius: 7px;
@@ -2109,8 +2110,8 @@
     .place-msg small { font-size: 11px; }
     #hand-area > strong { font-size: 12px; }
     /* Op til 3 rækker små kort ad gangen; flere typer end det kan rulles lodret */
-    .hand-cards { grid-template-columns: repeat(auto-fill, minmax(51px, 1fr)); gap: 6px 5px; margin-top: 0; padding: 6px 4px 3px; max-height: min(207px, 36vh); overflow-y: auto; overscroll-behavior: contain; }
-    .hand-card-btn { height: 60px; max-width: 64px; padding: 2px 0 1px; border-width: 1.5px; border-radius: 6px; }
+    .hand-cards { gap: 6px 5px; margin-top: 0; padding: 6px 4px 3px; max-height: min(207px, 36vh); overflow-y: auto; overscroll-behavior: contain; }
+    .hand-card-btn { width: 51px; height: 60px; padding: 2px 0 1px; border-width: 1.5px; border-radius: 6px; }
     .hand-art svg { width: 31px; height: 31px; }
     .hand-name { font-size: 9.5px; letter-spacing: -.15px; line-height: 1; }
     .hand-count { top: -5px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; font-size: 11.5px; line-height: 15px; }
@@ -3531,6 +3532,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.41.3", items: [] }, // kortene på hånden er centreret
   { v: "2.41.2", items: [] }, // vinduernes kanter flugter på iPad og computer, og overskriften på bestillingerne er centreret
   { v: "2.41.1", items: ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene."] },
   { v: "2.41.0", items: ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur."] },
