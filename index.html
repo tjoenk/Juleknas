@@ -1342,6 +1342,7 @@
   .order-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .order-status small { color: var(--muted); }
   .order-picks { display: flex; justify-content: center; flex: 1 1 260px; gap: 8px; min-width: 0; }
+  .modal-card:has(.order-picks) #modal-title { text-align: center; }
   .peek-title { margin: 16px 0 6px; text-align: center; font-weight: 700; }
   .hand-peeks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
   .hand-peek { --k: .5; position: relative; }
@@ -1552,6 +1553,24 @@
   .t-fit.sheets-row:not(.fit-tall) #table-center { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
   .t-fit.sheets-row:not(.fit-tall) #table-center .t-sheet { margin: 0; }
   .t-fit.sheets-row:not(.fit-tall) .t-piles { flex: 1 0 100%; margin: 0; }
+  /* Vinduernes kanter flugter. Målene kommer fra fitLayout() */
+  .aligned #human-board-area, .aligned .opp-panel { display: flex; flex-direction: column; box-sizing: border-box; }
+  .aligned #human-board-area .t-sheet, .aligned .opp-panel .t-sheet { flex: none; margin: auto !important; }
+  .aligned .opp-panel > :first-child { margin-bottom: 4px; }
+  .aligned:not(.fit-tall) #opponents-area { height: var(--h); grid-auto-rows: minmax(0, 1fr); }
+  .aligned:not(.fit-side) #human-board-area { height: var(--line); }
+  .aligned.fit-wide #game-dock { height: calc(var(--h) - var(--line) - 10px); box-sizing: border-box; }
+  .aligned.fit-wide #turn-box { height: var(--turn-h); box-sizing: border-box; overflow-y: auto; }
+  .aligned.fit-side #human-board-area { height: var(--h); }
+  .aligned.fit-side .game-layout { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .aligned.fit-side #game-dock { height: 100%; max-height: none; box-sizing: border-box; }
+  .aligned.fit-side #table-center { height: auto; }
+  .tight.fit-wide #turn-box h2 { display: none; }
+  .tight.fit-wide #turn-controls-area { flex-flow: row wrap !important; gap: 6px !important; }
+  .tight.fit-wide #turn-controls-area > * { flex: 1 0 100%; }
+  .tight.fit-wide #turn-controls-area > .btn { flex: 1 0 40%; padding-top: 7px; padding-bottom: 7px; }
+  .tight.fit-wide #turn-controls-area .t-act .lg { display: none; }
+  .tight.fit-wide #turn-controls-area .t-act .sm { display: inline; }
   .fit-tall #turn-box { max-height: var(--dock-h); min-height: var(--dock-h); overflow-y: auto; }
   .fit-tall #turn-controls-area { flex-flow: row wrap !important; gap: 6px !important; }
   .fit-tall #turn-controls-area > * { flex: 1 0 100%; }
@@ -1567,15 +1586,16 @@
   .fit-aim #human-board-area { grid-area: var(--aim-row) / var(--aim-col); }
   .fit-aim .order-status, .fit-aim #human-board-area .lg { display: none; }
   .fit-aim #human-board-area .sm { display: inline; }
-  .fit-aim .opp-panel { align-self: stretch; }
-  .fit-aim.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
-  .fit-aim.fit-wide .game-layout > div:last-child { grid-area: 1 / 3 / span 3; }
-  .fit-aim.fit-wide #game-dock { grid-area: 3 / 1 / auto / span 2; }
-  .fit-aim.fit-side #turn-box { grid-area: 1 / 3 / span 2; }
+  .fit-aim .opp-panel, .aligned.fit-aim.t-fit #human-board-area { align-self: stretch; height: auto; }
+  .fit-aim.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) auto / minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
+  .fit-aim.no-hand.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template-rows: repeat(var(--aim-row), minmax(0, 1fr)); }
+  .fit-aim.fit-wide .game-layout > div:last-child { grid-area: 1 / 3 / -1; }
+  .fit-aim.fit-wide #game-dock { grid-area: calc(var(--aim-row) + 1) / 1 / auto / span 2; }
+  .fit-aim.fit-side #turn-box { grid-area: 1 / 3 / -1; }
   .fit-aim.no-hand #game-dock, .fit-aim.fit-side #table-center, .fit-aim.fit-tall #table-center { display: none; }
-  .fit-aim.fit-tall .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .fit-aim.fit-tall #game-dock { grid-area: 3 / 1; }
-  .fit-aim.fit-tall #turn-box { grid-area: 3 / 2; }
+  .fit-aim.fit-tall .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .fit-aim.fit-tall #game-dock { grid-area: calc(var(--aim-row) + 1) / 1; }
+  .fit-aim.fit-tall #turn-box { grid-area: calc(var(--aim-row) + 1) / 2; }
   /* Onlinerum */
   #room { --c: var(--green); width: min(94vw, 480px); max-height: 94vh; }
   #room p { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
@@ -3511,6 +3531,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.41.2", items: [] }, // vinduernes kanter flugter på iPad og computer, og overskriften på bestillingerne er centreret
   { v: "2.41.1", items: ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene."] },
   { v: "2.41.0", items: ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur."] },
   { v: "2.40.1", items: [] }, // grøn bund på de felter, rækker og plader, du kan angribe
@@ -8922,8 +8943,8 @@ function fitLayout() {
   let k = Math.max(.56, Math.min(.86, H / 1150)), side = 226, opp = 200, me;
   const height = dockH => (H - dockH - gap - meTop) * SHEET;
   if (tall) {
-    const sheets = G.sheet ? 2 : 1, piles = n + sheets < 4, unit = Math.min(260, (W - gap * (n + sheets)) / (n + sheets + (piles ? .9 : 0)));
-    opp = Math.min(unit - 14, H * .16 * SHEET);
+    const sheets = G.sheet ? 2 : 1, piles = n + sheets < 3, unit = Math.min(260, (W - gap * (n + sheets)) / (n + sheets + (piles ? .9 : 0)));
+    opp = Math.min(piles ? unit - 14 : (W - gap * n - 8 - sheets * 44) / (n + sheets) - 14, H * .16 * SHEET);
     side = Math.min(unit * sheets + 8 * (sheets - 1) + (piles ? 215 : 0), W * .55);
     k = Math.min(.8, k);
     me = Math.min(W - 18, (H - dock(k) - 2 * gap - meTop - opp / SHEET - oppTop) * SHEET);
@@ -8944,6 +8965,7 @@ function fitLayout() {
   }
   if (me < 380) { show(''); return; }
   const aim = show(fitMode), dockH = dock(k);
+  tab.classList.remove('aligned', 'tight'); // mål først vinduerne i deres egen højde
   if (aim) {
     const rows = Math.ceil((n + 1) / 2);
     const size = hand => Math.min((W - gap - (tall ? 0 : side + gap)) / 2 - 18, ((H - hand - gap * (rows - 1)) / rows - 48) * SHEET);
@@ -8962,17 +8984,34 @@ function fitLayout() {
     if (used > H) css('--me-w', me - (used - H) * SHEET - 1);
   }
   if (!tall) {
-    const turn = high('turn-box'), sheets = G.sheet ? 2 : 1, PILES = 128, LOG = 70;
-    if (fitMode === 'side') css('--dock-h', Math.min(CARD_H * k * 2 + 84, H - turn - gap));
-    // Kalender og scoreboard fylder hele bredden. Loggen og bunkerne får resten, hvis der er plads.
-    // Kan arkene ikke stå under hinanden, står de ved siden af hinanden
-    const left = H - turn - gap - (fitMode === 'side' ? high('game-dock') + gap : 0), stack = sheets * (side / SHEET + 8) - 8;
-    const row = sheets > 1 && left < stack, free = left - (row ? (side - 8) / 2 / SHEET : stack);
-    const log = fitMode !== 'side' && free >= LOG;
+    const sheets = G.sheet ? 2 : 1, LOG = 70, wide = fitMode === 'wide', hand = !tab.classList.contains('no-hand');
+    let turn = high('turn-box');
+    if (!wide) css('--dock-h', Math.min(CARD_H * k * 2 + 84, H - turn - gap));
+    // Vinduerne flugter: pladen slutter ud for scoreboardet, hånden og loggen begynder og slutter samme sted, og alle søjler når bunden.
+    // Kalender og scoreboard fylder hele bredden. Kan de ikke stå under hinanden, står de ved siden af hinanden
+    const stack = sheets * (side / SHEET + 8) - 8, rowH = (side - 8) / 2 / SHEET;
+    const top = wide && hand ? H - gap - dockH : H - (wide ? gap + LOG : 0); // så langt ned kan linjen højst ligge
+    if (wide && turn + gap + stack > top) { tab.classList.add('tight'); turn = high('turn-box'); }
+    const left = H - turn - gap - (wide ? 0 : aim ? 0 : high('game-dock') + gap), row = sheets > 1 && left < stack && (wide || !aim);
+    const base = row ? rowH : stack, log = wide && turn + gap + base <= top;
+    css('--sheet-w', row ? (side - 8) / 2 : Math.max(110, Math.min(side, left * SHEET)));
     tab.classList.toggle('sheets-row', row);
     tab.classList.toggle('no-log', !log);
-    tab.classList.toggle('no-piles', free - (log ? 102 : 0) < PILES);
-    css('--sheet-w', row ? (side - 8) / 2 : Math.max(110, Math.min(side, left * SHEET)));
+    tab.classList.remove('no-piles'); // bunkerne vises, hvis der er plads
+    if (document.getElementById('table-center').scrollHeight > Math.ceil(log ? top - turn - gap : left)) tab.classList.add('no-piles');
+    const mid = high('table-center');
+    css('--h', H);
+    const line = !hand ? turn + gap + mid + 2 : aim ? top : Math.min(top, Math.max(high('human-board-area'), turn + gap + mid));
+    css('--line', line);
+    css('--turn-h', (log ? line : H) - gap - mid);
+    tab.classList.toggle('aligned', wide || aim || left >= base);
+  } else {
+    // Kalender og scoreboard bliver lige så høje som modstandernes plader, og din plade fylder resten af højden
+    const oppH = aim ? 0 : high('opponents-area'), sheets = G.sheet ? 2 : 1;
+    if (!aim && tab.classList.contains('no-piles')) css('--mid-w', Math.min(W - n * (opp + 14 + gap), sheets * (oppH * SHEET + 8) - 8));
+    css('--h', H);
+    css('--line', H - oppH - dockH - 2 * gap);
+    tab.classList.add('aligned');
   }
   // Mange kort på hånden overlapper som en vifte
   const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = cards.clientWidth - 12, w = CARD_W * k + 6;
@@ -9210,7 +9249,7 @@ function renderGameUI() {
     ctrl.innerHTML = net && !net.host ? `<div style="color:var(--muted); font-weight:600;">${L("⏳ Værten kan starte et nyt spil.")}</div>`
       : `<button class="btn btn-green" onclick="playAgain()">${L("🎲 Spil igen")}</button>`;
   } else if (mustPickOrder(h) && !faceDown) { // vælges i boksen, som updateBox() åbner
-    ctrl.innerHTML = `<div style="color:var(--muted); font-weight:600;">📜 ${L("Vælg din hemmelige bestilling")}</div>`;
+    ctrl.innerHTML = `<div style="color:var(--muted); font-weight:600; text-align:center;">📜 ${L("Vælg din hemmelige bestilling")}</div>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
       ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
