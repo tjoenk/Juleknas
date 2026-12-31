@@ -30,7 +30,7 @@ Want bigger cards? Set **Card size** to **Mini European** (44 × 68 mm, fits sta
 
 Want a smaller rulebook? Set **Rulebook** to an A5 booklet, printed two-sided on A4 and flipped on the short edge, or to A5 paper. **Rulebook cover** adds a front page.
 
-Want a slightly smaller set? Set **Scale the set** to, for example, 95%. Cards, boards and all other sheets are scaled alike, and you still print at 100%.
+Want a slightly smaller set? Open **More options** and set **Scale the set** to, for example, 95%. Cards, boards and all other sheets are scaled alike, and you still print at 100%.
 
 Want a back on the cards? Turn on **Card backs** and print two-sided, flipped on the long edge.
 

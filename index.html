@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323533a'/%3E%3Crect x='13' y='55' width='7' height='5' rx='1.5' fill='%238a5a2b'/%3E%3Crect x='44' y='55' width='7' height='5' rx='1.5' fill='%238a5a2b'/%3E%3Crect x='9' y='20' width='46' height='37' rx='6' fill='%23d39a5c'/%3E%3Ccircle cx='23' cy='27.6' r='3' fill='%232b2521'/%3E%3Ccircle cx='41' cy='27.6' r='3' fill='%232b2521'/%3E%3Cpath d='M14 36 a3 3 0 0 1 3-3 H47 a3 3 0 0 1 3 3 C50 48 42 54 32 54 C22 54 14 48 14 36Z' fill='%232b2521'/%3E%3CclipPath id='g'%3E%3Cpath d='M14 36 a3 3 0 0 1 3-3 H47 a3 3 0 0 1 3 3 C50 48 42 54 32 54 C22 54 14 48 14 36Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23g)'%3E%3Cg transform='translate(23 45) scale(.55)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3Cg transform='translate(41 45) scale(-.55 .55)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3Cg transform='translate(32 45) scale(.72)'%3E%3Cpath d='M0 14 C-11 14 -14 5 -10 -3 C-9 1 -7 2 -5 2 C-8 -7 -2 -14 3 -18 C2 -11 6 -9 8 -5 C9 -7 9 -9 8.5 -11 C14 -4 15 14 0 14Z' fill='%23ff7a1a'/%3E%3Cpath d='M0.5 13 C-6 13 -7 7 -4 3 C-3 5 -2 5 -1 5 C-2 0 1 -4 3 -6 C3 -2 8 2 7 7 C6.5 11 4 13 0.5 13Z' fill='%23ffd84a'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(31 20) scale(1.02 .92)'%3E%3Cpath d='M-14 0 C-13 -17 3 -23 17 -13 C12 -11 12 -6 14 0Z' fill='%23a3282b'/%3E%3Crect x='-17' y='-4' width='34' height='8' rx='4' fill='%23fff'/%3E%3Ccircle cx='17.5' cy='-12' r='4.6' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Juleknas">
-<title>Juleknas – Playtest Kort-Generator, Test Engine &amp; Spil</title>
+<title>Juleknas – kortspil til print og computer</title>
 <style>
   /* iPhone må ikke selv gøre teksten større. Det ødelægger arkenes mål */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -134,7 +134,7 @@
   .folded .fold-btn::before { transform: translateX(-1px) rotate(-45deg); }
   .fold-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
   .card-box.folded > :not(h2), .card-box.folded > h2 > :not(.fold-btn),
-  .print-toolbar.folded > .print-options-grid, .print-toolbar.folded > .print-notice { display: none !important; }
+  .print-toolbar.folded > :not(.print-head) { display: none !important; }
   .card-box.folded > h2 { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
   @media (prefers-reduced-motion: reduce) { .fold-btn::before { transition: none; } }
   .card-box h3 {
@@ -190,7 +190,7 @@
   .ed-info { grid-column: 2 / -1; display: none; margin-top: 4px; font-size: 13px; line-height: 1.4; }
   .ed-card[aria-pressed="true"] .ed-info { display: block; }
   @container (min-width: 560px) {
-    .ed-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 860px; }
     .ed-card { align-content: start; }
     .ed-card .ed-info { display: block; }
   }
@@ -240,7 +240,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--muted);
     background: #fff;
     padding: 3px;
@@ -296,8 +296,8 @@
     gap: 2px;
   }
   .step-btn {
-    width: 21px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     border: 1px solid #cbbba2;
     background: #f9f5ec;
     border-radius: 4px;
@@ -308,8 +308,8 @@
   }
   .step-btn:hover { background: #e8decb; }
   .stepper input {
-    width: 34px;
-    height: 22px;
+    width: 36px;
+    height: 26px;
     text-align: center;
     border: 1px solid #cbbba2;
     border-radius: 4px;
@@ -324,7 +324,7 @@
     margin-top: 10px;
   }
   #pr-sample[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-  .print-toolbar.sampling .chk-label { opacity: .45; }
+  .print-toolbar.sampling :is(.chk-label, .choice:not(:hover), .field:not(:has(#pref-art, #print-color-mode))) { opacity: .45; }
   .turn-page { display: contents; }
   .sheet-pill {
     background: var(--cream);
@@ -343,7 +343,44 @@
     color: var(--muted);
   }
 
+  /* Navngivne rækker, felter med navnet over og knaprækker. Bruges i alle faner */
+  .btn, .tab-btn, .seg button, .view-switch button, .ed-card, select, input { font-family: inherit; }
+  select { background-color: #fff; color: var(--ink); border: 1px solid #b9ab94; border-radius: 6px; padding: 7px 8px; font-size: 13.5px; }
+  .btn:focus-visible, .tab-btn:focus-visible, .seg button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .group-title { margin: 20px 2px 0; font-size: 16px; color: var(--green); }
+  .group-note { margin: 2px 2px 10px; font-size: 13px; color: var(--muted); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ed-foot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 18px; margin-top: 10px; }
+  .ed-foot .ed-start { flex: 1 1 260px; margin: 0; }
+  .ed-foot .ed-custom { flex: 1 1 260px; flex-wrap: nowrap; justify-content: space-between; min-height: 32px; margin-top: 6px; }
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; }
+  .field select { width: 100%; min-height: 38px; }
+  .print-toolbar .field-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  #tab-sim .field-grid { max-width: 860px; margin: 12px 0; }
+  #tab-sim .btn-row { margin-top: 14px; }
+
   /* Print Toolbar & Preview Area */
+  .print-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .print-count { margin-left: 23px; font-size: 13px; color: var(--muted); }
+  .opt-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 6px 18px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .opt-name { padding-top: 7px; font-size: 13px; font-weight: 700; color: var(--green); }
+  .opt-hint { flex: 1 1 100%; font-size: 12.5px; color: var(--muted); }
+  .field-grid + .opt-hint { display: block; margin-top: 8px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 145px; padding: 9px 12px; border: 2px solid var(--border); border-radius: 9px; cursor: pointer; }
+  .choice:hover { border-color: rgb(var(--pick)); }
+  .choice:has(input:checked) { border-color: var(--green); background: var(--pick-bg); }
+  .choice input { flex: none; margin: 3px 0 0; accent-color: var(--green); }
+  .choice strong { display: block; font-size: 13.5px; }
+  .choice small { font-size: 12.5px; color: var(--muted); }
+  .chk-label input[type="checkbox"]:not(.switch) { width: 17px; height: 17px; margin: 0; accent-color: var(--green); }
+  .more-opts { margin-top: 12px; border-top: 1px solid var(--border); }
+  .more-opts summary { padding: 11px 0; font-size: 13px; font-weight: 700; color: var(--green); cursor: pointer; }
+  .more-opt { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 9px 0; border-top: 1px solid #eee6d8; }
+  .more-opt:has(.more-ctl) { grid-template-columns: 128px 104px minmax(0, 1fr); }
+  .more-opt .btn { justify-self: start; }
+  #pref-scale { width: 68px; min-height: 36px; padding: 4px 6px; border: 1px solid #b9ab94; border-radius: 6px; font-weight: 600; }
   .print-toolbar {
     background: #fff;
     border: 2px solid var(--green);
@@ -356,7 +393,7 @@
     flex-wrap: wrap;
     gap: 14px;
     align-items: center;
-    margin: 10px 0;
+    min-height: 32px;
   }
   .chk-label {
     display: inline-flex;
@@ -366,8 +403,7 @@
     cursor: pointer;
     user-select: none;
   }
-  .print-toolbar:not(.scaled-set) .only-scaled { display: none; }
-  /* Mini European: spillepladerne har deres eget A3-print, og resten bliver på A4 */
+   /* Mini European: spillepladerne har deres eget A3-print, og resten bliver på A4 */
   .print-toolbar.mini-size .no-mini, .print-toolbar:not(.mini-size) .only-mini,
   .mini-size #landscape-filters:not(.a3) .for-boards, #landscape-filters.a3 .not-boards { display: none; }
   .print-notice {
@@ -1041,7 +1077,7 @@
   .a5-portrait-sheet .swap-step { grid-template-columns: 1fr 52mm; }
   .a5-portrait-sheet .order-list { grid-template-columns: 1fr; }
   .a5-portrait-sheet .sheet-credit { left: 8mm; right: 8mm; bottom: 2.2mm; font-size: 5.5pt; }
-  .print-toolbar.a5-rules .no-a5, .print-toolbar:not(.a5-rules) .only-a5, .print-toolbar:not(.a5-booklet) .only-booklet { display: none; }
+  .print-toolbar.a5-rules .no-a5, .print-toolbar:not(.a5-rules) .only-a5, .print-toolbar:not(.a5-booklet) .only-booklet, .print-toolbar.a5-booklet .no-booklet { display: none; }
   .sheet-credit { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; margin: 0; font-size: 7pt; line-height: 1.3; text-align: center; color: #555; } /* i arkets bundmargen */
   .rules-long h2 { margin: 3.2mm 0 1mm; padding: 0; border: 0; font-family: Georgia, serif; font-size: 1.42em; line-height: 1.15; }
   .rules-long h3 { margin: 2mm 0 0.8mm; font-size: 1.02em; color: #23533a; text-transform: none; letter-spacing: 0; }
@@ -1148,6 +1184,9 @@
   .ui-cookie-row.stuck .ui-slot:not(.filled) { opacity: .5; }
   [data-ed][hidden] { display: none !important; }
   .lang-bar { display: flex; justify-content: flex-end; gap: 4px; padding: 5px 20px; background: #12301f; }
+  .app-header .lang-bar { padding: 0; background: none; }
+  .app-header .lang-bar button { min-width: 36px; padding: 0 5px; }
+  .app-header .nav-tabs { margin-left: auto; }
   .lang-bar button { min-width: 44px; height: 32px; padding: 0 8px; border: 2px solid transparent; border-radius: 7px; background: rgba(255,255,255,.1); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
   .lang-bar button.active { background: #ffe7b0; color: #23382c; border-color: var(--gold); }
   .lang-bar button:focus-visible { outline: 3px solid #fff; }
@@ -1219,6 +1258,7 @@
   #turn-controls-area:has(.order-picks) { flex-wrap: wrap; }
   #turn-controls-area:has(.order-picks) .place-msg { flex: 1 0 100%; }
   .order-picks { display: flex; flex: 1 1 260px; gap: 8px; min-width: 0; }
+  #turn-box .order-picks { flex: none; } /* på computer står de i en kolonne, hvor 260px ville være højden */
   .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; text-align: left; }
   .order-pick small { font-weight: 500; }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
@@ -1409,7 +1449,7 @@
     font-size: 13px; font-weight: 800; line-height: 18px; text-align: center;
   }
   .hand-card-btn.must { outline: 3px solid var(--accent); }
-  .hand-card-btn.dim { opacity: 0.6; }
+  .hand-card-btn.dim { opacity: 0.68; }
   .hand-hint { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); }
   .event-box { display: flex; align-items: center; gap: 14px; font-size: 15px; }
   .event-art svg { display: block; width: 72px; height: 72px; }
@@ -1565,7 +1605,12 @@
     #opponents-area { order: 3; margin: 0; }
     #game-log-box { order: 4; }
   }
-  .sm, .view-switch, #last-events, #game-setup > summary { display: none; }
+  .sm, .view-switch, #last-events { display: none; }
+  #game-setup > summary { padding: 6px 2px; font-size: 13.5px; font-weight: 700; color: var(--green); cursor: pointer; }
+  #game-setup[open] { flex: 1 0 100%; order: 1; }
+  .setup-body { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+  .setup-body h3 { flex: 1 0 100%; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; color: var(--green); }
+  #play-status-badges { order: -1; }
   .row-name { width: 130px; }
   button, select, input, summary { touch-action: manipulation; }
   #game-dock {
@@ -1622,7 +1667,16 @@
     .print-toolbar .btn { width: 100%; }
     .print-options-grid { gap: 6px 14px; }
     .print-options-grid > .chk-label { width: 100%; }
-    .print-options-grid > span { margin-left: 0 !important; }
+    .opt-row, .more-opt, .more-opt:has(.more-ctl) { grid-template-columns: minmax(0, 1fr); }
+    .opt-name { padding-top: 0; font-size: 14px; }
+    .choice { flex-basis: 100%; min-height: 48px; }
+    .btn-row { width: 100%; } .btn-row .btn { flex: 1 1 140px; }
+    .print-toolbar .btn-row .btn { flex-basis: 100%; }
+    .ed-foot .ed-custom { min-height: 44px; }
+    .field { font-size: 14px; } .field select { min-height: 44px; }
+    #tab-sim .field-grid { grid-template-columns: minmax(0, 1fr); }
+    .setup-body .field { width: 100%; }
+    #game-setup[open] { order: 0; }
     #portrait-filters .chk-label { flex-wrap: nowrap; }
     .preview-stage { padding: 10px; }
 
@@ -1651,6 +1705,7 @@
     /* Spil */
     #tab-play { padding-bottom: 4px; } /* .app-footer giver plads til den faste bjælke */
     .game-top-bar { display: block; padding: 6px 10px; margin-bottom: 6px; }
+    #play-status-badges { order: 0; }
     #game-setup > summary { display: block; float: right; padding: 6px 0 6px 10px; font-size: 13px; font-weight: 700; color: var(--green); cursor: pointer; }
     #game-setup > summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(-45deg); }
     #game-setup[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
@@ -1754,14 +1809,14 @@
   <div class="brand-title">
     <div>
       <h1>Juleknas</h1>
-      <div class="brand-sub">Playtest A4 Kort-Generator (3,0 × 4,5 cm) · Test Engine · Digitalt Spil</div>
+      <div class="brand-sub">Kortspil for 2–4 spillere</div>
     </div>
   </div>
-  <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('print', this)"><span class="lg">1. Print-Generator &amp; Kortværksted</span><span class="sm">Kort og print</span></button>
-    <button class="tab-btn" onclick="switchTab('strat', this)"><span class="lg">2. Strategier</span><span class="sm">Strategi</span></button>
-    <button class="tab-btn" onclick="switchTab('sim', this)"><span class="lg">3. Test Engine (Simulering)</span><span class="sm">Test</span></button>
-    <button class="tab-btn" onclick="switchTab('play', this)"><span class="lg">4. Spil Juleknas (1–3 AI)</span><span class="sm">Spil</span></button>
+  <nav class="nav-tabs" aria-label="Menu">
+    <button type="button" class="tab-btn" data-tab="play" onclick="switchTab('play')">Spil</button>
+    <button type="button" class="tab-btn active" data-tab="print" onclick="switchTab('print')">Kort og print</button>
+    <button type="button" class="tab-btn" data-tab="strat" onclick="switchTab('strat')">Strategi</button>
+    <button type="button" class="tab-btn" data-tab="sim" onclick="switchTab('sim')">Test</button>
   </nav>
 </header>
 
@@ -1783,12 +1838,10 @@
         <div class="card-box" data-fold="edition">
           <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Vælg udgave</button></h2>
           <div class="editions"></div>
-          <div style="display:flex; gap:6px; margin-top:8px; justify-content:space-between;">
-            <button class="btn btn-sm" onclick="exportSettingsJSON()">Eksporter JSON</button>
-            <button class="btn btn-sm" onclick="document.getElementById('json-file-in').click()">Importer JSON</button>
-            <input type="file" id="json-file-in" accept=".json" style="display:none" onchange="importSettingsJSON(event)">
-          </div>
         </div>
+
+        <h2 class="group-title">Tilpas spillet</h2>
+        <p class="group-note">Valgfrit. Udgaverne er klar til at spille, som de er.</p>
 
         <div class="card-box" id="recipe-values" data-fold="recipes">
           <h2>
@@ -1805,18 +1858,18 @@
         </div>
 
         <div class="card-box" data-fold="rules">
-          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Tur- &amp; Korttræk-indstillinger</button></h2>
+          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Kort pr. tur og særregler</button></h2>
           <div class="rules-one-col">
             <div class="rule-mode-card" data-ed="full">
               <h4>Juleknas</h4>
-              <div class="field-row">
+              <label class="field-row">
                 <span>Kort før første tur:</span>
                 <input type="number" id="cfg-exp-start" class="num-input" min="1" max="15" onchange="onSettingsChange()">
-              </div>
-              <div class="field-row">
+              </label>
+              <label class="field-row">
                 <span>Kort i de følgende ture:</span>
                 <input type="number" id="cfg-exp-draw" class="num-input" min="1" max="8" onchange="onSettingsChange()">
-              </div>
+              </label>
               <div style="font-size:11.5px; font-weight:600; margin-top:4px;">Adventsbonus (+kort):</div>
               <div class="advent-inputs">
                 <label>2. dec<input type="number" id="cfg-exp-adv2" min="0" max="8" onchange="onSettingsChange()"></label>
@@ -1828,14 +1881,14 @@
 
             <div class="rule-mode-card" data-ed="simple">
               <h4>Småknas (børnevenlig)</h4>
-              <div class="field-row">
+              <label class="field-row">
                 <span>Kort før første tur:</span>
                 <input type="number" id="cfg-base-start" class="num-input" min="1" max="15" onchange="onSettingsChange()">
-              </div>
-              <div class="field-row">
+              </label>
+              <label class="field-row">
                 <span>Kort i de følgende ture:</span>
                 <input type="number" id="cfg-base-draw" class="num-input" min="1" max="8" onchange="onSettingsChange()">
-              </div>
+              </label>
               <div style="font-size:11.5px; font-weight:600; margin-top:4px;">Adventsbonus (+kort):</div>
               <div class="advent-inputs">
                 <label>2. dec<input type="number" id="cfg-base-adv2" min="0" max="8" onchange="onSettingsChange()"></label>
@@ -1864,14 +1917,13 @@
 
         <div class="card-box" data-fold="deck">
           <h2>
-            <button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Kortfordeling (3,0 × 4,5 cm)</span></button>
-            <span style="font-size:11.5px; font-weight:600; color:var(--muted);">36 kort = 1 A4-ark</span>
+            <button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Antal af hvert kort</span></button>
           </h2>
           <div class="sheet-summary" id="sheet-summary-pills"></div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
             <button type="button" class="btn btn-sm" onclick="clearCounts()">Sæt alle til 0</button>
           </div>
-          <div style="margin-top:10px; max-height:620px; overflow-y:auto;">
+          <div style="margin-top:10px;">
             <table class="dist-table">
               <thead>
                 <tr>
@@ -1886,120 +1938,144 @@
           </div>
         </div>
 
+        <div class="card-box" data-fold="file">
+          <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Gem og hent indstillinger</button></h2>
+          <p class="group-note">Browseren husker selv dine indstillinger. Brug en fil, hvis du vil dele dem eller flytte dem til en anden computer.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="exportSettingsJSON()">Gem som fil</button>
+            <button type="button" class="btn" onclick="document.getElementById('json-file-in').click()">Hent fra fil</button>
+            <input type="file" id="json-file-in" accept=".json" style="display:none" onchange="importSettingsJSON(event)">
+          </div>
+        </div>
+
       </div>
 
       <!-- RIGHT COLUMN: PRINT CONTROLS & LIVE A4 PREVIEW -->
       <div class="workshop-right">
 
         <div class="print-toolbar no-print" data-fold="print">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div class="print-head">
             <div>
-              <button type="button" class="fold-btn" onclick="toggleFold(this)">Playtest A4 Print-Generator</button>
-              <div style="font-size:12.5px; color:var(--muted);">Opdaterer øjeblikkeligt kortark, regler og kalendere ud fra dine indstillinger</div>
+              <button type="button" class="fold-btn" onclick="toggleFold(this)">Print</button>
+              <div id="sheet-count-badge" class="print-count" role="status"></div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="triggerDirectPrint()">🖨️ Udskriv / Gem som PDF</button>
-              <button class="btn btn-green" onclick="openCleanPrintWindow()">🗗 Åbn ren print-side i ny fane</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-green" onclick="triggerDirectPrint()">🖨️ Udskriv eller gem som PDF</button>
+              <button type="button" class="btn" onclick="openCleanPrintWindow()">Åbn arkene i ny fane</button>
             </div>
           </div>
 
-          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-            <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">1 af hver</button>
-            <span style="font-size:12.5px; color:var(--muted);">Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.</span>
-          </div>
-          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-            <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> <strong>Begge udgaver samlet</strong></label>
-            <span style="font-size:12.5px; color:var(--muted);">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print de liggende ark på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
-          </div>
-          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-            <label class="chk-label"><strong>Kortstørrelse:</strong>
-              <select id="pref-size" onchange="setPref('size', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
-                <option value="standard">Lille – 30 × 45 mm</option>
-                <option value="mini">Mini European – 44 × 68 mm</option>
-              </select>
-            </label>
-            <label class="chk-label"><strong>Skalér sættet:</strong>
-              <input type="number" id="pref-scale" min="50" max="105" step="1" value="100" inputmode="numeric" onchange="setPref('scale', this.value)" style="width:64px; height:auto; padding:4px 6px; border-radius:5px; font-weight:600;"> %
-            </label>
-            <label class="chk-label"><strong>Regelbog:</strong>
-              <select id="pref-rules" onchange="setPref('rules', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
-                <option value="a4">A4</option>
-                <option value="booklet">A5-hæfte på A4-papir</option>
-                <option value="a5">A5-papir</option>
-              </select>
-            </label>
-            <label class="chk-label"><input type="checkbox" id="pref-cover" onchange="setPref('cover', this.checked)"> Forside på regelbogen</label>
-            <span class="only-scaled" style="font-size:12.5px; color:var(--muted);">Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.</span>
-            <span class="only-mini" style="font-size:12.5px; color:var(--muted);">Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.</span>
-          </div>
-          <div class="print-options-grid" style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
-            <strong style="font-size:12.5px;">1. Vælg format:</strong>
-            <label class="chk-label">
-              <input type="radio" name="print-orient" value="portrait" checked onchange="onPrintFilterChange()">
-              <strong>Stående A4:</strong> <span class="no-a5">Kortark (3,0 × 4,5 cm) &amp; Regelbog</span><span class="only-a5">Kortark (3,0 × 4,5 cm)</span>
-            </label>
-            <label class="chk-label only-a5">
-              <input type="radio" name="print-orient" value="rules" onchange="onPrintFilterChange()">
-              <strong>Regelbog i A5</strong>
-            </label>
-            <label class="chk-label">
-              <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
-              <strong>Liggende A4:</strong> <span class="no-mini">Spilleplader &amp; Adventskalendere</span><span class="only-mini">Adventskalendere</span>
-            </label>
-            <label class="chk-label only-mini">
-              <input type="radio" name="print-orient" value="a3" onchange="onPrintFilterChange()">
-              <strong>Liggende A3:</strong> Spilleplader
-            </label>
-            <span style="margin-left:auto; display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px 14px;">
-              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Tegninger:</strong>
-              <select id="pref-art" aria-label="Tegninger" onchange="setPref('art', this.value)" style="padding:4px 8px; border-radius:5px; font-weight:600;">
-                <option value="simple">Enkle streger</option>
-                <option value="new">Ny grafik</option>
-              </select></span>
-              <span style="display:inline-flex; align-items:center; gap:8px;"><strong style="font-size:12.5px;">Grafik:</strong>
-              <select id="print-color-mode" onchange="renderPrintPreview()" style="padding:4px 8px; border-radius:5px; font-weight:600;">
-                <option value="color">Farve (Playtest-farver)</option>
-                <option value="bw">Sort/Hvid (Toner-venlig)</option>
-              </select></span>
-            </span>
+          <div class="opt-row" role="radiogroup" aria-labelledby="opt-what">
+            <span class="opt-name" id="opt-what">Hvad vil du printe?</span>
+            <div class="opt-body choices">
+              <label class="choice">
+                <input type="radio" name="print-orient" value="portrait" checked onchange="onPrintFilterChange()">
+                <span><strong><span class="no-a5">Kort og regler</span><span class="only-a5">Kort</span></strong><small>Stående A4</small></span>
+              </label>
+              <label class="choice only-a5">
+                <input type="radio" name="print-orient" value="rules" onchange="onPrintFilterChange()">
+                <span><strong>Regelbog</strong><small><span class="only-booklet">Liggende A4</span><span class="no-booklet">Stående A5</span></small></span>
+              </label>
+              <label class="choice only-mini">
+                <input type="radio" name="print-orient" value="a3" onchange="onPrintFilterChange()">
+                <span><strong>Spilleplader</strong><small>Liggende A3</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
+                <span><strong><span class="no-mini">Spilleplader og kalender</span><span class="only-mini">Kalender</span></strong><small>Liggende A4</small></span>
+              </label>
+            </div>
           </div>
 
-          <div id="rules-filters" class="print-options-grid" style="margin-top:6px; display:none;">
-            <span class="only-booklet" style="font-size:12.5px; color:var(--muted);">Print på begge sider, og vend på den korte kant. Læg arkene i den rækkefølge, de bliver printet, og fold dem på midten til et hæfte.</span>
+          <div class="opt-row" role="group" aria-labelledby="opt-with">
+            <span class="opt-name" id="opt-with">Tag med</span>
+            <div class="opt-body">
+              <div id="rules-filters" class="print-options-grid" style="display:none;">
+                <label class="chk-label"><input type="checkbox" data-cover onchange="setPref('cover', this.checked)"> Forside på regelbogen</label>
+                <span class="opt-hint only-booklet">Print på begge sider, og vend på den korte kant. Læg arkene i den rækkefølge, de bliver printet, og fold dem på midten til et hæfte.</span>
+              </div>
+              <div id="portrait-filters" class="print-options-grid">
+                <label class="chk-label no-a5"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regler</label>
+                <label class="chk-label no-a5"><input type="checkbox" data-cover onchange="setPref('cover', this.checked)"> Forside på regelbogen</label>
+                <label class="chk-label"><input type="checkbox" id="pr-inc-base" checked onchange="renderPrintPreview()"> Kort uden ★</label>
+                <label class="chk-label"><input type="checkbox" id="pr-inc-exp" checked onchange="renderPrintPreview()"> Kort med ★</label>
+                <label class="chk-label" id="lbl-inc-orders" data-ed="" hidden><input type="checkbox" id="pr-inc-orders" checked onchange="renderPrintPreview()"> Bestillinger</label>
+                <label class="chk-label" id="lbl-inc-score" data-ed="" hidden><input type="checkbox" id="pr-inc-score" checked onchange="renderPrintPreview()"> Hemmelige sedler</label>
+                <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
+                <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
+                <span class="opt-hint backs-tip">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
+              </div>
+              <div id="landscape-filters" class="print-options-grid" style="display:none;">
+                <label class="chk-label for-boards">
+                  <input type="checkbox" id="pr-inc-boards" checked onchange="renderPrintPreview()"> Spilleplader:
+                  <select id="pr-board-count" aria-label="Antal spilleplader" onchange="renderPrintPreview()">
+                    <option value="1">1 stk.</option>
+                    <option value="2">2 stk.</option>
+                    <option value="4" selected>4 stk.</option>
+                  </select>
+                </label>
+                <label class="chk-label not-boards" id="lbl-inc-board" data-ed="" hidden><input type="checkbox" id="pr-inc-board" checked onchange="renderPrintPreview()"> Scoreboard</label>
+                <label class="chk-label not-boards"><input type="checkbox" id="pr-inc-cal" checked onchange="renderPrintPreview()"> Adventskalender</label>
+              </div>
+            </div>
           </div>
 
-          <!-- Portrait Checkboxes -->
-          <div id="portrait-filters" class="print-options-grid" style="margin-top:6px;">
-            <strong style="font-size:12.5px;">2. Inkluder ark:</strong>
-            <label class="chk-label no-a5"><input type="checkbox" id="pr-inc-rules" checked onchange="renderPrintPreview()"> Regeloversigt</label>
-            <label class="chk-label"><input type="checkbox" id="pr-inc-base" checked onchange="renderPrintPreview()"> Kort uden ★</label>
-            <label class="chk-label"><input type="checkbox" id="pr-inc-exp" checked onchange="renderPrintPreview()"> Kort med ★</label>
-            <label class="chk-label" id="lbl-inc-orders" data-ed="" hidden><input type="checkbox" id="pr-inc-orders" checked onchange="renderPrintPreview()"> Bestillinger</label>
-            <label class="chk-label" id="lbl-inc-score" data-ed="" hidden><input type="checkbox" id="pr-inc-score" checked onchange="renderPrintPreview()"> Hemmelige sedler</label>
-            <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
-            <label class="chk-label" style="color:var(--muted);"><input type="checkbox" id="pr-sep-sheets" checked onchange="renderPrintPreview()"> Start hver kortgruppe på nyt A4-ark</label>
-            <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
-            <span class="backs-tip" style="flex:1 1 100%; font-size:12.5px; color:var(--muted);">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
+          <div class="opt-row" role="group" aria-labelledby="opt-look">
+            <span class="opt-name" id="opt-look">Udseende og størrelse</span>
+            <div class="opt-body">
+              <div class="field-grid">
+                <label class="field"><span>Tegninger</span>
+                  <select id="pref-art" onchange="setPref('art', this.value)">
+                    <option value="simple">Enkle streger</option>
+                    <option value="new">Ny grafik</option>
+                  </select>
+                </label>
+                <label class="field"><span>Farver</span>
+                  <select id="print-color-mode" onchange="renderPrintPreview()">
+                    <option value="color">Farve</option>
+                    <option value="bw">Sort/hvid (sparer toner)</option>
+                  </select>
+                </label>
+                <label class="field"><span>Kortstørrelse</span>
+                  <select id="pref-size" onchange="setPref('size', this.value)">
+                    <option value="standard">Lille – 30 × 45 mm</option>
+                    <option value="mini">Mini European – 44 × 68 mm</option>
+                  </select>
+                </label>
+                <label class="field"><span>Regelbog</span>
+                  <select id="pref-rules" onchange="setPref('rules', this.value)">
+                    <option value="a4">A4</option>
+                    <option value="booklet">A5-hæfte på A4-papir</option>
+                    <option value="a5">A5-papir</option>
+                  </select>
+                </label>
+              </div>
+              <span class="opt-hint only-mini">Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.</span>
+            </div>
           </div>
 
-          <!-- Landscape Checkboxes -->
-          <div id="landscape-filters" class="print-options-grid" style="margin-top:6px; display:none;">
-            <strong style="font-size:12.5px;">2. Inkluder liggende ark:</strong>
-            <label class="chk-label for-boards">
-              <input type="checkbox" id="pr-inc-boards" checked onchange="renderPrintPreview()"> Spilleplader:
-              <select id="pr-board-count" onchange="renderPrintPreview()" style="padding:2px 5px; border-radius:4px;">
-                <option value="1">1 stk.</option>
-                <option value="2">2 stk.</option>
-                <option value="4" selected>4 stk.</option>
-              </select>
-            </label>
-            <label class="chk-label not-boards" id="lbl-inc-board" data-ed="" hidden><input type="checkbox" id="pr-inc-board" checked onchange="renderPrintPreview()"> Scoreboard</label>
-            <label class="chk-label not-boards"><input type="checkbox" id="pr-inc-cal" checked onchange="renderPrintPreview()"> Adventskalender</label>
-          </div>
+          <details class="more-opts">
+            <summary><span>Flere valg</span> <span id="more-active"></span></summary>
+            <div class="more-opt">
+              <label class="chk-label" for="pref-scale">Skalér sættet</label>
+              <span class="more-ctl"><input type="number" id="pref-scale" min="50" max="105" step="1" value="100" inputmode="numeric" onchange="setPref('scale', this.value)"> %</span>
+              <span class="opt-hint">Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.</span>
+            </div>
+            <div class="more-opt">
+              <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> Begge udgaver samlet</label>
+              <span class="opt-hint">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print de liggende ark på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
+            </div>
+            <div class="more-opt">
+              <label class="chk-label"><input type="checkbox" id="pr-sep-sheets" checked onchange="renderPrintPreview()"> Start hver kortgruppe på et nyt ark</label>
+              <span class="opt-hint">Slå det fra for at spare papir.</span>
+            </div>
+            <div class="more-opt">
+              <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">Vis 1 af hver</button>
+              <span class="opt-hint">Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.</span>
+            </div>
+          </details>
 
-          <div class="print-notice">
-            <span data-h><strong>Print-tip (1:1 mål på 3,0 × 4,5 cm):</strong> Vælg <em>"Gem som PDF"</em> eller din printer i udskriftsvinduet, sæt <strong>Skalering til 100 % / Faktisk størrelse</strong> (slå <em>"Tilpas til side"</em> fra), og slå evt. <em>Baggrundsgrafik</em> til for farverammer.</span> <span id="sheet-count-badge" style="font-weight:800;"></span>
-          </div>
+          <div class="print-notice" data-h>Sæt <strong>skalering til 100 %</strong> i udskriftsvinduet, og slå <em>Tilpas til side</em> fra. Mangler farverne, så slå <em>Baggrundsgrafik</em> til.</div>
         </div>
 
         <!-- GENERATED A4 SHEETS RENDER HERE -->
@@ -2016,50 +2092,50 @@
     <div class="card-box" data-fold="strats">
       <h2><button type="button" class="fold-btn" onclick="toggleFold(this)"><span>Strategier</span></button><button class="btn btn-green btn-sm" onclick="newStrategy()">+ Ny strategi</button></h2>
       <div id="strat-list" class="strat-list"></div>
-      <p class="heart-note">Vælg, hvem der bruger hvilken strategi, under Spil (Nyt spil) og under Test (AI-profiler: Vælg selv).</p>
+      <p class="heart-note">Vælg, hvem der bruger hvilken strategi, under Spil og Test.</p>
     </div>
     <div id="strat-editor"></div>
   </section>
 
   <section id="tab-sim" class="tab-panel no-print">
     <div class="card-box" data-fold="sim">
-      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Monte Carlo Test Engine – Test dine aktuelle indstillinger</button></h2>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <div class="editions"></div>
-        <label class="chk-label">
-          <strong>Spillere:</strong>
-          <select id="sim-players" onchange="renderLineups()" style="padding:6px 10px; border-radius:6px; font-weight:600;">
+      <h2><button type="button" class="fold-btn" onclick="toggleFold(this)">Test spillets balance</button></h2>
+      <p class="group-note">Computeren spiller mange partier med dine indstillinger og viser, om spillet er i balance.</p>
+      <div class="editions"></div>
+      <div class="field-grid">
+        <label class="field"><span>Spillere</span>
+          <select id="sim-players" onchange="renderLineups()">
             <option value="2">2 spillere</option>
             <option value="3">3 spillere</option>
             <option value="4" selected>4 spillere</option>
           </select>
         </label>
-        <label class="chk-label">
-          <strong>AI-profiler:</strong>
-          <select id="sim-strats" onchange="renderLineups()" style="padding:6px 10px; border-radius:6px; font-weight:600;">
-            <option value="balanced">Alle Balancerede</option>
-            <option value="tournament">Strategi-turnering (Balanceret / Store / Hurtige / Sabotør)</option>
-            <option value="custom">Vælg selv strategi for hver spiller</option>
+        <label class="field"><span>Strategier</span>
+          <select id="sim-strats" onchange="renderLineups()">
+            <option value="balanced">Alle balancerede</option>
+            <option value="tournament">Turnering: 4 forskellige</option>
+            <option value="custom">Vælg selv for hver spiller</option>
           </select>
         </label>
-        <label class="chk-label">
-          <strong>Antal spil:</strong>
-          <select id="sim-runs" style="padding:6px 10px; border-radius:6px; font-weight:600;">
+        <label class="field"><span>Antal partier</span>
+          <select id="sim-runs">
             <option value="500">500 partier</option>
             <option value="1000" selected>1.000 partier</option>
             <option value="2500">2.500 partier</option>
           </select>
         </label>
-        <div id="sim-lineup" class="lineup"></div>
-        <button class="btn btn-primary" onclick="runSimulationUI()">▶ Kør Simulering</button>
-        <button class="btn" onclick="lockSimBaseline()">📌 Lås nuværende som Baseline</button>
+      </div>
+      <div id="sim-lineup" class="lineup"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-green" onclick="runSimulationUI()">▶ Kør test</button>
+        <button type="button" class="btn" onclick="lockSimBaseline()">Gem som sammenligning</button>
       </div>
       <div id="sim-baseline-info" style="margin-top:8px; font-size:12px; color:var(--muted);"></div>
     </div>
 
     <div id="sim-results-area">
       <div class="card-box" style="text-align:center; color:var(--muted); padding:30px;" data-h>
-        Klik på <strong>"Kør Simulering"</strong> ovenfor for at teste dine nuværende kortantal og træk-indstillinger.
+        Resultatet kommer her, når du trykker på <strong>Kør test</strong>.
       </div>
     </div>
   </section>
@@ -2069,12 +2145,12 @@
        =================================================================== -->
   <section id="tab-play" class="tab-panel no-print">
     <div class="game-top-bar">
-      <details id="game-setup" open><summary>⚙️ Indstillinger</summary>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <details id="game-setup"><summary>⚙️ <span class="lg">Nyt spil og visning</span><span class="sm">Indstillinger</span></summary>
+      <div class="setup-body">
+        <h3>Nyt spil</h3>
         <div class="editions"></div>
-        <label class="chk-label">
-          <strong>Modstandere (AI):</strong>
-          <select id="play-ai-cnt" onchange="renderLineups()" style="padding:6px 10px; border-radius:6px; font-weight:600;">
+        <label class="field"><span>Modstandere</span>
+          <select id="play-ai-cnt" onchange="renderLineups()">
             <option value="1">1 computer (2 spillere)</option>
             <option value="2">2 computere (3 spillere)</option>
             <option value="3" selected>3 computere (4 spillere)</option>
@@ -2082,7 +2158,8 @@
         </label>
         <div id="play-lineup" class="lineup"></div>
         <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger dine nye valg. Spillet, der er i gang, fortsætter uændret.</p>
-        <button class="btn btn-green" onclick="startNewGame()">🎲 Start Nyt Spil (med dine indstillinger)</button>
+        <button class="btn btn-green" onclick="startNewGame()">🎲 Start nyt spil</button>
+        <h3>Visning</h3>
         <div class="play-toggles">
           <label class="chk-label">
             <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
@@ -2136,7 +2213,7 @@
       </div>
       <div>
         <div class="card-box" id="turn-box" style="margin-bottom:10px;">
-          <h2>Din Tur &amp; Handlinger</h2>
+          <h2>Din tur</h2>
           <div id="turn-controls-area" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
         <div class="log-box" id="game-log-box"></div>
@@ -2413,7 +2490,7 @@ const I18N_ROWS = [
   ["🍯 Du fik {0} fri med 1 {1}.", "🍯 Du fick loss {0} med 1 {1}.", "🍯 Du fikk {0} fri med 1 {1}.", "🍯 Vapautit: {0} (1 {1}).", "🍯 You freed {0} with 1 {1}."],
   ["🍯 {0} fik {1} fri.", "🍯 {0} fick loss {1}.", "🍯 {0} fikk {1} fri.", "🍯 {0} vapautti: {1}.", "🍯 {0} freed {1}."],
   // Regler
-  ["Regeloversigt","Regler","Regler","Säännöt","Rules"],
+  
   ["Regler – side {0} af {1} (afstemt med dine indstillinger)","Regler – sida {0} av {1} (efter dina inställningar)","Regler – side {0} av {1} (etter innstillingene dine)","Säännöt – sivu {0}/{1} (asetustesi mukaan)","Rules – page {0} of {1} (matches your settings)"],
   ["Side {0} af {1}","Sida {0} av {1}","Side {0} av {1}","Sivu {0}/{1}","Page {0} of {1}"],
   ["Målet","Målet","Målet","Tavoite","The goal"],
@@ -2500,20 +2577,20 @@ const I18N_ROWS = [
   ["Lås en tom ovn. Låses op med 2 ens ingredienskort.","Lås en tom ugn. Låses upp med 2 lika ingredienskort.","Lås en tom ovn. Låses opp med 2 like ingredienskort.","Lukitse tyhjä uuni. Avataan 2 samanlaisella aineskortilla.","Lock an empty oven. Unlock it with 2 matching ingredient cards."],
   ["Byt ingredienser på en række med samme række hos en anden.","Byt ingredienser på en rad med samma rad hos någon annan.","Bytt ingredienser på en rad med samme rad hos en annen.","Vaihda rivin ainekset toisen pelaajan saman rivin kanssa.","Swap the ingredients in a row with the same row of another player."],
   // Top og faner
-  ["Playtest A4 Kort-Generator (3,0 × 4,5 cm) · Test Engine · Digitalt Spil","Kortgenerator för A4 (3,0 × 4,5 cm) · Testmotor · Digitalt spel","Kortgenerator for A4 (3,0 × 4,5 cm) · Testmotor · Digitalt spill","A4-korttigeneraattori (3,0 × 4,5 cm) · Testimoottori · Digitaalinen peli","A4 card generator (3.0 × 4.5 cm) · Test engine · Digital game"],
-  ["1. Print-Generator & Kortværksted","1. Utskrift och kortverkstad","1. Utskrift og kortverksted","1. Tulostus ja korttipaja","1. Print & card workshop"],["Kort og print","Kort","Kort","Kortit","Cards"],
-  ["2. Strategier","2. Strategier","2. Strategier","2. Strategiat","2. Strategies"],["Strategi","Strategi","Strategi","Strategia","Strategy"],
-  ["3. Test Engine (Simulering)","3. Test (simulering)","3. Test (simulering)","3. Testi (simulaatio)","3. Test (simulation)"],["Test","Test","Test","Testi","Test"],
-  ["4. Spil Juleknas (1–3 AI)","4. Spela Julknas (1–3 AI)","4. Spill Juleknas (1–3 AI)","4. Pelaa: Meni pipariksi (1–3 tekoälyä)","4. Play Christmas Crunch (1–3 AI)"],["Spil","Spela","Spill","Pelaa","Play"],
+  
+  ["Kort og print","Kort & utskrift","Kort & utskrift","Tulosta","Cards & print"],
+  ["Strategi","Strategi","Strategi","Strategia","Strategy"],
+  ["Test","Test","Test","Testi","Test"],
+  ["Spil","Spela","Spill","Pelaa","Play"],
   // Indstillinger
   ["Indstillinger","Inställningar","Innstillinger","Asetukset","Settings"],["Ark og udskrift","Ark och utskrift","Ark og utskrift","Arkit ja tulostus","Sheets & print"],
   ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],
-  ["Eksporter JSON","Exportera JSON","Eksporter JSON","Vie JSON","Export JSON"],["Importer JSON","Importera JSON","Importer JSON","Tuo JSON","Import JSON"],
+  
   ["Kagernes værdi og bagetid","Kakornas värde och gräddningstid","Kakenes verdi og steketid","Leivonnaisten arvo ja paistoaika","Value and baking time"],["Nulstil","Återställ","Nullstill","Palauta","Reset"],
   ["Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.", "Standard är 2, 4, 6 och 9 ❤ (Småknas: 2, 3, 5 och 7) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.", "Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.", "Oletus on 2, 4, 6 ja 9 ❤ (Pikku pipari: 2, 3, 5 ja 7) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.", "Default is 2, 4, 6 and 9 ❤ (Little Crunch: 2, 3, 5 and 7) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
   ["Værdi (❤)","Värde (❤)","Verdi (❤)","Arvo (❤)","Value (❤)"],["Bagetid (ure)","Gräddningstid (klockor)","Steketid (klokker)","Paistoaika (kelloa)","Baking time (clocks)"],
   ["1 mindre","1 mindre","1 mindre","1 vähemmän","1 less"],["1 mere","1 mer","1 mer","1 enemmän","1 more"],
-  ["Tur- & Korttræk-indstillinger","Regler för tur och kort","Regler for tur og kort","Vuoron ja nostamisen säännöt","Turn & draw rules"],
+  
   ["Småknas (børnevenlig)", "Småknas (barnvänlig)", "Småknas (barnevennlig)", "Pikku pipari (lapsille)", "Little Crunch (child-friendly)"],
   ["Kort før første tur:", "Kort före första turen:", "Kort før første tur:", "Kortit ennen 1. vuoroa:", "Cards before first turn:"],["Kort i de følgende ture:", "Kort i följande turer:", "Kort i de neste turene:", "Kortit muilla vuoroilla:", "Cards on later turns:"],
   ["Adventsbonus (+kort):","Adventsbonus (+kort):","Adventsbonus (+kort):","Adventtibonus (+korttia):","Advent bonus (+cards):"],
@@ -2521,36 +2598,36 @@ const I18N_ROWS = [
   ["<em>\"Røg i køkkenet!\"</em>-regel aktiv (gælder ikke i Småknas)", "Regeln <em>”Rök i köket!”</em> gäller (inte i Småknas)", "Regelen <em>«Røyk på kjøkkenet!»</em> gjelder (ikke i Småknas)", "Sääntö <em>”Savua keittiössä!”</em> käytössä (ei Pikku pipari -versiossa)", "<em>“Smoke in the kitchen!”</em> rule active (not in Little Crunch)"],
   ["Et kort, der sendes tilbage med <em>Risengrød</em>, kan stoppes med <em>Døren er lukket!</em>","Ett kort som skickas tillbaka med <em>Gröt</em> kan stoppas med <em>Dörren är stängd!</em>","Et kort som sendes tilbake med <em>Grøt</em>, kan stoppes med <em>Døren er stengt!</em>","<em>Puurolla</em> palautettu kortti voidaan pysäyttää kortilla <em>Ovi on kiinni!</em>","A card sent back with <em>Porridge</em> can be stopped with <em>The Door Is Shut!</em>"],
   ["<em>Risengrød</em> kan spilles på <em>Risengrød</em>, så kortet sendes tilbage igen","<em>Gröt</em> kan spelas på <em>Gröt</em>, så att kortet skickas tillbaka igen","<em>Grøt</em> kan spilles på <em>Grøt</em>, så kortet sendes tilbake igjen","<em>Puuroon</em> voi vastata <em>Puurolla</em>, jolloin kortti palaa taas takaisin","<em>Porridge</em> can be played on <em>Porridge</em>, sending the card back again"],
-  ["Kortfordeling (3,0 × 4,5 cm)","Kortfördelning (3,0 × 4,5 cm)","Kortfordeling (3,0 × 4,5 cm)","Korttijakauma (3,0 × 4,5 cm)","Card distribution (3.0 × 4.5 cm)"],["36 kort = 1 A4-ark","36 kort = 1 A4-ark","36 kort = 1 A4-ark","36 korttia = 1 A4","36 cards = 1 A4 sheet"],
+  
   ["Kort","Kort","Kort","Kortti","Card"],["Uden ★","Utan ★","Uten ★","Ilman ★","Without ★"],["Med ★","Med ★","Med ★","★-kortit","With ★"],["I alt","Totalt","Totalt","Yht.","Total"],
   ["Opskriftskort (Kagedåse-pointkort)","Receptkort (poängkort i kakburken)","Oppskriftskort (poengkort i kakeboksen)","Reseptikortit (pistekortit keksipurkkiin)","Recipe cards (score cards for the tin)"],
   ["{0} kort","{0} kort","{0} kort","{0} korttia","{0} cards"],["{0} ark (fyldt)","{0} ark (fullt)","{0} ark (fullt)","{0} arkkia (täynnä)","{0} sheets (full)"],["{0} ark ({1} fri)","{0} ark ({1} lediga)","{0} ark ({1} ledige)","{0} arkkia ({1} vapaana)","{0} sheets ({1} free)"],
   ["Uden ★ · {0}","Utan ★ · {0}","Uten ★ · {0}","Ilman ★ · {0}","Without ★ · {0}"],["Med ★ · {0}","Med ★ · {0}","Med ★ · {0}","★-kortit · {0}","With ★ · {0}"],["Opskrifter · {0}","Recept · {0}","Oppskrifter · {0}","Reseptit · {0}","Recipes · {0}"],
   ["Indstillingerne er indlæst.","Inställningarna har lästs in.","Innstillingene er lastet inn.","Asetukset on ladattu.","Settings loaded."],["Filen ligner ikke en Juleknas-indstillingsfil.","Filen verkar inte vara en Julknas-fil.","Filen ser ikke ut som en Juleknas-fil.","Tiedosto ei näytä Meni pipariksi -asetustiedostolta.","This does not look like a Christmas Crunch settings file."],["Kunne ikke læse JSON-filen.","Det gick inte att läsa JSON-filen.","Kunne ikke lese JSON-filen.","JSON-tiedostoa ei voitu lukea.","Could not read the JSON file."],
   // Print
-  ["Playtest A4 Print-Generator","Skriv ut speltest på A4","Skriv ut spilltest på A4","Tulosta testipeli A4-arkeille","Playtest A4 print generator"],
-  ["Opdaterer øjeblikkeligt kortark, regler og kalendere ud fra dine indstillinger","Kortark, regler och kalendrar uppdateras direkt efter dina inställningar","Kortark, regler og kalendere oppdateres straks etter innstillingene dine","Korttiarkit, säännöt ja kalenterit päivittyvät heti asetustesi mukaan","Card sheets, rules and calendars update instantly from your settings"],
-  ["🖨️ Udskriv / Gem som PDF","🖨️ Skriv ut / Spara som PDF","🖨️ Skriv ut / Lagre som PDF","🖨️ Tulosta / Tallenna PDF","🖨️ Print / Save as PDF"],["🗗 Åbn ren print-side i ny fane","🗗 Öppna utskriftssidan i ny flik","🗗 Åpne utskriftssiden i ny fane","🗗 Avaa tulostussivu uuteen välilehteen","🗗 Open print page in new tab"],
-  ["1. Vælg format:","1. Välj format:","1. Velg format:","1. Valitse muoto:","1. Choose format:"],
-  ["Kortstørrelse:","Kortstorlek:","Kortstørrelse:","Korttien koko:","Card size:"],["Lille – 30 × 45 mm","Liten – 30 × 45 mm","Liten – 30 × 45 mm","Pieni – 30 × 45 mm","Small – 30 × 45 mm"],["Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm"],
+  
+  
+  
+  
+  ["Lille – 30 × 45 mm","Liten – 30 × 45 mm","Liten – 30 × 45 mm","Pieni – 30 × 45 mm","Small – 30 × 45 mm"],["Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm","Mini European – 44 × 68 mm"],
   ["Kortene passer i Mini European-lommer. Spillepladerne bliver større og skal printes på liggende A3.","Korten passar i Mini European-fickor. Spelplanerna blir större och ska skrivas ut på liggande A3.","Kortene passer i Mini European-lommer. Spillebrettene blir større og må skrives ut på liggende A3.","Kortit sopivat Mini European -suojataskuihin. Pelilaudat suurenevat, ja ne tulostetaan vaaka-A3:lle.","The cards fit Mini European sleeves. The boards get bigger and must be printed on landscape A3."],
-  ["Skalér sættet:","Skala setet:","Skaler settet:","Skaalaa setti:","Scale the set:"],
+  
   ["Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.","Kort, planer och alla andra ark skalas lika mycket, så att de fortfarande passar ihop. Behåll 100 % i utskriftsfönstret.","Kort, brett og alle andre ark skaleres like mye, så de fortsatt passer sammen. Behold 100 % i utskriftsvinduet.","Kortit, laudat ja kaikki muut arkit skaalataan yhtä paljon, joten ne sopivat edelleen yhteen. Pidä tulostusikkunassa 100 %.","Cards, boards and all other sheets are scaled by the same amount, so they still fit together. Keep 100% in the print dialog."],
   ["Forside på regelbogen","Omslag på regelboken","Forside på regelboken","Sääntökirjalle kansi","Rulebook cover"],["Regler – forside","Regler – framsida","Regler – forside","Säännöt – kansi","Rules – front cover"],["Regelbog","Regelbok","Regelbok","Sääntökirja","Rulebook"],
-  ["Regelbog:","Regelbok:","Regelbok:","Sääntökirja:","Rulebook:"],["A5-hæfte på A4-papir","A5-häfte på A4-papper","A5-hefte på A4-papir","A5-vihko A4-paperille","A5 booklet on A4 paper"],["A5-papir","A5-papper","A5-papir","A5-paperi","A5 paper"],
-  ["Regelbog i A5","Regelbok i A5","Regelbok i A5","Sääntökirja A5-koossa","A5 rulebook"],["Kortark (3,0 × 4,5 cm)","Kortark (3,0 × 4,5 cm)","Kortark (3,0 × 4,5 cm)","Korttiarkit (3,0 × 4,5 cm)","Card sheets (3.0 × 4.5 cm)"],
+  ["A5-hæfte på A4-papir","A5-häfte på A4-papper","A5-hefte på A4-papir","A5-vihko A4-paperille","A5 booklet on A4 paper"],["A5-papir","A5-papper","A5-papir","A5-paperi","A5 paper"],
+  
   ["Print på begge sider, og vend på den korte kant. Læg arkene i den rækkefølge, de bliver printet, og fold dem på midten til et hæfte.","Skriv ut på båda sidor och vänd längs kortsidan. Lägg arken i den ordning de skrivs ut och vik dem på mitten till ett häfte.","Skriv ut på begge sider, og vend langs kortsiden. Legg arkene i den rekkefølgen de skrives ut, og brett dem på midten til et hefte.","Tulosta kaksipuolisena ja käännä lyhyen reunan ympäri. Pidä arkit tulostusjärjestyksessä ja taita ne keskeltä vihkoksi.","Print two-sided, flipped on the short edge. Keep the sheets in the order they are printed and fold them in the middle into a booklet."],
   ["Regelhæfte – ark {0} af {1}, forside","Regelhäfte – ark {0} av {1}, framsida","Regelhefte – ark {0} av {1}, forside","Sääntövihko – arkki {0}/{1}, etupuoli","Rules booklet – sheet {0} of {1}, front"],["Regelhæfte – ark {0} af {1}, bagside","Regelhäfte – ark {0} av {1}, baksida","Regelhefte – ark {0} av {1}, bakside","Sääntövihko – arkki {0}/{1}, kääntöpuoli","Rules booklet – sheet {0} of {1}, back"],
-  ["Liggende A3:","Liggande A3:","Liggende A3:","Vaaka-A3:","Landscape A3:"],["Spilleplader","Spelplaner","Spillebrett","Pelilaudat","Boards"],["Adventskalendere","Adventskalendrar","Adventskalendere","Joulukalenterit","Advent calendars"],
-  ["Stående A4:","Stående A4:","Stående A4:","Pysty-A4:","Portrait A4:"],["Kortark (3,0 × 4,5 cm) & Regelbog","Kortark (3,0 × 4,5 cm) och regler","Kortark (3,0 × 4,5 cm) og regler","Korttiarkit (3,0 × 4,5 cm) ja säännöt","Card sheets (3.0 × 4.5 cm) & rules"],
-  ["Liggende A4:","Liggande A4:","Liggende A4:","Vaaka-A4:","Landscape A4:"],["Spilleplader & Adventskalendere","Spelplaner och adventskalendrar","Spillebrett og adventskalendere","Pelilaudat ja joulukalenterit","Boards & Advent calendars"],
-  ["Grafik:","Grafik:","Grafikk:","Grafiikka:","Graphics:"],["Farve (Playtest-farver)","Färg","Farge","Väri","Colour"],["Sort/Hvid (Toner-venlig)","Svartvitt (sparar toner)","Svart-hvitt (sparer toner)","Mustavalkoinen (säästää mustetta)","Black & white (saves toner)"],
-  ["2. Inkluder ark:","2. Ta med ark:","2. Ta med ark:","2. Mukaan otettavat arkit:","2. Include sheets:"],["Kort uden ★","Kort utan ★","Kort uten ★","Kortit ilman ★","Cards without ★"],["Kort med ★","Kort med ★","Kort med ★","★-kortit","Cards with ★"],["Opskriftskort","Receptkort","Oppskriftskort","Reseptikortit","Recipe cards"],
-  ["Start hver kortgruppe på nyt A4-ark","Börja varje kortgrupp på ett nytt A4-ark","Start hver kortgruppe på nytt A4-ark","Aloita jokainen korttiryhmä uudelta arkilta","Start each card group on a new A4 sheet"],
+  ["Spilleplader","Spelplaner","Spillebrett","Pelilaudat","Boards"],
+  
+  
+  
+  ["Kort uden ★","Kort utan ★","Kort uten ★","Kortit ilman ★","Cards without ★"],["Kort med ★","Kort med ★","Kort med ★","★-kortit","Cards with ★"],["Opskriftskort","Receptkort","Oppskriftskort","Reseptikortit","Recipe cards"],
+  
   ["Bagside på kortene","Baksida på korten","Bakside på kortene","Korteille kääntöpuoli","Card backs"],
   ["Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.","Slå på dubbelsidig utskrift i utskriftsfönstret och vänd längs långsidan. Skriv först ut ett kortark som prov.","Slå på tosidig utskrift i utskriftsvinduet, og vend langs langsiden. Skriv først ut ett kortark som prøve.","Valitse tulostusikkunassa kaksipuolinen tulostus ja käännä pitkän reunan ympäri. Tulosta ensin yksi korttiarkki kokeeksi.","Turn on two-sided printing in the print dialog and flip on the long edge. Print one card sheet first as a test."],
   ["Bagside","Baksida","Bakside","Kääntöpuoli","Back"],["Tom bagside","Tom baksida","Tom bakside","Tyhjä kääntöpuoli","Blank back"],
-  ["2. Inkluder liggende ark:","2. Ta med liggande ark:","2. Ta med liggende ark:","2. Mukaan otettavat vaaka-arkit:","2. Include landscape sheets:"],["Spilleplader:","Spelplaner:","Spillebrett:","Pelilaudat:","Boards:"],["1 stk.","1 st.","1 stk.","1 kpl","1"],["2 stk.","2 st.","2 stk.","2 kpl","2"],["4 stk.","4 st.","4 stk.","4 kpl","4"],
+  ["Spilleplader:","Spelplaner:","Spillebrett:","Pelilaudat:","Boards:"],["1 stk.","1 st.","1 stk.","1 kpl","1"],["2 stk.","2 st.","2 stk.","2 kpl","2"],["4 stk.","4 st.","4 stk.","4 kpl","4"],
   ["<strong>Print-tip (1:1 mål på 3,0 × 4,5 cm):</strong> Vælg <em>\"Gem som PDF\"</em> eller din printer i udskriftsvinduet, sæt <strong>Skalering til 100 % / Faktisk størrelse</strong> (slå <em>\"Tilpas til side\"</em> fra), og slå evt. <em>Baggrundsgrafik</em> til for farverammer.","<strong>Utskriftstips (1:1, 3,0 × 4,5 cm):</strong> Välj <em>”Spara som PDF”</em> eller din skrivare i utskriftsfönstret, sätt <strong>Skala till 100 % / Verklig storlek</strong> (stäng av <em>”Anpassa till sida”</em>) och slå vid behov på <em>Bakgrundsgrafik</em> för färgade ramar.","<strong>Utskriftstips (1:1, 3,0 × 4,5 cm):</strong> Velg <em>«Lagre som PDF»</em> eller skriveren din i utskriftsvinduet, sett <strong>Skalering til 100 % / Faktisk størrelse</strong> (slå av <em>«Tilpass til side»</em>), og slå eventuelt på <em>Bakgrunnsgrafikk</em> for fargede rammer.","<strong>Tulostusvinkki (1:1, 3,0 × 4,5 cm):</strong> Valitse tulostusikkunassa <em>”Tallenna PDF-muodossa”</em> tai tulostimesi, aseta <strong>Skaalaus 100 % / Todellinen koko</strong> (poista <em>”Sovita sivulle”</em>) ja ota tarvittaessa käyttöön <em>Taustagrafiikka</em> värikehyksiä varten.","<strong>Print tip (1:1, 3.0 × 4.5 cm):</strong> Choose <em>“Save as PDF”</em> or your printer in the print dialog, set <strong>Scale to 100% / Actual size</strong> (turn off <em>“Fit to page”</em>) and, if needed, turn on <em>Background graphics</em> for coloured frames."],
   ["Klar til print: {0} A4-sider.","Klart för utskrift: {0} A4-sidor.","Klart til utskrift: {0} A4-sider.","Valmiina tulostettavaksi: {0} A4-sivua.","Ready to print: {0} A4 pages."],
   ["Vælg mindst én kategori ovenfor for at generere A4-printark.","Välj minst en kategori ovan för att skapa A4-ark.","Velg minst én kategori over for å lage A4-ark.","Valitse yltä vähintään yksi luokka, niin A4-arkit luodaan.","Choose at least one category above to generate A4 sheets."],
@@ -2599,10 +2676,10 @@ const I18N_ROWS = [
   ["Ret strategi","Redigera strategi","Rediger strategi","Muokkaa strategiaa","Edit strategy"],["Kopiér","Kopiera","Kopier","Kopioi","Copy"],["Lav en kopi, du kan ændre","Gör en kopia du kan ändra","Lag en kopi du kan endre","Tee muokattava kopio","Make a copy you can edit"],["Slet","Ta bort","Slett","Poista","Delete"],["Tryk igen for at slette","Tryck igen för att ta bort","Trykk igjen for å slette","Poista painamalla uudelleen","Press again to delete"],["Navn","Namn","Navn","Nimi","Name"],["\"Sent\" betyder fra den","”Sent” betyder från den","«Sent» betyr fra den","”Myöhään” tarkoittaa alkaen","“Late” means from"],["dec.","dec","des.","joulukuuta","Dec"],["{0} op","{0} upp","{0} opp","{0} ylös","{0} up"],["{0} ned","{0} ner","{0} ned","{0} alas","{0} down"],
   ["Pakkeleg er obligatorisk og spilles altid først. Ingredienser, der passer, skal altid lægges.","Paketlek är obligatoriskt och spelas alltid först. Ingredienser som passar måste alltid läggas ut.","Pakkelek er obligatorisk og spilles alltid først. Ingredienser som passer, må alltid legges ut.","Pakettileikki on pakollinen ja pelataan aina ensin. Sopivat ainekset on aina asetettava.","Pass the Parcel is mandatory and always played first. Ingredients that fit must always be placed."],["Prøv strategien","Prova strategin","Prøv strategien","Kokeile strategiaa","Try the strategy"],["▶ Spil 2.000 partier mod standardstrategierne","▶ Spela 2 000 partier mot standardstrategierna","▶ Spill 2000 partier mot standardstrategiene","▶ Pelaa 2 000 peliä vakiostrategioita vastaan","▶ Play 2,000 games against the standard strategies"],["Min strategi {0}","Min strategi {0}","Min strategi {0}","Oma strategia {0}","My strategy {0}"],["{0} (kopi)","{0} (kopia)","{0} (kopi)","{0} (kopio)","{0} (copy)"],["Vinder","Vinner","Vinner","Voittaa","Wins"],["Gns. ❤","Snitt ❤","Snitt ❤","Keskim. ❤","Avg. ❤"],["Kager","Kakor","Kaker","Leivotut","Bakes"],["Vinder = hvor ofte en spiller med strategien vinder. {0}% er lige godt med de andre.","Vinner = hur ofta en spelare med strategin vinner. {0} % är lika bra som de andra.","Vinner = hvor ofte en spiller med strategien vinner. {0} % er like bra som de andre.","Voittaa = kuinka usein strategiaa käyttävä pelaaja voittaa. {0} % on yhtä hyvä kuin muut.","Wins = how often a player with the strategy wins. {0}% is level with the others."],
   // Test
-  ["Monte Carlo Test Engine – Test dine aktuelle indstillinger","Monte Carlo-test – Testa dina inställningar","Monte Carlo-test – Test innstillingene dine","Monte Carlo -testi – Testaa asetuksesi","Monte Carlo test – Test your current settings"],["Tilstand:","Läge:","Modus:","Tila:","Mode:"],["Spillere:","Spelare:","Spillere:","Pelaajat:","Players:"],["2 spillere","2 spelare","2 spillere","2 pelaajaa","2 players"],["3 spillere","3 spelare","3 spillere","3 pelaajaa","3 players"],["4 spillere","4 spelare","4 spillere","4 pelaajaa","4 players"],["AI-profiler:","AI-profiler:","AI-profiler:","Tekoälyprofiilit:","AI profiles:"],["Alle Balancerede","Alla balanserade","Alle balanserte","Kaikki tasapainoisia","All balanced"],["Strategi-turnering (Balanceret / Store / Hurtige / Sabotør)","Strategiturnering (4 standardstrategier)","Strategiturnering (4 standardstrategier)","Strategiaturnaus (4 vakiostrategiaa)","Strategy tournament (4 standard strategies)"],["Vælg selv strategi for hver spiller","Välj själv strategi för varje spelare","Velg selv strategi for hver spiller","Valitse itse jokaisen strategia","Choose a strategy for each player"],["Antal spil:","Antal spel:","Antall spill:","Pelien määrä:","Number of games:"],["500 partier","500 partier","500 partier","500 peliä","500 games"],["1.000 partier","1 000 partier","1000 partier","1 000 peliä","1,000 games"],["2.500 partier","2 500 partier","2500 partier","2 500 peliä","2,500 games"],["▶ Kør Simulering","▶ Kör simulering","▶ Kjør simulering","▶ Aja simulaatio","▶ Run simulation"],["📌 Lås nuværende som Baseline","📌 Lås som referens","📌 Lås som referanse","📌 Lukitse vertailukohdaksi","📌 Lock as baseline"],["Klik på <strong>\"Kør Simulering\"</strong> ovenfor for at teste dine nuværende kortantal og træk-indstillinger.","Tryck på <strong>”Kör simulering”</strong> ovan för att testa dina nuvarande inställningar.","Trykk på <strong>«Kjør simulering»</strong> over for å teste innstillingene dine.","Testaa nykyiset asetuksesi painamalla yltä <strong>”Aja simulaatio”</strong>.","Press <strong>“Run simulation”</strong> above to test your current settings."],
-  ["Spiller {0}","Spelare {0}","Spiller {0}","Pelaaja {0}","Player {0}"],["Gns. Score pr. spiller","Snittpoäng per spelare","Snittpoeng per spiller","Pisteet/pelaaja (keskiarvo)","Avg. score per player"],["Spredning (SD): ±{0} ❤","Spridning (SD): ±{0} ❤","Spredning (SD): ±{0} ❤","Hajonta (SD): ±{0} ❤","Spread (SD): ±{0} ❤"],["Bagte kager pr. spiller","Bakade kakor per spelare","Bakte kaker per spiller","Leivotut/pelaaja","Bakes per player"],["{0} stk.","{0} st.","{0} stk.","{0} kpl","{0}"],["kager","kakor","kaker","kpl","bakes"],["Runder & Bunkeskift","Rundor och omblandningar","Runder og omstokkinger","Kierrokset ja sekoitukset","Rounds & reshuffles"],["{0} runder","{0} rundor","{0} runder","{0} kierrosta","{0} rounds"],["Omblandinger: {0}x ({1} kort)","Omblandningar: {0}x ({1} kort)","Omstokkinger: {0}x ({1} kort)","Sekoituksia: {0}x ({1} korttia)","Reshuffles: {0}x ({1} cards)"],["ombl.","omb.","omst.","sek.","resh."],["Døde ture (0 fremdrift)","Döda turer (inget framsteg)","Døde turer (ingen fremgang)","Tyhjät vuorot (ei edistystä)","Dead turns (no progress)"],["%-point","%-enheter","%-poeng","%-yks.","% points"],["{0} vs. baseline","{0} mot referens","{0} mot referanse","{0} vs. vertailu","{0} vs. baseline"],["Sæde-balance & Bagte kagesorter","Startplats och bakade sorter","Startplass og bakte sorter","Aloituspaikka ja leivotut lajit","Seat balance & bake types"],["Vinderrate pr. startplads:","Vinstandel per startplats:","Vinnerandel per startplass:","Voitto-osuus paikoittain:","Win rate by seat:"],["Bagt pr. spiller:","Bakat per spelare:","Bakt per spiller:","Leivottu/pelaaja:","Baked per player:"],["Flaskehals-diagnose (Ingredienser ved slut)","Flaskhalsar (ingredienser vid slutet)","Flaskehalser (ingredienser ved slutt)","Pullonkaulat (ainekset lopussa)","Bottlenecks (ingredients at the end)"],["Mangler på pladen","Saknas på planen","Mangler på brettet","Puuttuu laudalta","Missing on board"],["Brændt inde på hånd","Kvar på handen","Igjen på hånden","Jäi käteen","Stuck in hand"],["Udnyttelsesgrad for Specialkort","Användning av specialkort","Bruk av spesialkort","Erikoiskorttien käyttö","Special card usage"],["Specialkort","Specialkort","Spesialkort","Erikoiskortti","Special card"],["Trukket","Draget","Trukket","Nostettu","Drawn"],["Spillet","Spelat","Spilt","Pelattu","Played"],["Udnyttelse","Användning","Bruk","Käyttöaste","Usage"],["({0} stk.)","({0} st.)","({0} stk.)","({0} kpl)","({0})"],["{0} / spil","{0} / spel","{0} / spill","{0} / peli","{0} / game"],["{0} felter/spiller","{0} fält/spelare","{0} felt/spiller","{0} ruutua/pelaaja","{0} spaces/player"],["{0} kort/spiller","{0} kort/spelare","{0} kort/spiller","{0} korttia/pelaaja","{0} cards/player"],["📌 <strong>Baseline låst:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Justér kort i fane 1 og kør igen for at se forskellen!","📌 <strong>Referens låst:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra korten i flik 1 och kör igen för att se skillnaden!","📌 <strong>Referanse låst:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Juster kort i fane 1 og kjør igjen for å se forskjellen!","📌 <strong>Vertailukohta lukittu:</strong> {0} ❤ · {1} leivottua · {2} korttia ({3} pelaajaa). Muuta kortteja välilehdellä 1 ja aja uudelleen!","📌 <strong>Baseline locked:</strong> {0} ❤ · {1} bakes · {2} cards ({3} players). Adjust cards in tab 1 and run again to see the difference!"],
+  ["Tilstand:","Läge:","Modus:","Tila:","Mode:"],["2 spillere","2 spelare","2 spillere","2 pelaajaa","2 players"],["3 spillere","3 spelare","3 spillere","3 pelaajaa","3 players"],["4 spillere","4 spelare","4 spillere","4 pelaajaa","4 players"],["Strategi-turnering (Balanceret / Store / Hurtige / Sabotør)","Strategiturnering (4 standardstrategier)","Strategiturnering (4 standardstrategier)","Strategiaturnaus (4 vakiostrategiaa)","Strategy tournament (4 standard strategies)"],["Vælg selv strategi for hver spiller","Välj själv strategi för varje spelare","Velg selv strategi for hver spiller","Valitse itse jokaisen strategia","Choose a strategy for each player"],["500 partier","500 partier","500 partier","500 peliä","500 games"],["1.000 partier","1 000 partier","1000 partier","1 000 peliä","1,000 games"],["2.500 partier","2 500 partier","2500 partier","2 500 peliä","2,500 games"],["Klik på <strong>\"Kør Simulering\"</strong> ovenfor for at teste dine nuværende kortantal og træk-indstillinger.","Tryck på <strong>”Kör simulering”</strong> ovan för att testa dina nuvarande inställningar.","Trykk på <strong>«Kjør simulering»</strong> over for å teste innstillingene dine.","Testaa nykyiset asetuksesi painamalla yltä <strong>”Aja simulaatio”</strong>.","Press <strong>“Run simulation”</strong> above to test your current settings."],
+  ["Spiller {0}","Spelare {0}","Spiller {0}","Pelaaja {0}","Player {0}"],["Gns. Score pr. spiller","Snittpoäng per spelare","Snittpoeng per spiller","Pisteet/pelaaja (keskiarvo)","Avg. score per player"],["Spredning (SD): ±{0} ❤","Spridning (SD): ±{0} ❤","Spredning (SD): ±{0} ❤","Hajonta (SD): ±{0} ❤","Spread (SD): ±{0} ❤"],["Bagte kager pr. spiller","Bakade kakor per spelare","Bakte kaker per spiller","Leivotut/pelaaja","Bakes per player"],["{0} stk.","{0} st.","{0} stk.","{0} kpl","{0}"],["kager","kakor","kaker","kpl","bakes"],["Runder & Bunkeskift","Rundor och omblandningar","Runder og omstokkinger","Kierrokset ja sekoitukset","Rounds & reshuffles"],["{0} runder","{0} rundor","{0} runder","{0} kierrosta","{0} rounds"],["Omblandinger: {0}x ({1} kort)","Omblandningar: {0}x ({1} kort)","Omstokkinger: {0}x ({1} kort)","Sekoituksia: {0}x ({1} korttia)","Reshuffles: {0}x ({1} cards)"],["ombl.","omb.","omst.","sek.","resh."],["Døde ture (0 fremdrift)","Döda turer (inget framsteg)","Døde turer (ingen fremgang)","Tyhjät vuorot (ei edistystä)","Dead turns (no progress)"],["%-point","%-enheter","%-poeng","%-yks.","% points"],["Sæde-balance & Bagte kagesorter","Startplats och bakade sorter","Startplass og bakte sorter","Aloituspaikka ja leivotut lajit","Seat balance & bake types"],["Vinderrate pr. startplads:","Vinstandel per startplats:","Vinnerandel per startplass:","Voitto-osuus paikoittain:","Win rate by seat:"],["Bagt pr. spiller:","Bakat per spelare:","Bakt per spiller:","Leivottu/pelaaja:","Baked per player:"],["Flaskehals-diagnose (Ingredienser ved slut)","Flaskhalsar (ingredienser vid slutet)","Flaskehalser (ingredienser ved slutt)","Pullonkaulat (ainekset lopussa)","Bottlenecks (ingredients at the end)"],["Mangler på pladen","Saknas på planen","Mangler på brettet","Puuttuu laudalta","Missing on board"],["Brændt inde på hånd","Kvar på handen","Igjen på hånden","Jäi käteen","Stuck in hand"],["Udnyttelsesgrad for Specialkort","Användning av specialkort","Bruk av spesialkort","Erikoiskorttien käyttö","Special card usage"],["Specialkort","Specialkort","Spesialkort","Erikoiskortti","Special card"],["Trukket","Draget","Trukket","Nostettu","Drawn"],["Spillet","Spelat","Spilt","Pelattu","Played"],["Udnyttelse","Användning","Bruk","Käyttöaste","Usage"],["({0} stk.)","({0} st.)","({0} stk.)","({0} kpl)","({0})"],["{0} / spil","{0} / spel","{0} / spill","{0} / peli","{0} / game"],["{0} felter/spiller","{0} fält/spelare","{0} felt/spiller","{0} ruutua/pelaaja","{0} spaces/player"],["{0} kort/spiller","{0} kort/spelare","{0} kort/spiller","{0} korttia/pelaaja","{0} cards/player"],["📌 <strong>Baseline låst:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Justér kort i fane 1 og kør igen for at se forskellen!","📌 <strong>Referens låst:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra korten i flik 1 och kör igen för att se skillnaden!","📌 <strong>Referanse låst:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Juster kort i fane 1 og kjør igjen for å se forskjellen!","📌 <strong>Vertailukohta lukittu:</strong> {0} ❤ · {1} leivottua · {2} korttia ({3} pelaajaa). Muuta kortteja välilehdellä 1 ja aja uudelleen!","📌 <strong>Baseline locked:</strong> {0} ❤ · {1} bakes · {2} cards ({3} players). Adjust cards in tab 1 and run again to see the difference!"],
   // Spil: opsætning og knapper
-  ["Spiltype:","Speltyp:","Spilltype:","Pelityyppi:","Game type:"],["Modstandere (AI):","Motståndare (AI):","Motstandere (AI):","Vastustajat (AI):","Opponents (AI):"],["1 computer (2 spillere)","1 dator (2 spelare)","1 datamaskin (2 spillere)","1 tietokone (2 pelaajaa)","1 computer (2 players)"],["2 computere (3 spillere)","2 datorer (3 spelare)","2 datamaskiner (3 spillere)","2 tietokonetta (3 pelaajaa)","2 computers (3 players)"],["3 computere (4 spillere)","3 datorer (4 spelare)","3 datamaskiner (4 spillere)","3 tietokonetta (4 pelaajaa)","3 computers (4 players)"],["🎲 Start Nyt Spil (med dine indstillinger)","🎲 Starta nytt spel (med dina inställningar)","🎲 Start nytt spill (med innstillingene dine)","🎲 Aloita uusi peli (omilla asetuksilla)","🎲 Start new game (with your settings)"],["Røg i køkkenet hos en modstander!","Rök i köket hos en motståndare!","Røyk på kjøkkenet hos en motstander!","Savua vastustajan keittiössä!","Smoke in an opponent's kitchen!"],["🔥 Råb \"RØG I KØKKENET!\"","🔥 Ropa ”RÖK I KÖKET!”","🔥 Rop «RØYK PÅ KJØKKENET!»","🔥 Huuda ”SAVUA KEITTIÖSSÄ!”","🔥 Shout “SMOKE IN THE KITCHEN!”"],["Din Tur & Handlinger","Din tur","Din tur","Vuorosi","Your turn"],["Vælg mål","Välj mål","Velg mål","Valitse kohde","Choose a target"],
+  ["Spiltype:","Speltyp:","Spilltype:","Pelityyppi:","Game type:"],["1 computer (2 spillere)","1 dator (2 spelare)","1 datamaskin (2 spillere)","1 tietokone (2 pelaajaa)","1 computer (2 players)"],["2 computere (3 spillere)","2 datorer (3 spelare)","2 datamaskiner (3 spillere)","2 tietokonetta (3 pelaajaa)","2 computers (3 players)"],["3 computere (4 spillere)","3 datorer (4 spelare)","3 datamaskiner (4 spillere)","3 tietokonetta (4 pelaajaa)","3 computers (4 players)"],["Røg i køkkenet hos en modstander!","Rök i köket hos en motståndare!","Røyk på kjøkkenet hos en motstander!","Savua vastustajan keittiössä!","Smoke in an opponent's kitchen!"],["🔥 Råb \"RØG I KØKKENET!\"","🔥 Ropa ”RÖK I KÖKET!”","🔥 Rop «RØYK PÅ KJØKKENET!»","🔥 Huuda ”SAVUA KEITTIÖSSÄ!”","🔥 Shout “SMOKE IN THE KITCHEN!”"],["Vælg mål","Välj mål","Velg mål","Valitse kohde","Choose a target"],
   ["Dig","Du","Du","Sinä","You"],["{0}. dec","{0} dec","{0}. des","{0}.12.","{0} Dec"],
   ["Dag:","Dag:","Dag:","Päivä:","Day:"],["(Advent +{0} kort)","(advent +{0} kort)","(advent +{0} kort)","(adventti +{0} korttia)","(Advent +{0} cards)"],["Trækbunke: {0}","Kortlek: {0}","Trekkbunke: {0}","Nostopakka: {0}","Draw pile: {0}"],["Afkast: {0}","Slänghög: {0}","Kastebunke: {0}","Poistopakka: {0}","Discard: {0}"],
   ["Lukket dåse ({0} kort)","Stängd burk ({0} kort)","Lukket boks ({0} kort)","Purkki ({0} korttia)","Closed tin ({0} cards)"],["Ovnen er låst","Ugnen är låst","Ovnen er låst","Uuni on lukossa","The oven is locked"],["Ovn: {0} ur","Ugn: {0} ⏲","Ovn: {0} ⏲","Uuni: {0} ⏲","Oven: {0} ⏲"],["Mangler {0}","Saknar {0}","Mangler {0}","Puuttuu: {0}","Missing {0}"],["Dine:","Dina:","Dine:","Omasi:","Yours:"],
@@ -2643,6 +2720,61 @@ const I18N_ROWS = [
   ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir.","Regelboken kan nu skrivas ut i A5, antingen som ett häfte som du viker av A4-ark eller på A5-papper.","Regelboken kan nå skrives ut i A5, enten som et hefte du bretter av A4-ark, eller på A5-papir.","Sääntökirjan voi nyt tulostaa A5-koossa joko A4-arkeista taitettavana vihkona tai A5-paperille.","The rulebook can now be printed in A5, either as a booklet you fold from A4 sheets or on A5 paper."],
   ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads.","Regelboken kan få ett omslag. I ett A5-häfte får den också en baksida när det finns plats.","Regelboken kan få en forside. I et A5-hefte får den også en bakside når det er plass.","Sääntökirja voi saada kannen. A5-vihko saa myös takakannen, kun tilaa on.","The rulebook can have a front cover. An A5 booklet also gets a back cover when there is room."],
   ["Teksten på regelbogens forside følger nu bannerets bue.","Texten på regelbokens omslag följer nu banderollens båge.","Teksten på regelbokens forside følger nå buen i banneret.","Sääntökirjan kannen teksti seuraa nyt nauhan kaarta.","The text on the rulebook cover now follows the curve of the banner."],
+  ["Kortspil for 2–4 spillere", "Kortspel för 2–4 spelare", "Kortspill for 2–4 spillere", "Korttipeli 2–4 pelaajalle", "A card game for 2–4 players"],
+  ["Du bruger udgavens egne indstillinger.","Du använder utgåvans egna inställningar.","Du bruker utgavens egne innstillinger.","Käytät version omia asetuksia.","You are using the edition's own settings."],
+  ["Tilpas spillet", "Anpassa spelet", "Tilpass spillet", "Muokkaa peliä", "Customise the game"],
+  ["Valgfrit. Udgaverne er klar til at spille, som de er.", "Valfritt. Utgåvorna är klara att spela som de är.", "Valgfritt. Utgavene er klare til å spilles som de er.", "Valinnaista. Versiot ovat sellaisinaan pelivalmiita.", "Optional. The editions are ready to play as they are."],
+  ["Kort pr. tur og særregler", "Kort per tur och specialregler", "Kort per tur og særregler", "Kortit vuorossa ja erikoissäännöt", "Cards per turn and special rules"],
+  ["Antal af hvert kort", "Antal av varje kort", "Antall av hvert kort", "Korttien määrät", "Number of each card"],
+  ["Gem og hent indstillinger", "Spara och hämta inställningar", "Lagre og hent innstillinger", "Tallenna ja hae asetukset", "Save and load settings"],
+  ["Browseren husker selv dine indstillinger. Brug en fil, hvis du vil dele dem eller flytte dem til en anden computer.", "Webbläsaren kommer ihåg dina inställningar. Använd en fil om du vill dela dem eller flytta dem till en annan dator.", "Nettleseren husker innstillingene dine. Bruk en fil hvis du vil dele dem eller flytte dem til en annen datamaskin.", "Selain muistaa asetuksesi. Käytä tiedostoa, jos haluat jakaa ne tai siirtää ne toiselle tietokoneelle.", "The browser remembers your settings. Use a file if you want to share them or move them to another computer."],
+  ["Gem som fil", "Spara som fil", "Lagre som fil", "Tallenna tiedostoon", "Save as file"],
+  ["Hent fra fil", "Hämta från fil", "Hent fra fil", "Hae tiedostosta", "Load from file"],
+  ["Print", "Skriv ut", "Skriv ut", "Tulosta", "Print"],
+  ["🖨️ Udskriv eller gem som PDF", "🖨️ Skriv ut eller spara som PDF", "🖨️ Skriv ut eller lagre som PDF", "🖨️ Tulosta tai tallenna PDF:nä", "🖨️ Print or save as PDF"],
+  ["Åbn arkene i ny fane", "Öppna arken i ny flik", "Åpne arkene i ny fane", "Avaa arkit uuteen välilehteen", "Open the sheets in a new tab"],
+  ["Hvad vil du printe?", "Vad vill du skriva ut?", "Hva vil du skrive ut?", "Mitä haluat tulostaa?", "What do you want to print?"],
+  ["Kort og regler", "Kort och regler", "Kort og regler", "Kortit ja säännöt", "Cards and rules"],
+  ["Stående A4", "Stående A4", "Stående A4", "Pysty A4", "A4 portrait"],
+  ["Stående A5", "Stående A5", "Stående A5", "Pysty A5", "A5 portrait"],
+  ["Liggende A4", "Liggande A4", "Liggende A4", "Vaaka A4", "A4 landscape"],
+  ["Liggende A3", "Liggande A3", "Liggende A3", "Vaaka A3", "A3 landscape"],
+  ["Spilleplader og kalender", "Spelplaner och kalender", "Spillebrett og kalender", "Pelilaudat ja kalenteri", "Boards and calendar"],
+  ["Tag med", "Ta med", "Ta med", "Sisällytä", "Include"],
+  ["Udseende og størrelse", "Utseende och storlek", "Utseende og størrelse", "Ulkoasu ja koko", "Look and size"],
+  ["Tegninger", "Teckningar", "Tegninger", "Piirrokset", "Artwork"],
+  ["Farver", "Färger", "Farger", "Värit", "Colours"],
+  ["Farve", "Färg", "Farge", "Väri", "Colour"],
+  ["Sort/hvid (sparer toner)", "Svartvitt (sparar toner)", "Svart-hvitt (sparer toner)", "Mustavalkoinen (säästää väriä)", "Black/white (saves toner)"],
+  ["Kortstørrelse", "Kortstorlek", "Kortstørrelse", "Korttien koko", "Card size"],
+  ["Flere valg", "Fler val", "Flere valg", "Lisää valintoja", "More options"],
+  ["Skalér sættet", "Skala setet", "Skaler settet", "Skaalaa setti", "Scale the set"],
+  ["Start hver kortgruppe på et nyt ark", "Börja varje kortgrupp på ett nytt ark", "Start hver kortgruppe på et nytt ark", "Aloita jokainen korttiryhmä uudelta arkilta", "Start each card group on a new sheet"],
+  ["Slå det fra for at spare papir.", "Stäng av det för att spara papper.", "Slå det av for å spare papir.", "Poista käytöstä, jos haluat säästää paperia.", "Turn it off to save paper."],
+  ["Vis 1 af hver", "Visa 1 av varje", "Vis 1 av hver", "Näytä 1 kutakin", "Show 1 of each"],
+  ["Sæt <strong>skalering til 100 %</strong> i udskriftsvinduet, og slå <em>Tilpas til side</em> fra. Mangler farverne, så slå <em>Baggrundsgrafik</em> til.", "Ställ in <strong>skalning på 100 %</strong> i utskriftsfönstret och stäng av <em>Anpassa till sida</em>. Saknas färgerna, slå på <em>Bakgrundsgrafik</em>.", "Sett <strong>skalering til 100 %</strong> i utskriftsvinduet, og slå av <em>Tilpass til side</em>. Mangler fargene, slå på <em>Bakgrunnsgrafikk</em>.", "Aseta tulostusikkunassa <strong>skaalaukseksi 100 %</strong> ja poista <em>Sovita sivulle</em> käytöstä. Jos värit puuttuvat, ota <em>Taustagrafiikka</em> käyttöön.", "Set <strong>scale to 100%</strong> in the print dialog, and turn off <em>Fit to page</em>. If the colours are missing, turn on <em>Background graphics</em>."],
+  ["Vælg, hvem der bruger hvilken strategi, under Spil og Test.", "Välj vem som använder vilken strategi under Spela och Test.", "Velg hvem som bruker hvilken strategi, under Spill og Test.", "Valitse kunkin strategia kohdissa Pelaa ja Testi.", "Choose who uses which strategy under Play and Test."],
+  ["Test spillets balance", "Testa spelets balans", "Test balansen i spillet", "Testaa pelin tasapaino", "Test the game balance"],
+  ["Computeren spiller mange partier med dine indstillinger og viser, om spillet er i balance.", "Datorn spelar många partier med dina inställningar och visar om spelet är i balans.", "Datamaskinen spiller mange partier med innstillingene dine og viser om spillet er i balanse.", "Tietokone pelaa monta peliä asetuksillasi ja näyttää, onko peli tasapainossa.", "The computer plays many games with your settings and shows whether the game is balanced."],
+  ["Spillere", "Spelare", "Spillere", "Pelaajat", "Players"],
+  ["Antal partier", "Antal partier", "Antall partier", "Pelien määrä", "Number of games"],
+  ["Alle balancerede", "Alla balanserade", "Alle balanserte", "Kaikki tasapainoisia", "All balanced"],
+  ["Turnering: 4 forskellige", "Turnering: 4 olika", "Turnering: 4 forskjellige", "Turnaus: 4 erilaista", "Tournament: 4 different"],
+  ["Vælg selv for hver spiller", "Välj själv för varje spelare", "Velg selv for hver spiller", "Valitse itse jokaiselle pelaajalle", "Choose for each player"],
+  ["▶ Kør test", "▶ Kör testet", "▶ Kjør test", "▶ Aja testi", "▶ Run test"],
+  ["Gem som sammenligning", "Spara som jämförelse", "Lagre som sammenligning", "Tallenna vertailukohdaksi", "Save for comparison"],
+  ["Resultatet kommer her, når du trykker på <strong>Kør test</strong>.", "Resultatet visas här när du trycker på <strong>Kör testet</strong>.", "Resultatet kommer her når du trykker på <strong>Kjør test</strong>.", "Tulos näkyy tässä, kun painat <strong>Aja testi</strong>.", "The result appears here when you press <strong>Run test</strong>."],
+  ["<strong>Gemt til sammenligning:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Ret indstillingerne, og kør testen igen for at se forskellen.", "<strong>Sparat för jämförelse:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra inställningarna och kör testet igen för att se skillnaden.", "<strong>Lagret for sammenligning:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Endre innstillingene, og kjør testen igjen for å se forskjellen.", "<strong>Tallennettu vertailuun:</strong> {0} ❤ · {1} pipari(a) · {2} korttia ({3} pelaajaa). Muuta asetuksia ja aja testi uudelleen, niin näet eron.", "<strong>Saved for comparison:</strong> {0} ❤ · {1} cookies · {2} cards ({3} players). Change the settings and run the test again to see the difference."],
+  ["{0} i forhold til det gemte", "{0} jämfört med det sparade", "{0} i forhold til det lagrede", "{0} tallennettuun verrattuna", "{0} vs. saved"],
+  ["Nyt spil og visning", "Nytt spel och visning", "Nytt spill og visning", "Uusi peli ja näkymä", "New game and display"],
+  ["Nyt spil", "Nytt spel", "Nytt spill", "Uusi peli", "New game"],
+  ["Visning", "Visning", "Visning", "Näkymä", "Display"],
+  ["Modstandere", "Motståndare", "Motstandere", "Vastustajat", "Opponents"],
+  ["🎲 Start nyt spil", "🎲 Starta nytt spel", "🎲 Start nytt spill", "🎲 Aloita uusi peli", "🎲 Start new game"],
+  ["Din tur", "Din tur", "Din tur", "Sinun vuorosi", "Your turn"],
+  ["Juleknas – kortspil til print og computer", "Julknas – kortspel att skriva ut och spela på datorn", "Juleknas – kortspill til utskrift og datamaskin", "Meni pipariksi – tulostettava ja tietokoneella pelattava korttipeli", "Christmas Crunch – a card game to print and play online"],
+  ["Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst.", "Spelet visas överst under Spela. Nytt spel och visning öppnas med ⚙️. Sidan öppnar den flik du använde senast.", "Spillet står øverst under Spill. Nytt spill og visning åpnes med ⚙️. Siden åpner den fanen du brukte sist.", "Peli on ylimpänä kohdassa Pelaa. Uusi peli ja näkymä avataan kohdasta ⚙️. Sivu avaa viimeksi käyttämäsi välilehden.", "The game is at the top under Play. Open new game and display with ⚙️. The page opens the tab you used last."],
+  ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.","Sidan har blivit mer överskådlig: kortare meny, tydligare val för utskrift och de tekniska inställningarna är hopfällda från början.","Siden er blitt mer oversiktlig: kortere meny, tydeligere valg for utskrift, og de tekniske innstillingene er foldet sammen fra start.","Sivu on nyt selkeämpi: lyhyempi valikko, selvemmät tulostusvalinnat ja tekniset asetukset ovat aluksi suljettuina.","The page is easier to overview: a shorter menu, clearer print options, and the technical settings are folded from the start."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2666,7 +2798,7 @@ const I18N_ROWS = [
   ["Grafikken Julestik er taget ud af printet.", "Grafiken Julgravyr har tagits bort från utskriften.", "Grafikken Julestikk er tatt ut av utskriften.", "Joulukaiverrus-grafiikka on poistettu tulostuksesta.", "The Christmas engraving graphics have been removed from the print."],
   ["Tegninger:", "Teckningar:", "Tegninger:", "Piirrokset:", "Artwork:"], ["Enkle streger", "Enkla streck", "Enkle streker", "Yksinkertaiset viivat", "Simple lines"], ["Ny grafik", "Ny grafik", "Ny grafikk", "Uusi grafiikka", "New artwork"],
   ["Du kan nu vælge mellem enkle streger og ny grafik under print og i Spil. Den nye grafik er ikke færdig, så nogle kort har stadig de enkle streger.", "Du kan nu välja mellan enkla streck och ny grafik under utskrift och i Spela. Den nya grafiken är inte klar, så vissa kort har fortfarande de enkla strecken.", "Du kan nå velge mellom enkle streker og ny grafikk under utskrift og i Spill. Den nye grafikken er ikke ferdig, så noen kort har fortsatt de enkle strekene.", "Voit nyt valita yksinkertaisten viivojen ja uuden grafiikan välillä tulostuksessa ja Pelaa-välilehdellä. Uusi grafiikka ei ole vielä valmis, joten joissakin korteissa on yhä yksinkertaiset viivat.", "You can now choose between simple lines and new artwork under print and in Play. The new artwork is not finished, so some cards still use the simple lines."],
-  ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
+  
   ["Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.", "Ett av varje kort, spelplaner och kalender i samma utskrift. För arbetet med grafiken.", "Ett av hvert kort, spillebrett og kalender i samme utskrift. Til arbeidet med grafikken.", "Yksi kutakin korttia, pelilaudat ja kalenteri samassa tulosteessa. Grafiikan kehittämiseen.", "One of each card, player boards and calendar in the same print. For working on the graphics."],
   ["Ét af hvert kort", "Ett av varje kort", "Ett av hvert kort", "Yksi kutakin korttia", "One of each card"],
   ["Spilleplade", "Spelplan", "Spillebrett", "Pelilauta", "Player board"],
@@ -2686,11 +2818,12 @@ const I18N_ROWS = [
   ["Kassér 2 ens, træk 1", "Släng 2 likadana, dra 1", "Kast 2 like, trekk 1", "Hylkää 2 samaa, nosta 1", "Discard 2 matching, draw 1"],
   ["Én gang i din tur må du kassere 2 ens ingredienser fra hånden, som ikke passer på din plade, og trække 1 kort.", "En gång under din tur får du slänga 2 likadana ingredienser från handen som inte passar på din spelplan och dra 1 kort.", "Én gang i turen din kan du kaste 2 like ingredienser fra hånden som ikke passer på brettet ditt, og trekke 1 kort.", "Kerran vuorollasi saat hylätä kädestäsi 2 samanlaista ainesta, jotka eivät sovi laudallesi, ja nostaa 1 kortin.", "Once on your turn you may discard 2 matching ingredients from your hand that don't fit on your board, and draw 1 card."],
   ["Nyt print: Vælg Julestik under Grafik, og få spilleplader, kalender og kort med gammeldags juletegninger.","Ny utskrift: Välj Julgravyr under Grafik och få spelplaner, kalender och kort med gammaldags julteckningar.","Ny utskrift: Velg Julestikk under Grafikk, og få spillebrett, kalender og kort med gammeldagse juletegninger.","Uusi tuloste: Valitse Grafiikka-kohdasta Joulukaiverrus, niin saat pelilaudat, kalenterin ja kortit vanhanaikaisin joulupiirroksin.","New print style: Choose Christmas engraving under Graphics for boards, calendar and cards with old-fashioned Christmas drawings."],
-  ["Ingen kager","Inga kakor","Ingen kaker","Ei mitään","Nothing"],["🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!","🏆 JULAFTON ÄR SLUT! Vinnare: {0} med {1} ❤ ({2} kakor)!","🏆 JULAFTEN ER OVER! Vinner: {0} med {1} ❤ ({2} kaker)!","🏆 JOULUAATTO PÄÄTTYI! Voittaja: {0}, {1} ❤ ({2} leivottua)!","🏆 CHRISTMAS EVE IS OVER! Winner: {0} with {1} ❤ ({2} bakes)!"],["({0} kager)","({0} kakor)","({0} kaker)","({0} leivottua)","({0} bakes)"],["I kagedåsen: {0}","I kakburken: {0}","I kakeboksen: {0}","Keksipurkissa: {0}","In the cookie tin: {0}"],["🎄 Kagedåserne åbnes – Juleaften!","🎄 Kakburkarna öppnas – julafton!","🎄 Kakeboksene åpnes – julaften!","🎄 Keksipurkit avataan – jouluaatto!","🎄 The tins are opened – Christmas Eve!"],["Juleknas – Playtest Kort-Generator, Test Engine & Spil","Julknas – Kortgenerator, test och spel","Juleknas – Kortgenerator, test og spill","Meni pipariksi – Korttigeneraattori, testi ja peli","Christmas Crunch – Card generator, test & game"],["Luk","Stäng","Lukk","Sulje","Close"],["OK","OK","OK","OK","OK"],["Juleknas","Julknas","Juleknas","Meni pipariksi","Christmas Crunch"],
+  ["Ingen kager","Inga kakor","Ingen kaker","Ei mitään","Nothing"],["🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!","🏆 JULAFTON ÄR SLUT! Vinnare: {0} med {1} ❤ ({2} kakor)!","🏆 JULAFTEN ER OVER! Vinner: {0} med {1} ❤ ({2} kaker)!","🏆 JOULUAATTO PÄÄTTYI! Voittaja: {0}, {1} ❤ ({2} leivottua)!","🏆 CHRISTMAS EVE IS OVER! Winner: {0} with {1} ❤ ({2} bakes)!"],["({0} kager)","({0} kakor)","({0} kaker)","({0} leivottua)","({0} bakes)"],["I kagedåsen: {0}","I kakburken: {0}","I kakeboksen: {0}","Keksipurkissa: {0}","In the cookie tin: {0}"],["🎄 Kagedåserne åbnes – Juleaften!","🎄 Kakburkarna öppnas – julafton!","🎄 Kakeboksene åpnes – julaften!","🎄 Keksipurkit avataan – jouluaatto!","🎄 The tins are opened – Christmas Eve!"],["Luk","Stäng","Lukk","Sulje","Close"],["OK","OK","OK","OK","OK"],["Juleknas","Julknas","Juleknas","Meni pipariksi","Christmas Crunch"],
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.20.0", items: ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.", "Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst."] },
   { v: "2.19.1", items: ["Teksten på regelbogens forside følger nu bannerets bue."] },
   { v: "2.19.0", items: ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads."] },
   { v: "2.18.0", items: ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir."] },
@@ -2862,7 +2995,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '.editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
+    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -2886,7 +3019,7 @@ function setLang(id) {
 function applyLang() {
   document.documentElement.lang = lang === 'no' ? 'nb' : lang;
   document.documentElement.dataset.lang = lang;
-  document.title = L("Juleknas – Playtest Kort-Generator, Test Engine & Spil");
+  document.title = L("Juleknas – kortspil til print og computer");
   renderLangBar();
   translateStatic();
   syncInputsFromState();
@@ -3352,18 +3485,25 @@ const mobileMQ = window.matchMedia('(max-width: 700px)');
 function layoutForScreen() {
   const m = mobileMQ.matches;
   document.getElementById(m ? 'dock-controls' : 'turn-box').appendChild(document.getElementById('turn-controls-area'));
-  document.getElementById('game-setup').open = !m;
+  document.getElementById('game-setup').open = false;
+  // Sprogene står i topmenuen på computer og i deres egen række over den på mobil
+  const langs = document.getElementById('lang-bar'), header = document.querySelector('.app-header');
+  if (m) header.before(langs); else header.append(langs);
 }
 function measureDock() {
   const h = mobileMQ.matches ? document.getElementById('game-dock').offsetHeight : 0;
   document.documentElement.style.setProperty('--dock', h + 'px');
 }
 
-function switchTab(tabId, btnEl) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tabId).classList.add('active');
-  if (btnEl) btnEl.classList.add('active');
+const TABS = ['play', 'print', 'strat', 'sim'];
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b.dataset.tab === tabId;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  try { localStorage.setItem('juleknas_tab', tabId); } catch (e) {} // siden åbner samme sted næste gang
   if (tabId === 'print') fitPreview();
 }
 
@@ -3531,10 +3671,12 @@ function editionCardsHTML(selected, onPick, badge) {
 function renderEditions() {
   const cur = currentPreset();
   const html = editionCardsHTML(cur, 'selectEdition', key => editionChanged(key) ? "Tilpasset" : '')
-    + `<div class="ed-custom"${editionChanged(cur) ? '' : ' style="visibility:hidden"'}><span>${L("Du har ændret i {0}.", [PRESETS[cur].name])}</span>
-      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button></div>`
+    + '<div class="ed-foot">'
     + `<label class="score-row ed-start"><span>${L("Startdato")}</span><select onchange="setStartDay(this.value)">${Array.from({ length: START_MAX }, (_, i) => i + 1).map(d =>
-      `<option value="${d}" ${d === startDay() ? 'selected' : ''}>${d === 1 ? L("1. december · hele spillet, 24 runder") : L("{0}. december · {1} runder", d, 25 - d)}</option>`).join('')}</select></label>`;
+      `<option value="${d}" ${d === startDay() ? 'selected' : ''}>${d === 1 ? L("1. december · hele spillet, 24 runder") : L("{0}. december · {1} runder", d, 25 - d)}</option>`).join('')}</select></label>`
+    + `<div class="ed-custom">${editionChanged(cur) ? `<span>${L("Du har ændret i {0}.", [PRESETS[cur].name])}</span>
+      <button type="button" class="btn btn-sm" onclick="resetEdition()">${L(resetArmed ? "Tryk igen for at nulstille" : "Nulstil til standard")}</button>` : `<span>${L("Du bruger udgavens egne indstillinger.")}</span>`}</div>`
+    + '</div>';
   document.querySelectorAll('.editions').forEach(el => {
     const focus = el.contains(document.activeElement) ? document.activeElement.dataset.edition || (document.activeElement.tagName === 'SELECT' ? 'start' : 'reset') : null;
     el.innerHTML = html;
@@ -3711,16 +3853,16 @@ function buildDistTable() {
       <td><span class="swatch-dot" style="background:${c.color}"></span><strong>${c.title}</strong></td>
       <td style="text-align:center;">
         <div class="stepper">
-          <button class="step-btn" onclick="adjCount('base','${c.id}',-1)">-</button>
-          <input type="number" min="0" max="40" value="${bCnt}" onchange="setCount('base','${c.id}',this.value)">
-          <button class="step-btn" onclick="adjCount('base','${c.id}',1)">+</button>
+          <button class="step-btn" onclick="adjCount('base','${c.id}',-1)" aria-label="${c.title}, ${L("Uden ★")}: ${L("1 mindre")}">-</button>
+          <input type="number" min="0" max="40" value="${bCnt}" onchange="setCount('base','${c.id}',this.value)" aria-label="${c.title}, ${L("Uden ★")}">
+          <button class="step-btn" onclick="adjCount('base','${c.id}',1)" aria-label="${c.title}, ${L("Uden ★")}: ${L("1 mere")}">+</button>
         </div>
       </td>
       <td style="text-align:center;">
         <div class="stepper">
-          <button class="step-btn" onclick="adjCount('exp','${c.id}',-1)">-</button>
-          <input type="number" min="0" max="40" value="${eCnt}" onchange="setCount('exp','${c.id}',this.value)">
-          <button class="step-btn" onclick="adjCount('exp','${c.id}',1)">+</button>
+          <button class="step-btn" onclick="adjCount('exp','${c.id}',-1)" aria-label="${c.title}, ${L("Med ★")}: ${L("1 mindre")}">-</button>
+          <input type="number" min="0" max="40" value="${eCnt}" onchange="setCount('exp','${c.id}',this.value)" aria-label="${c.title}, ${L("Med ★")}">
+          <button class="step-btn" onclick="adjCount('exp','${c.id}',1)" aria-label="${c.title}, ${L("Med ★")}: ${L("1 mere")}">+</button>
         </div>
       </td>
       <td style="text-align:right; font-weight:700;">${bCnt + eCnt}</td>
@@ -3735,9 +3877,9 @@ function buildDistTable() {
       <td><span class="swatch-dot" style="background:#9c5a25"></span><strong>${ck.name}</strong> (${ck.hearts} ❤)</td>
       <td colspan="2" style="text-align:center;">
         <div class="stepper">
-          <button class="step-btn" onclick="adjCount('recipe','${ck.id}',-1)">-</button>
-          <input type="number" min="0" max="40" value="${rCnt}" onchange="setCount('recipe','${ck.id}',this.value)">
-          <button class="step-btn" onclick="adjCount('recipe','${ck.id}',1)">+</button>
+          <button class="step-btn" onclick="adjCount('recipe','${ck.id}',-1)" aria-label="${ck.name}: ${L("1 mindre")}">-</button>
+          <input type="number" min="0" max="40" value="${rCnt}" onchange="setCount('recipe','${ck.id}',this.value)" aria-label="${ck.name}">
+          <button class="step-btn" onclick="adjCount('recipe','${ck.id}',1)" aria-label="${ck.name}: ${L("1 mere")}">+</button>
         </div>
       </td>
       <td style="text-align:right; font-weight:700;">${rCnt}</td>
@@ -4738,7 +4880,7 @@ function toggleSample() {
   document.getElementById('pr-sample').setAttribute('aria-pressed', printSample);
   const bar = document.querySelector('.print-toolbar');
   bar.classList.toggle('sampling', printSample);
-  bar.querySelectorAll('input, #pr-board-count, #pref-size, #pref-scale, #pref-rules, #pref-cover').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
+  bar.querySelectorAll('input, #pr-board-count, #pref-size, #pref-scale, #pref-rules').forEach(x => { x.disabled = printSample; }); // valgene gælder ikke her
   onPrintFilterChange();
 }
 function sampleSheets(bw, sheets, captions) {
@@ -4871,6 +5013,9 @@ function renderPrintSheets(all) {
   }
 
   document.getElementById('sheet-count-badge').textContent = pageText(L("Klar til print: {0} A4-sider.", sheets.length));
+  // Valg under "Flere valg", der ændrer printet, vises også, når de er foldet væk
+  document.getElementById('more-active').innerHTML = [prefs.scale !== 100 && !printSample ? `${prefs.scale} %` : '', document.getElementById('pr-all').checked && !printSample ? L("Begge udgaver samlet") : '', printSample ? L("Vis 1 af hver") : '']
+    .filter(Boolean).map(t => `<span class="ed-badge">${t}</span>`).join('');
 
   if (sheets.length === 0) {
     stage.innerHTML = `<div class="card-box" style="max-width:480px; text-align:center;">${pageText(L("Vælg mindst én kategori ovenfor for at generere A4-printark."))}</div>`;
@@ -5345,7 +5490,7 @@ function renderStrategies() {
     </div>
     <div class="card-box" data-fold="strat-try">
       <h2><button type="button" class="fold-btn" onclick="toggleFold(this)"><span>${L("Prøv strategien")}</span></button></h2>
-      <button class="btn btn-primary" onclick="tryStrategy()">${L("▶ Spil 2.000 partier mod standardstrategierne")}</button>
+      <button class="btn btn-green" onclick="tryStrategy()">${L("▶ Spil 2.000 partier mod standardstrategierne")}</button>
       <div id="strat-result"></div>
     </div>`;
   applyFolds();
@@ -5733,10 +5878,10 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
 function fmtDelta(val, baseVal, unit) {
   if (baseVal === undefined || baseVal === null) return '';
   const diff = val - baseVal;
-  if (Math.abs(diff) < 0.05) return `<div class="kpi-delta" style="color:#777;">${L("{0} vs. baseline", "±0 " + unit)}</div>`;
+  if (Math.abs(diff) < 0.05) return `<div class="kpi-delta" style="color:#777;">${L("{0} i forhold til det gemte", "±0 " + unit)}</div>`;
   const sign = diff > 0 ? '+' : '';
   const cls = diff > 0 ? 'delta-pos' : 'delta-neg';
-  return `<div class="kpi-delta ${cls}">${L("{0} vs. baseline", sign + diff.toFixed(1) + " " + unit)}</div>`;
+  return `<div class="kpi-delta ${cls}">${L("{0} i forhold til det gemte", sign + diff.toFixed(1) + " " + unit)}</div>`;
 }
 
 function runSimulationUI() {
@@ -5863,7 +6008,7 @@ function lockSimBaseline() {
 }
 function renderBaselineInfo() {
   if (!simBaseline) return;
-  document.getElementById('sim-baseline-info').innerHTML = L("📌 <strong>Baseline låst:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Justér kort i fane 1 og kør igen for at se forskellen!",
+  document.getElementById('sim-baseline-info').innerHTML = L("<strong>Gemt til sammenligning:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Ret indstillingerne, og kør testen igen for at se forskellen.",
     simBaseline.meanScore.toFixed(1), simBaseline.meanCookies.toFixed(2), simBaseline.deckSize, simBaseline.nPlayers);
 }
 
@@ -5890,8 +6035,9 @@ try {
   });
 } catch (e) {}
 // Foldede sektioner (data-fold) huskes i browseren
-let folded = new Set();
-try { folded = new Set(JSON.parse(localStorage.getItem('juleknas_folded')) || []); } catch (e) {}
+// De tekniske er foldet fra start
+let folded = new Set(['recipes', 'score', 'rules', 'deck', 'file']);
+try { folded = new Set(JSON.parse(localStorage.getItem('juleknas_folded')) || folded); } catch (e) {}
 function applyFolds() {
   document.querySelectorAll('[data-fold]').forEach(el => {
     const shut = folded.has(el.dataset.fold);
@@ -5914,10 +6060,9 @@ function renderPrefs() {
   document.getElementById('pref-size').value = prefs.size;
   document.getElementById('pref-scale').value = prefs.scale;
   document.getElementById('pref-rules').value = prefs.rules;
-  document.getElementById('pref-cover').checked = prefs.cover;
+  document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
   document.querySelector('.print-toolbar').classList.toggle('a5-rules', prefs.rules !== 'a4');
   document.querySelector('.print-toolbar').classList.toggle('a5-booklet', prefs.rules === 'booklet');
-  document.querySelector('.print-toolbar').classList.toggle('scaled-set', prefs.scale !== 100);
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
 }
@@ -5953,7 +6098,7 @@ function later(fn, ms) {
 
 function startNewGame() {
   closeModal();
-  if (mobileMQ.matches) document.getElementById('game-setup').open = false;
+  document.getElementById('game-setup').open = false;
   const useExp = !isSimple();
   const aiCnt  = parseInt(document.getElementById('play-ai-cnt').value, 10) || 3;
   const rules  = useExp ? state.expRules : state.baseRules;
@@ -7042,7 +7187,7 @@ function openWelcome() {
 function startWelcomeGame() {
   document.getElementById('welcome').close();
   selectEdition(welcomeEd);
-  switchTab('play', document.querySelector('.tab-btn[onclick*="play"]'));
+  switchTab('play');
   startNewGame();
   window.scrollTo(0, 0);
 }
@@ -7432,12 +7577,12 @@ function renderGameUI() {
     const needOvenBtn = !G.ovenChecked && hasActiveOvens(h);
     ctrl.innerHTML = `
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("Tjek ovnen (-1 bagetid)")}</button>` : ''}
-      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-primary" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
+      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
       ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
       ${G.placing ? `<span class="place-msg">${L("👆 Tryk på et felt til <strong>{0}</strong>", { c: G.placing.card })}</span>
         <button class="btn" onclick="togglePlacing(${G.placing.idx})">${L("Annuller")}</button>` : ''}
       ${G.phase === 'ACTION' && !firstCard && !G.placing && canSwapNow() && swapKinds(h).length ? `<button class="btn" onclick="humanSwapPair()">${L("♻️ Kassér 2 ens, træk 1")}</button>` : ''}
-      ${G.phase === 'ACTION' && !firstCard && !G.placing ? `<button class="btn btn-primary" onclick="humanEndTurn()">${L("✔ Afslut din tur")}</button>` : ''}
+      ${G.phase === 'ACTION' && !firstCard && !G.placing ? `<button class="btn btn-green" onclick="humanEndTurn()">${L("✔ Afslut din tur")}</button>` : ''}
     `;
   }
 
@@ -7456,6 +7601,9 @@ window.addEventListener('DOMContentLoaded', () => {
   layoutForScreen();
   mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); });
   if (window.ResizeObserver) new ResizeObserver(measureDock).observe(document.getElementById('game-dock'));
+  let tab = null;
+  try { tab = localStorage.getItem('juleknas_tab'); } catch (e) {}
+  switchTab(TABS.includes(tab) ? tab : 'play');
   loadFromStorage();
   syncInputsFromState();
   syncEdition();
