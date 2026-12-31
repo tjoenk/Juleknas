@@ -99,6 +99,10 @@ The mark is a brown cookie with a bite taken out, wearing the elf's hat. `kilder
 | `../apple-touch-icon.png` | the home screen on iPhone and iPad |
 | `app-192.png`, `app-512.png`, `app-maskable.png` | the home screen on Android, listed in `site.webmanifest` |
 
+## Lighter copies for the screen
+
+`graa/` and `skaerm/` hold small copies of some images, and the background of the player board as one image. Only the game on the screen uses them, because large images and CSS filters used so much memory that iPhones reloaded the page. After changing an image on the cards or the player board, run `node assets/kilder/skaerm.js && python3 assets/kilder/skaerm.py`.
+
 ## Icons
 
 The page writes its icons as emoji, for example 🔥. `juleikoner.woff2` is a colour font that draws those emoji in the style of the cards, so texts and translations stay plain text. An emoji that is not in the font looks as it does on the device.

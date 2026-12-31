@@ -1304,7 +1304,7 @@
   button.mini-row-pill.big { min-height: 46px; background: var(--pick-bg); border: 2px solid rgb(var(--pick)); }
   button.mini-ing.tgt { background: var(--pick-bg); }
   button.mini-ing.tgt:not(.has) { border: 1.5px dashed rgb(var(--pick)); }
-  button.mini-ing.tgt:not(.has) svg { opacity: .8; filter: none; }
+  button.mini-ing.tgt:not(.has) svg { opacity: .8; }
   .mini-ing.picked, .ui-slot.picked { animation: none; }
   .mini-ing.picked { box-shadow: 0 0 0 4px var(--ink) !important; }
   .tgt:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -1359,9 +1359,9 @@
   .mini-hearts { color: #c92a2a; font-size: 11px; }
   .mini-ings { display: flex; align-items: center; gap: 2px; }
   .mini-ing { flex: none; width: 21px; height: 21px; border: 1px dashed #b7ab98; border-radius: 4px; }
-  .mini-ing svg { display: block; width: 100%; height: 100%; opacity: .22; filter: grayscale(1); }
+  .mini-ing svg { display: block; width: 100%; height: 100%; opacity: .22; }
   .mini-ing.has { border: 1.5px solid var(--c); background: #fff; }
-  .mini-ing.has svg { opacity: 1; filter: none; }
+  .mini-ing.has svg { opacity: 1; }
   .player-board-ui {
     background: #fff;
     border: 2px solid var(--green);
@@ -1399,9 +1399,9 @@
   .slot-art { display: block; height: 36px; }
   .slot-art svg { display: block; width: 36px; height: 36px; margin: 0 auto; }
   .ui-slot.icon { padding: 3px 6px; }
-  .ui-slot:not(.filled) .slot-art { opacity: .38; filter: grayscale(1); }
-  .ui-slot.hint-slot .slot-art { opacity: .65; filter: none; }
-  .ui-slot.clickable-slot .slot-art { opacity: 1; filter: none; }
+  .ui-slot:not(.filled) .slot-art { opacity: .38; }
+  .ui-slot.hint-slot .slot-art { opacity: .65; }
+  .ui-slot.clickable-slot .slot-art { opacity: 1; }
   .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; }
   /* Kortvalg med ikoner */
   .card-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1440,26 +1440,32 @@
   .t-in { position: absolute; left: 0; top: 0; width: 297mm; height: 209.5mm; transform: scale(var(--s, .3)); transform-origin: 0 0; }
   .t-board { padding: 8.5mm 12mm; }
   .t-sheet .a4-landscape-sheet { box-shadow: none; }
-  .t-board .board-frame > .t-face { position: absolute; left: 0; top: 0; z-index: -1; }
+  /* Bunden ligger bagest, fordi den står først. Med z-index: -1 laver Safari store lag i fuld A4-størrelse for hvert ark (ca. 25 MB stykket på telefon) */
+  .t-board .board-frame > .t-face { position: absolute; left: 0; top: 0; }
+  .t-in .board-art { z-index: auto; }
+  :where(.t-in .cal-frame > :not(.board-art), .t-row) { position: relative; }
   .t-bg { position: absolute; left: 0; top: 0; }
   .t-board .board-frame { position: relative; }
   .t-row, .t-cell { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; }
   .t-row { display: flex; align-items: center; gap: 1.6mm; width: max-content; height: 45mm; }
   .t-cell { position: relative; flex: none; width: 30mm; height: 45mm; }
   .t-face { display: block; }
-  .t-cell.laid { filter: drop-shadow(0 .8mm .9mm rgba(30,12,0,.4)); }
+  /* Ingen filter og mix-blend-mode på bordet: de bruger så meget hukommelse, at iPhone genindlæser siden */
+  .t-cell.laid .p-card { box-shadow: 0 .8mm 1.8mm rgba(30,12,0,.4); }
+  .t-cell .board-slot-gray .p-card { filter: none; }
+  .t-cell .board-slot-gray .p-card-title.banner text { fill: #191919; }
   button.t-cell { cursor: pointer; }
-  .t-over { position: absolute; left: 0; top: 0; transform: rotate(-7deg) scale(.86); filter: drop-shadow(0 .9mm 1.2mm rgba(30,12,0,.55)); }
+  .t-over { position: absolute; left: 0; top: 0; transform: rotate(-7deg) scale(.86); box-shadow: 0 .9mm 2.4mm rgba(30,12,0,.55); }
   .t-token { position: absolute; left: 50%; top: 50%; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1mm solid #fff4d2; background: radial-gradient(circle at 35% 30%, #d8434a, #96191f); box-shadow: 0 1mm 2mm rgba(30,12,0,.6); color: #fff; font: 800 29pt/1 Juleikoner, Georgia, serif; }
   .t-token small { position: absolute; right: -6mm; top: -5mm; padding: 1mm 1.6mm; border-radius: 4mm; background: #e3a93c; color: #2b1510; font: 800 12pt/1 Juleikoner, Inter, sans-serif; }
   .table-on .t-row.tgt, .table-on .t-cell.tgt, .t-cell.hint { --ring: 1.3mm; border-radius: 1.5mm; }
   .t-cell.hint { box-shadow: 0 0 0 1.2mm rgb(var(--pick)); }
   /* Tomme felter, der kan lægges på: gråt motiv på grøn bund, så kun lagte kort har farver */
   .t-cell:is(.hint, .tgt) .board-slot-gray { background: #c9e3cf; }
-  .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; mix-blend-mode: multiply; border-color: transparent; }
+  .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; border-color: transparent; background: none; }
+  .t-cell:is(.hint, .tgt) .board-slot-gray .p-card-frame { background: none; }
   /* Mål for et angreb: lagte kort og hele rækker får samme grønne bund. Farverne kan stadig ses igennem */
-  .t-row.tgt { position: relative; isolation: isolate; }
-  .t-row.tgt::after, .t-cell.laid.tgt::after, .t-cell.act::after { content: ''; position: absolute; inset: 0; border-radius: 1.5mm; background: #b5dabd; mix-blend-mode: multiply; pointer-events: none; }
+  .t-row.tgt::after, .t-cell.laid.tgt::after, .t-cell.act::after { content: ''; position: absolute; inset: 0; border-radius: 1.5mm; background: rgba(75,165,95,.36); pointer-events: none; }
   .t-cell.picked { outline: 1.6mm solid var(--ink); }
   .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Juleikoner, Georgia, serif; transition: left .5s, top .5s; }
   .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
@@ -3527,11 +3533,13 @@ const I18N_ROWS = [
   ["Den samlede kortliste", "Den samlade kortlistan", "Den samlede kortlisten", "Lopullinen korttivalikoima", "The complete card list"],
   ["Partier", "Partier", "Partier", "Pelejä", "Games"],
   ["{0} mio.", "{0} milj.", "{0} mill.", "{0} milj.", "{0} million"],
-  ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."]
+  ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."],
+  ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."]
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.42.0", items: ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap."] },
   { v: "2.41.3", items: [] }, // kortene på hånden er centreret
   { v: "2.41.2", items: [] }, // vinduernes kanter flugter på iPad og computer, og overskriften på bestillingerne er centreret
   { v: "2.41.1", items: ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene."] },
@@ -3869,7 +3877,21 @@ let printing = false; // print følger kun valget Tegninger
 const newArt = () => prefs.art === 'new' || (prefs.look === 'table' && !printing);
 const hasArt = id => newArt() && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
-const artURL = id => reportArt && smallArt.get(id) || new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+const artURL = id => reportArt && smallArt.get(id) || new URL(`assets/${artFolder(id)}${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+// Spillet på skærmen bruger lette udgaver af nogle tegninger (assets/kilder/skaerm.js og skaerm.py), så siden ikke bruger for meget hukommelse på iPhone
+const GRAY_ART = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "BANNER"], SCREEN_ART = [...Object.keys(ART_SIZE), "BANNER"];
+let onScreen = false, inGray = false;
+const artFolder = id => inGray && GRAY_ART.includes(id) ? 'graa/' : onScreen && SCREEN_ART.includes(id) ? 'skaerm/' : '';
+// Tegn i gråt uden CSS-filter: grå billedfiler, og alle farvekoder skrives om til deres lysstyrke
+function drawGray(draw) {
+  inGray = true;
+  try {
+    return draw().replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b(?!-)/gi, (m, hex) => {
+      const [red, green, blue] = (hex.length === 3 ? [...hex].map(c => c + c) : hex.match(/../g)).map(x => parseInt(x, 16));
+      return '#' + Math.round(.2126 * red + .7152 * green + .0722 * blue).toString(16).padStart(2, '0').repeat(3);
+    });
+  } finally { inGray = false; }
+}
 // Rapporten til producenter viser billederne små. Nedskalerede kopier gør PDF'en lille nok til en mail
 const smallArt = new Map();
 let reportArt = false, smallArtJob = null;
@@ -5492,7 +5514,7 @@ function buildScoreBoardHTML(all, bw) {
   </div>`;
   const start = L("START");
   return `<div class="a4-landscape-sheet">
-    <div class="cal-frame has-art sb-frame sb-art"><svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>
+    <div class="cal-frame has-art sb-frame sb-art">${paperArtHTML(bw)}
       <div class="sb-head">
         <div class="sb-side"><div class="sb-start">${start[0] + start.slice(1).toLowerCase()}</div>${hasArt('SNIRKEL') ? `<svg class="sb-curl" viewBox="0 0 1200 135" style="${artGray(bw)}">${artImage('SNIRKEL', 0, 0, 1200, 135)}</svg>` : ''}</div>
         ${title ? `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name}" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}
@@ -5507,6 +5529,9 @@ function buildScoreBoardHTML(all, bw) {
 // Spillepladens baggrund med ny grafik: papir, kant, titel, hjerte og nisse. Dækker hele siden, 10 enheder = 1 mm
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].every(hasArt);
 // Papir og kant ud til sidens kant. Sort/hvid er uden papir. Bruges også af kalenderen
+// På skærmen er hele bunden ét billede som CSS-baggrund. De mange lag i det printede ark er for tunge til telefoner
+const flatBoard = file => `<div class="board-art" style="background:url('${new URL(`assets/skaerm/plade-${file}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href}') 0 0 / 100% 100%;"></div>`;
+const paperArtHTML = bw => onScreen ? flatBoard('bund') : `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>`;
 function boardPaperHTML(bw) {
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}">${page('PLADE_KANT')}</g>`;
@@ -5514,6 +5539,7 @@ function boardPaperHTML(bw) {
 function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
   const painted = { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name]; // malede titler. Andre navne skrives samme sted
+  if (onScreen && painted) return flatBoard(painted === 'TITEL_JULEKNAS' ? 'juleknas' : 'smaaknas');
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
   bannerCtx.font = `900 100px ${font}`;
   const size = Math.min(210, 92000 / bannerCtx.measureText(name).width); // titlen må fylde 92 mm
@@ -5652,7 +5678,7 @@ function buildCalendarSheetHTML(bw) {
   }
 
   return `<div class="a4-landscape-sheet">
-    <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>` : ''}
+    <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? paperArtHTML(bw) : ''}
       <div class="cal-header">
         ${curl('left')}${framed && title ? `<svg class="cal-title" viewBox="0 0 1100 381" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}${curl('right')}${framed ? '' : `
         <span class="cal-sub-badge">${calendarNote()}</span>`}
@@ -7215,6 +7241,41 @@ function startNewGame(humans = [{ auto: prefs.auto }], ai = parseInt(document.ge
   beginPlayerTurn();
 }
 
+/* ---- Gem spillet ----
+   Telefoner kan genindlæse siden, når de mangler hukommelse. Et spil mod computeren gemmes derfor efter hvert af dine træk
+   og ved hver ny tur, og siden fortsætter det. Computerens tur begynder forfra, hvis den blev afbrudt */
+const SAVE_KEY = 'juleknas_spil', saveVersion = () => CHANGELOG[0].v.split('.').slice(0, 2).join('.');
+function saveGame() {
+  if (producent || net || G.remote || G.players.filter(p => !p.isAI).length !== 1 || G.players.some(p => p.ask)) return;
+  try {
+    if (G.logs.length < 2 || G.phase === "GAME_OVER") { localStorage.removeItem(SAVE_KEY); return; }
+    const { players, target, placing, rod, skipReturn, turnSeen, ...game } = G;
+    const fields = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, pack(v)]));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: saveVersion(), game: fields(game), players: players.map(fields) }));
+  } catch (e) {}
+}
+function restoreGame() {
+  if (producent) return false;
+  try {
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (!d || d.v !== saveVersion() || !PRESETS[d.game.edition]) return false;
+    mySeat = 0;
+    G = { players: d.players.map((_, id) => ({ id })) };
+    d.players.forEach((p, i) => Object.assign(G.players[i], unpack(p)));
+    Object.assign(G, unpack(d.game), { placing: null });
+    COOKIE_DEFS.forEach(c => { if (G.supply[c.id] === null) G.supply[c.id] = Infinity; }); // JSON kender ikke Infinity
+    renderEditions();
+    renderGameUI();
+    const p = G.players[G.turnIdx];
+    if (p.isAI) later(() => runAITurn(p), 550);
+    return true;
+  } catch (e) {
+    console.error(e);
+    try { localStorage.removeItem(SAVE_KEY); } catch (x) {}
+    return false;
+  }
+}
+
 // Spilleren mangler at vælge mellem sine 2 bestillinger
 const mustPickOrder = p => !!G.orders && p.order === undefined;
 function pickOrder(i) { send({ t: 'order', i }); }
@@ -7337,6 +7398,7 @@ function applyMove(seat, m) {
   if (when !== 'any' && G.phase === "ACTION" && mustPickOrder(p)) return false; // bestillingen vælges før alt andet
   const ok = run(p, m) !== false;
   if (ok && m.t !== 'auto') countStart();
+  if (ok && G.turnIdx === mySeat) saveGame();
   return ok;
 }
 function send(m) {
@@ -7515,6 +7577,7 @@ function beginPlayerTurn() {
     G.phase = "DRAW";
   }
 
+  saveGame();
   renderGameUI();
   if (p.isAI) {
     later(() => runAITurn(p), 550);
@@ -8327,6 +8390,7 @@ const finalHearts = p => heartSum(p.tin) + orderHearts(p);
 function finishWholeGame() {
   if (G.counted) count('Spil færdigt: ' + G.counted);
   G.phase = "GAME_OVER";
+  saveGame(); // et færdigt spil skal ikke fortsættes
   G.smokeOpportunity = null;
   G.players.forEach(p => {
     COOKIE_DEFS.forEach(ck => {
@@ -8818,7 +8882,7 @@ function updateBox() {
 function slotHTML(id, cls, style, onclick, label) {
   const tag = onclick ? 'button' : 'div';
   const icon = prefs.board !== 'text', text = prefs.board !== 'icons';
-  return `<${tag} data-card="${id}" class="ui-slot ${icon ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : text ? '' : 'role="img"'} ${onclick || !text ? `aria-label="${label}"` : ''} title="${label}">${icon ? `<span class="slot-art">${getCardSVG(id, false)}</span>` : ''}${text ? `<span class="slot-text">${slotName(id)}</span>` : ''}</${tag}>`;
+  return `<${tag} data-card="${id}" class="ui-slot ${icon ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : text ? '' : 'role="img"'} ${onclick || !text ? `aria-label="${label}"` : ''} title="${label}">${icon ? `<span class="slot-art">${/hint-slot|clickable-slot|filled/.test(cls) ? getCardSVG(id, false) : drawGray(() => getCardSVG(id, false))}</span>` : ''}${text ? `<span class="slot-text">${slotName(id)}</span>` : ''}</${tag}>`;
 }
 function filledSlotHTML(val, cls, onclick) {
   const col = CARD_BY_ID[val].color;
@@ -8882,7 +8946,10 @@ const tableLook = () => prefs.look === 'table' && boardArtReady() && calendarArt
 const faces = new Map();
 function face(key, draw, cls = '') {
   const id = [lang, G ? G.edition : '', key].join('|');
-  if (!faces.has(id)) faces.set(id, G ? withEdition(G.edition, draw) : draw());
+  if (!faces.has(id)) {
+    onScreen = true;
+    try { faces.set(id, G ? withEdition(G.edition, draw) : draw()); } finally { onScreen = false; }
+  }
   return `<span class="t-face ${cls}" data-face="${esc(id)}"></span>`;
 }
 const cardFace = (id, cls) => face(id, () => renderCardHTML(CARD_BY_ID[id], false, false), cls);
@@ -9054,7 +9121,7 @@ function tableBoardHTML(o, live) {
       const mark = hit && T.picked && T.picked(o, cid, k) ? 'picked' : '';
       if (val) return cell(cardFace(val), { card: val, label: CARD_BY_ID[val].title, cls: `laid ${hit ? 'tgt' : ''} ${mark}`, on: hit ? `hitTarget('slot', ${o.id}, '${cid}', ${k})` : '' });
       const can = mine && !T && cardForSlot(cid, k);
-      return cell(face('tom:' + req, () => `<div class="board-slot-gray">${renderCardHTML(CARD_BY_ID[req], false, false)}</div>`), {
+      return cell(face('tom:' + req, () => `<div class="board-slot-gray">${drawGray(() => renderCardHTML(CARD_BY_ID[req], false, false))}</div>`), {
         card: req, cls: hit ? 'tgt' : can ? G.placing ? 'tgt' : 'hint' : '',
         label: can ? L("Læg på {0}, felt {1}: {2}", { k: cid }, k + 1, { c: req }) : L("Mangler {0}", { c: req }),
         on: hit ? `hitTarget('slot', ${o.id}, '${cid}', ${k})` : can ? `humanClickSlot('${cid}', ${k})` : '' });
@@ -9120,7 +9187,7 @@ function renderGameUI() {
     const hit = big && targetAction('slot', pl, ck.id, k);
     const cls = `mini-ing ${val ? 'has' : ''} ${hit ? 'tgt' : ''} ${big && T.picked && T.picked(pl, ck.id, k) ? 'picked' : ''}`;
     const attrs = `data-card="${val || req}" class="${cls}" style="--c:${CARD_BY_ID[val || req].color}" title="${label}"`;
-    const art = getCardSVG(val || req, false);
+    const art = val || hit ? getCardSVG(val || req, false) : drawGray(() => getCardSVG(req, false));
     return hit
       ? `<button type="button" ${attrs} aria-label="${pl.name}, ${ck.name}: ${label}" onclick="hitTarget('slot', ${pl.id}, '${ck.id}', ${k})">${art}</button>`
       : `<span ${attrs} role="img" aria-label="${label}">${art}</span>`;
@@ -9693,7 +9760,7 @@ window.addEventListener('DOMContentLoaded', () => {
   syncEdition();
   buildDistTable();
   renderPrintPreview();
-  startNewGame();
+  if (!restoreGame()) startNewGame();
   applyLang();
   if (!producent) checkVersion(returning);
   loadArt();
