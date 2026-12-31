@@ -63,6 +63,7 @@ The whole site is `index.html`, with no build step. The only dependency is [Peer
 
 - Versions and news are in `CHANGELOG` in `index.html`, newest first.
 - Online play uses WebRTC. PeerJS' public server helps the players find each other. Players send moves to the host, and each guest only receives what their seat may see.
+- Anonymous statistics are counted by [GoatCounter](https://www.goatcounter.com). Set `STATS_CODE` in `index.html` to the name of the account. While it is empty, nothing is sent. Turn off **Settings → Data collection → Sessions** in GoatCounter, or two games by the same person within 8 hours count as one. Event names must never contain anything the user has typed.
 - `webrtc-test/` is a page for testing the connection between devices.
 - Translations are in `I18N_ROWS`: Danish, Swedish, Norwegian, Finnish and English.
 - **1 of each** in the print section makes one of each card, one player board for each edition and one calendar. It is meant for working on the graphics.
