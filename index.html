@@ -1565,6 +1565,16 @@
   .welcome-actions .btn-green { grid-column: 1 / -1; }
   .btn-learn { border-color: var(--gold); background: #ffe7b0; }
   .btn-learn:hover { background: #ffdc8f; }
+  /* Guide til hjemmeskærmen. Vises kun på iPhone og iPad, når siden ikke allerede er åbnet derfra */
+  html:not(.ios) .ios-only { display: none !important; }
+  #home-guide { --c: var(--green); max-height: 94vh; }
+  .home-top { display: flex; align-items: center; gap: 14px; }
+  .home-top img { flex: none; width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .home-top p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .home-steps { margin: 16px 0 12px; padding: 0; list-style: none; }
+  .home-steps li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
+  .home-steps svg { flex: none; width: 46px; height: 46px; padding: 9px; border-radius: 11px; background: #eef1f5; fill: none; stroke: #0a6cff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .home-note { margin: 0 0 14px; padding: 9px 12px; border-left: 4px solid var(--gold); background: var(--cream); font-size: 13.5px; line-height: 1.4; }
   /* Lær spillet */
   #tutorial { --c: var(--green); width: min(94vw, 520px); max-height: 94vh; }
   .tut-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
@@ -2452,6 +2462,7 @@
         <button class="btn btn-green" onclick="playAgain()">🎲 Start nyt spil</button>
         <button class="btn" onclick="openRoom()">👥 Spil online med andre</button>
         <button class="btn" onclick="openTutorial()">👆 Lær spillet</button>
+        <button class="btn ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button>
         <h3>Visning</h3>
         <div class="play-toggles">
           <label class="chk-label">
@@ -2524,7 +2535,7 @@
 
 </main>
 
-<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
+<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -2539,6 +2550,7 @@
 
 <dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
 <dialog id="tutorial" oncancel="event.preventDefault(); tutClose()" class="info-dlg no-print" aria-labelledby="tut-title"></dialog>
+<dialog id="home-guide" class="info-dlg no-print" aria-labelledby="home-title"></dialog>
 <dialog id="rules-dlg" class="info-dlg no-print" aria-labelledby="rules-title"></dialog>
 <dialog id="feedback" class="info-dlg no-print" aria-labelledby="feedback-title"></dialog>
 <dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
@@ -2560,6 +2572,14 @@ const I18N_ROWS = [
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
+  // Hjemmeskærm på iPhone og iPad
+  ["Føj til hjemmeskærmen", "Lägg till på hemskärmen", "Legg til på Hjem-skjermen", "Lisää Koti-valikkoon", "Add to your Home Screen"],
+  ["Få Juleknas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.", "Få Julknas som ikon på din iPhone eller iPad, så är spelet bara ett tryck bort.", "Få Juleknas som ikon på iPhone eller iPad, så er spillet bare ett trykk unna.", "Lisää Meni pipariksi kuvakkeeksi iPhoneen tai iPadiin, niin peli on yhden napautuksen päässä.", "Get Christmas Crunch as an icon on your iPhone or iPad, so the game is just one tap away."],
+  ["Tryk på <strong>Del</strong> i Safari. Kan du ikke se knappen, så tryk først på <strong>•••</strong>.", "Tryck på <strong>Dela</strong> i Safari. Om du inte ser knappen trycker du först på <strong>•••</strong>.", "Trykk på <strong>Del</strong> i Safari. Ser du ikke knappen, trykker du først på <strong>•••</strong>.", "Napauta Safarissa <strong>Jaa</strong>. Jos et näe painiketta, napauta ensin <strong>•••</strong>.", "Tap <strong>Share</strong> in Safari. If you cannot see the button, tap <strong>•••</strong> first."],
+  ["Rul ned, og vælg <strong>Føj til hjemmeskærm</strong>. Den kan ligge under <strong>Se mere</strong>.", "Bläddra ner och välj <strong>Lägg till på hemskärmen</strong>. Du kan behöva visa fler val först.", "Bla ned, og velg <strong>Legg til på Hjem-skjerm</strong>. Du må kanskje vise flere valg først.", "Vieritä alas ja valitse <strong>Lisää Koti-valikkoon</strong>. Voit joutua ensin näyttämään lisää vaihtoehtoja.", "Scroll down and choose <strong>Add to Home Screen</strong>. You may have to show more options first."],
+  ["Tryk på <strong>Tilføj</strong> øverst til højre.", "Tryck på <strong>Lägg till</strong> uppe till höger.", "Trykk på <strong>Legg til</strong> øverst til høyre.", "Napauta oikeasta yläkulmasta <strong>Lisää</strong>.", "Tap <strong>Add</strong> in the top right corner."],
+  ["Har du åbnet siden inde i en anden app, fx Messenger, så åbn den først i Safari.", "Har du öppnat sidan inne i en annan app, till exempel Messenger, öppnar du den först i Safari.", "Har du åpnet siden inne i en annen app, for eksempel Messenger, må du først åpne den i Safari.", "Jos avasit sivun toisessa sovelluksessa, esimerkiksi Messengerissä, avaa se ensin Safarissa.", "If you opened the page inside another app, such as Messenger, open it in Safari first."],
+  ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden.", "På iPhone och iPad: En liten guide visar hur du lägger till Julknas på hemskärmen. Du hittar den under ⚙️ och längst ner på sidan.", "På iPhone og iPad: En liten veiledning viser hvordan du legger til Juleknas på Hjem-skjermen. Du finner den under ⚙️ og nederst på siden.", "iPhonessa ja iPadissa: lyhyt opas näyttää, miten lisäät pelin Koti-valikkoon. Löydät sen ⚙️-valikosta ja sivun alareunasta.", "On iPhone and iPad: a short guide shows how to add Christmas Crunch to your Home Screen. Find it under ⚙️ and at the bottom of the page."],
   // Lær spillet
   ["+1 kort", "+1 kort", "+1 kort", "+1 kortti", "+1 card"],
   ["Lær spillet", "Lär dig spelet", "Lær spillet", "Opettele peli", "Learn to play"],
@@ -3317,6 +3337,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.28.0", items: ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden."] },
   { v: "2.27.0", items: ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden."] },
   { v: "2.26.0", items: ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst."] },
   { v: "2.25.0", items: ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene."] },
@@ -8034,6 +8055,7 @@ function openWelcome() {
       <li><strong>${L("Strategi")}:</strong> ${L("Bestem, hvordan computerspillerne spiller.")}</li>
       <li><strong>${L("Test")}:</strong> ${L("Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.")}</li>
     </ul>
+    <button type="button" class="btn ios-only" onclick="openHomeGuide()">${L("Føj til hjemmeskærmen")}</button>
     <div class="welcome-actions">
       <button type="button" class="btn btn-green" onclick="startWelcomeGame()">${L("▶ Start {0}", [PRESETS[welcomeEd].name])}</button>
       <button type="button" class="btn btn-learn" onclick="document.getElementById('welcome').close(); openTutorial('welcome')">${L("👆 Lær spillet")}</button>
@@ -8050,6 +8072,21 @@ function startWelcomeGame() {
   playAgain();
   window.scrollTo(0, 0);
 }
+/* ---- Guide: føj siden til hjemmeskærmen på iPhone og iPad (iPad udgiver sig for at være en Mac) ---- */
+if (!navigator.standalone && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) document.documentElement.classList.add('ios');
+function openHomeGuide() {
+  const el = document.getElementById('home-guide'), icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  el.innerHTML = `<div class="home-top"><img src="apple-touch-icon.png?v=2" alt=""><div><h3 id="home-title" tabindex="-1" autofocus>${L("Føj til hjemmeskærmen")}</h3><p>${L("Få Juleknas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.")}</p></div></div>
+    <ol class="home-steps">
+      <li>${icon('M12 15V2.5M7.5 6.5L12 2.5l4.5 4M8 10H5v11.5h14V10h-3')}<span>${L("Tryk på <strong>Del</strong> i Safari. Kan du ikke se knappen, så tryk først på <strong>•••</strong>.")}</span></li>
+      <li>${icon('M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8v8M8 12h8')}<span>${L("Rul ned, og vælg <strong>Føj til hjemmeskærm</strong>. Den kan ligge under <strong>Se mere</strong>.")}</span></li>
+      <li>${icon('M4 12.5l5.5 5.5L20 6.5')}<span>${L("Tryk på <strong>Tilføj</strong> øverst til højre.")}</span></li>
+    </ol>
+    <p class="home-note">${L("Har du åbnet siden inde i en anden app, fx Messenger, så åbn den først i Safari.")}</p>
+    <button type="button" class="btn btn-green" onclick="document.getElementById('home-guide').close()">${L("Luk")}</button>`;
+  el.showModal();
+}
+
 /* ---- Lær spillet: en øvelse i otte trin. Den har sine egne kort og rører ikke spillet, der er i gang ---- */
 let tut = null; // step: trin, n: hvor langt man er i trinnet, laid: kort lagt i trin 2, hint: ægget er prøvet, from: hvor øvelsen blev åbnet
 const tutImg = (id, cls = '') => `<img class="${cls}" src="${artURL(id)}" alt="">`;

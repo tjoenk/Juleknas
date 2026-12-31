@@ -48,6 +48,7 @@ The rules are included in the print.
 - **Play:** Play against 1–3 computer players.
 - **Play online:** Open ⚙️ under Play, create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats. The host's page runs the game, so it must stay open.
 - **Looks like the printed game:** Under ⚙️ you can choose to play with the real boards, cards and calendar. On a tablet or computer the whole table fits on one screen.
+- **Home Screen:** On iPhone and iPad, a short guide under ⚙️ and at the bottom of the page shows how to add the game as an icon.
 - **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
 - **Strategies:** Decide how the computer players play.
 - **Test:** Simulate many games and see how your changes affect the balance.
