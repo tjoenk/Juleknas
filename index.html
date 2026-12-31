@@ -1437,8 +1437,10 @@
   .t-token { position: absolute; left: 50%; top: 50%; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1mm solid #fff4d2; background: radial-gradient(circle at 35% 30%, #d8434a, #96191f); box-shadow: 0 1mm 2mm rgba(30,12,0,.6); color: #fff; font: 800 29pt/1 Juleikoner, Georgia, serif; }
   .t-token small { position: absolute; right: -6mm; top: -5mm; padding: 1mm 1.6mm; border-radius: 4mm; background: #e3a93c; color: #2b1510; font: 800 12pt/1 Juleikoner, Inter, sans-serif; }
   .table-on .t-row.tgt, .table-on .t-cell.tgt, .t-cell.hint { --ring: 1.3mm; border-radius: 1.5mm; }
-  .t-cell.hint { box-shadow: 0 0 0 1mm rgba(var(--pick), .75); }
-  .t-cell.hint .board-slot-gray .p-card { opacity: .75; filter: none; }
+  .t-cell.hint { box-shadow: 0 0 0 1.2mm rgb(var(--pick)); }
+  /* Tomme felter, der kan lægges på: gråt motiv på grøn bund, så kun lagte kort har farver */
+  .t-cell:is(.hint, .tgt) .board-slot-gray { background: #c9e3cf; }
+  .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; mix-blend-mode: multiply; border-color: transparent; }
   .t-cell.picked { outline: 1.6mm solid var(--ink); }
   .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Juleikoner, Georgia, serif; transition: left .5s, top .5s; }
   .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
@@ -3463,11 +3465,13 @@ const I18N_ROWS = [
   ["14 slags special- og drillekort", "14 sorters special- och busekort", "14 slags spesial- og rampekort", "14 erilaista erikois- ja jekkukorttia", "14 kinds of special and mischief cards"],
   ["Den samlede kortliste", "Den samlade kortlistan", "Den samlede kortlisten", "Lopullinen korttivalikoima", "The complete card list"],
   ["Partier", "Partier", "Partier", "Pelejä", "Games"],
-  ["{0} mio.", "{0} milj.", "{0} mill.", "{0} milj.", "{0} million"]
+  ["{0} mio.", "{0} milj.", "{0} mill.", "{0} milj.", "{0} million"],
+  ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."]
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.39.3", items: ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver."] },
   { v: "2.39.2", items: [] }, // billede og tekst, når linket deles på fx Facebook
   { v: "2.39.1", items: [] }, // "uden aftale med ophavsmanden" nederst på siden og i de printede regler
   { v: "2.39.0", items: ["Under Test kan du nu også læse om de mere end 9 millioner partier, computeren spillede, mens spillet blev udviklet."] },
