@@ -2580,7 +2580,6 @@ const I18N_ROWS = [
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Statistik
   ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
-  ["Nederst på siden kan du se, hvor mange spil der er spillet.", "Längst ner på sidan kan du se hur många spel som har spelats.", "Nederst på siden kan du se hvor mange spill som er spilt.", "Sivun alareunasta näet, kuinka monta peliä on pelattu.", "At the bottom of the page you can see how many games have been played."],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
   ["Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök och språk, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk og språk, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit ja kieli, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits and language, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
   ["Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.", "Namn, rumskoder och dina egna siffror skickas inte, och inga cookies används. Siffrorna samlas hos <strong>GoatCounter</strong>, som inte sparar din IP-adress.", "Navn, romkoder og dine egne tall blir ikke sendt, og det brukes ingen informasjonskapsler. Tallene samles hos <strong>GoatCounter</strong>, som ikke lagrer IP-adressen din.", "Nimiä, huonekoodeja tai omia lukujasi ei lähetetä, eikä evästeitä käytetä. Luvut kerää <strong>GoatCounter</strong>, joka ei tallenna IP-osoitettasi.", "Names, room codes and your own numbers are not sent, and no cookies are used. The numbers are collected by <strong>GoatCounter</strong>, which does not store your IP address."],
@@ -3351,7 +3350,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
-  { v: "2.30.0", items: ["Nederst på siden kan du se, hvor mange spil der er spillet."] },
+  { v: "2.30.0", items: [] }, // antal spil nederst på siden, når der er mindst GAMES_MIN
   { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
   { v: "2.28.0", items: ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden."] },
   { v: "2.27.0", items: ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden."] },
@@ -8115,12 +8114,12 @@ function count(name) {
   } catch (e) {}
 }
 // Tallet nederst på siden. Kræver "Allow adding visitor counts on your website" i GoatCounter. GoatCounter opdaterer det hver halve time
-const ALL_GAMES = 'Spil i alt';
+const ALL_GAMES = 'Spil i alt', GAMES_MIN = 100; // færre spil vises ikke
 let gamesPlayed = 0;
 function renderGamesPlayed() {
   const el = document.getElementById('games-played');
-  el.hidden = !gamesPlayed;
-  el.textContent = gamesPlayed ? L("🎄 Spil spillet på siden: {0}", gamesPlayed.toLocaleString(document.documentElement.lang)) : '';
+  el.hidden = gamesPlayed < GAMES_MIN;
+  el.textContent = !el.hidden ? L("🎄 Spil spillet på siden: {0}", gamesPlayed.toLocaleString(document.documentElement.lang)) : '';
 }
 async function loadGamesPlayed() {
   if (!statsOn()) return;
