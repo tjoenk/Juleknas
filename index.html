@@ -11,6 +11,19 @@
 <meta name="theme-color" content="#1e4631">
 <meta name="apple-mobile-web-app-title" content="Juleknas">
 <title>Juleknas – kortspil til print og computer</title>
+<!-- Linkvisning på fx Facebook. Billedet tegnes af assets/kilder/deling.js. Ingen og:url, for så kan links til et onlinerum miste rummet -->
+<meta name="description" content="Bag julekager, og stjæl fra hinanden frem til juleaften. Et kortspil for 2–4 spillere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juleknas">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Juleknas – kortspil til print og computer">
+<meta property="og:description" content="Bag julekager, og stjæl fra hinanden frem til juleaften. Et kortspil for 2–4 spillere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juleknas: Nissen er sulten. Og han har set dine småkager.">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   // Rapporten til producenter har sin egen adresse, producent/, som sender videre til ?producent. Siden linker ikke til den
   if (new URLSearchParams(location.search).has('producent')) {
@@ -3455,6 +3468,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.39.2", items: [] }, // billede og tekst, når linket deles på fx Facebook
   { v: "2.39.1", items: [] }, // "uden aftale med ophavsmanden" nederst på siden og i de printede regler
   { v: "2.39.0", items: ["Under Test kan du nu også læse om de mere end 9 millioner partier, computeren spillede, mens spillet blev udviklet."] },
   { v: "2.38.0", items: [] }, // antal besøg nederst på siden

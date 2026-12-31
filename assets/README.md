@@ -94,6 +94,7 @@ The mark is a brown cookie with a bite taken out, wearing the elf's hat. `kilder
 |---|---|
 | `logo.webp` | the mark, in the menu and the welcome dialog |
 | `logo-bred.webp` | the mark with the painted name, for the README and posts |
+| `deling.jpg` | the picture shown when the link is shared, for example on Facebook. Drawn by `kilder/deling.js` |
 | `../favicon.svg`, `../favicon.png` | the browser tab: a simpler drawing for small sizes |
 | `../apple-touch-icon.png` | the home screen on iPhone and iPad |
 | `app-192.png`, `app-512.png`, `app-maskable.png` | the home screen on Android, listed in `site.webmanifest` |
