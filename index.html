@@ -1323,7 +1323,7 @@
   #turn-box .order-picks { flex: none; } /* på computer står de i en kolonne, hvor 260px ville være højden */
   .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; text-align: left; }
   .order-pick small { font-weight: 500; }
-  .order-pick .order-value { align-self: flex-end; margin-top: auto; white-space: nowrap; }
+  .order-pick .order-value { color: #c92a2a; align-self: flex-end; margin-top: auto; white-space: nowrap; }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
   @media screen and (max-width: 700px) { .heart-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; } }
   .mini-row-pill { gap: 6px; min-height: 28px; }
@@ -3374,6 +3374,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.35.3", items: [] }, // rødt ❤ og tal, når du vælger bestilling
   { v: "2.35.2", items: [] }, // ❤ nederst til højre, når du vælger bestilling
   { v: "2.35.1", items: [] }, // grafikkredit nederst på siden og i de printede regler
   { v: "2.35.0", items: ["Scoreboard og åbne point er nu standard i begge udgaver, så I kan følge med i, hvem der fører. Vil I hellere tælle med opskriftskort, kan I vælge det under Kort og print."] },
