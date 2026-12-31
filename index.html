@@ -1339,6 +1339,76 @@
   .card-pick.both svg { flex: none; width: 46px; height: 46px; }
   .ui-slot.icon .slot-text { display: block; margin-top: 2px; font-size: 11px; line-height: 1.1; }
   #modal-actions .card-picks { flex: 1 0 100%; justify-content: center; padding: 4px; }
+  /* ---- Som det printede spil: de rigtige ark og kort, skaleret ned ---- */
+  .look-table .view-prefs > .app-only { display: none; }
+  #table-center { display: none; }
+  .table-on #score-track { display: none; }
+  .table-on .game-layout { padding: 14px; border-radius: 14px; background: #7d5534 repeating-linear-gradient(91deg, rgba(40,20,6,.16) 0 2px, transparent 2px 26px, rgba(255,220,170,.06) 26px 29px, transparent 29px 61px); box-shadow: inset 0 0 50px rgba(30,12,0,.45); }
+  .table-on .opponents-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .table-on .opp-panel { padding: 7px; font-size: 13px; background: #fdf8ec; }
+  .table-on button.opp-panel.tgt { background: var(--pick-bg); }
+  .table-on .opp-panel .t-sheet { margin-top: 6px; }
+  .table-on .player-board-ui { padding: 8px 10px 10px; background: #fdf8ec; }
+  .t-sheet { position: relative; width: 100%; aspect-ratio: 297 / 209.5; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: 0 2px 7px rgba(30,12,0,.4); }
+  .t-in { position: absolute; left: 0; top: 0; width: 297mm; height: 209.5mm; transform: scale(var(--s, .3)); transform-origin: 0 0; }
+  .t-board { padding: 8.5mm 12mm; }
+  .t-sheet .a4-landscape-sheet { box-shadow: none; }
+  .t-board .board-frame > .t-face { position: absolute; left: 0; top: 0; z-index: -1; }
+  .t-bg { position: absolute; left: 0; top: 0; }
+  .t-board .board-frame { position: relative; }
+  .t-row, .t-cell { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; }
+  .t-row { display: flex; align-items: center; gap: 1.6mm; width: max-content; height: 45mm; }
+  .t-cell { position: relative; flex: none; width: 30mm; height: 45mm; }
+  .t-face { display: block; }
+  .t-cell.laid { filter: drop-shadow(0 .8mm .9mm rgba(30,12,0,.4)); }
+  button.t-cell { cursor: pointer; }
+  .t-over { position: absolute; left: 0; top: 0; transform: rotate(-7deg) scale(.86); filter: drop-shadow(0 .9mm 1.2mm rgba(30,12,0,.55)); }
+  .t-token { position: absolute; left: 50%; top: 50%; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1mm solid #fff4d2; background: radial-gradient(circle at 35% 30%, #d8434a, #96191f); box-shadow: 0 1mm 2mm rgba(30,12,0,.6); color: #fff; font: 800 29pt/1 Georgia, serif; }
+  .t-token small { position: absolute; right: -6mm; top: -5mm; padding: 1mm 1.6mm; border-radius: 4mm; background: #e3a93c; color: #2b1510; font: 800 12pt/1 Inter, sans-serif; }
+  .table-on .t-row.tgt, .table-on .t-cell.tgt, .t-cell.hint { --ring: 1.3mm; border-radius: 1.5mm; }
+  .t-cell.hint { box-shadow: 0 0 0 1mm rgba(var(--pick), .75); }
+  .t-cell.hint .board-slot-gray .p-card { opacity: .75; filter: none; }
+  .t-cell.picked { outline: 1.6mm solid var(--ink); }
+  .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Georgia, serif; transition: left .5s, top .5s; }
+  .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
+  @media (prefers-reduced-motion: reduce) { .t-mark { transition: none; } }
+  .t-card { position: relative; display: block; flex: none; width: calc(30mm * var(--k, .7)); height: calc(45mm * var(--k, .7)); overflow: hidden; border-radius: calc(1.6mm * var(--k, .7)); box-shadow: 0 1px 4px rgba(30,12,0,.45); text-align: left; }
+  .t-card > * { transform: scale(var(--k, .7)); transform-origin: 0 0; }
+  .t-piles { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: #fff6e2; font-size: 12px; font-weight: 700; text-align: center; }
+  .t-piles .t-card { --k: .72; margin: 0 auto 5px; }
+  .t-piles .pile .t-card { box-shadow: 1px 1px 0 #efe3c6, 3px 3px 0 #b9a785, 5px 5px 0 #efe3c6, 6px 7px 8px rgba(30,12,0,.5); }
+  .t-piles .none { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.3); }
+  #table-center .t-sheet + .t-sheet { margin-top: 12px; }
+  .table-on .hand-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .table-on .hand-card-btn { --k: .78; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: calc(1.6mm * var(--k)); background: none; }
+  .table-on .hand-card-btn.dim { opacity: .8; }
+  .table-on .hand-card-btn:not(.dim):hover { transform: translateY(-4px); }
+  .table-on .hand-card-btn.many .t-card { box-shadow: 2px 2px 0 #fff, 3px 3px 0 #8d7a5c, 5px 5px 0 #fff, 6px 6px 0 #8d7a5c; }
+  .card-pick.real { --k: .74; width: auto; height: auto; padding: 0; border: 0; background: none; }
+  .order-pick.real { --k: .92; flex: 0 0 auto; padding: 0; border: 0; background: none; }
+  #card-help .help-card { --k: 1.9; margin: 0 auto 12px; }
+  .table-on .event-art.real { --k: 1.1; width: auto; height: auto; }
+  .t-act { white-space: nowrap; }
+  .table-on .player-board-ui .t-sheet { max-width: 84vh; margin: 0 auto; }
+  .table-on #game-dock { position: sticky; bottom: 6px; z-index: 5; }
+  /* Onlinerum */
+  #room { --c: var(--green); width: min(94vw, 480px); max-height: 94vh; }
+  #room p { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
+  #room label.fb-field { display: block; margin: 12px 0; font-size: 14px; font-weight: 700; }
+  #room-name { display: block; width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; }
+  #room .editions-welcome { margin-top: 6px; }
+  #room h4 { margin: 14px 0 0; font-size: 14px; }
+  .room-join { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .room-join input { min-width: 0; padding: 8px; text-transform: uppercase; letter-spacing: 3px; font-size: 18px; font-weight: 800; text-align: center; border: 1px solid var(--border); border-radius: 8px; }
+  .room-code { margin: 8px 0; font: 800 38px/1.1 Georgia, serif; letter-spacing: 7px; text-align: center; color: var(--accent); user-select: all; }
+  .room-list { margin: 10px 0; padding: 0; list-style: none; font-size: 15px; }
+  .room-list li { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .room-list li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #3c9a5f; }
+  .room-list li.ai::before { background: #b7ab98; }
+  .room-acts { display: grid; gap: 8px; margin-top: 14px; }
+  .room-status { min-height: 1.4em; color: var(--muted); }
+  .room-chip { padding: 2px 9px; border: 1px solid var(--green); border-radius: 12px; background: var(--pick-bg); color: var(--green); font: inherit; cursor: pointer; }
+  .net-warn { color: var(--accent); }
   /* Kort med hjælpetekst: langt tryk eller højreklik */
   [data-card] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .info-dlg { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
@@ -1620,8 +1690,10 @@
     #human-board-area { order: 2; margin: 0; }
     #score-track { order: 0; margin: 0; }
     #opponents-area { order: 3; margin: 0; }
-    #game-log-box { order: 4; }
+    #game-log-box { order: 5; }
+    #table-center { order: 4; }
   }
+  .table-on #table-center { display: block; margin-bottom: 12px; }
   .sm, .view-switch, #last-events { display: none; }
   #game-setup > summary { padding: 6px 2px; font-size: 13.5px; font-weight: 700; color: var(--green); cursor: pointer; }
   #game-setup[open] { flex: 1 0 100%; order: 1; }
@@ -1807,6 +1879,18 @@
     .ui-slot.icon:has(.slot-text) .slot-art svg { width: 24px; height: 24px; }
     .ui-slot.icon .slot-text { margin-top: 1px; font-size: 9px; letter-spacing: -.2px; }
 
+    .table-on .game-layout { padding: 6px; gap: 8px; }
+    .table-on #game-dock { position: fixed; bottom: 0; z-index: 90; }
+    .table-on .player-board-ui { padding: 5px; }
+    .table-on .opponents-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .table-on .opp-panel { padding: 5px; font-size: 11.5px; }
+    .table-on .opp-panel.aimed, .table-on .opp-panel:only-child { grid-column: 1 / -1; }
+    .table-on .hand-card-btn { --k: .48; }
+    .table-on .hand-cards { gap: 7px; }
+    .table-on #turn-controls-area { flex-wrap: wrap; gap: 6px; }
+    .table-on .t-act { flex: 1 1 30% !important; padding: 6px 8px; font-size: 13px; }
+    #turn-controls-area .card-pick.real { --k: .42; width: auto; height: auto; }
+    .order-pick.real { --k: .8; }
     /* Valg vises som panel fra bunden */
     .modal-backdrop { align-items: flex-end; padding: 0; }
     .modal-card { max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
@@ -2175,7 +2259,8 @@
         </label>
         <div id="play-lineup" class="lineup"></div>
         <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger dine nye valg. Spillet, der er i gang, fortsætter uændret.</p>
-        <button class="btn btn-green" onclick="startNewGame()">🎲 Start nyt spil</button>
+        <button class="btn btn-green" onclick="playAgain()">🎲 Start nyt spil</button>
+        <button class="btn" onclick="openRoom()">👥 Spil online med andre</button>
         <h3>Visning</h3>
         <div class="play-toggles">
           <label class="chk-label">
@@ -2183,7 +2268,14 @@
             <strong>Læg kort automatisk, når de kun passer ét sted</strong>
           </label>
           <div class="view-prefs">
-          <div role="group" aria-labelledby="pref-board-label">
+          <div role="group" aria-labelledby="pref-look-label">
+            <strong id="pref-look-label">Spillet ligner:</strong>
+            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
+              <button type="button" data-pref="look" data-val="app" onclick="setPref('look', 'app')">Et skærmspil</button>
+              <button type="button" data-pref="look" data-val="table" onclick="setPref('look', 'table')">Det printede spil</button>
+            </span>
+          </div>
+          <div class="app-only" role="group" aria-labelledby="pref-board-label">
             <strong id="pref-board-label">Spillepladen viser:</strong>
             <span class="seg">
               <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
@@ -2191,7 +2283,7 @@
               <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
             </span>
           </div>
-          <div role="group" aria-labelledby="pref-art-label">
+          <div class="app-only" role="group" aria-labelledby="pref-art-label">
             <strong id="pref-art-label">Tegninger:</strong>
             <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
               <button type="button" data-pref="art" data-val="simple" onclick="setPref('art', 'simple')">Enkle streger</button>
@@ -2233,6 +2325,7 @@
           <h2>Din tur</h2>
           <div id="turn-controls-area" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
+        <div id="table-center"></div>
         <div class="log-box" id="game-log-box"></div>
       </div>
     </div>
@@ -2257,6 +2350,7 @@
 <dialog id="rules-dlg" class="info-dlg no-print" aria-labelledby="rules-title"></dialog>
 <dialog id="feedback" class="info-dlg no-print" aria-labelledby="feedback-title"></dialog>
 <dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
+<dialog id="room" class="info-dlg no-print" aria-labelledby="room-title"></dialog>
 <dialog id="card-help" class="info-dlg no-print" aria-labelledby="card-help-title"></dialog>
 
 <div id="toast" class="toast no-print" role="status"></div>
@@ -2271,6 +2365,51 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Onlinespil
+  ["👥 Spil online med andre", "👥 Spela online med andra", "👥 Spill på nett med andre", "👥 Pelaa verkossa muiden kanssa", "👥 Play online with others"],
+  ["Spil online", "Spela online", "Spill på nett", "Pelaa verkossa", "Play online"],
+  ["Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.", "Spela med 1–3 andra som har varsin telefon eller dator. En skapar ett rum och delar länken.", "Spill med 1–3 andre som har hver sin telefon eller datamaskin. Én oppretter et rom og deler lenken.", "Pelaa 1–3 muun kanssa, jokainen omalla puhelimella tai tietokoneella. Yksi luo huoneen ja jakaa linkin.", "Play with 1–3 others, each on their own phone or computer. One creates a room and shares the link."],
+  ["Dit navn", "Ditt namn", "Navnet ditt", "Nimesi", "Your name"],
+  ["Opret et rum", "Skapa ett rum", "Opprett et rom", "Luo huone", "Create a room"],
+  ["Har du fået en kode?", "Har du fått en kod?", "Har du fått en kode?", "Saitko koodin?", "Got a code?"],
+  ["Kode", "Kod", "Kode", "Koodi", "Code"],
+  ["Deltag", "Gå med", "Bli med", "Liity", "Join"],
+  ["Skriv koden på 5 tegn.", "Skriv koden med 5 tecken.", "Skriv koden på 5 tegn.", "Kirjoita 5 merkin koodi.", "Enter the 5-character code."],
+  ["Skriv dit navn først.", "Skriv ditt namn först.", "Skriv navnet ditt først.", "Kirjoita ensin nimesi.", "Enter your name first."],
+  ["Del linket eller koden med dem, du vil spille med:", "Dela länken eller koden med dem du vill spela med:", "Del lenken eller koden med dem du vil spille med:", "Jaa linkki tai koodi pelikavereillesi:", "Share the link or the code with the people you want to play with:"],
+  ["Del link", "Dela länk", "Del lenke", "Jaa linkki", "Share link"],
+  ["Linket er kopieret.", "Länken är kopierad.", "Lenken er kopiert.", "Linkki kopioitu.", "Link copied."],
+  ["Kopiér linket:", "Kopiera länken:", "Kopier lenken:", "Kopioi linkki:", "Copy the link:"],
+  ["vært", "värd", "vert", "isäntä", "host"],
+  ["Computer", "Dator", "Datamaskin", "Tietokone", "Computer"],
+  ["Gæst", "Gäst", "Gjest", "Vieras", "Guest"],
+  ["Computerspillere", "Datorspelare", "Dataspillere", "Tietokonepelaajat", "Computer players"],
+  ["▶ Start spillet", "▶ Starta spelet", "▶ Start spillet", "▶ Aloita peli", "▶ Start the game"],
+  ["Venter på den første gæst...", "Väntar på den första gästen...", "Venter på den første gjesten...", "Odotetaan ensimmäistä vierasta...", "Waiting for the first guest..."],
+  ["Luk rummet", "Stäng rummet", "Lukk rommet", "Sulje huone", "Close the room"],
+  ["Forlad rummet", "Lämna rummet", "Forlat rommet", "Poistu huoneesta", "Leave the room"],
+  ["I spiller {0}.", "Ni spelar {0}.", "Dere spiller {0}.", "Pelaatte: {0}.", "You are playing {0}."],
+  ["Venter på, at værten starter spillet...", "Väntar på att värden startar spelet...", "Venter på at verten starter spillet...", "Odotetaan, että isäntä aloittaa pelin...", "Waiting for the host to start the game..."],
+  ["⏳ Værten kan starte et nyt spil.", "⏳ Värden kan starta ett nytt spel.", "⏳ Verten kan starte et nytt spill.", "⏳ Isäntä voi aloittaa uuden pelin.", "⏳ The host can start a new game."],
+  ["Forbinder...", "Ansluter...", "Kobler til...", "Yhdistetään...", "Connecting..."],
+  ["Forbindelsen er væk. Prøver igen...", "Anslutningen bröts. Försöker igen...", "Forbindelsen er borte. Prøver igjen...", "Yhteys katkesi. Yritetään uudelleen...", "Connection lost. Trying again..."],
+  ["Rummet åbnes igen om lidt...", "Rummet öppnas igen om en stund...", "Rommet åpnes igjen om litt...", "Huone avataan pian uudelleen...", "Reopening the room shortly..."],
+  ["Rummet svarer ikke. Er koden rigtig? Prøver igen...", "Rummet svarar inte. Är koden rätt? Försöker igen...", "Rommet svarer ikke. Er koden riktig? Prøver igjen...", "Huone ei vastaa. Onko koodi oikein? Yritetään uudelleen...", "The room is not answering. Is the code right? Trying again..."],
+  ["Browseren kan ikke spille online.", "Webbläsaren kan inte spela online.", "Nettleseren kan ikke spille på nett.", "Selain ei tue verkkopeliä.", "This browser cannot play online."],
+  ["Spillet er allerede i gang.", "Spelet har redan börjat.", "Spillet er allerede i gang.", "Peli on jo käynnissä.", "The game has already started."],
+  ["Rummet er fuldt.", "Rummet är fullt.", "Rommet er fullt.", "Huone on täynnä.", "The room is full."],
+  ["Værten har lukket rummet.", "Värden har stängt rummet.", "Verten har lukket rommet.", "Isäntä sulki huoneen.", "The host has closed the room."],
+  ["{0} har mistet forbindelsen.", "{0} har tappat anslutningen.", "{0} har mistet forbindelsen.", "{0}: yhteys katkesi.", "{0} has lost the connection."],
+  ["Vil du lukke rummet? Spillet stopper for alle.", "Vill du stänga rummet? Spelet avslutas för alla.", "Vil du lukke rommet? Spillet stopper for alle.", "Suljetaanko huone? Peli päättyy kaikilta.", "Close the room? The game will stop for everyone."],
+  ["Vil du forlade spillet?", "Vill du lämna spelet?", "Vil du forlate spillet?", "Haluatko poistua pelistä?", "Leave the game?"],
+  ["Vil du stoppe spillet, der er i gang, og starte et nyt?", "Vill du avsluta det pågående spelet och starta ett nytt?", "Vil du stoppe spillet som er i gang, og starte et nytt?", "Lopetetaanko käynnissä oleva peli ja aloitetaan uusi?", "Stop the current game and start a new one?"],
+  ["Spil online med 1–3 andre: Åbn ⚙️ under Spil, opret et rum, og del linket. Computeren kan tage de tomme pladser.", "Spela online med 1–3 andra: Öppna ⚙️ under Spela, skapa ett rum och dela länken. Datorn kan ta de tomma platserna.", "Spill på nett med 1–3 andre: Åpne ⚙️ under Spill, opprett et rom, og del lenken. Datamaskinen kan ta de tomme plassene.", "Pelaa verkossa 1–3 muun kanssa: avaa ⚙️ Peli-välilehdellä, luo huone ja jaa linkki. Tietokone voi täyttää tyhjät paikat.", "Play online with 1–3 others: open ⚙️ under Play, create a room and share the link. The computer can take the empty seats."],
+  ["Spillet kan nu ligne det printede spil med de rigtige plader, kort og kalender. Vælg Det printede spil under ⚙️.", "Spelet kan nu se ut som det utskrivna spelet med riktiga spelplaner, kort och kalender. Välj Det utskrivna spelet under ⚙️.", "Spillet kan nå ligne det utskrevne spillet med de riktige brettene, kortene og kalenderen. Velg Det utskrevne spillet under ⚙️.", "Peli voi nyt näyttää tulostetulta peliltä: oikeat laudat, kortit ja kalenteri. Valitse Tulostettu peli kohdasta ⚙️.", "The game can now look like the printed game, with the real boards, cards and calendar. Choose The printed game under ⚙️."],
+  // Som det printede spil
+  ["Spillet ligner:", "Spelet ser ut som:", "Spillet ligner:", "Pelin ulkoasu:", "The game looks like:"],
+  ["Et skærmspil", "Ett skärmspel", "Et skjermspill", "Digitaalinen peli", "A screen game"],
+  ["Det printede spil", "Det utskrivna spelet", "Det utskrevne spillet", "Tulostettu peli", "The printed game"],
+  ["Din bestilling", "Din beställning", "Bestillingen din", "Tilauksesi", "Your order"],
   // Flere mennesker i samme spil
   ["⏳ Venter på {0}...", "⏳ Väntar på {0}...", "⏳ Venter på {0}...", "⏳ Odotetaan: {0}...", "⏳ Waiting for {0}..."],
   ["skabe rod på din plade", "röra till det på din spelplan", "lage rot på brettet ditt", "laudallesi tulee sotkua", "mix things up on your board"],
@@ -2851,6 +2990,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.22.0", items: ["Spil online med 1–3 andre: Åbn ⚙️ under Spil, opret et rum, og del linket. Computeren kan tage de tomme pladser.", "Spillet kan nu ligne det printede spil med de rigtige plader, kort og kalender. Vælg Det printede spil under ⚙️."] },
   { v: "2.21.2", items: [] },
   { v: "2.21.1", items: ["Scoreboardet er roligere: Hvert femte felt har samme farve, og hjerterne er væk."] },
   { v: "2.21.0", items: ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik."] },
@@ -3011,6 +3151,7 @@ function langArg(a) {
   if (a.c) return CARD_BY_ID[a.c].title;
   if (a.k) return COOKIE_BY_ID[a.k].name;
   if (a.p) return playerName(a.p);
+  if (a.b !== undefined) return ORDER_CARDS[a.b].name;
   return String(a);
 }
 // Lad et felt følge det valgte sprog
@@ -3146,7 +3287,9 @@ const ART_SIZE = { MEL: 25, SUKKER: 25, SMØR: 28.5, MANDLER: 25, KRYDDERI: 25, 
 // Så mange mm flyttes motivet ned på kortet
 const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNKAGER: 0.9, MORMOR: -0.4, VARMLUFT: -0.3, BRÆNDT_PÅ: -3.5, FORVEKSLEDE: -0.7, SPRÆNGT_SIKRING: -1.7, KLISTRET: -1, ROD_OPSKRIFT: -1, LOMMETYV: -0.6, OVN_0: -4, OVN: -1.7 }; // røgen går op bag banneret
 const artMissing = new Set(); // filer, der ikke kunne hentes
-const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
+let printing = false; // print følger kun valget Tegninger
+const newArt = () => prefs.art === 'new' || (prefs.look === 'table' && !printing);
+const hasArt = id => newArt() && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
 const artURL = id => new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
 const artImage = (id, x, y, w, h) => `<image href="${artURL(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
@@ -3161,10 +3304,10 @@ function loadTitleFont() {
     document.head.append(css);
   }
   if (document.fonts.check(font)) return;
-  document.fonts.load(font).then(renderPrintPreview, () => {}); // titlerne måles igen, når skriften er hentet
+  document.fonts.load(font).then(() => { faces.clear(); renderPrintPreview(); if (G) renderGameUI(); }, () => {}); // titlerne måles igen, når skriften er hentet
 }
 function loadArt() {
-  if (prefs.art !== 'new') return;
+  if (!newArt()) return;
   loadTitleFont();
   Promise.all(ART_READY.map(id => new Promise(done => {
     const img = new Image();
@@ -3649,7 +3792,8 @@ function editionUpdated() {
   renderPrintPreview();
   saveToStorage();
   // Er der ikke trukket kort endnu, skifter spillet med
-  if (G && G.logs.length === 1 && G.turnIdx === 0 && G.phase !== "GAME_OVER") {
+  if (net) renderRoom();
+  else if (G && G.logs.length === 1 && G.turnIdx === 0 && G.phase !== "GAME_OVER") {
     const setup = document.getElementById('game-setup'), open = setup.open;
     startNewGame();
     setup.open = open;
@@ -4174,9 +4318,9 @@ function cardTitleHTML(title, long, bw) {
 // Snirkel med hjerte til kortets hjørner, tegnet til øverste venstre hjørne og spejlet til de andre. 100 enheder = 1 mm i fuld størrelse
 const CORNER_CURL = "M94 414C48 408 22 359 43 319C62 281 124 288 124 328C124 348 104 351 96 332C87 309 60 329 66 354C71 381 102 392 129 379C175 355 181 270 140 228C99 187 30 197 5 247L0 257L0 230L-0 204L8 197C38 172 90 165 125 183C129 184 132 185 132 185C132 180 108 141 86 111C75 95 74 87 81 80C88 73 95 75 117 91C136 105 180 132 183 132C184 132 183 129 181 125C165 88 171 43 197 8L203 -0L230 -0L256 -0L247 5C185 39 187 126 251 157C309 186 384 158 384 107C384 83 371 68 349 67C323 65 310 87 331 97C351 105 346 128 324 125C276 116 286 44 337 37C407 27 441 116 387 167C337 214 254 209 157 152C144 145 144 144 157 167C208 259 211 343 165 389C152 402 134 412 120 413C116 414 110 415 108 415C106 415 99 415 94 414Z";
 const CORNER_HEART = "M259 342C243 332 233 297 233 249L233 233L253 234C312 238 336 246 344 267C351 287 333 305 308 302L298 301L299 311C301 338 279 355 259 342Z";
-const cornersHTML = () => prefs.art !== 'new' ? '' : ['1,1', '-1,1', '1,-1', '-1,-1'].map(flip =>
+const cornersHTML = () => !newArt() ? '' : ['1,1', '-1,1', '1,-1', '-1,-1'].map(flip =>
   `<svg class="p-corner" viewBox="0 0 420 420" style="${flip[0] === '-' ? 'right' : 'left'}:0; ${flip.endsWith('-1') ? 'bottom' : 'top'}:0; transform:scale(${flip});"><path d="${CORNER_CURL}"/><path class="p-corner-heart" d="${CORNER_HEART}"/></svg>`).join('');
-const frameClass = () => (hasArt('BANNER') ? 'has-banner ' : '') + (prefs.art === 'new' ? 'has-corners' : '');
+const frameClass = () => (hasArt('BANNER') ? 'has-banner ' : '') + (newArt() ? 'has-corners' : '');
 
 function renderCardHTML(cardDef, isStar, bw) {
   const desc = cardText(cardDef.id) || "";
@@ -4949,6 +5093,10 @@ function renderPrintPreview() {
   else renderPrintSheets(null);
 }
 function renderPrintSheets(all) {
+  printing = true;
+  try { drawPrintSheets(all); } finally { printing = false; }
+}
+function drawPrintSheets(all) {
   const src = all ? all.union : state;
   const stage = document.getElementById('print-preview-stage');
   const bw = document.getElementById('print-color-mode').value !== 'color';
@@ -6067,9 +6215,10 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, look: 'app', board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
+  if (saved.look === 'table') prefs.look = 'table';
   if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
   if (['standard', 'mini'].includes(saved.size)) prefs.size = saved.size;
   if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
@@ -6109,6 +6258,7 @@ function renderPrefs() {
   document.getElementById('pref-scale').value = prefs.scale;
   document.getElementById('pref-rules').value = prefs.rules;
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
+  document.getElementById('tab-play').classList.toggle('look-table', prefs.look === 'table');
   document.querySelector('.print-toolbar').classList.toggle('a5-rules', prefs.rules !== 'a4');
   document.querySelector('.print-toolbar').classList.toggle('a5-booklet', prefs.rules === 'booklet');
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
@@ -6119,7 +6269,7 @@ function setPref(key, val) {
   prefs[key] = val;
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
-  if (key === 'art') { loadArt(); applyLang(); return; }
+  if (key === 'art' || key === 'look') { loadArt(); applyLang(); return; }
   if (['size', 'scale', 'rules', 'cover'].includes(key)) {
     // Bliv ved spillepladerne eller reglerne, når de skifter format
     const [from, to] = { mini: ['landscape', 'a3'], standard: ['a3', 'landscape'], a4: ['rules', 'portrait'], booklet: ['portrait', 'rules'], a5: ['portrait', 'rules'] }[val] || [];
@@ -6192,6 +6342,7 @@ function startNewGame(humans = [{ auto: prefs.auto }], ai = parseInt(document.ge
     placing: null, // { idx, card } når et kort fra hånden skal lægges på pladen
     smokeOpportunity: null,
     askId: 0,
+    gid: randomCode(8), // kender gæsterne et nyt spil fra det gamle
     logs: []
   };
 
@@ -6330,7 +6481,13 @@ function applyMove(seat, m) {
   if (when === 'action' && (G.phase !== "ACTION" || mandatoryCard(p))) return false;
   return run(p, m) !== false;
 }
-const send = m => applyMove(mySeat, m);
+function send(m) {
+  if (!G.remote) return applyMove(mySeat, m);
+  if (sendTo('host', { t: 'move', m })) return true;
+  notify("Forbindelsen er væk. Prøver igen...");
+  G.answered = 0; // spørgsmålet stilles igen, når der er forbindelse
+  return false;
+}
 const afterMove = p => { autoPlaceUnambiguous(p); renderGameUI(); };
 const spendCard = (p, card) => { p.hand.splice(p.hand.indexOf(card), 1); G.discard.push(card); };
 // Betaling: { ing } fra hånden eller { ing, cid, si } fra pladen
@@ -6355,6 +6512,7 @@ function payCards(p, pay) {
    ask() stiller spørgsmålet, og done(svar) kaldes, når spilleren har svaret. Imens står spillet stille */
 function ask(p, q, done) {
   p.ask = { id: ++G.askId, ...q, done };
+  pushSoon();
   if (p.id === mySeat) showAsk(); else renderGameUI();
 }
 // Spørg flere på samme tid. done får svarene efter plads
@@ -6375,15 +6533,19 @@ function answerAsk(p, id, val) {
   const q = p.ask;
   if (!q || q.id !== id || val === undefined || !ANSWER_OK[q.kind](p, q, val)) return false;
   p.ask = null;
+  pushSoon();
   q.done(val);
 }
 // Kort besked til én spiller. Spillet venter ikke
-function tell(p, key, ...args) { if (p.id === mySeat) showToast(stripTags(L(key, ...args))); }
+function tell(p, key, ...args) {
+  if (p.id === mySeat) showToast(stripTags(L(key, ...args)));
+  else sendTo(guestAt(p.id), { t: 'say', a: pack([key, ...args]) });
+}
 
 // Vis det spørgsmål, som venter på spilleren ved denne skærm
 function showAsk() {
   const p = me(), q = p.ask;
-  if (q) ASK_UI[q.kind](p, q, val => send({ t: 'answer', id: q.id, val }));
+  if (q) ASK_UI[q.kind](p, q, val => { G.answered = q.id; send({ t: 'answer', id: q.id, val }); });
 }
 const ASK_UI = {
   event(p, q, reply) {
@@ -6396,7 +6558,7 @@ const ASK_UI = {
       [...new Set(p.hand)].map(c => ({ card: c, count: count(c), label: ["{0}{1}", { c }, countText(count(c))], fn: () => { closeModal(); reply(c); } })));
   },
   defend(p, q, reply) {
-    const can = c => p.hand.includes(c) && mayDefend(c, q.returned);
+    const can = c => p.hand.includes(c) && q.cards.includes(c);
     const pick = val => () => { closeModal(); reply(val); };
     openModal(q.returned ? L("Risengrød på loftet!") : L("Drillekort mod dig!"), `<p>${L(q.text)}</p>`, [
       { card: "RISENGRØD", label: "🥣 Spil Risengrød på loftet (Send tilbage!)", fn: pick("RISENGRØD") },
@@ -6709,7 +6871,7 @@ function togglePlacing(handIdx) {
   if (same) return;
   // Rul pladen frem, hvis et muligt felt er skjult bag top eller hånd
   const top = document.querySelector('.app-header').offsetHeight;
-  const dock = mobileMQ.matches ? document.getElementById('game-dock').offsetHeight : 0;
+  const dock = mobileMQ.matches || tableLook() ? document.getElementById('game-dock').offsetHeight : 0;
   const hidden = [...document.querySelectorAll('#human-board-area .clickable-slot')].some(el => {
     const b = el.getBoundingClientRect();
     return b.top < top || b.bottom > window.innerHeight - dock;
@@ -6778,7 +6940,7 @@ function focusTarget() {
   // Hos modstanderne den første plade, der kan vælges på, for de kan stå under hinanden
   const area = G.target.own ? document.getElementById('human-board-area') : first.closest('.opp-panel') || document.getElementById('opponents-area');
   const box = area.getBoundingClientRect();
-  const dock = mobileMQ.matches ? document.getElementById('game-dock').offsetHeight : 0;
+  const dock = mobileMQ.matches || tableLook() ? document.getElementById('game-dock').offsetHeight : 0;
   if (box.top < top || box.bottom > window.innerHeight - dock) {
     window.scrollTo({ top: box.top + window.scrollY - top - 6 });
   }
@@ -6904,7 +7066,7 @@ function humanClickHandCard(handIdx) {
 // Besked med OK-knap. Spillet venter, til der er trykket OK
 function showEvent(cardId, title, html, next) {
   openModal(title,
-    `<div class="event-box"><div class="event-art" data-card="${cardId}">${getCardSVG(cardId, false)}</div><div>${html}</div></div>`,
+    `<div class="event-box"><div class="event-art ${tableLook() ? 'real' : ''}" data-card="${cardId}">${tableLook() ? tableCard(cardId) : getCardSVG(cardId, false)}</div><div>${html}</div></div>`,
     [{ label: "OK", primary: true, fn: () => { closeModal(); if (next) next(); } }]);
 }
 
@@ -6962,7 +7124,7 @@ function launchAttack(att, a, returned, next) {
   }
   if (!["RISENGRØD", "DØREN_LUKKET"].some(c => o.hand.includes(c) && mayDefend(c, returned))) { hit(false); return; }
   const text = [returned ? "{0} sender <strong>{1}</strong> tilbage med Risengrød for at {2}!" : "{0} spiller <strong>{1}</strong> for at {2}!", { p: att }, { c: card }, ownRod ? ["skabe rod på din plade"] : [aimKey, ...args]];
-  ask(o, { kind: 'defend', text, returned }, def => {
+  ask(o, { kind: 'defend', text, returned, cards: ["RISENGRØD", "DØREN_LUKKET"].filter(c => mayDefend(c, returned)) }, def => {
     if (!def) { hit(true); return; }
     spendCard(o, def);
     if (def === "RISENGRØD") {
@@ -7303,7 +7465,7 @@ function finishWholeGame() {
     });
   });
 
-  if (G.orders) G.players.forEach(p => addLog(orderDone(p) ? "📜 {0} klarede sin bestilling: {1} (+{2} ❤)" : "📜 {0} klarede ikke sin bestilling: {1}", { p }, ORDER_CARDS[p.order].name, orderHearts(p)));
+  if (G.orders) G.players.forEach(p => addLog(orderDone(p) ? "📜 {0} klarede sin bestilling: {1} (+{2} ❤)" : "📜 {0} klarede ikke sin bestilling: {1}", { p }, { b: p.order }, orderHearts(p)));
 
   const ranked = rankPlayers();
   addLog("🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!", { list: ranked.filter(x => sameRank(x, ranked[0])).map(x => ({ p: x.p })), sep: ' & ' }, ranked[0].hearts, ranked[0].cookies);
@@ -7334,6 +7496,7 @@ const countText = n => n > 1 ? ` (${n})` : '';
 function cardPickHTML(a, onclick) {
   const label = esc(stripTags(L(a.label)));
   if (prefs.menu === 'text') return `<button type="button" class="btn" data-card="${a.card}" ${onclick ? `onclick="${onclick}"` : ''}>${label}</button>`;
+  if (tableLook()) return `<button type="button" class="card-pick real" data-card="${a.card}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${tableCard(a.card)}${a.count > 1 ? `<span class="hand-count" style="--c:${CARD_BY_ID[a.card].color}">${a.count}</span>` : ''}</button>`;
   return `<button type="button" class="card-pick ${prefs.menu === 'both' ? 'both' : ''}" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${prefs.menu === 'both' ? `<span class="hand-name">${SHORT_NAME[a.card]}</span>` : ''}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
 }
 
@@ -7362,6 +7525,7 @@ function openWelcome() {
     </ul>
     <div class="welcome-actions">
       <button type="button" class="btn btn-green" onclick="startWelcomeGame()">${L("▶ Start {0}", [PRESETS[welcomeEd].name])}</button>
+      <button type="button" class="btn" style="grid-column:1 / -1;" onclick="document.getElementById('welcome').close(); selectEdition(welcomeEd); switchTab('play'); openRoom()">${L("👥 Spil online med andre")}</button>
       <button type="button" class="btn" onclick="openRules(welcomeEd)">${L("📖 Læs reglerne")}</button>
       <button type="button" class="btn" onclick="document.getElementById('welcome').close()">${L("Se dig omkring først")}</button>
     </div>`;
@@ -7371,7 +7535,7 @@ function startWelcomeGame() {
   document.getElementById('welcome').close();
   selectEdition(welcomeEd);
   switchTab('play');
-  startNewGame();
+  playAgain();
   window.scrollTo(0, 0);
 }
 // Samme tekst som regelarket, for en hvilken som helst udgave
@@ -7491,9 +7655,11 @@ function openCardHelp(id) {
   const el = document.getElementById('card-help'), card = CARD_BY_ID[id];
   if (!card || el.open) return;
   el.style.setProperty('--c', card.color);
-  el.innerHTML = `<div class="help-head">${getCardSVG(id, false)}<div><h3 id="card-help-title">${card.title}</h3><div class="help-cat">${card.cat}</div></div></div>
+  const big = tableLook() && document.getElementById('tab-play').contains(document.querySelector('.tab-panel.active')) ? `<span class="t-card help-card">${cardFace(id)}</span>` : '';
+  el.innerHTML = `${big}<div class="help-head">${big ? '' : getCardSVG(id, false)}<div><h3 id="card-help-title">${card.title}</h3><div class="help-cat">${card.cat}</div></div></div>
     <p>${cardRule(id)}</p>
     <button type="button" class="btn btn-green" onclick="document.getElementById('card-help').close()">${L("Luk")}</button>`;
+  fillFaces(el);
   el.showModal();
 }
 document.addEventListener('pointerdown', e => {
@@ -7540,6 +7706,7 @@ function openModal(title, bodyHTML, actions) {
     b.onclick = a.fn;
     actEl.appendChild(b);
   });
+  fillFaces(document.getElementById('game-modal'));
   document.getElementById('game-modal').classList.add('open');
 }
 
@@ -7609,13 +7776,127 @@ function boardRowHTML(ck, slots, right, stuck) {
     </div>`;
 }
 
+/* ---- Som det printede spil ----
+   Spillet vises med de samme ark og kort som printet. faces husker hvert tegnet kort og ark,
+   og i siden står kun data-face="nøgle". morph() udskifter kun det, der er ændret. */
+const tableLook = () => prefs.look === 'table' && boardArtReady() && calendarArtReady();
+const faces = new Map();
+function face(key, draw, cls = '') {
+  const id = [lang, G ? G.edition : '', key].join('|');
+  if (!faces.has(id)) faces.set(id, G ? withEdition(G.edition, draw) : draw());
+  return `<span class="t-face ${cls}" data-face="${esc(id)}"></span>`;
+}
+const cardFace = (id, cls) => face(id, () => renderCardHTML(CARD_BY_ID[id], false, false), cls);
+const tableCard = id => `<span class="t-card">${cardFace(id)}</span>`;
+function fillFaces(root) {
+  root.querySelectorAll('[data-face]').forEach(el => {
+    if (el.shownFace === el.dataset.face) return;
+    el.shownFace = el.dataset.face;
+    el.innerHTML = faces.get(el.dataset.face) || '';
+  });
+}
+function morph(el, html) {
+  const next = el.cloneNode(false);
+  next.innerHTML = html;
+  const sync = (a, b) => {
+    if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    const style = a.style.getPropertyValue('--s');
+    [...a.attributes].forEach(x => { if (!b.hasAttribute(x.name)) a.removeAttribute(x.name); });
+    [...b.attributes].forEach(x => { if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value); });
+    if (style) a.style.setProperty('--s', style);
+    if (!a.dataset || !a.dataset.face) kids(a, b);
+  };
+  const kids = (a, b) => {
+    const old = [...a.childNodes], now = [...b.childNodes];
+    now.forEach((n, i) => {
+      if (!old[i]) a.append(n);
+      else if (old[i].nodeName !== n.nodeName) old[i].replaceWith(n);
+      else sync(old[i], n);
+    });
+    old.slice(now.length).forEach(n => n.remove());
+  };
+  kids(el, next);
+  fillFaces(el);
+}
+// Skalér arkene til pladsen, og stil brikkerne på deres felter
+function fitTable() {
+  document.querySelectorAll('#tab-play .t-sheet').forEach(el => {
+    if (!el.clientWidth) return;
+    const k = el.clientWidth / (297 * 96 / 25.4), inner = el.firstElementChild;
+    el.style.setProperty('--s', k.toFixed(4));
+    const box = inner.getBoundingClientRect();
+    inner.querySelectorAll('.t-mark').forEach(m => {
+      const at = inner.querySelector(m.dataset.at), b = at && at.getBoundingClientRect(), n = +m.dataset.n || 0;
+      if (!b) return;
+      m.style.left = ((b.left + b.width / 2 - box.left) / k + n * 22) + 'px';
+      m.style.top = ((b.top + b.height / 2 - box.top) / k + n * 12) + 'px';
+    });
+  });
+}
+// En spillers plade med de kort, der ligger på den. Felter og rækker kan være mål som i den enkle visning
+function tableBoardHTML(o, live) {
+  const mine = o.id === mySeat, T = G.target;
+  const rows = COOKIE_DEFS.map(ck => {
+    const cid = ck.id, rowHit = live && T && targetAction('row', o, cid);
+    const cell = (html, x = {}) => {
+      const hit = !rowHit && x.on;
+      return `<${hit ? 'button type="button"' : 'span'} class="t-cell ${x.cls || ''}" ${x.card ? `data-card="${x.card}"` : ''} ${hit ? `onclick="${x.on}" aria-label="${x.label}"` : ''} title="${x.label || ''}">${html}</${hit ? 'button' : 'span'}>`;
+    };
+    const recipe = cell(face(`${cid}:${G.hearts[cid]}`, () => renderRecipeCardHTML({ ...ck, hearts: G.hearts[cid] }, false)) + (o.stuck[cid] ? cardFace("KLISTRET", 't-over') : ''),
+      o.stuck[cid] ? { card: "KLISTRET", label: L("🍯 Klistret – få fri (1 ingrediens)"), on: mine && !T ? `humanFreeRecipe('${cid}')` : '' } : { label: `${ck.name}: ${G.hearts[cid]} ❤` });
+    const slots = ck.reqs.map((req, k) => {
+      const val = o.rows[cid][k], hit = live && T && targetAction('slot', o, cid, k);
+      const mark = hit && T.picked && T.picked(o, cid, k) ? 'picked' : '';
+      if (val) return cell(cardFace(val), { card: val, label: CARD_BY_ID[val].title, cls: `laid ${hit ? 'tgt' : ''} ${mark}`, on: hit ? `hitTarget('slot', ${o.id}, '${cid}', ${k})` : '' });
+      const can = mine && !T && cardForSlot(cid, k);
+      return cell(face('tom:' + req, () => `<div class="board-slot-gray">${renderCardHTML(CARD_BY_ID[req], false, false)}</div>`), {
+        card: req, cls: hit ? 'tgt' : can ? G.placing ? 'tgt' : 'hint' : '',
+        label: can ? L("Læg på {0}, felt {1}: {2}", { k: cid }, k + 1, { c: req }) : L("Mangler {0}", { c: req }),
+        on: hit ? `hitTarget('slot', ${o.id}, '${cid}', ${k})` : can ? `humanClickSlot('${cid}', ${k})` : '' });
+    }).join('');
+    const n = o.oven[cid], full = !n && !o.lock[cid] && o.rows[cid].every(v => v !== null);
+    const oven = cell(face('OVN' + G.clocks[cid], () => renderOvenSlotHTML(G.clocks[cid], false))
+      + (n > 0 ? `<span class="t-token">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : '')
+      + (o.lock[cid] ? cardFace("SPRÆNGT_SIKRING", 't-over') : ''),
+      n > 0 ? { label: L("🔥 I ovnen: {0} ur", n) }
+        : o.lock[cid] ? { card: "SPRÆNGT_SIKRING", label: L("🔒 Låst – Lås op (2 ens)"), on: mine && !T ? `humanUnlockOven('${cid}')` : '' }
+        : full && mine && !T && canActNow() ? { cls: 'tgt', label: ovenButtonText(cid), on: `humanStartRowOven('${cid}', false)` } : { label: ovenText(cid) });
+    const tag = rowHit ? 'button' : 'div';
+    return `<${tag} ${rowHit ? `type="button" onclick="hitTarget('row', ${o.id}, '${cid}')" aria-label="${ck.name}"` : ''} class="t-row ${rowHit ? 'tgt' : ''}">${recipe}${slots}${oven}</${tag}>`;
+  }).join('');
+  return `<div class="t-sheet"><div class="t-in t-board"><div class="board-frame has-art">${face('plade', () => boardArtHTML(false))}${rows}</div></div></div>`;
+}
+const canActNow = () => G.turnIdx === mySeat && G.phase === 'ACTION' && !othersAsked().length && !mandatoryCard(me());
+const ovenButtonText = cid => G.clocks[cid] === 0 ? L("🍪 Bag færdig nu") : L("🔥 Sæt i ovn ({0} ur)", G.clocks[cid]);
+// Kalender, scoreboard, bunker og din egen bestilling midt på bordet
+function renderTableCenter() {
+  const p = me(), top = G.discard[G.discard.length - 1];
+  const sheet = (key, draw, marks) => `<div class="t-sheet"><div class="t-in">${face(key, draw, 't-bg')}${marks}</div></div>`;
+  const pos = x => G.phase === "GAME_OVER" ? finalHearts(x) : heartSum(x.open);
+  const at = n => n > 0 ? `.sb-cell:nth-child(${(n - 1) % 100 + 1})` : '.sb-start';
+  const names = G.players.map(x => `${playerName(x)}: ${pos(x)} ❤`).join(', ');
+  morph(document.getElementById('table-center'),
+    sheet('kalender', () => buildCalendarSheetHTML(false), `<span class="t-mark day" data-at=".cal-tile:nth-child(${G.day})" role="img" aria-label="${L("{0}. dec", G.day)}"></span>`)
+    + (G.sheet ? sheet('scoreboard', () => buildScoreBoardHTML(null, false), G.players.map((x, i) =>
+      `<span class="t-mark token-${i}" data-at="${at(pos(x))}" data-n="${G.players.slice(0, i).filter(y => at(pos(y)) === at(pos(x))).length}" role="img" aria-label="${playerName(x)}: ${pos(x)} ❤">${playerName(x)[0]}</span>`).join('')) + `<div class="t-piles"><span>${names}</span></div>` : '')
+    + `<div class="t-piles">
+      <div class="pile">${G.deck.length ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="t-card none"></span>'}${L("Trækbunke: {0}", G.deck.length)}</div>
+      <div class="${G.discard.length > 1 ? 'pile' : ''}">${top ? `<span data-card="${top}">${tableCard(top)}</span>` : '<span class="t-card none"></span>'}${L("Afkast: {0}", G.discard.length)}</div>
+      ${G.orders && !mustPickOrder(p) ? `<div>${orderFace(p.order)}${L("Din bestilling")}</div>` : ''}
+    </div>`);
+}
+const orderFace = i => `<span class="t-card">${face('bestilling' + i, () => renderOrderCardHTML({ ...ORDER_CARDS[i], hearts: G.orders[i] }, false))}</span>`;
+
 function renderGameUI() {
   if (!G) return;
+  const table = tableLook();
+  document.getElementById('tab-play').classList.toggle('table-on', table);
   const advBonus = adventBonus();
   document.getElementById('play-status-badges').innerHTML = `
     <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
     <span title="${L("Trækbunke: {0}", G.deck.length)}">🃏 <span class="lg">${L("Trækbunke: {0}", G.deck.length)}</span><span class="sm">${G.deck.length}</span></span>
     <span>♻️ ${L("Afkast: {0}", G.discard.length)}</span>
+    ${netStatusHTML()}
   `;
 
   renderScoreTrack();
@@ -7641,6 +7922,7 @@ function renderGameUI() {
   }).join('');
   const oppHTML = G.players.slice(mySeat + 1).concat(G.players.slice(0, mySeat)).map(o => {
     const active = aimOpp && hasTarget(o) || (aimOpp && G.rod && G.rod.o === o);
+    if (table) return oppPanel(o, active, tableBoardHTML(o, active));
     const rows = COOKIE_DEFS.map(ck => {
       const baking = o.oven[ck.id] > 0;
       const lock = o.lock[ck.id] ? '<span title="' + L("Ovnen er låst") + '">🔒</span>' : o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
@@ -7654,6 +7936,9 @@ function renderGameUI() {
         ? `<button type="button" class="mini-row-pill big tgt" onclick="hitTarget('row', ${o.id}, '${ck.id}')">${inner}</button>`
         : `<div class="mini-row-pill big">${inner}</div>`;
     }).join('');
+    return oppPanel(o, active, rows);
+  }).join('');
+  function oppPanel(o, active, rows) {
     const whole = active && targetAction('panel', o);
     const tag = whole ? 'button' : 'div';
     return `<${tag} ${whole ? `type="button" onclick="hitTarget('panel', ${o.id})"` : ''} class="opp-panel ${G.turnIdx === o.id ? 'active-turn' : ''} ${active ? 'aimed' : aimOpp ? 'off' : ''} ${whole ? 'tgt' : ''}">
@@ -7663,10 +7948,10 @@ function renderGameUI() {
       </div>
       ${rows}
     </${tag}>`;
-  }).join('');
+  }
   const oppArea = document.getElementById('opponents-area');
   document.getElementById('tab-play').classList.toggle('aiming', !!T);
-  oppArea.innerHTML = oppHTML;
+  if (table) morph(oppArea, oppHTML); else oppArea.innerHTML = oppHTML;
 
   // Din egen plade
   if (G.placing && (G.turnIdx !== mySeat || G.phase !== "ACTION" || h.hand[G.placing.idx] !== G.placing.card)) G.placing = null;
@@ -7723,24 +8008,25 @@ function renderGameUI() {
     const cls = [
       (G.placing && G.placing.card === cid) || (T && T.card === cid) ? 'selected' : '',
       must ? 'must' : '',
-      !myAction || (firstCard && !must) ? 'dim' : ''
+      !myAction || (firstCard && !must) ? 'dim' : '', table && counts[cid] > 1 ? 'many' : ''
     ].join(' ');
     return `<button type="button" class="hand-card-btn ${cls}" data-card="${cid}" style="--c:${def.color}" title="${def.title}${def.text ? ': ' + def.text : ''}"
       aria-label="${def.title}, ${L("{0} kort", counts[cid])}" onclick="humanClickHandCard(${h.hand.indexOf(cid)})">
-      <span class="hand-art">${getCardSVG(cid, false)}</span>
-      <span class="hand-name">${SHORT_NAME[cid]}</span>
+      ${table ? tableCard(cid) : `<span class="hand-art">${getCardSVG(cid, false)}</span>
+      <span class="hand-name">${SHORT_NAME[cid]}</span>`}
       ${counts[cid] > 1 ? `<span class="hand-count">${counts[cid]}</span>` : ''}
     </button>`;
   }).join('');
 
-  document.getElementById('human-board-area').innerHTML = `
+  const boardHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
       ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? '(' + finalHearts(h) + ' ❤)' : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
     </div>
     ${orderStatusHTML()}
-    ${hRows}
+    ${table ? tableBoardHTML(h, true) : hRows}
   `;
+  if (table) morph(document.getElementById('human-board-area'), boardHTML); else document.getElementById('human-board-area').innerHTML = boardHTML;
   const oldHand = document.querySelector('#hand-area .hand-cards');
   const handScroll = oldHand ? oldHand.scrollTop : 0;
   document.getElementById('hand-area').innerHTML = `
@@ -7753,9 +8039,10 @@ function renderGameUI() {
   // Turn Controls
   const ctrl = document.getElementById('turn-controls-area');
   if (G.phase === "GAME_OVER") {
-    ctrl.innerHTML = `<button class="btn btn-green" onclick="startNewGame()">${L("🎲 Spil igen")}</button>`;
+    ctrl.innerHTML = net && !net.host ? `<div style="color:var(--muted); font-weight:600;">${L("⏳ Værten kan starte et nyt spil.")}</div>`
+      : `<button class="btn btn-green" onclick="playAgain()">${L("🎲 Spil igen")}</button>`;
   } else if (mustPickOrder(h)) {
-    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="btn order-pick" onclick="pickOrder(${i})"><strong>${ORDER_CARDS[i].name} · ${G.orders[i]} ❤</strong><small>${orderText(ORDER_CARDS[i])}</small></button>`).join('')}</div>`;
+    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name} · ${G.orders[i]} ❤</strong><small>${orderText(ORDER_CARDS[i])}</small>`}</button>`).join('')}</div>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
       ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
@@ -7767,7 +8054,15 @@ function renderGameUI() {
     ctrl.innerHTML = `<div style="color:var(--muted); font-weight:600;">${L("⏳ Venter på {0}...", { list: waiting.map(p => ({ p })) })}</div>`;
   } else {
     const needOvenBtn = !G.ovenChecked && hasActiveOvens(h);
-    ctrl.innerHTML = `
+    // På den printede plade trykker man på selve ovnen. Her er de samme handlinger med tekst
+    const rowActs = table && myAction && !firstCard && !G.placing ? COOKIE_DEFS.map(ck => {
+      const cid = ck.id, act = (fn, text, cls = '') => `<button class="btn t-act ${cls}" onclick="${fn}" aria-label="${ck.name}: ${text}"><span class="lg">${ck.name}: ${text}</span><span class="sm">${[...text][0]} ${ck.name}</span></button>`;
+      if (h.oven[cid] > 0) return '';
+      return (h.stuck[cid] ? act(`humanFreeRecipe('${cid}')`, L("🍯 Klistret – få fri (1 ingrediens)")) : '')
+        + (h.lock[cid] ? act(`humanUnlockOven('${cid}')`, L("🔒 Låst – Lås op (2 ens)"))
+        : h.rows[cid].every(v => v !== null) ? act(`humanStartRowOven('${cid}', false)`, ovenButtonText(cid), 'btn-green') + (h.hand.includes("HOFLEVERANDØR") ? act(`humanStartRowOven('${cid}', true)`, L("👑 + Hofleverandør"), 'btn-primary') : '') : '');
+    }).join('') : '';
+    ctrl.innerHTML = `${rowActs}
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("Tjek ovnen (-1 bagetid)")}</button>` : ''}
       ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
       ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
@@ -7779,6 +8074,384 @@ function renderGameUI() {
   }
 
   document.getElementById('game-log-box').innerHTML = visibleLogs().map(l => `<div class="log-entry">${logText(l)}</div>`).join('');
+  if (table) {
+    renderTableCenter();
+    fillFaces(document.getElementById('tab-play'));
+    fitTable();
+  }
+  pushSoon();
+}
+
+/* =========================================================================
+   ONLINE: spil med andre over WebRTC (PeerJS)
+   Værten kører spillet. Gæsterne sender træk og får kun det at se, deres plads må se.
+   ========================================================================= */
+const ROOM_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // uden I, O, 0 og 1
+const ROOM_PREFIX = 'juleknas-rum-';
+const PING_MS = 2000, DEAD_MS = 9000, DIAL_MS = 12000, RETRY_MS = 2000;
+const randomCode = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => ROOM_LETTERS[b % ROOM_LETTERS.length]).join('');
+const peerServer = {}; // tom = PeerJS' egen formidlingsserver
+let net = null;        // { host, code, me, name, ai, seats, status, room }. me er gæstens hemmelige id
+let peer = null, retryTimer = 0, pushTimer = 0;
+const links = new Map(); // gæstens id (eller 'host') -> { conn, seen, born, name, last }
+const roomStore = {
+  get() { try { return JSON.parse(sessionStorage.getItem('juleknas_rum')); } catch (e) { return null; } },
+  set(v) { try { if (v) sessionStorage.setItem('juleknas_rum', JSON.stringify(v)); else sessionStorage.removeItem('juleknas_rum'); } catch (e) {} }
+};
+let myName = '', joinCode = '', roomError = '';
+try { myName = cleanName(localStorage.getItem('juleknas_navn')); } catch (e) {}
+
+const isLive = l => !!l && l.conn.open;
+const onlineGame = () => !!net && !!G && (net.host ? !!net.seats && G.phase !== "GAME_OVER" : !!G.remote && G.phase !== "GAME_OVER");
+const guestAt = seat => net && net.seats ? [...net.seats].find(x => x[1] === seat)?.[0] : null;
+function sendTo(id, msg) {
+  const l = links.get(id);
+  if (!isLive(l)) return false;
+  try { l.conn.send(JSON.stringify(msg)); return true; } catch (e) { return false; }
+}
+
+/* ---- Forbindelsen ---- */
+let peerScript = null;
+function loadPeer() {
+  if (window.peerjs) return Promise.resolve();
+  peerScript = peerScript || new Promise((ok, fail) => {
+    const el = document.createElement('script');
+    el.src = `assets/peerjs.min.js?v=${VERSION}`;
+    el.onload = ok;
+    el.onerror = () => { peerScript = null; el.remove(); fail(); };
+    document.head.append(el);
+  });
+  return peerScript;
+}
+function roomStatus(text) { if (net) { net.status = text; renderRoom(); if (G) renderGameUI(); } }
+function enterRoom(n) {
+  net = { ai: 0, seats: null, room: null, status: '', ...n };
+  roomError = '';
+  roomStore.set({ host: net.host, code: net.code, me: net.me, name: net.name });
+  roomStatus("Forbinder...");
+  openPeer();
+}
+function openPeer() {
+  clearTimeout(retryTimer);
+  retryTimer = 0;
+  if (peer) { const old = peer; peer = null; old.destroy(); }
+  links.clear();
+  const mine = net;
+  loadPeer().then(() => {
+    if (net !== mine || peer) return;
+    const opts = { ...peerServer };
+    const p = peer = net.host ? new peerjs.Peer(ROOM_PREFIX + net.code, opts) : new peerjs.Peer(opts);
+    p.on('open', () => {
+      if (p !== peer) return;
+      if (net.host) roomStatus(''); else dial();
+    });
+    p.on('connection', conn => { if (p === peer && net.host) accept(conn); });
+    p.on('disconnected', () => { if (p === peer) retryNet(); }); // spillernes egne forbindelser kan stadig virke
+    p.on('error', e => {
+      if (p !== peer) return;
+      if (e.type === 'browser-incompatible') { leaveRoom(L("Browseren kan ikke spille online.")); return; }
+      if (e.type === 'unavailable-id') roomStatus("Rummet åbnes igen om lidt...");
+      else if (e.type === 'peer-unavailable') roomStatus("Rummet svarer ikke. Er koden rigtig? Prøver igen...");
+      else if (![...links.values()].some(isLive)) roomStatus("Forbindelsen er væk. Prøver igen...");
+      retryNet();
+    });
+  }, () => { if (net === mine) { roomStatus("Forbindelsen er væk. Prøver igen..."); retryNet(); } });
+}
+function retryNet() {
+  if (retryTimer || !net) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = 0;
+    if (!net) return;
+    if (!peer || peer.destroyed) openPeer();
+    else if (peer.disconnected) peer.reconnect();
+    else if (!net.host && !links.size) dial();
+  }, RETRY_MS);
+}
+function dial() {
+  if (!peer || !peer.open || links.has('host')) return;
+  addLink('host', peer.connect(ROOM_PREFIX + net.code, { reliable: true, serialization: 'raw', metadata: { id: net.me } }));
+}
+function accept(conn) {
+  const id = String((conn.metadata || {}).id || '');
+  const refuse = why => conn.on('open', () => { conn.send(JSON.stringify({ t: 'no', why })); setTimeout(() => conn.close(), 800); });
+  if (!/^[A-Z2-9]{8,16}$/.test(id)) { conn.close(); return; }
+  const old = links.get(id);
+  if (!old && onlineGame() && !net.seats.has(id)) { refuse('busy'); return; }
+  if (!old && !onlineGame() && links.size >= 3) { refuse('full'); return; }
+  if (old) { links.delete(id); old.conn.close(); }
+  addLink(id, conn);
+}
+function addLink(id, conn) {
+  const link = { conn, seen: 0, born: Date.now(), name: '', last: '' };
+  links.set(id, link);
+  const mine = () => links.get(id) === link;
+  conn.on('open', () => {
+    if (!mine()) return;
+    link.seen = Date.now();
+    if (!net.host) { sendTo('host', { t: 'hello', name: net.name }); roomStatus(''); }
+  });
+  conn.on('data', d => {
+    if (!mine() || typeof d !== 'string' || (net.host && d.length > 5000)) return;
+    link.seen = Date.now();
+    let m = null;
+    try { m = JSON.parse(d); } catch (e) {}
+    if (m && typeof m === 'object') (net.host ? fromGuest : fromHost)(id, link, m);
+  });
+  conn.on('close', () => { if (mine()) dropLink(id); });
+  conn.on('error', () => { if (mine()) dropLink(id); });
+}
+function dropLink(id) {
+  const l = links.get(id);
+  if (!l) return;
+  links.delete(id);
+  l.conn.close();
+  if (net.host) roomStatus(net.status);
+  else { roomStatus("Forbindelsen er væk. Prøver igen..."); retryNet(); }
+}
+setInterval(() => {
+  if (!net) return;
+  const now = Date.now();
+  [...links].forEach(([id, l]) => {
+    if (l.conn.open) {
+      if (now - l.seen > DEAD_MS) dropLink(id); else sendTo(id, { t: 'ping' });
+    } else if (now - l.born > DIAL_MS) dropLink(id);
+  });
+  if (net && peer && (peer.destroyed || peer.disconnected || (!net.host && !links.size))) retryNet();
+}, PING_MS);
+document.addEventListener('visibilitychange', () => {
+  // Giv forbindelserne en chance for at svare efter en pause, før de regnes for døde
+  if (!document.hidden) links.forEach(l => { if (l.conn.open) l.seen = Math.max(l.seen, Date.now() - DEAD_MS + 2 * PING_MS); });
+});
+window.addEventListener('beforeunload', e => { if (net && net.host && onlineGame()) e.preventDefault(); });
+
+/* ---- Beskeder ---- */
+function fromGuest(id, link, m) {
+  const seat = net.seats ? net.seats.get(id) : undefined;
+  if (m.t === 'hello') {
+    link.name = cleanName(m.name) || L("Gæst");
+    roomStatus(net.status);
+    if (seat !== undefined) pushTo(id, true);
+  } else if (m.t === 'move' && seat !== undefined) {
+    let ok = false;
+    try { ok = applyMove(seat, m.m); } catch (e) { console.error(e); }
+    pushTo(id, !ok);
+  } else if (m.t === 'bye') dropLink(id);
+}
+function fromHost(id, link, m) {
+  if (m.t === 'room') { net.room = m; if (m.play === false && G && G.remote) startNewGame(); renderRoom(); }
+  else if (m.t === 'game') showSnapshot(m);
+  else if (m.t === 'say' && G && G.remote) showToast(stripTags(L(...unpack(m.a))));
+  else if (m.t === 'no') leaveRoom(m.why === 'busy' ? L("Spillet er allerede i gang.") : L("Rummet er fuldt."));
+  else if (m.t === 'bye') leaveRoom(L("Værten har lukket rummet."));
+}
+
+/* ---- Spillet, som én plads må se det ----
+   Spillere bliver til { $p: plads }. Skjulte kort sendes aldrig: kun hvor mange der er */
+function pack(v) {
+  if (v === null || typeof v !== 'object') return typeof v === 'function' ? undefined : v;
+  if (G.players.includes(v)) return { $p: v.id };
+  if (Array.isArray(v)) return v.map(pack);
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pack(x)]));
+}
+function unpack(v) {
+  if (typeof v === 'string') return v.replace(/<(?!\/?strong>)/g, '&lt;');
+  if (v === null || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map(unpack);
+  if (v.$p !== undefined) return G.players[v.$p];
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, unpack(x)]));
+}
+function snapshot(seat) {
+  const over = G.phase === "GAME_OVER", hide = list => list.map(() => null);
+  const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, o[k]]));
+  const game = {
+    ...pick(G, ['useExp', 'edition', 'sheet', 'openUntil', 'orders', 'day', 'startDay', 'opening', 'turnIdx', 'phase', 'ovenChecked', 'swapped', 'clocks', 'hearts']),
+    rules: pick(G.rules, ['advent', 'drawPerTurn']),
+    deck: hide(G.deck), discard: G.discard.map((c, i) => i === G.discard.length - 1 ? c : null),
+    smokeOpportunity: G.smokeOpportunity ? { $p: G.smokeOpportunity.id } : null,
+    logs: G.logs.map(l => ({ day: l.day, all: pack(seat in l.mine ? l.mine[seat] : l.all), mine: {} })).filter(l => l.all).slice(0, 80)
+  };
+  const players = G.players.map(p => {
+    const own = p.id === seat, open = own || over;
+    return {
+      ...pick(p, ['name', 'isAI', 'rows', 'oven', 'hof', 'lock', 'stuck', 'open']),
+      hand: own ? p.hand : hide(p.hand), tin: open ? p.tin : hide(p.tin), made: open ? p.made || {} : {},
+      order: open && p.order !== undefined ? p.order : null, offer: own ? p.offer || null : null, auto: own ? p.auto : false,
+      ask: !p.ask ? null : own ? pack({ ...p.ask, done: null }) : { id: 0 },
+      off: !p.isAI && p.id > 0 && !isLive(links.get(guestAt(p.id)))
+    };
+  });
+  return JSON.stringify({ gid: G.gid, me: seat, game, players });
+}
+function pushTo(id, again) {
+  const l = links.get(id);
+  if (!isLive(l) || !net.seats || !net.seats.has(id)) return;
+  const snap = snapshot(net.seats.get(id));
+  if (snap === l.last && !again) return;
+  if (sendTo(id, { t: 'game', snap, again: !!again })) l.last = snap;
+}
+function pushSoon() {
+  if (!net || !net.host || !net.seats || pushTimer) return;
+  pushTimer = setTimeout(() => { pushTimer = 0; if (net && net.seats) net.seats.forEach((seat, id) => pushTo(id)); }, 0);
+}
+// Gæsten: tag imod spillet. Spillerne beholdes som objekter, så et igangværende målvalg stadig passer
+function showSnapshot({ snap, again }) {
+  const d = JSON.parse(snap), first = !G || !G.remote || G.gid !== d.gid;
+  if (!PRESETS[d.game.edition] || !d.players[d.me]) return;
+  if (first) {
+    closeModal();
+    document.querySelectorAll('dialog[open]').forEach(x => x.close());
+    G = { remote: true, gid: d.gid, target: null, placing: null, rod: null, shown: 0, answered: 0, players: d.players.map((_, id) => ({ id })) };
+    mySeat = d.me;
+    document.getElementById('game-setup').open = false;
+    switchTab('play');
+  }
+  d.players.forEach((p, i) => {
+    Object.assign(G.players[i], unpack(p), { name: p.isAI ? String(p.name).replace(/[<>&"]/g, '') : cleanName(p.name) });
+    if (p.order === null) delete G.players[i].order;
+  });
+  Object.assign(G, unpack(d.game));
+  if (again) G.shown = G.answered = 0;
+  const q = me().ask;
+  if (G.rod) { G.rod = null; G.target = null; G.shown = 0; } // forhåndsvisningen er overskrevet: begynd forfra
+  if (!q && G.shown) { closeModal(); G.target = null; G.shown = 0; }
+  if (G.target && !q && (G.turnIdx !== mySeat || G.phase !== "ACTION")) G.target = null;
+  renderGameUI();
+  if (q && q.id !== G.shown && q.id !== G.answered) { G.shown = q.id; showAsk(); }
+  if (G.phase === "GAME_OVER" && !G.done) { G.done = true; showResults(); }
+  if (first && me().auto !== prefs.auto) send({ t: 'auto', on: prefs.auto });
+}
+
+/* ---- Rummet ---- */
+const guests = () => [...links].filter(([, l]) => isLive(l) && l.name);
+function broadcastRoom() {
+  if (!net || !net.host) return;
+  const msg = { t: 'room', names: [net.name, ...guests().map(([, l]) => l.name)], ed: currentPreset(), ai: net.ai, play: !!net.seats };
+  guests().forEach(([id]) => sendTo(id, msg));
+}
+function createRoom() {
+  if (!saveName()) return;
+  enterRoom({ host: true, code: randomCode(5), me: 'host', name: myName });
+}
+function joinRoom() {
+  if (!saveName()) return;
+  const code = joinCode.trim().toUpperCase();
+  if (!/^[A-Z2-9]{5}$/.test(code)) { roomError = L("Skriv koden på 5 tegn."); renderRoom(); document.getElementById('room-code').focus(); return; }
+  enterRoom({ host: false, code, me: randomCode(12), name: myName });
+}
+function saveName() {
+  myName = cleanName(myName);
+  if (!myName) { roomError = L("Skriv dit navn først."); renderRoom(); document.getElementById('room-name').focus(); return false; }
+  try { localStorage.setItem('juleknas_navn', myName); } catch (e) {}
+  return true;
+}
+function leaveRoom(why = '') {
+  if (!net) return;
+  const playing = !!(G && G.remote), was = [...links.keys()];
+  was.forEach(id => sendTo(id, { t: 'bye' }));
+  net = null;
+  clearTimeout(retryTimer);
+  retryTimer = 0;
+  roomStore.set(null);
+  links.clear();
+  const p = peer;
+  peer = null;
+  if (p) setTimeout(() => p.destroy(), 300); // så farvel kan nå frem
+  roomError = why;
+  // Værtens pladser til gæster kan ikke spille videre alene
+  if (playing || (G && G.players.filter(x => !x.isAI).length > 1)) startNewGame(); else if (G) renderGameUI();
+  if (why) openRoom(); else document.getElementById('room').close();
+}
+function askLeave() {
+  if (!onlineGame() || confirm(L(net.host ? "Vil du lukke rummet? Spillet stopper for alle." : "Vil du forlade spillet?"))) leaveRoom();
+}
+function startOnline() {
+  const list = guests();
+  if (!list.length || (onlineGame() && !confirm(L("Vil du stoppe spillet, der er i gang, og starte et nyt?")))) return;
+  net.seats = new Map(list.map(([id], i) => [id, i + 1]));
+  document.getElementById('room').close();
+  switchTab('play');
+  startNewGame([{ name: net.name, auto: prefs.auto }, ...list.map(([, l]) => ({ name: l.name }))], net.ai);
+  broadcastRoom();
+  window.scrollTo(0, 0);
+}
+// Nyt spil: i et rum går det gennem rummet, så alle kommer med
+function playAgain() { if (net) openRoom(); else startNewGame(); }
+function setRoomAI(n) { net.ai = +n; renderRoom(); }
+function roomURL() {
+  const u = new URL(location.href);
+  u.hash = '';
+  u.search = '?rum=' + net.code;
+  return u.href;
+}
+async function shareRoom() {
+  const url = roomURL();
+  if (navigator.share && mobileMQ.matches) { navigator.share({ title: 'Juleknas', url }).catch(() => {}); return; }
+  try { await navigator.clipboard.writeText(url); notify("Linket er kopieret."); } catch (e) { prompt(L("Kopiér linket:"), url); }
+}
+function openRoom() {
+  document.querySelectorAll('dialog[open]').forEach(x => { if (x.id !== 'room') x.close(); });
+  const el = document.getElementById('room');
+  if (!el.open) el.showModal();
+  renderRoom();
+}
+function renderRoom() {
+  if (net && net.host) {
+    net.ai = Math.min(net.ai, Math.max(0, 3 - guests().length));
+    broadcastRoom();
+  }
+  const el = document.getElementById('room');
+  if (!el.open) return;
+  const head = `<h3 id="room-title" tabindex="-1" autofocus>👥 ${L("Spil online")}</h3>`;
+  const close = `<button type="button" class="btn" onclick="document.getElementById('room').close()">${L("Luk")}</button>`;
+  if (!net) {
+    el.innerHTML = `${head}
+      <p>${L("Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.")}</p>
+      ${roomError ? `<p class="net-warn" role="alert"><strong>${esc(roomError)}</strong></p>` : ''}
+      <label class="fb-field">${L("Dit navn")}<input id="room-name" maxlength="16" autocomplete="nickname" value="${esc(myName)}" oninput="myName = this.value"></label>
+      <div class="room-acts">
+        ${joinCode ? '' : `<button type="button" class="btn btn-green" onclick="createRoom()">${L("Opret et rum")}</button>`}
+        <label class="fb-field" style="margin:4px 0 0;">${L("Har du fået en kode?")}</label>
+      </div>
+      <div class="room-join"><input id="room-code" maxlength="5" aria-label="${L("Kode")}" autocomplete="off" autocapitalize="characters" value="${esc(joinCode)}" oninput="joinCode = this.value" onkeydown="if (event.key === 'Enter') joinRoom()">
+        <button type="button" class="btn ${joinCode ? 'btn-green' : ''}" onclick="joinRoom()">${L("Deltag")}</button></div>
+      <div class="room-acts">${close}</div>`;
+    return;
+  }
+  const status = net.status ? `<p class="room-status" role="status">${L(net.status)}</p>` : '';
+  const list = (names, ai) => `<ul class="room-list">${names.map((n, i) => `<li>${cleanName(n)}${i ? '' : ` (${L("vært")})`}</li>`).join('')}${Array.from({ length: ai }, () => `<li class="ai">🤖 ${L("Computer")}</li>`).join('')}</ul>`;
+  if (!net.host) {
+    const r = net.room;
+    el.innerHTML = `${head}<div class="room-code">${net.code}</div>${status}
+      ${r ? `${list(r.names, Math.min(3, +r.ai || 0))}<p>${L("I spiller {0}.", [PRESETS[r.ed] ? PRESETS[r.ed].name : ''])} ${onlineGame() ? '' : L("Venter på, at værten starter spillet...")}</p>` : ''}
+      <div class="room-acts">${onlineGame() ? close : ''}<button type="button" class="btn" onclick="askLeave()">${L("Forlad rummet")}</button></div>`;
+    return;
+  }
+  const n = guests().length;
+  el.innerHTML = `${head}
+    <p>${L("Del linket eller koden med dem, du vil spille med:")}</p>
+    <div class="room-code">${net.code}</div>
+    <button type="button" class="btn ${n ? '' : 'btn-green'}" onclick="shareRoom()">🔗 ${L("Del link")}</button>${status}
+    ${list([net.name, ...guests().map(([, l]) => l.name)], net.ai)}
+    ${n < 3 ? `<label class="score-row"><span>${L("Computerspillere")}</span><select onchange="setRoomAI(this.value)">${Array.from({ length: 4 - n }, (_, i) => `<option ${i === net.ai ? 'selected' : ''}>${i}</option>`).join('')}</select></label>` : ''}
+    <h4>${L("Vælg udgave")}</h4>
+    <div class="editions-welcome">${editionCardsHTML(currentPreset(), 'selectEdition', key => editionChanged(key) ? "Tilpasset" : '')}</div>
+    <div class="room-acts">
+      <button type="button" class="btn ${n ? 'btn-green' : ''}" ${n ? '' : 'disabled'} onclick="startOnline()">${n ? L("▶ Start spillet") : L("Venter på den første gæst...")}</button>
+      ${onlineGame() ? close : ''}<button type="button" class="btn" onclick="askLeave()">${L("Luk rummet")}</button>
+    </div>`;
+}
+function netStatusHTML() {
+  if (!net) return '';
+  const off = net.seats || G.remote ? G.players.filter(p => p.id !== mySeat && (net.host ? !p.isAI && !isLive(links.get(guestAt(p.id))) : p.off)) : [];
+  const warn = !net.host && !isLive(links.get('host')) ? L("Forbindelsen er væk. Prøver igen...") : off.length && onlineGame() ? L("{0} har mistet forbindelsen.", { list: off.map(p => ({ p })) }) : '';
+  return `<button type="button" class="room-chip" onclick="openRoom()">👥 ${net.code}</button>${warn ? `<span class="net-warn" role="status">⚠️ ${warn}</span>` : ''}`;
+}
+// Et link med kode, eller et rum, siden var i, før den blev genindlæst
+function resumeRoom() {
+  const code = (new URLSearchParams(location.search).get('rum') || '').toUpperCase().slice(0, 5), saved = roomStore.get();
+  if (code) history.replaceState(null, '', location.pathname);
+  if (saved && saved.code && (!code || code === saved.code)) { switchTab('play'); enterRoom(saved); openRoom(); }
+  else if (code) { joinCode = code; switchTab('play'); openRoom(); }
 }
 
 /* =========================================================================
@@ -7793,6 +8466,7 @@ window.addEventListener('DOMContentLoaded', () => {
   layoutForScreen();
   mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); });
   if (window.ResizeObserver) new ResizeObserver(measureDock).observe(document.getElementById('game-dock'));
+  if (window.ResizeObserver) new ResizeObserver(fitTable).observe(document.querySelector('.game-layout'));
   let tab = null;
   try { tab = localStorage.getItem('juleknas_tab'); } catch (e) {}
   switchTab(TABS.includes(tab) ? tab : 'play');
@@ -7805,6 +8479,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyLang();
   checkVersion(returning);
   loadArt();
+  resumeRoom();
 });
 </script>
 </body>
