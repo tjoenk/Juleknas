@@ -932,6 +932,30 @@
   }
   .mini-rule-table th { background: #f0ebe1; }
   .bw-mode .mini-rule-table th { background: #eee !important; }
+  /* Rapport til producent */
+  .field input { width: 100%; min-height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #c9bda6; border-radius: 6px; background: #fff; font-size: inherit; color: inherit; }
+  #report-filters { flex: 1 1 100%; min-width: 0; }
+  .rep { font-size: 9.5pt; line-height: 1.35; color: #1d1a16; }
+  .rep h1 { margin: 0 0 1mm; font: 700 20pt/1.15 Georgia, serif; color: #23533a; }
+  .rep h2 { margin: 5mm 0 1.5mm; font-size: 12pt; color: #9e2a2b; border-bottom: 0.3mm solid #ccc; padding-bottom: 0.7mm; }
+  .rep > :first-child > h2 { margin-top: 0; }
+  .rep p { margin: 0 0 1.5mm; }
+  .rep ul { margin: 0; padding-left: 5mm; } .rep li { margin-bottom: 0.8mm; }
+  .rep table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.3; }
+  .rep th, .rep td { border: 0.25mm solid #bbb; padding: 1mm 1.6mm; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
+  .rep th { background: #f0ebe1; }
+  .rep .n { text-align: right; white-space: nowrap; }
+  .rep .sum td { font-weight: 700; }
+  .rep .fill td { height: 9mm; }
+  .rep .rep-cards td { padding: 0.35mm 1.6mm; } .rep .rep-cards svg { display: block; width: 6mm; height: 6mm; }
+  .rep-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.6mm 5mm; margin: 2.5mm 0 0; } .rep-facts dt { font-weight: 700; } .rep-facts dd { margin: 0; overflow-wrap: anywhere; }
+  .rep-foot { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #555; }
+  .rep-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; font-size: 8pt; }
+  .rep-fig { position: relative; width: 87mm; height: 61.6mm; overflow: hidden; border: 0.2mm solid #bbb; box-sizing: border-box; }
+  .rep-page { position: absolute; left: 0; top: 0; width: 297mm; height: 209.5mm; padding: 8.5mm 12mm; box-sizing: border-box; background: #fff; overflow: hidden; transform: scale(.2929); transform-origin: 0 0; }
+  .rep-page.wide { width: 420mm; height: 296.5mm; padding: 0; transform: scale(.2071); }
+  .rep-samples { display: flex; flex-wrap: wrap; margin-top: 4mm; }
+  .bw-mode .rep h1, .bw-mode .rep h2 { color: #000; } .bw-mode .rep th { background: #eee; }
   .score-row { display: grid; gap: 4px; margin: 0 0 12px; font-size: 13px; font-weight: 600; } /* teksten over feltet, så felterne altid flugter */
   .score-row select { width: 100%; min-width: 0; padding: 7px 8px; border-radius: 6px; font-weight: 600; }
   .sb-frame { padding: 4mm 5mm; box-sizing: border-box; display: flex; flex-direction: column; }
@@ -2001,6 +2025,10 @@
                 <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
                 <span><strong><span class="no-mini">Spilleplader og kalender</span><span class="only-mini">Kalender</span></strong><small>Liggende A4</small></span>
               </label>
+              <label class="choice">
+                <input type="radio" name="print-orient" value="report" onchange="onPrintFilterChange()">
+                <span><strong>Rapport til producent</strong><small>Til at indhente tilbud</small></span>
+              </label>
             </div>
           </div>
 
@@ -2021,6 +2049,23 @@
                 <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
                 <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
                 <span class="opt-hint backs-tip">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
+              </div>
+              <div id="report-filters" style="display:none;">
+                <div class="field-grid">
+                  <label class="field"><span>Udgave i æsken</span>
+                    <select id="rep-both" onchange="setReport('both', this.value === '1')">
+                      <option value="1">Begge udgaver samlet</option>
+                      <option value="0">Kun den valgte udgave</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>Rapportens sprog</span>
+                    <select id="rep-lang" onchange="setReport('lang', this.value)"></select>
+                  </label>
+                  <label class="field"><span>Oplag, adskilt med komma</span><input type="text" id="rep-qty" maxlength="60" inputmode="text" onchange="setReport('qty', this.value)"></label>
+                  <label class="field"><span>Kontaktperson</span><input type="text" id="rep-name" maxlength="80" autocomplete="name" onchange="setReport('name', this.value)"></label>
+                  <label class="field"><span>E-mail</span><input type="email" id="rep-email" maxlength="100" autocomplete="email" onchange="setReport('email', this.value)"></label>
+                </div>
+                <span class="opt-hint">Antal og mål følger dine indstillinger. Materialerne er forslag. Navn og e-mail gemmes kun i din browser.</span>
               </div>
               <div id="landscape-filters" class="print-options-grid" style="display:none;">
                 <label class="chk-label for-boards">
@@ -2271,6 +2316,94 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  // Rapport til producent
+  ["Antal", "Antal", "Antall", "Määrä", "Quantity"],
+  ["Rapport til producent", "Rapport till tillverkare", "Rapport til produsent", "Raportti valmistajalle", "Report for manufacturers"],
+  ["Til at indhente tilbud", "För att begära offert", "For å hente inn tilbud", "Tarjouspyyntöä varten", "For requesting quotes"],
+  ["Udgave i æsken", "Version i lådan", "Utgave i esken", "Versio laatikossa", "Edition in the box"],
+  ["Kun den valgte udgave", "Bara den valda versionen", "Bare den valgte utgaven", "Vain valittu versio", "Only the chosen edition"],
+  ["Rapportens sprog", "Rapportens språk", "Rapportens språk", "Raportin kieli", "Report language"],
+  ["Oplag, adskilt med komma", "Upplagor, åtskilda med komma", "Opplag, atskilt med komma", "Painosmäärät pilkulla erotettuina", "Quantities, separated by commas"],
+  ["Kontaktperson", "Kontaktperson", "Kontaktperson", "Yhteyshenkilö", "Contact person"],
+  ["E-mail", "E-post", "E-post", "Sähköposti", "Email"],
+  ["Antal og mål følger dine indstillinger. Materialerne er forslag. Navn og e-mail gemmes kun i din browser.", "Antal och mått följer dina inställningar. Materialen är förslag. Namn och e-post sparas bara i din webbläsare.", "Antall og mål følger innstillingene dine. Materialene er forslag. Navn og e-post lagres bare i nettleseren din.", "Määrät ja mitat tulevat asetuksistasi. Materiaalit ovat ehdotuksia. Nimi ja sähköposti tallennetaan vain selaimeesi.", "Quantities and sizes follow your settings. The materials are suggestions. Name and email are only stored in your browser."],
+  ["Spillekortkarton, ca. 300 g/m², sort kerne, afrundede hjørner", "Spelkortskartong, ca 300 g/m², svart kärna, rundade hörn", "Spillkortkartong, ca. 300 g/m², svart kjerne, avrundede hjørner", "Pelikorttikartonki, n. 300 g/m², musta ydin, pyöristetyt kulmat", "Playing card stock, approx. 300 gsm, black core, rounded corners"],
+  ["Pap, 1,5–2 mm, mat laminering", "Kartong, 1,5–2 mm, matt laminering", "Papp, 1,5–2 mm, matt laminering", "Pahvi, 1,5–2 mm, mattalaminointi", "Greyboard, 1.5–2 mm, matt lamination"],
+  ["4/4 (farve på begge sider)", "4/4 (färg på båda sidor)", "4/4 (farge på begge sider)", "4/4 (värit molemmin puolin)", "4/4 (colour on both sides)"],
+  ["4/0 (farve på forsiden)", "4/0 (färg på framsidan)", "4/0 (farge på forsiden)", "4/0 (värit etupuolella)", "4/0 (colour on the front)"],
+  ["1/0 (sort)", "1/0 (svart)", "1/0 (svart)", "1/0 (musta)", "1/0 (black)"],
+  ["{0} forskellige forsider, {1} fælles bagside", "{0} olika framsidor, {1} gemensam baksida", "{0} ulike forsider, {1} felles bakside", "{0} erilaista etupuolta, {1} yhteinen kääntöpuoli", "{0} different fronts, {1} shared back"],
+  ["guldstjerne på grøn", "guldstjärna på grönt", "gullstjerne på grønt", "kultatähti vihreällä", "gold star on green"],
+  ["krone på blå", "krona på blått", "krone på blått", "kruunu sinisellä", "crown on blue"],
+  ["hjerte på rød", "hjärta på rött", "hjerte på rødt", "sydän punaisella", "heart on red"],
+  ["Spillekort", "Spelkort", "Spillkort", "Pelikortit", "Playing cards"],
+  ["Foldes på midten", "Viks på mitten", "Brettes på midten", "Taitetaan keskeltä", "Folded in the middle"],
+  ["1 blok", "1 block", "1 blokk", "1 lehtiö", "1 pad"],
+  ["ca. {0}", "ca {0}", "ca. {0}", "n. {0}", "approx. {0}"],
+  ["ca. {0} mm", "ca {0} mm", "ca. {0} mm", "n. {0} mm", "approx. {0} mm"],
+  ["Papir, 80 g/m². 1 seddel pr. spiller pr. spil", "Papper, 80 g/m². 1 lapp per spelare och parti", "Papir, 80 g/m². 1 lapp per spiller per spill", "Paperi, 80 g/m². 1 lappu/pelaaja/peli", "Paper, 80 gsm. 1 slip per player per game"],
+  ["{0} sider", "{0} sidor", "{0} sider", "{0} sivua", "{0} pages"],
+  ["Papir, ca. 120 g/m², hæftet i ryggen", "Papper, ca 120 g/m², klammerhäftad", "Papir, ca. 120 g/m², stiftet i ryggen", "Paperi, n. 120 g/m², stiftattu selästä", "Paper, approx. 120 gsm, saddle-stitched"],
+  ["Brik til kalenderen", "Pjäs till kalendern", "Brikke til kalenderen", "Kalenterinappula", "Calendar marker"],
+  ["Brikker til bagetid", "Brickor för gräddningstid", "Brikker til steketid", "Paistoaikamerkit", "Baking time tokens"],
+  ["Brikker til scoreboardet", "Brickor till poängtavlan", "Brikker til poengtavlen", "Pistetaulun nappulat", "Score board tokens"],
+  ["Træ", "Trä", "Tre", "Puu", "Wood"],
+  ["Træ eller pap, 1 farve", "Trä eller kartong, 1 färg", "Tre eller papp, 1 farge", "Puu tai pahvi, 1 väri", "Wood or cardboard, 1 colour"],
+  ["Træ, {0} farver", "Trä, {0} färger", "Tre, {0} farger", "Puu, {0} väriä", "Wood, {0} colours"],
+  ["Kagedåse med låg", "Kakburk med lock", "Kakeboks med lokk", "Kannellinen keksipurkki", "Cookie tin with lid"],
+  ["Plads til kort på {0}", "Plats för kort på {0}", "Plass til kort på {0}", "Tilaa korteille {0}", "Must hold cards of {0}"],
+  ["Efter aftale", "Enligt överenskommelse", "Etter avtale", "Sopimuksen mukaan", "To be agreed"],
+  ["Metal. Giv også pris på en billigere æske af karton", "Metall. Ge även pris på en billigare kartongask", "Metall. Gi også pris på en billigere kartongeske", "Metalli. Antakaa hinta myös edullisemmalle kartonkirasialle", "Metal. Please also quote a cheaper cardboard box"],
+  ["Æske med låg", "Låda med lock", "Eske med lokk", "Kannellinen laatikko", "Box with lid"],
+  ["Indvendigt mindst {0}", "Invändigt minst {0}", "Innvendig minst {0}", "Sisämitta vähintään {0}", "Inside at least {0}"],
+  ["Pap, 1,5–2 mm, med trykt overtræk. Med indsats til kort og brikker", "Kartong, 1,5–2 mm, med tryckt överdrag. Med insats för kort och brickor", "Papp, 1,5–2 mm, med trykt overtrekk. Med innsats til kort og brikker", "Pahvi, 1,5–2 mm, painettu päällyspaperi. Lokerikko korteille ja nappuloille", "Greyboard, 1.5–2 mm, with printed wrap. With an insert for cards and tokens"],
+  ["Oplæg til tilbud på produktion af et brætspil", "Underlag för offert på tillverkning av ett brädspel", "Grunnlag for tilbud på produksjon av et brettspill", "Tarjouspyyntö lautapelin valmistuksesta", "Request for a quote to manufacture a board game"],
+  ["Dato", "Datum", "Dato", "Päivämäärä", "Date"],
+  ["Kontakt", "Kontakt", "Kontakt", "Yhteystiedot", "Contact"],
+  ["Oplag", "Upplaga", "Opplag", "Painosmäärä", "Quantity"],
+  ["Udgave", "Version", "Utgave", "Versio", "Edition"],
+  ["fra 7 år", "från 7 år", "fra 7 år", "7-vuotiaista alkaen", "ages 7+"],
+  ["Sprog i spillet", "Språk i spelet", "Språk i spillet", "Pelin kieli", "Language of the game"],
+  ["Kort i alt", "Kort totalt", "Kort totalt", "Kortteja yhteensä", "Cards in total"],
+  ["{0} kort på {1}. I én stak ca. {2} mm høj", "{0} kort på {1}. I en hög ca {2} mm hög", "{0} kort på {1}. I én stabel ca. {2} mm høy", "{0} korttia, {1}. Yhdessä pinossa n. {2} mm", "{0} cards of {1}. In one stack approx. {2} mm high"],
+  ["Indhold i 1 æske", "Innehåll i 1 låda", "Innhold i 1 eske", "Yhden laatikon sisältö", "Contents of 1 box"],
+  ["Del", "Del", "Del", "Osa", "Part"],
+  ["Færdigt mål", "Färdigt mått", "Ferdig mål", "Valmis koko", "Finished size"],
+  ["Tryk", "Tryck", "Trykk", "Painatus", "Printing"],
+  ["Forslag til materiale", "Förslag på material", "Forslag til materiale", "Materiaaliehdotus", "Suggested material"],
+  ["Vigtigt for produktionen", "Viktigt för tillverkningen", "Viktig for produksjonen", "Tärkeää valmistuksessa", "Important for production"],
+  ["Kortene skal passe i felterne på spillepladen, så kort og plader skal have de mål, der står i tabellen. Foreslå gerne jeres nærmeste standardmål.", "Korten ska passa i rutorna på spelplanen, så kort och spelplaner ska ha måtten i tabellen. Föreslå gärna ert närmaste standardmått.", "Kortene skal passe i feltene på spillebrettet, så kort og brett må ha målene i tabellen. Foreslå gjerne deres nærmeste standardmål.", "Korttien on sovittava pelilaudan ruutuihin, joten korttien ja lautojen on oltava taulukon kokoisia. Ehdottakaa mielellään lähintä vakiokokoanne.", "The cards must fit the spaces on the player board, so cards and boards must have the sizes in the table. Feel free to suggest your closest standard size."],
+  ["Bagsiderne skal være ens inden for hver type kort, så man ikke kan kende kortene fra hinanden.", "Baksidorna ska vara lika inom varje korttyp, så att korten inte går att skilja åt.", "Baksidene må være like innenfor hver korttype, så kortene ikke kan skilles fra hverandre.", "Kääntöpuolten on oltava samanlaiset kussakin korttityypissä, jotta kortteja ei voi erottaa toisistaan.", "The backs must be identical within each type of card, so the cards cannot be told apart."],
+  ["Materialer er forslag. Skriv, hvis I anbefaler noget andet.", "Materialen är förslag. Skriv om ni rekommenderar något annat.", "Materialene er forslag. Skriv hvis dere anbefaler noe annet.", "Materiaalit ovat ehdotuksia. Kertokaa, jos suosittelette muuta.", "The materials are suggestions. Please tell us if you recommend something else."],
+  ["Kagedåserne skal kunne lukkes, så de andre spillere ikke kan se kortene.", "Kakburkarna ska gå att stänga, så att de andra spelarna inte ser korten.", "Kakeboksene må kunne lukkes, så de andre spillerne ikke ser kortene.", "Keksipurkkien on oltava suljettavia, jotta muut pelaajat eivät näe kortteja.", "It must be possible to close the cookie tins, so the other players cannot see the cards."],
+  ["Kort med ★ har en stjerne på forsiden. De tæller derfor som en anden forside.", "Kort med ★ har en stjärna på framsidan. De räknas därför som en annan framsida.", "Kort med ★ har en stjerne på forsiden. De teller derfor som en annen forside.", "★-korteissa on tähti etupuolella. Siksi ne lasketaan eri etupuoleksi.", "Cards with ★ have a star on the front, so they count as a different front."],
+  ["1 af hver", "1 av varje", "1 av hver", "1 kutakin", "1 of each"],
+  ["Trykfiler", "Tryckfiler", "Trykkfiler", "Painotiedostot", "Print files"],
+  ["Filerne kan leveres som PDF i 1:1. Tekst og rammer er vektorgrafik.", "Filerna kan levereras som PDF i 1:1. Text och ramar är vektorgrafik.", "Filene kan leveres som PDF i 1:1. Tekst og rammer er vektorgrafikk.", "Tiedostot voidaan toimittaa PDF-muodossa koossa 1:1. Tekstit ja kehykset ovat vektorigrafiikkaa.", "The files can be supplied as PDF at 1:1. Text and frames are vector graphics."],
+  ["Farverne er RGB og skal omsættes til CMYK.", "Färgerna är RGB och måste konverteras till CMYK.", "Fargene er RGB og må konverteres til CMYK.", "Värit ovat RGB-muodossa ja ne on muunnettava CMYK-muotoon.", "The colours are RGB and must be converted to CMYK."],
+  ["Filerne har endnu ikke beskæring (bleed). De bliver tilpasset jeres skabeloner.", "Filerna har ännu inget utfall (bleed). De anpassas till era mallar.", "Filene har ennå ikke utfall (bleed). De blir tilpasset malene deres.", "Tiedostoissa ei ole vielä leikkuuvaroja (bleed). Ne sovitetaan malleihinne.", "The files do not have bleed yet. They will be adapted to your templates."],
+  ["Billedernes opløsning i trykt størrelse: kortmotiver ca. {0} dpi, kortbagsider ca. {1} dpi, spillepladens baggrund ca. {2} dpi.", "Bildernas upplösning i tryckt storlek: kortmotiv ca {0} dpi, kortbaksidor ca {1} dpi, spelplanens bakgrund ca {2} dpi.", "Bildenes oppløsning i trykt størrelse: kortmotiver ca. {0} dpi, kortbaksider ca. {1} dpi, spillebrettets bakgrunn ca. {2} dpi.", "Kuvien tarkkuus painokoossa: korttien kuvat n. {0} dpi, korttien kääntöpuolet n. {1} dpi, pelilaudan tausta n. {2} dpi.", "Image resolution at printed size: card motifs approx. {0} dpi, card backs approx. {1} dpi, player board background approx. {2} dpi."],
+  ["Skriv, hvilken opløsning I kræver til spillepladerne, så de kan blive tilpasset før tryk.", "Skriv vilken upplösning ni kräver för spelplanerna, så att de kan anpassas före tryck.", "Skriv hvilken oppløsning dere krever til spillebrettene, så de kan tilpasses før trykk.", "Kertokaa, minkä tarkkuuden vaaditte pelilaudoille, jotta ne voidaan sovittaa ennen painamista.", "Please state the resolution you require for the player boards, so they can be adapted before printing."],
+  ["Æsken og kagedåserne er ikke tegnet endnu.", "Lådan och kakburkarna är inte formgivna ännu.", "Esken og kakeboksene er ikke tegnet ennå.", "Laatikkoa ja keksipurkkeja ei ole vielä suunniteltu.", "The box and the cookie tins have not been designed yet."],
+  ["Æsken er ikke tegnet endnu.", "Lådan är inte formgiven ännu.", "Esken er ikke tegnet ennå.", "Laatikkoa ei ole vielä suunniteltu.", "The box has not been designed yet."],
+  ["Tilbud", "Offert", "Tilbud", "Tarjous", "Quote"],
+  ["Udfyld gerne tabellen, og skriv valuta, og om priserne er uden moms.", "Fyll gärna i tabellen och skriv valuta och om priserna är exklusive moms.", "Fyll gjerne ut tabellen, og skriv valuta og om prisene er uten mva.", "Täyttäkää taulukko ja ilmoittakaa valuutta ja se, ovatko hinnat arvonlisäverottomia.", "Please fill in the table and state the currency and whether prices exclude VAT."],
+  ["Pris pr. spil", "Pris per spel", "Pris per spill", "Hinta/peli", "Price per game"],
+  ["Opstart og værktøj", "Uppstart och verktyg", "Oppstart og verktøy", "Aloitus- ja työkalukulut", "Set-up and tooling"],
+  ["Fragt", "Frakt", "Frakt", "Rahti", "Freight"],
+  ["Leveringstid", "Leveranstid", "Leveringstid", "Toimitusaika", "Lead time"],
+  ["Oplys også", "Ange även", "Oppgi også", "Ilmoittakaa myös", "Please also state"],
+  ["Mindste oplag, og hvor meget prisen falder ved større oplag", "Minsta upplaga och hur mycket priset sjunker vid större upplagor", "Minste opplag, og hvor mye prisen synker ved større opplag", "Pienin painosmäärä ja hinnan lasku suuremmilla määrillä", "Minimum order quantity, and how much the price drops for larger quantities"],
+  ["Om pakning, krympefolie og transportkasser er med i prisen", "Om packning, krympfilm och transportkartonger ingår i priset", "Om pakking, krympefolie og transportkasser er med i prisen", "Sisältyvätkö pakkaaminen, kutistekalvo ja kuljetuslaatikot hintaan", "Whether assembly, shrink wrap and shipping cartons are included"],
+  ["Pris og leveringstid på en prøve, før hele oplaget bliver trykt", "Pris och leveranstid för ett provexemplar innan hela upplagan trycks", "Pris og leveringstid på en prøve før hele opplaget trykkes", "Mallikappaleen hinta ja toimitusaika ennen koko painosta", "Price and lead time for a sample before the full run is printed"],
+  ["Færdig vægt og mål pr. spil og antal spil pr. transportkasse", "Färdig vikt och mått per spel och antal spel per transportkartong", "Ferdig vekt og mål per spill og antall spill per transportkasse", "Valmiin pelin paino ja mitat sekä pelien määrä kuljetuslaatikossa", "Finished weight and size per game, and games per shipping carton"],
+  ["Skabeloner og krav til trykfiler: beskæring, opløsning og farveprofil", "Mallar och krav på tryckfiler: utfall, upplösning och färgprofil", "Maler og krav til trykkfiler: utfall, oppløsning og fargeprofil", "Mallit ja vaatimukset painotiedostoille: leikkuuvara, tarkkuus ja väriprofiili", "Templates and requirements for print files: bleed, resolution and colour profile"],
+  ["Produktionsland og dokumentation for legetøj i EU (CE-mærkning og EN 71)", "Tillverkningsland och dokumentation för leksaker i EU (CE-märkning och EN 71)", "Produksjonsland og dokumentasjon for leketøy i EU (CE-merking og EN 71)", "Valmistusmaa ja EU:n leluasiakirjat (CE-merkintä ja EN 71)", "Country of production and documentation for toys in the EU (CE marking and EN 71)"],
+  ["Forslag, der gør spillet billigere, fx andre standardmål eller materialer", "Förslag som gör spelet billigare, t.ex. andra standardmått eller material", "Forslag som gjør spillet billigere, f.eks. andre standardmål eller materialer", "Ehdotuksia hinnan alentamiseksi, esim. muut vakiokoot tai materiaalit", "Ideas to make the game cheaper, such as other standard sizes or materials"],
+  ["Leverings- og betalingsbetingelser, og hvor længe tilbuddet gælder", "Leverans- och betalningsvillkor och hur länge offerten gäller", "Leverings- og betalingsbetingelser, og hvor lenge tilbudet gjelder", "Toimitus- ja maksuehdot sekä tarjouksen voimassaoloaika", "Delivery and payment terms, and how long the quote is valid"],
+  ["Sådan ser delene ud", "Så ser delarna ut", "Slik ser delene ut", "Miltä osat näyttävät", "What the parts look like"],
+  ["Kun til brug for tilbud. Alle rettigheder forbeholdes.", "Endast för offert. Alla rättigheter förbehållna.", "Kun til bruk for tilbud. Alle rettigheter forbeholdt.", "Vain tarjousta varten. Kaikki oikeudet pidätetään.", "For quotation purposes only. All rights reserved."],
+  ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion.", "Ny rapport till tillverkare: Under utskrift kan du göra en lista över kort, spelplaner och mått som du kan skicka när du vill ha en offert på tillverkning.", "Ny rapport til produsenter: Under utskrift kan du lage en liste over kort, brett og mål som du kan sende når du vil ha et tilbud på produksjon.", "Uusi raportti valmistajille: Tulostuksessa voit tehdä luettelon korteista, laudoista ja mitoista ja lähettää sen, kun pyydät tarjousta valmistuksesta.", "New report for manufacturers: In the print section you can make a list of cards, boards and sizes to send when you want a quote for production."],
   // Småknas og Juleknas
   ["Valgfri ingrediens. Beskytter opskriften mod tyveri og bytte.", "Valfri ingrediens. Skyddar receptet mot stöld och byte.", "Valgfri ingrediens. Beskytter oppskriften mot tyveri og bytte.", "Mikä tahansa ainesosa. Suojaa reseptin varkaudelta ja vaihdolta.", "Any ingredient. Protects the recipe from theft and swaps."],
   ["Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.", "Läggs på en tom plats och räknas som ingrediensen som saknas. Receptet kan inte bestjälas eller bytas. Ligger kvar tills raden gräddas och kan inte användas som betalning.", "Legges på en tom plass og teller som ingrediensen som mangler. Oppskriften kan ikke stjeles fra eller byttes. Blir liggende til raden stekes, og kan ikke brukes som betaling.", "Asetetaan tyhjään ruutuun puuttuvan aineksen tilalle. Reseptistä ei voi varastaa eikä sitä voi vaihtaa. Pysyy paikallaan, kunnes rivi paistetaan, eikä kelpaa maksuksi.", "Place on an empty space; it counts as the missing ingredient. The recipe can't be stolen from or swapped. Stays until the row is baked and can't be used as payment."],
@@ -2842,6 +2975,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.22.0", items: ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion."] },
   { v: "2.21.1", items: ["Scoreboardet er roligere: Hvert femte felt har samme farve, og hjerterne er væk."] },
   { v: "2.21.0", items: ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik."] },
   { v: "2.20.0", items: ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.", "Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst."] },
@@ -3042,6 +3176,7 @@ function applyLang() {
   document.documentElement.dataset.lang = lang;
   document.title = L("Juleknas – kortspil til print og computer");
   renderLangBar();
+  renderPrefs(); // rapportens sprog følger sidens, til man vælger et andet
   translateStatic();
   syncInputsFromState();
   buildDistTable();
@@ -3138,7 +3273,27 @@ const ART_DOWN = { PEBERNØDDER: 0.9, FINSKBRØD: 0.9, VANILJEKRANSE: 0.7, BRUNK
 const artMissing = new Set(); // filer, der ikke kunne hentes
 const hasArt = id => prefs.art === 'new' && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
-const artURL = id => new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+const artURL = id => reportArt && smallArt.get(id) || new URL(`assets/${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+// Rapporten til producenter viser billederne små. Nedskalerede kopier gør PDF'en lille nok til en mail
+const smallArt = new Map();
+let reportArt = false, smallArtJob = null;
+function makeSmallArt() {
+  if (smallArtJob || prefs.art !== 'new') return;
+  smallArtJob = Promise.all(ART_READY.filter(hasArt).map(async id => {
+    try {
+      const img = new Image();
+      img.src = artURL(id);
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * .42); c.height = Math.round(img.naturalHeight * .42);
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(done => c.toBlob(done)); // må ikke, når siden er åbnet som fil. Så bruges originalen
+      if (blob) smallArt.set(id, URL.createObjectURL(blob));
+    } catch (e) {}
+  })).then(() => { if (smallArt.size && getPrintOrient() === 'report') renderPrintPreview(); });
+}
 const artImage = (id, x, y, w, h) => `<image href="${artURL(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 const artGray = bw => bw ? 'filter:grayscale(1);' : '';
 // Skrifttypen til kortenes titler. Den står i sin egen <style> med fuld adresse, så den også findes i den rene print-side
@@ -4133,9 +4288,10 @@ function onPrintFilterChange() {
   document.getElementById('portrait-filters').style.display  = orient === 'portrait' ? 'flex' : 'none';
   document.getElementById('landscape-filters').style.display = ['landscape', 'a3'].includes(orient) ? 'flex' : 'none';
   document.getElementById('rules-filters').style.display = orient === 'rules' ? 'flex' : 'none';
+  document.getElementById('report-filters').style.display = orient === 'report' ? 'block' : 'none';
   document.getElementById('landscape-filters').classList.toggle('a3', orient === 'a3');
   document.getElementById('dynamic-page-css').textContent =
-    `@page { size: ${orient === 'a3' ? 'A3 landscape' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
+    `@page { size: ${orient === 'a3' ? 'A3 landscape' : orient === 'report' ? 'A4 portrait' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
   renderPrintPreview();
 }
 
@@ -4902,6 +5058,147 @@ function buildCalendarSheetHTML(bw) {
   </div>`;
 }
 
+/* ---- Rapport til producent: alt, hvad der skal i æsken, med antal, mål, tryk og forslag til materiale ----
+   Tallene kommer fra de samme indstillinger som printet. Sproget kan være et andet end sidens */
+const SCORE_TOKENS = 4, MAX_PLAYERS = 4, CARD_MM = 0.3; // 0,3 mm pr. kort, når bunkens højde regnes ud
+function buildReportSheets(bw, sheetsOut, captionsOut) {
+  const own = lang;
+  let pages;
+  makeSmallArt();
+  lang = reportLang(); reportArt = true;
+  try { pages = prefs.report.both ? withEdition('optimized', () => reportPages(bw, allEditions())) : reportPages(bw, null); }
+  finally { lang = own; reportArt = false; }
+  pages.forEach((html, i) => {
+    captionsOut.push(`${L("Rapport til producent")} – ${L("Side {0} af {1}", i + 1, pages.length)}`);
+    sheetsOut.push(html);
+  });
+}
+// Alt, der tælles. all = begge udgaver i samme æske
+function reportData(bw, all) {
+  const src = all ? all.union : state, keys = all ? ["optimized", "generous_base"] : [currentPreset()], decks = keys.map(editionDeck);
+  const k = (isMini() ? 44 / 30 : 1) * setScale(), nf = new Intl.NumberFormat(lang === 'no' ? 'nb' : lang, { maximumFractionDigits: 1 });
+  const size = (w, h) => `${nf.format(w)} × ${nf.format(h)} mm`, s = setScale();
+  const cards = CARD_DEFS.map(c => ({ c, base: src.baseCounts[c.id] || 0, star: src.expCounts[c.id] || 0 })).filter(x => x.base + x.star);
+  const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
+  // Opskriftskort: ét sæt til hver udgave som i printet. Forsiderne er kun forskellige, hvis værdi eller bagetid er det
+  const recipes = usesSheet() ? [] : keys.flatMap((key, i) => COOKIE_DEFS.map(c => ({ key, c, hearts: decks[i].recipeHearts[c.id], clocks: decks[i].recipeClocks[c.id], n: decks[i].recipeCounts[c.id] || 0 }))).filter(x => x.n);
+  const count = id => (src.baseCounts[id] || 0) + (src.expCounts[id] || 0);
+  // Flest bagetider på én gang: alle ovne i brug, og hvert kort, der giver +1, spillet én gang. Rundet op til hele 10
+  const clocks = Math.max(...decks.map(d => sum(COOKIE_DEFS, c => d.recipeClocks[c.id])));
+  const bakes = Math.ceil((MAX_PLAYERS * clocks + count("HOFLEVERANDØR") + count("NISSEN_OVN")) / 10) * 10;
+  const a5 = prefs.rules !== 'a4', rulePages = buildRulesSheetsHTML(bw, all, a5).length + (prefs.cover ? 1 : 0);
+  return {
+    keys, k, s, nf, size, cards, recipes, bakes, a5, rulePages: Math.ceil(rulePages / 4) * 4,
+    playing: sum(cards, x => x.base + x.star), playingFronts: sum(cards, x => (x.base ? 1 : 0) + (x.star ? 1 : 0)),
+    orders: ordersOn() ? ORDER_CARDS.length : 0,
+    recipeTotal: sum(recipes, x => x.n), recipeFronts: new Set(recipes.map(x => [x.c.id, x.hearts, x.clocks].join())).size,
+    slips: usesSheet() && openUntil() < 24, tins: !usesSheet() && openUntil() < 24,
+    cardSize: size(isMini() ? 44 * s : 30 * s, isMini() ? 68 * s : 45 * s), boardSize: isMini() ? size(420 * s, 297 * s) : size(297 * s, 210 * s), a4: size(297 * s, 210 * s)
+  };
+}
+function reportPages(bw, all) {
+  const d = reportData(bw, all), r = prefs.report, simple = isSimple(), date = new Date().toLocaleDateString(lang === 'no' ? 'nb' : lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  const li = list => `<ul>${list.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const table = (cls, head, rows) => `<table class="${cls}"><thead><tr>${head.map(h => Array.isArray(h) ? `<th class="n">${h[0]}</th>` : `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const name = L(simple ? "Småknas" : "Juleknas"), names = d.keys.map(k => L(EDITIONS[k].short)).join(' + ');
+  const allCards = d.playing + d.orders + d.recipeTotal, quantities = [...new Set((r.qty.replace(/(\d)[. ](?=\d{3}(?!\d))/g, '$1').match(/\d+/g) || []).map(Number).filter(n => n > 0 && n < 1e7))].slice(0, 6);
+  const cardStock = L("Spillekortkarton, ca. 300 g/m², sort kerne, afrundede hjørner"), board = L("Pap, 1,5–2 mm, mat laminering"), both = L("4/4 (farve på begge sider)"), front = L("4/0 (farve på forsiden)");
+  const fronts = (n, back) => `${both}. ${L("{0} forskellige forsider, {1} fælles bagside", n, 1)}: ${back}`;
+
+  // [del, antal, mål, tryk, forslag til materiale]
+  const parts = [
+    [L("Spillekort"), d.playing, d.cardSize, fronts(d.playingFronts, L("guldstjerne på grøn")), cardStock],
+    d.orders && [L("Bestillinger"), d.orders, d.cardSize, fronts(d.orders, L("krone på blå")), cardStock],
+    d.recipeTotal && [L("Opskriftskort"), d.recipeTotal, d.cardSize, fronts(d.recipeFronts, L("hjerte på rød")), cardStock],
+    [L("Spilleplade"), MAX_PLAYERS, d.boardSize, all ? `${both}: ${names}` : front, board + (isMini() ? `. ${L("Foldes på midten")}` : '')],
+    [L("Adventskalender"), 1, d.a4, front, board],
+    usesSheet() && [L("Scoreboard"), 1, d.a4, front, board],
+    d.slips && [L("Hemmelige sedler"), L("1 blok"), L("ca. {0}", d.size(Math.round(83 * d.s), Math.round(46 * d.s))), L("1/0 (sort)"), L("Papir, 80 g/m². 1 seddel pr. spiller pr. spil")],
+    [L("Regelbog"), 1, d.a5 ? 'A5' : 'A4', `${both}. ${L("{0} sider", d.rulePages)}`, L("Papir, ca. 120 g/m², hæftet i ryggen")],
+    [L("Brik til kalenderen"), 1, L("ca. {0} mm", 15), '–', L("Træ")],
+    [L("Brikker til bagetid"), d.bakes, L("ca. {0} mm", 8), '–', L("Træ eller pap, 1 farve")],
+    usesSheet() && [L("Brikker til scoreboardet"), SCORE_TOKENS, L("ca. {0} mm", 15), '–', L("Træ, {0} farver", SCORE_TOKENS)],
+    d.tins && [L("Kagedåse med låg"), MAX_PLAYERS, L("Plads til kort på {0}", d.cardSize), L("Efter aftale"), L("Metal. Giv også pris på en billigere æske af karton")],
+    [L("Æske med låg"), 1, L("Indvendigt mindst {0}", isMini() ? d.size(297 * d.s, 210 * d.s) : d.boardSize), front, L("Pap, 1,5–2 mm, med trykt overtræk. Med indsats til kort og brikker")]
+  ].filter(Boolean);
+
+  // Billedernes opløsning i trykt størrelse. Baggrunden er 2336 pixel på 297 mm, og kortbagsiden 568 pixel på 24,6 mm
+  const dpi = (px, mm) => Math.round(px / mm * 25.4 / 5) * 5, painted = boardArtReady() && hasArt('BAGSIDE');
+  const boardDpi = dpi(2336, 297 * d.k), backDpi = dpi(568, 24.6 * d.k), motifDpi = dpi(600, 25 * d.k);
+
+  const blocks = [
+    `<h1>${name}</h1><p>${L("Oplæg til tilbud på produktion af et brætspil")}</p>
+      <dl class="rep-facts">${[
+        [L("Dato"), date],
+        [L("Kontakt"), [r.name.trim(), r.email.trim()].filter(Boolean).map(esc).join(', ')],
+        [L("Oplag"), quantities.map(n => d.nf.format(n)).join(' / ')],
+        [L("Udgave"), names],
+        [L("Spillere"), `${L("2–4 spillere")}${all || simple ? `, ${L("fra 7 år")}` : ''}`],
+        [L("Sprog i spillet"), LANGS.find(x => x[0] === lang)[2]],
+        [L("Kort i alt"), L("{0} kort på {1}. I én stak ca. {2} mm høj", allCards, d.cardSize, Math.ceil(allCards * CARD_MM))]
+      ].filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`,
+    `<h2>${L("Indhold i 1 æske")}</h2>${table('', [L("Del"), [L("Antal")], L("Færdigt mål"), L("Tryk"), L("Forslag til materiale")],
+      parts.map(p => `<tr><td><strong>${p[0]}</strong></td><td class="n">${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td></tr>`))}`,
+    `<h2>${L("Vigtigt for produktionen")}</h2>${li([
+      L("Kortene skal passe i felterne på spillepladen, så kort og plader skal have de mål, der står i tabellen. Foreslå gerne jeres nærmeste standardmål."),
+      L("Bagsiderne skal være ens inden for hver type kort, så man ikke kan kende kortene fra hinanden."),
+      L("Materialer er forslag. Skriv, hvis I anbefaler noget andet."),
+      d.tins && L("Kagedåserne skal kunne lukkes, så de andre spillere ikke kan se kortene.")])}`,
+    `<h2>${L("Spillekort")}</h2>${table('rep-cards', ['', L("Kort"), [L("Uden ★")], [L("Med ★")], [L("I alt")]],
+      [...d.cards.map(({ c, base, star }) => `<tr><td>${getCardSVG(c.id, bw)}</td><td>${c.title}</td><td class="n">${base || '–'}</td><td class="n">${star || '–'}</td><td class="n">${base + star}</td></tr>`),
+        `<tr class="sum"><td></td><td>${L("I alt")}</td><td class="n">${d.cards.reduce((n, x) => n + x.base, 0)}</td><td class="n">${d.cards.reduce((n, x) => n + x.star, 0)}</td><td class="n">${d.playing}</td></tr>`])}
+      <p style="margin-top:1.5mm;">${L("Kort med ★ har en stjerne på forsiden. De tæller derfor som en anden forside.")}</p>`,
+    d.recipeTotal && `<h2>${L("Opskriftskort")}</h2>${table('', [L("Udgave"), ...COOKIE_DEFS.map(c => [c.name]), [L("I alt")]], d.keys.map(key => {
+      const rows = d.recipes.filter(x => x.key === key);
+      return `<tr><td>${L(EDITIONS[key].short)}</td>${COOKIE_DEFS.map(c => { const x = rows.find(y => y.c === c); return `<td class="n">${x ? `${x.n} (${x.hearts} ❤)` : '–'}</td>`; }).join('')}<td class="n">${rows.reduce((n, x) => n + x.n, 0)}</td></tr>`;
+    }))}`,
+    d.orders && `<h2>${L("Bestillinger")}</h2><p>${L("1 af hver")}: ${ORDER_CARDS.map(o => o.name).join(', ')}.</p>`,
+    `<h2>${L("Trykfiler")}</h2>${li([
+      L("Filerne kan leveres som PDF i 1:1. Tekst og rammer er vektorgrafik."),
+      L("Farverne er RGB og skal omsættes til CMYK."),
+      L("Filerne har endnu ikke beskæring (bleed). De bliver tilpasset jeres skabeloner."),
+      painted && L("Billedernes opløsning i trykt størrelse: kortmotiver ca. {0} dpi, kortbagsider ca. {1} dpi, spillepladens baggrund ca. {2} dpi.", motifDpi, backDpi, boardDpi),
+      painted && boardDpi < 300 && L("Skriv, hvilken opløsning I kræver til spillepladerne, så de kan blive tilpasset før tryk."),
+      L(d.tins ? "Æsken og kagedåserne er ikke tegnet endnu." : "Æsken er ikke tegnet endnu.")])}`,
+    `<h2>${L("Tilbud")}</h2><p>${L("Udfyld gerne tabellen, og skriv valuta, og om priserne er uden moms.")}</p>${table('fill', [L("Oplag"), L("Pris pr. spil"), L("Opstart og værktøj"), L("Fragt"), L("Leveringstid")],
+      (quantities.length ? quantities : ['', '', '']).map(n => `<tr><td>${n && d.nf.format(n)}</td><td></td><td></td><td></td><td></td></tr>`))}`,
+    `<h2>${L("Oplys også")}</h2>${li([
+      L("Mindste oplag, og hvor meget prisen falder ved større oplag"),
+      L("Om pakning, krympefolie og transportkasser er med i prisen"),
+      L("Pris og leveringstid på en prøve, før hele oplaget bliver trykt"),
+      L("Færdig vægt og mål pr. spil og antal spil pr. transportkasse"),
+      L("Skabeloner og krav til trykfiler: beskæring, opløsning og farveprofil"),
+      L("Produktionsland og dokumentation for legetøj i EU (CE-mærkning og EN 71)"),
+      L("Forslag, der gør spillet billigere, fx andre standardmål eller materialer"),
+      L("Leverings- og betalingsbetingelser, og hvor længe tilbuddet gælder")])}`,
+    `<h2>${L("Sådan ser delene ud")}</h2>${reportFigures(bw, all, d)}`
+  ].filter(Boolean);
+
+  const credit = `© 2026 Thorbjørn Gude Weber. ${L("Kun til brug for tilbud. Alle rettigheder forbeholdes.")}`;
+  const sheet = (body, page, total) => `<div class="a4-portrait-sheet" lang="${lang === 'no' ? 'nb' : lang}"><div class="rep">${body.map(b => `<div>${b}</div>`).join('')}</div>
+    <div class="rep-foot"><span>${credit}</span><span>${name} · v${VERSION} · ${L("Side {0} af {1}", page, total)}</span></div></div>`;
+  // Fyld siderne op med hele afsnit
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute; left:0; top:0; visibility:hidden; pointer-events:none;';
+  document.body.append(probe);
+  const pages = [[]];
+  blocks.forEach(b => {
+    const cur = pages[pages.length - 1];
+    probe.innerHTML = sheet([...cur, b], 1, 9);
+    if (cur.length && probe.querySelector('.rep').offsetHeight > 269 * 96 / 25.4) pages.push([b]); else cur.push(b);
+  });
+  probe.remove();
+  return pages.map((p, i) => sheet(p, i + 1, pages.length));
+}
+// Plader i lille størrelse og ét kort af hver type med bagside
+function reportFigures(bw, all, d) {
+  const small = (html, text) => `<div><div class="rep-fig">${html.replace('class="a4-landscape-sheet"', 'class="rep-page"').replace('class="a3-landscape-sheet"', 'class="rep-page wide"')}</div>${text}</div>`;
+  const figs = [...d.keys.map(k => small(withEdition(k, () => buildPlayerBoardSheetHTML(1, bw)), `${L("Spilleplade")} · ${L(EDITIONS[k].short)}`)),
+    small(buildCalendarSheetHTML(bw), L("Adventskalender")), usesSheet() ? small(buildScoreBoardHTML(all, bw), L("Scoreboard")) : ''];
+  const cards = [renderCardHTML(d.cards[0].c, false, bw), cardBackHTML(bw, 'card'), ...(d.orders ? [renderOrderCardHTML(ORDER_CARDS[0], bw), cardBackHTML(bw, 'order')] : []), ...(d.recipeTotal ? [renderRecipeCardHTML(d.recipes[0].c, bw), cardBackHTML(bw, 'recipe')] : [])];
+  return `<div class="rep-figs">${figs.join('')}</div><div class="rep-samples">${cards.join('')}</div>`;
+}
+
 // Samlet print af begge udgaver: tag alt med, og husk valgene, til det slås fra igen
 let printBefore = null;
 function togglePrintAll(on) {
@@ -4935,7 +5232,7 @@ function sampleSheets(bw, sheets, captions) {
 }
 function renderPrintPreview() {
   // Det samlede print tager udgangspunkt i Juleknas
-  if (!printSample && document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
+  if (!printSample && getPrintOrient() !== 'report' && document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
   else renderPrintSheets(null);
 }
 function renderPrintSheets(all) {
@@ -4950,6 +5247,7 @@ function renderPrintSheets(all) {
   const captions = [];
 
   if (printSample) sampleSheets(bw, sheets, captions);
+  else if (orient === 'report') buildReportSheets(bw, sheets, captions);
   else if (orient === 'rules') {
     const pages = buildRulesSheetsHTML(bw, all, true), cover = prefs.cover ? [buildRulesCoverHTML(bw, all, true)] : [];
     if (prefs.rules === 'booklet') {
@@ -5052,7 +5350,7 @@ function renderPrintSheets(all) {
 
   document.getElementById('sheet-count-badge').textContent = pageText(L("Klar til print: {0} A4-sider.", sheets.length));
   // Valg under "Flere valg", der ændrer printet, vises også, når de er foldet væk
-  document.getElementById('more-active').innerHTML = [prefs.scale !== 100 && !printSample ? `${prefs.scale} %` : '', document.getElementById('pr-all').checked && !printSample ? L("Begge udgaver samlet") : '', printSample ? L("Vis 1 af hver") : '']
+  document.getElementById('more-active').innerHTML = [prefs.scale !== 100 && !printSample ? `${prefs.scale} %` : '', document.getElementById('pr-all').checked && !printSample && orient !== 'report' ? L("Begge udgaver samlet") : '', printSample ? L("Vis 1 af hver") : '']
     .filter(Boolean).map(t => `<span class="ed-badge">${t}</span>`).join('');
 
   if (sheets.length === 0) {
@@ -5062,7 +5360,7 @@ function renderPrintSheets(all) {
 
   let out = '';
   for (let i = 0; i < sheets.length; i++) {
-    out += `<div class="sheet-caption no-print">${captions[i]}</div>${scaleSheet(sheets[i])}`;
+    out += `<div class="sheet-caption no-print">${captions[i]}</div>${orient === 'report' ? sheets[i] : scaleSheet(sheets[i])}`;
   }
   stage.innerHTML = out;
   fitPreview();
@@ -5089,7 +5387,7 @@ function openCleanPrintWindow() {
     notify("Pop-up blev blokeret af browseren – brug knappen 'Udskriv / Gem som PDF' eller tillad ny fane.");
     return;
   }
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : `A4 (${orient})`}</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
@@ -6057,7 +6355,7 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false, report: { both: true, lang: '', qty: '500, 1000, 3000', name: '', email: '' } }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (['simple', 'new'].includes(saved.art)) prefs.art = saved.art;
@@ -6065,6 +6363,7 @@ try {
   if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
   if (['a4', 'booklet', 'a5'].includes(saved.rules)) prefs.rules = saved.rules;
   prefs.cover = saved.cover === true;
+  Object.keys(prefs.report).forEach(k => { if (saved.report && typeof saved.report[k] === typeof prefs.report[k]) prefs.report[k] = saved.report[k]; });
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
   [['board', 'icons'], ['menu', 'menuIcons']].forEach(([k, old]) => {
@@ -6099,10 +6398,19 @@ function renderPrefs() {
   document.getElementById('pref-scale').value = prefs.scale;
   document.getElementById('pref-rules').value = prefs.rules;
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
+  document.getElementById('rep-both').value = prefs.report.both ? '1' : '0';
+  document.getElementById('rep-lang').innerHTML = LANGS.map(([id, , name]) => `<option value="${id}" ${id === reportLang() ? 'selected' : ''}>${name}</option>`).join('');
+  ['qty', 'name', 'email'].forEach(k => { document.getElementById('rep-' + k).value = prefs.report[k]; });
   document.querySelector('.print-toolbar').classList.toggle('a5-rules', prefs.rules !== 'a4');
   document.querySelector('.print-toolbar').classList.toggle('a5-booklet', prefs.rules === 'booklet');
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
+}
+// Rapport til producent: valgene gemmes sammen med de andre, men kun i browseren
+const reportLang = () => LANGS.some(x => x[0] === prefs.report.lang) ? prefs.report.lang : lang;
+function setReport(key, val) {
+  prefs.report[key] = val;
+  setPref('report', prefs.report);
 }
 function setPref(key, val) {
   if (key === 'scale') val = Math.min(105, Math.max(50, Math.round(+val) || 100));
@@ -6110,7 +6418,7 @@ function setPref(key, val) {
   try { localStorage.setItem('juleknas_prefs', JSON.stringify(prefs)); } catch (e) {}
   renderPrefs();
   if (key === 'art') { loadArt(); applyLang(); return; }
-  if (['size', 'scale', 'rules', 'cover'].includes(key)) {
+  if (['size', 'scale', 'rules', 'cover', 'report'].includes(key)) {
     // Bliv ved spillepladerne eller reglerne, når de skifter format
     const [from, to] = { mini: ['landscape', 'a3'], standard: ['a3', 'landscape'], a4: ['rules', 'portrait'], booklet: ['portrait', 'rules'], a5: ['portrait', 'rules'] }[val] || [];
     if (from && getPrintOrient() === from) document.querySelector(`input[name="print-orient"][value="${to}"]`).checked = true;
