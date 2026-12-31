@@ -72,4 +72,4 @@ The whole site is `index.html`, with no build step. The only dependency is [Peer
 
 You may play and print Juleknas for private use and share the link to the site. You may not sell, publish or adapt the game without permission. See [LICENSE](LICENSE).
 
-Made with Claude Code.
+Made with Claude Code. Graphics by Nano Banana 3.
