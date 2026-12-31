@@ -34,6 +34,8 @@ Want a slightly smaller set? Open **More options** and set **Scale the set** to,
 
 Want a back on the cards? Turn on **Card backs** and print two-sided, flipped on the long edge.
 
+Want a quote from a board game manufacturer? Choose **Report for manufacturers**. It lists all parts with quantities, sizes, printing and suggested materials, and you can save it as a PDF in any of the five languages.
+
 Always print at 100% / actual size, so the cards fit the boards. You also need a marker for the calendar, small tokens for baking time and a closed tin for each player.
 
 The rules are included in the print.
