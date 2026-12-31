@@ -1548,11 +1548,12 @@
   [data-card] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .info-dlg { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
   .info-dlg::backdrop { background: rgba(0,0,0,.5); }
-  #card-help .help-head { display: flex; align-items: center; gap: 14px; }
-  #card-help .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
+  #message { --c: var(--gold); }
+  :is(#card-help, #message) .help-head { display: flex; align-items: center; gap: 14px; }
+  :is(#card-help, #message) .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
   .info-dlg h3 { margin: 0; font-size: 18px; line-height: 1.2; }
   #card-help .help-cat { font-size: 12.5px; color: var(--muted); }
-  #card-help p { margin: 12px 0; font-size: 15px; line-height: 1.45; }
+  :is(#card-help, #message) p { margin: 12px 0; font-size: 15px; line-height: 1.45; }
   .info-dlg .btn { width: 100%; }
   #whats-new { --c: var(--gold); }
   #whats-new h4 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
@@ -1856,15 +1857,6 @@
     }
   }
 
-  /* Besked-boks (erstatter alert, som mange mobil-visninger blokerer) */
-  .toast {
-    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
-    width: max-content; max-width: min(92vw, 520px);
-    background: #231f1c; color: #fff; padding: 12px 16px; border-radius: 8px;
-    font-size: 14px; font-weight: 600; z-index: 900; display: none;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
-  }
-  .toast.open { display: block; }
   .modal-card { max-height: 88vh; overflow-y: auto; }
 
   /* Skærmtilpasning: A4-arkene skaleres kun i forhåndsvisningen, aldrig i print */
@@ -2094,7 +2086,6 @@
     .modal-card { max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
     #modal-actions { flex-direction: column; flex-wrap: nowrap !important; }
     #modal-actions .btn { width: 100%; min-height: 48px; font-size: 14.5px; }
-    .toast { bottom: calc(var(--dock, 0px) + 12px); width: calc(100vw - 24px); }
   }
 </style>
 <style id="dynamic-page-css">
@@ -2583,7 +2574,7 @@
 <dialog id="room" class="info-dlg no-print" aria-labelledby="room-title"></dialog>
 <dialog id="card-help" class="info-dlg no-print" aria-labelledby="card-help-title"></dialog>
 
-<div id="toast" class="toast no-print" role="status"></div>
+<dialog id="message" class="info-dlg no-print" aria-labelledby="message-text"></dialog>
 
 <script>
 /* =========================================================================
@@ -2599,6 +2590,7 @@ const I18N_ROWS = [
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Beskeder om tur og angreb
+  ["Korte beskeder bliver stående, til du trykker OK.", "Korta meddelanden ligger kvar tills du trycker på OK.", "Korte beskjeder blir stående til du trykker OK.", "Lyhyet ilmoitukset pysyvät näkyvissä, kunnes painat OK.", "Short messages stay until you tap OK."],
   ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
   ["Vælg først din hemmelige bestilling.", "Välj först din hemliga beställning.", "Velg først den hemmelige bestillingen din.", "Valitse ensin salainen tilauksesi.", "First choose your secret order."],
   ["Se bordet først", "Se bordet först", "Se på bordet først", "Katso ensin pöytää", "Look at the table first"],
@@ -3379,6 +3371,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.33.0", items: ["Korte beskeder bliver stående, til du trykker OK."] },
   { v: "2.32.0", items: ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Bliver du angrebet uden at kunne forsvare dig, samles det i én besked, og spillet fortsætter imens."] },
   { v: "2.31.0", items: [] },
   { v: "2.30.0", items: [] }, // antal spil nederst på siden, når der er mindst GAMES_MIN
@@ -3567,7 +3560,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
+    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #message, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -4041,15 +4034,17 @@ let state = JSON.parse(JSON.stringify(PRESETS.optimized));
 /* =========================================================================
    2. STATE MANAGEMENT & WORKSHOP UI
    ========================================================================= */
-let toastTimer = null;
-// Kort besked nederst. notify oversætter; showToast viser færdig tekst
-function notify(key, ...args) { showToast(L(key, ...args)); }
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('open');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('open'), 5000);
+// Kort besked med OK-knap. notify oversætter; showMessage viser færdig tekst, eventuelt med et korts tegning og navn.
+// Kommer der flere, før der er trykket OK, står de under hinanden
+function notify(key, ...args) { showMessage([L(key, ...args)]); }
+function showMessage(lines, cardId) {
+  const el = document.getElementById('message'), card = CARD_BY_ID[cardId];
+  if (!el.open) el.innerHTML = `<div id="message-text"></div><button type="button" class="btn btn-green" onclick="document.getElementById('message').close()">OK</button>`;
+  const box = document.getElementById('message-text');
+  if (card) box.insertAdjacentHTML('beforeend', `<div class="help-head">${getCardSVG(cardId, false)}<h3>${card.title}</h3></div>`);
+  lines.filter(t => t && ![...box.querySelectorAll('p')].some(p => p.textContent === t)).forEach(t => { box.appendChild(document.createElement('p')).textContent = t; });
+  fillFaces(el);
+  if (!el.open) el.showModal();
 }
 
 // Tilpas A4-arkenes visning til skærmbredden (printmålene er uændrede)
@@ -7133,7 +7128,7 @@ function answerAsk(p, id, val) {
 }
 // Kort besked til én spiller. Spillet venter ikke
 function tell(p, key, ...args) {
-  if (p.id === mySeat) showToast(stripTags(L(key, ...args)));
+  if (p.id === mySeat) showMessage([stripTags(L(key, ...args))]);
   else sendTo(guestAt(p.id), { t: 'say', a: pack([key, ...args]) });
 }
 
@@ -7553,9 +7548,9 @@ function humanClickHandCard(handIdx) {
     if (same) return; // tryk igen = fortryd
   }
   const info = cardText(cardId);
-  const say = msg => showToast(`${title}: ${info} ${L(msg)}`);
+  const say = msg => showMessage([info, L(msg)], cardId);
   if (G.turnIdx !== mySeat || G.phase !== "ACTION") { // ikke din tur til at spille: vis bare teksten
-    showToast(`${title}: ${info || L("Ingrediens")}`);
+    showMessage([info || L("Ingrediens")], cardId);
     return;
   }
   if (othersAsked().length) return;
@@ -9120,7 +9115,7 @@ function fromGuest(id, link, m) {
 function fromHost(id, link, m) {
   if (m.t === 'room') { net.room = m; if (m.play === false && G && G.remote) startNewGame(); renderRoom(); }
   else if (m.t === 'game') showSnapshot(m);
-  else if (m.t === 'say' && G && G.remote) showToast(stripTags(L(...unpack(m.a))));
+  else if (m.t === 'say' && G && G.remote) showMessage([stripTags(L(...unpack(m.a)))]);
   else if (m.t === 'no') leaveRoom(m.why === 'busy' ? L("Spillet er allerede i gang.") : L("Rummet er fuldt."));
   else if (m.t === 'bye') leaveRoom(L("Værten har lukket rummet."));
 }
