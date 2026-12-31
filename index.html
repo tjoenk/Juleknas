@@ -2590,6 +2590,7 @@ const I18N_ROWS = [
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Beskeder om tur og angreb
+  ["Computeren går ikke længere oftest efter dem, der begynder. Nu har alle pladser næsten lige store chancer for at vinde.", "Datorn siktar inte längre oftast på dem som börjar. Nu har alla platser nästan lika stor chans att vinna.", "Datamaskinen går ikke lenger oftest etter dem som begynner. Nå har alle plasser nesten like store sjanser til å vinne.", "Tietokone ei enää hyökkää useimmin aloittajien kimppuun. Nyt kaikilla paikoilla on lähes yhtä suuri mahdollisuus voittaa.", "The computer no longer goes mostly after the players who start. Now every seat has nearly the same chance of winning."],
   ["Korte beskeder bliver stående, til du trykker OK.", "Korta meddelanden ligger kvar tills du trycker på OK.", "Korte beskjeder blir stående til du trykker OK.", "Lyhyet ilmoitukset pysyvät näkyvissä, kunnes painat OK.", "Short messages stay until you tap OK."],
   ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
   ["Vælg først din hemmelige bestilling.", "Välj först din hemliga beställning.", "Velg først den hemmelige bestillingen din.", "Valitse ensin salainen tilauksesi.", "First choose your secret order."],
@@ -3371,6 +3372,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.34.0", items: ["Computeren går ikke længere oftest efter dem, der begynder. Nu har alle pladser næsten lige store chancer for at vinde."] },
   { v: "2.33.0", items: ["Korte beskeder bliver stående, til du trykker OK."] },
   { v: "2.32.0", items: ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Bliver du angrebet uden at kunne forsvare dig, samles det i én besked, og spillet fortsætter imens."] },
   { v: "2.31.0", items: [] },
@@ -5970,14 +5972,16 @@ function wantsDefense(st, card) {
 function apparentScore(openHearts, hiddenCakes, hearts) {
   return openHearts + hiddenCakes * COOKIE_DEFS.reduce((n, c) => n + hearts[c.id], 0) / COOKIE_DEFS.length;
 }
-// Modstanderne i den rækkefølge, strategien driller dem
-function sortTargets(players, me, st, tinCount) {
+// Modstanderne i den rækkefølge, strategien driller dem. De, der allerede har haft tur i runden, har fået en tur mere.
+// Derfor sammenlignes ❤ pr. tur. Ellers bliver de første spillere oftest ramt og vinder sjældnere
+function sortTargets(players, me, st, round, tinCount) {
   const i = players.indexOf(me), n = players.length;
   const opps = [];
   for (let k = 1; k < n; k++) opps.push(players[(i + k) % n]);
   if (st.target === "next") return opps;
   shuffleInPlace(opps);
-  return st.target === "random" ? opps : opps.sort((a, b) => tinCount(b) - tinCount(a));
+  const pace = o => tinCount(o) / Math.max(1, players.indexOf(o) < i ? round : round - 1);
+  return st.target === "random" ? opps : opps.sort((a, b) => pace(b) - pace(a));
 }
 
 // Næste special- eller drillekort, strategien vil spille – eller null
@@ -6538,7 +6542,7 @@ function runMonteCarlo(numGames, nPlayers, useExp, lineup) {
         }
 
         const oldDay = day;
-        const opps = sortTargets(players, p, p.strat, o => apparentScore(o.openScore, o.tin - o.openN, hearts));
+        const opps = sortTargets(players, p, p.strat, day - startDay() + 1, o => apparentScore(o.openScore, o.tin - o.openN, hearts));
 
         let swapped = !useExp;
         for (let step = 0; step < 5; step++) {
@@ -7998,7 +8002,7 @@ function aiPlaceAndBake(ai) {
 
 // AI'ens tur: læg, bag og spil op til 5 kort efter strategien
 function aiMainPhase(ai) {
-  const opps = sortTargets(G.players, ai, ai.strat, o => apparentScore(heartSum(o.open), o.tin.length - o.open.length, G.hearts));
+  const opps = sortTargets(G.players, ai, ai.strat, G.day - G.startDay + 1, o => apparentScore(heartSum(o.open), o.tin.length - o.open.length, G.hearts));
   let n = 0;
   const step = () => resolveMandatory(ai, () => {
     aiPlaceAndBake(ai);
