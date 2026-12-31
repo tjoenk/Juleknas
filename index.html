@@ -11,6 +11,13 @@
 <meta name="theme-color" content="#1e4631">
 <meta name="apple-mobile-web-app-title" content="Juleknas">
 <title>Juleknas – kortspil til print og computer</title>
+<script>
+  // Rapporten til producenter har sin egen adresse, producent/, som sender videre til ?producent. Siden linker ikke til den
+  if (new URLSearchParams(location.search).has('producent')) {
+    document.documentElement.classList.add('producent');
+    document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">');
+  }
+</script>
 <style>
   /* iPhone må ikke selv gøre teksten større. Det ødelægger arkenes mål */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -940,7 +947,13 @@
   }
   .mini-rule-table th { background: #f0ebe1; }
   .bw-mode .mini-rule-table th { background: #eee !important; }
-  /* Rapport til producent */
+  /* Rapport til producent: kun rapporten og dens valg vises */
+  html:not(.producent) .report-only, .producent :is(.nav-tabs, .view-switch, .workshop-left, .print-toolbar .not-report, .app-footer > button, #games-played) { display: none !important; }
+  .producent .workshop-grid { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin: 0 auto; }
+  .producent #workshop-main .workshop-right { display: block; }
+  .producent .brand-title { display: flex; }
+  .report-only.btn { margin-left: auto; text-decoration: none; }
+  #rep-edition { margin-top: 10px; }
   .field input { width: 100%; min-height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #c9bda6; border-radius: 6px; background: #fff; font-size: inherit; color: inherit; }
   #report-filters { flex: 1 1 100%; min-width: 0; }
   .rep { font-size: 9.5pt; line-height: 1.35; color: #1d1a16; }
@@ -2096,6 +2109,7 @@
       <div class="brand-sub">Kortspil for 2–4 spillere</div>
     </div>
   </div>
+  <a class="btn btn-sm report-only" href="./">Til spillet</a>
   <nav class="nav-tabs" aria-label="Menu">
     <button type="button" class="tab-btn" data-tab="play" onclick="switchTab('play')">Spil</button>
     <button type="button" class="tab-btn active" data-tab="print" onclick="switchTab('print')">Kort og print</button>
@@ -2240,7 +2254,7 @@
         <div class="print-toolbar no-print" data-fold="print">
           <div class="print-head">
             <div>
-              <button type="button" class="fold-btn" onclick="toggleFold(this)">Print</button>
+              <button type="button" class="fold-btn" onclick="toggleFold(this)"><span class="not-report">Print</span><span class="report-only">Rapport til producent</span></button>
               <div id="sheet-count-badge" class="print-count" role="status"></div>
             </div>
             <div class="btn-row">
@@ -2249,7 +2263,7 @@
             </div>
           </div>
 
-          <div class="opt-row" role="radiogroup" aria-labelledby="opt-what">
+          <div class="opt-row not-report" role="radiogroup" aria-labelledby="opt-what">
             <span class="opt-name" id="opt-what">Hvad vil du printe?</span>
             <div class="opt-body choices">
               <label class="choice">
@@ -2268,15 +2282,12 @@
                 <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
                 <span><strong><span class="no-mini">Spilleplader og kalender</span><span class="only-mini">Kalender</span></strong><small>Liggende A4</small></span>
               </label>
-              <label class="choice">
-                <input type="radio" name="print-orient" value="report" onchange="onPrintFilterChange()">
-                <span><strong>Rapport til producent</strong><small>Til at indhente tilbud</small></span>
-              </label>
+              <label hidden><input type="radio" name="print-orient" value="report"></label>
             </div>
           </div>
 
           <div class="opt-row" role="group" aria-labelledby="opt-with">
-            <span class="opt-name" id="opt-with">Tag med</span>
+            <span class="opt-name" id="opt-with"><span class="not-report">Tag med</span><span class="report-only">Rapporten</span></span>
             <div class="opt-body">
               <div id="rules-filters" class="print-options-grid" style="display:none;">
                 <label class="chk-label"><input type="checkbox" data-cover onchange="setPref('cover', this.checked)"> Forside på regelbogen</label>
@@ -2308,6 +2319,7 @@
                   <label class="field"><span>Kontaktperson</span><input type="text" id="rep-name" maxlength="80" autocomplete="name" onchange="setReport('name', this.value)"></label>
                   <label class="field"><span>E-mail</span><input type="email" id="rep-email" maxlength="100" autocomplete="email" onchange="setReport('email', this.value)"></label>
                 </div>
+                <div class="editions" id="rep-edition"></div>
                 <span class="opt-hint">Antal og mål følger dine indstillinger. Materialerne er forslag. Navn og e-mail gemmes kun i din browser.</span>
               </div>
               <div id="landscape-filters" class="print-options-grid" style="display:none;">
@@ -2366,15 +2378,15 @@
               <span class="more-ctl"><input type="number" id="pref-scale" min="50" max="105" step="1" value="100" inputmode="numeric" onchange="setPref('scale', this.value)"> %</span>
               <span class="opt-hint">Kort, plader og alle andre ark skaleres lige meget, så de stadig passer sammen. Behold 100 % i udskriftsvinduet.</span>
             </div>
-            <div class="more-opt">
+            <div class="more-opt not-report">
               <label class="chk-label"><input type="checkbox" id="pr-all" onchange="togglePrintAll(this.checked)"> Begge udgaver samlet</label>
               <span class="opt-hint">Ét regelsæt og ét sæt kort til Juleknas og Småknas. Print de liggende ark på begge sider, og vend på den korte kant: Juleknas foran og Småknas bagpå.</span>
             </div>
-            <div class="more-opt">
+            <div class="more-opt not-report">
               <label class="chk-label"><input type="checkbox" id="pr-sep-sheets" checked onchange="renderPrintPreview()"> Start hver kortgruppe på et nyt ark</label>
               <span class="opt-hint">Slå det fra for at spare papir.</span>
             </div>
-            <div class="more-opt">
+            <div class="more-opt not-report">
               <button type="button" class="btn btn-sm" id="pr-sample" aria-pressed="false" onclick="toggleSample()">Vis 1 af hver</button>
               <span class="opt-hint">Ét af hvert kort, spilleplader og kalender i samme print. Til arbejdet med grafikken.</span>
             </div>
@@ -2692,9 +2704,10 @@ const I18N_ROWS = [
   ["⚠️ {0} glemte ovnen til {1} – de {2} bagetider bliver liggende!", "⚠️ {0} glömde ugnen för {1} – {2} gräddningstider ligger kvar!", "⚠️ {0} glemte ovnen til {1} – {2} steketider blir liggende!", "⚠️ {0} unohti uunin ({1}) – {2} paistoaikaa jää jäljelle!", "⚠️ {0} forgot the oven for {1} – {2} baking times stay!"],
   ["🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!", "🔥 {0} ropade RÖK I KÖKET! {1} brändes vid hos {2} och slängdes!", "🔥 {0} ropte RØYK PÅ KJØKKENET! {1} ble svidd hos {2} og kastet!", "🔥 {0} huusi SAVUA KEITTIÖSSÄ! Paloi ja hylättiin: {1} ({2})!", "🔥 {0} shouted SMOKE IN THE KITCHEN! {1} burned for {2} and was discarded!"],
   // Rapport til producent
+  ["Til spillet", "Till spelet", "Til spillet", "Peliin", "To the game"],
+  ["Rapporten", "Rapporten", "Rapporten", "Raportti", "The report"],
   ["Antal", "Antal", "Antall", "Määrä", "Quantity"],
   ["Rapport til producent", "Rapport till tillverkare", "Rapport til produsent", "Raportti valmistajalle", "Report for manufacturers"],
-  ["Til at indhente tilbud", "För att begära offert", "For å hente inn tilbud", "Tarjouspyyntöä varten", "For requesting quotes"],
   ["Udgave i æsken", "Version i lådan", "Utgave i esken", "Versio laatikossa", "Edition in the box"],
   ["Kun den valgte udgave", "Bara den valda versionen", "Bare den valgte utgaven", "Vain valittu versio", "Only the chosen edition"],
   ["Rapportens sprog", "Rapportens språk", "Rapportens språk", "Raportin kieli", "Report language"],
@@ -2778,7 +2791,6 @@ const I18N_ROWS = [
   ["Leverings- og betalingsbetingelser, og hvor længe tilbuddet gælder", "Leverans- och betalningsvillkor och hur länge offerten gäller", "Leverings- og betalingsbetingelser, og hvor lenge tilbudet gjelder", "Toimitus- ja maksuehdot sekä tarjouksen voimassaoloaika", "Delivery and payment terms, and how long the quote is valid"],
   ["Sådan ser delene ud", "Så ser delarna ut", "Slik ser delene ut", "Miltä osat näyttävät", "What the parts look like"],
   ["Kun til brug for tilbud. Alle rettigheder forbeholdes.", "Endast för offert. Alla rättigheter förbehållna.", "Kun til bruk for tilbud. Alle rettigheter forbeholdt.", "Vain tarjousta varten. Kaikki oikeudet pidätetään.", "For quotation purposes only. All rights reserved."],
-  ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion.", "Ny rapport till tillverkare: Under utskrift kan du göra en lista över kort, spelplaner och mått som du kan skicka när du vill ha en offert på tillverkning.", "Ny rapport til produsenter: Under utskrift kan du lage en liste over kort, brett og mål som du kan sende når du vil ha et tilbud på produksjon.", "Uusi raportti valmistajille: Tulostuksessa voit tehdä luettelon korteista, laudoista ja mitoista ja lähettää sen, kun pyydät tarjousta valmistuksesta.", "New report for manufacturers: In the print section you can make a list of cards, boards and sizes to send when you want a quote for production."],
   // Småknas og Juleknas
   ["Valgfri ingrediens. Beskytter opskriften mod tyveri og bytte.", "Valfri ingrediens. Skyddar receptet mot stöld och byte.", "Valgfri ingrediens. Beskytter oppskriften mot tyveri og bytte.", "Mikä tahansa ainesosa. Suojaa reseptin varkaudelta ja vaihdolta.", "Any ingredient. Protects the recipe from theft and swaps."],
   ["Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.", "Läggs på en tom plats och räknas som ingrediensen som saknas. Receptet kan inte bestjälas eller bytas. Ligger kvar tills raden gräddas och kan inte användas som betalning.", "Legges på en tom plass og teller som ingrediensen som mangler. Oppskriften kan ikke stjeles fra eller byttes. Blir liggende til raden stekes, og kan ikke brukes som betaling.", "Asetetaan tyhjään ruutuun puuttuvan aineksen tilalle. Reseptistä ei voi varastaa eikä sitä voi vaihtaa. Pysyy paikallaan, kunnes rivi paistetaan, eikä kelpaa maksuksi.", "Place on an empty space; it counts as the missing ingredient. The recipe can't be stolen from or swapped. Stays until the row is baked and can't be used as payment."],
@@ -3350,6 +3362,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.31.0", items: [] }, // rapporten til producenter er flyttet til producent/, som ikke er nævnt på siden
   { v: "2.30.0", items: [] }, // antal spil nederst på siden, når der er mindst GAMES_MIN
   { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
   { v: "2.28.0", items: ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden."] },
@@ -3359,7 +3372,7 @@ const CHANGELOG = [
   { v: "2.24.0", items: ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større."] },
   { v: "2.23.1", items: ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede."] },
   { v: "2.23.0", items: ["Spil online med 1–3 andre: Åbn ⚙️ under Spil, opret et rum, og del linket. Computeren kan tage de tomme pladser.", "Spillet kan nu ligne det printede spil med de rigtige plader, kort og kalender. Vælg Det printede spil under ⚙️."] },
-  { v: "2.22.0", items: ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion."] },
+  { v: "2.22.0", items: [] },
   { v: "2.21.2", items: [] },
   { v: "2.21.1", items: ["Scoreboardet er roligere: Hvert femte felt har samme farve, og hjerterne er væk."] },
   { v: "2.21.0", items: ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik."] },
@@ -3560,7 +3573,7 @@ function setLang(id) {
 function applyLang() {
   document.documentElement.lang = lang === 'no' ? 'nb' : lang;
   document.documentElement.dataset.lang = lang;
-  document.title = L("Juleknas – kortspil til print og computer");
+  document.title = producent ? `${L("Juleknas")} – ${L("Rapport til producent")}` : L("Juleknas – kortspil til print og computer");
   renderLangBar();
   renderPrefs(); // rapportens sprog følger sidens, til man vælger et andet
   translateStatic();
@@ -4060,6 +4073,7 @@ function measureDock() {
   document.documentElement.style.setProperty('--dock', h + 'px');
 }
 
+const producent = document.documentElement.classList.contains('producent'); // siden viser kun rapporten til producenter
 const TABS = ['play', 'print', 'strat', 'sim'];
 function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
@@ -4068,7 +4082,7 @@ function switchTab(tabId) {
     b.classList.toggle('active', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  try { localStorage.setItem('juleknas_tab', tabId); } catch (e) {} // siden åbner samme sted næste gang
+  if (!producent) try { localStorage.setItem('juleknas_tab', tabId); } catch (e) {} // siden åbner samme sted næste gang
   if (tabId === 'print') fitPreview();
   fitTable();
 }
@@ -6779,7 +6793,7 @@ let folded = new Set(['recipes', 'score', 'rules', 'deck', 'file']);
 try { folded = new Set(JSON.parse(localStorage.getItem('juleknas_folded')) || folded); } catch (e) {}
 function applyFolds() {
   document.querySelectorAll('[data-fold]').forEach(el => {
-    const shut = folded.has(el.dataset.fold);
+    const shut = folded.has(el.dataset.fold) && !(producent && el.dataset.fold === 'print');
     el.classList.toggle('folded', shut);
     el.querySelector('.fold-btn').setAttribute('aria-expanded', !shut);
   });
@@ -6801,6 +6815,7 @@ function renderPrefs() {
   document.getElementById('pref-rules').value = prefs.rules;
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
   document.body.classList.toggle('look-table', prefs.look === 'table');
+  document.getElementById('rep-edition').hidden = prefs.report.both;
   document.getElementById('rep-both').value = prefs.report.both ? '1' : '0';
   document.getElementById('rep-lang').innerHTML = LANGS.map(([id, , name]) => `<option value="${id}" ${id === reportLang() ? 'selected' : ''}>${name}</option>`).join('');
   ['qty', 'name', 'email'].forEach(k => { document.getElementById('rep-' + k).value = prefs.report[k]; });
@@ -9280,7 +9295,8 @@ window.addEventListener('DOMContentLoaded', () => {
   if (window.ResizeObserver) new ResizeObserver(fitTable).observe(document.querySelector('.game-layout'));
   let tab = null;
   try { tab = localStorage.getItem('juleknas_tab'); } catch (e) {}
-  switchTab(TABS.includes(tab) ? tab : 'play');
+  if (producent) document.querySelector('input[name="print-orient"][value="report"]').checked = true;
+  switchTab(producent ? 'print' : TABS.includes(tab) ? tab : 'play');
   loadFromStorage();
   syncInputsFromState();
   syncEdition();
@@ -9288,8 +9304,9 @@ window.addEventListener('DOMContentLoaded', () => {
   renderPrintPreview();
   startNewGame();
   applyLang();
-  checkVersion(returning);
+  if (!producent) checkVersion(returning);
   loadArt();
+  if (producent) { onPrintFilterChange(); return; }
   resumeRoom();
   document.getElementById('stats-btn').hidden = !STATS_CODE;
   count('/');
