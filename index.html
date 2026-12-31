@@ -2551,7 +2551,7 @@
 
 <footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="stats-btn" onclick="openStats()" hidden>Statistik</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
   <p id="games-played" hidden></p>
-  <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
+  <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span> · <span>Graphics by Nano Banana 3</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
@@ -3373,6 +3373,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.35.1", items: [] }, // grafikkredit nederst på siden og i de printede regler
   { v: "2.35.0", items: ["Scoreboard og åbne point er nu standard i begge udgaver, så I kan følge med i, hvem der fører. Vil I hellere tælle med opskriftskort, kan I vælge det under Kort og print."] },
   { v: "2.34.0", items: ["Computeren går ikke længere oftest efter dem, der begynder. Nu har alle pladser næsten lige store chancer for at vinde."] },
   { v: "2.33.0", items: ["Korte beskeder bliver stående, til du trykker OK."] },
@@ -5194,7 +5195,7 @@ function buildRulesSheetsHTML(bw, all, a5) {
 ${body.replace(/ ❤/g, '\u00a0❤')}
       </div>
     </div>
-    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
+    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code · Graphics by Nano Banana 3<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.")}</p>` : ''}
   </div>`;
   // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én.
   // Skriften er altid den samme (.rules-text) og må aldrig gøres mindre for at få plads
