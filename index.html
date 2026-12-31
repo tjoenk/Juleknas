@@ -1341,10 +1341,13 @@
   .heart-item label { display: block; margin: 5px 0 3px; font-size: 12px; color: var(--muted); }
   .order-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .order-status small { color: var(--muted); }
-  #turn-controls-area:has(.order-picks) { flex-wrap: wrap; }
-  #turn-controls-area:has(.order-picks) .place-msg { flex: 1 0 100%; }
-  .order-picks { display: flex; flex: 1 1 260px; gap: 8px; min-width: 0; }
-  #turn-box .order-picks { flex: none; } /* på computer står de i en kolonne, hvor 260px ville være højden */
+  .order-picks { display: flex; justify-content: center; flex: 1 1 260px; gap: 8px; min-width: 0; }
+  .modal-card:has(.order-picks) #modal-title { text-align: center; }
+  .peek-title { margin: 16px 0 6px; text-align: center; font-weight: 700; }
+  .hand-peeks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+  .hand-peek { --k: .5; position: relative; }
+  .hand-peek > svg { display: block; width: 44px; height: 44px; margin: 0 auto; }
+  .hand-peek:not(:has(.t-card)) { width: 62px; padding: 3px 0; border: 2px solid var(--c); border-radius: 8px; background: #fdfaf3; text-align: center; }
   .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; white-space: normal; text-align: center; }
   .order-pick small { font-weight: 500; }
   .order-pick .order-value { margin-top: auto; white-space: nowrap; }
@@ -1506,7 +1509,6 @@
   .t-fit #turn-box h2 { margin-bottom: 8px; }
   .t-fit .t-act { white-space: normal; }
   .t-fit #turn-controls-area .btn { padding-left: 6px; padding-right: 6px; }
-  .t-fit #turn-box .order-pick.real { --k: .8; }
   .t-fit #table-center .t-sheet + .t-sheet { margin-top: 8px; }
   .t-fit .t-piles { flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11px; }
   .t-fit .t-piles .t-card { --k: .54; }
@@ -1547,6 +1549,28 @@
   .fit-tall .t-piles { flex: none; margin: 0; }
   .no-piles.t-fit .t-piles { display: none; }
   .fit-wide #table-center .t-sheet, .fit-side #table-center .t-sheet { width: var(--sheet-w); margin-left: auto; margin-right: auto; }
+  .fit-wide.no-log #game-log-box { display: none; }
+  .t-fit.sheets-row:not(.fit-tall) #table-center { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+  .t-fit.sheets-row:not(.fit-tall) #table-center .t-sheet { margin: 0; }
+  .t-fit.sheets-row:not(.fit-tall) .t-piles { flex: 1 0 100%; margin: 0; }
+  /* Vinduernes kanter flugter. Målene kommer fra fitLayout() */
+  .aligned #human-board-area, .aligned .opp-panel { display: flex; flex-direction: column; box-sizing: border-box; }
+  .aligned #human-board-area .t-sheet, .aligned .opp-panel .t-sheet { flex: none; margin: auto !important; }
+  .aligned .opp-panel > :first-child { margin-bottom: 4px; }
+  .aligned:not(.fit-tall) #opponents-area { height: var(--h); grid-auto-rows: minmax(0, 1fr); }
+  .aligned:not(.fit-side) #human-board-area { height: var(--line); }
+  .aligned.fit-wide #game-dock { height: calc(var(--h) - var(--line) - 10px); box-sizing: border-box; }
+  .aligned.fit-wide #turn-box { height: var(--turn-h); box-sizing: border-box; overflow-y: auto; }
+  .aligned.fit-side #human-board-area { height: var(--h); }
+  .aligned.fit-side .game-layout { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .aligned.fit-side #game-dock { height: 100%; max-height: none; box-sizing: border-box; }
+  .aligned.fit-side #table-center { height: auto; }
+  .tight.fit-wide #turn-box h2 { display: none; }
+  .tight.fit-wide #turn-controls-area { flex-flow: row wrap !important; gap: 6px !important; }
+  .tight.fit-wide #turn-controls-area > * { flex: 1 0 100%; }
+  .tight.fit-wide #turn-controls-area > .btn { flex: 1 0 40%; padding-top: 7px; padding-bottom: 7px; }
+  .tight.fit-wide #turn-controls-area .t-act .lg { display: none; }
+  .tight.fit-wide #turn-controls-area .t-act .sm { display: inline; }
   .fit-tall #turn-box { max-height: var(--dock-h); min-height: var(--dock-h); overflow-y: auto; }
   .fit-tall #turn-controls-area { flex-flow: row wrap !important; gap: 6px !important; }
   .fit-tall #turn-controls-area > * { flex: 1 0 100%; }
@@ -1554,7 +1578,6 @@
   .fit-tall #turn-controls-area .btn { padding-top: 7px; padding-bottom: 7px; }
   .fit-tall #turn-controls-area .t-act .lg { display: none; }
   .fit-tall #turn-controls-area .t-act .sm { display: inline; }
-  .fit-tall #turn-box .order-pick.real { --k: .72; }
   .fit-tall #last-events { display: block; height: 40px; margin-bottom: 8px; padding: 3px 12px; overflow: hidden; border-radius: 8px; background: #fff; color: var(--muted); font-size: 12px; line-height: 17px; }
   .fit-tall #last-events div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .fit-tall #last-events div:first-child { color: var(--ink); font-weight: 700; }
@@ -1563,15 +1586,16 @@
   .fit-aim #human-board-area { grid-area: var(--aim-row) / var(--aim-col); }
   .fit-aim .order-status, .fit-aim #human-board-area .lg { display: none; }
   .fit-aim #human-board-area .sm { display: inline; }
-  .fit-aim .opp-panel { align-self: stretch; }
-  .fit-aim.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
-  .fit-aim.fit-wide .game-layout > div:last-child { grid-area: 1 / 3 / span 3; }
-  .fit-aim.fit-wide #game-dock { grid-area: 3 / 1 / auto / span 2; }
-  .fit-aim.fit-side #turn-box { grid-area: 1 / 3 / span 2; }
+  .fit-aim .opp-panel, .aligned.fit-aim.t-fit #human-board-area { align-self: stretch; height: auto; }
+  .fit-aim.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) auto / minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
+  .fit-aim.no-hand.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template-rows: repeat(var(--aim-row), minmax(0, 1fr)); }
+  .fit-aim.fit-wide .game-layout > div:last-child { grid-area: 1 / 3 / -1; }
+  .fit-aim.fit-wide #game-dock { grid-area: calc(var(--aim-row) + 1) / 1 / auto / span 2; }
+  .fit-aim.fit-side #turn-box { grid-area: 1 / 3 / -1; }
   .fit-aim.no-hand #game-dock, .fit-aim.fit-side #table-center, .fit-aim.fit-tall #table-center { display: none; }
-  .fit-aim.fit-tall .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .fit-aim.fit-tall #game-dock { grid-area: 3 / 1; }
-  .fit-aim.fit-tall #turn-box { grid-area: 3 / 2; }
+  .fit-aim.fit-tall .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .fit-aim.fit-tall #game-dock { grid-area: calc(var(--aim-row) + 1) / 1; }
+  .fit-aim.fit-tall #turn-box { grid-area: calc(var(--aim-row) + 1) / 2; }
   /* Onlinerum */
   #room { --c: var(--green); width: min(94vw, 480px); max-height: 94vh; }
   #room p { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
@@ -2638,6 +2662,7 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene.", "När spelet börjar ser du din hand och dina beställningar först när du börjar din tur. Då kan du välja den beställning som passar korten.", "Når spillet begynner, ser du hånden og bestillingene dine først når du starter turen din. Da kan du velge bestillingen som passer til kortene.", "Pelin alussa näet kätesi ja tilauksesi vasta, kun aloitat vuorosi. Silloin voit valita kortteihisi sopivan tilauksen.", "When the game begins, you see your hand and your orders only when you start your turn. Then you can choose the order that suits your cards."],
   ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur.", "När spelet börjar ligger dina kort med baksidan upp tills du börjar din första tur.", "Når spillet begynner, ligger kortene dine med baksiden opp til du starter din første tur.", "Pelin alussa korttisi ovat kuvapuoli alaspäin, kunnes aloitat ensimmäisen vuorosi.", "When the game begins, your cards are face down until you start your first turn."],
   ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger.", "När någon spelar ett busekort mot dig kan du nu se vad det träffar och välja mellan stora rutor med teckningar.", "Når noen spiller et rampekort mot deg, kan du nå se hva det treffer, og velge mellom store felter med tegninger.", "Kun joku pelaa jekkukortin sinua vastaan, näet nyt mihin se osuu ja valitset suurista kuvallisista ruuduista.", "When someone plays a mischief card on you, you can now see what it hits and choose between big picture buttons."],
   // Drillekort mod dig: de store valg
@@ -3506,6 +3531,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.41.2", items: [] }, // vinduernes kanter flugter på iPad og computer, og overskriften på bestillingerne er centreret
+  { v: "2.41.1", items: ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene."] },
   { v: "2.41.0", items: ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur."] },
   { v: "2.40.1", items: [] }, // grøn bund på de felter, rækker og plader, du kan angribe
   { v: "2.40.0", items: ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger."] },
@@ -7198,7 +7225,7 @@ const MOVES = {
   order: { when: 'any', run(p, m) {
     if (!mustPickOrder(p) || !p.offer.includes(m.i)) return false;
     p.order = m.i;
-    renderGameUI();
+    if (G.turnIdx === p.id && G.phase === "ACTION") afterMove(p); else renderGameUI(); // turen fortsætter
   } },
   auto: { when: 'any', run(p, m) {
     p.auto = !!m.on;
@@ -7305,6 +7332,7 @@ function applyMove(seat, m) {
   const { when, run } = MOVES[m.t];
   if (when !== 'any' && (G.turnIdx !== seat || G.players.some(x => x.ask))) return false;
   if (when === 'action' && (G.phase !== "ACTION" || mandatoryCard(p))) return false;
+  if (when !== 'any' && G.phase === "ACTION" && mustPickOrder(p)) return false; // bestillingen vælges før alt andet
   const ok = run(p, m) !== false;
   if (ok && m.t !== 'auto') countStart();
   return ok;
@@ -7528,7 +7556,7 @@ const adventBonus = () => G.opening ? 0 : G.rules.advent[G.day] || 0;
 const cardsToDraw = () => G.opening ? 0 : G.rules.drawPerTurn + adventBonus();
 function humanDrawCards() { send({ t: 'draw' }); }
 function drawForTurn(p) {
-  if (mustPickOrder(p) || (G.phase !== "CHECK_OVEN" && G.phase !== "DRAW")) return false;
+  if (G.phase !== "CHECK_OVEN" && G.phase !== "DRAW") return false;
 
   // Røg i køkkenet, hvis spilleren glemte at tjekke ovnen
   if (!G.ovenChecked && G.useExp && state.smokeRule && hasActiveOvens(p)) {
@@ -7551,7 +7579,7 @@ function drawForTurn(p) {
   logBoth(p, G.opening ? ["▶ Du begynder med dine {0} kort.", p.hand.length]
     : [bonus > 0 ? "🃏 Du trak {0} kort (inkl. +{1} adventsbonus)." : "🃏 Du trak {0} kort.", cnt, bonus], null);
   G.phase = "ACTION";
-  afterMove(p);
+  if (mustPickOrder(p)) renderGameUI(); else afterMove(p); // første tur: vælg bestilling, når du har set din hånd
 }
 
 function getFittingRowsForIngredient(p, ingId) {
@@ -7607,7 +7635,7 @@ function humanPlayMandatory() { send({ t: 'mandatory' }); }
 
 // Læg ingredienser, der kun passer ét sted, hvis spilleren har slået automatisk placering til
 function autoPlaceUnambiguous(p) {
-  if (!p.auto) return;
+  if (!p.auto || mustPickOrder(p)) return;
   if (mandatoryCard(p)) return; // obligatoriske kort først
   let moved = true;
   while (moved) {
@@ -7730,7 +7758,7 @@ function togglePlacing(handIdx) {
 // Hvilket kort lander på feltet, hvis man trykker på det nu? null = feltet kan ikke bruges
 function cardForSlot(cid, si) {
   const p = me();
-  if (G.target || G.turnIdx !== mySeat || G.phase !== "ACTION" || mandatoryCard(p) || othersAsked().length) return null;
+  if (G.target || G.turnIdx !== mySeat || G.phase !== "ACTION" || mustPickOrder(p) || mandatoryCard(p) || othersAsked().length) return null;
   const card = G.placing ? G.placing.card : COOKIE_BY_ID[cid].reqs[si]; // genvej: tryk direkte på feltet
   return canPlace(p, card, cid, si) ? card : null;
 }
@@ -7811,6 +7839,7 @@ function humanClickHandCard(handIdx) {
     return;
   }
   if (othersAsked().length) return;
+  if (mustPickOrder(p)) { notify("Vælg først din hemmelige bestilling."); return; }
   const first = mandatoryCard(p);
   if (first) {
     if (cardId === first) humanPlayMandatory();
@@ -8749,22 +8778,30 @@ function renderNotes() {
   if (list.length) el.lastElementChild.scrollTop = 1e5; // den nyeste
 }
 // Turen meldes én gang med de samme knapper som feltet "Din tur". Den første spiller har lige selv startet spillet og får den ikke i første runde
+// Første tur: vælg bestilling i boksen, hvor du også kan se din hånd
+function orderBoxHTML(p) {
+  const table = tableLook(), count = id => p.hand.filter(c => c === id).length;
+  const hand = CARD_DEFS.filter(c => count(c.id)).map(c => `<span class="hand-peek" data-card="${c.id}" style="--c:${c.color}" role="img" aria-label="${c.title}, ${L("{0} kort", count(c.id))}">
+    ${table ? tableCard(c.id) : `${getCardSVG(c.id, false)}<span class="hand-name">${SHORT_NAME[c.id]}</span>`}${count(c.id) > 1 ? `<span class="hand-count">${count(c.id)}</span>` : ''}</span>`).join('');
+  return `<div class="order-picks">${p.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name}</strong><small>${orderText(ORDER_CARDS[i]).replaceAll(' + ', '<br>')}</small><strong class="order-value">${G.orders[i]} ❤</strong>`}</button>`).join('')}</div><p class="peek-title">${L("Din hånd ({0} kort)", p.hand.length)}</p><div class="hand-peeks">${hand}</div>`;
+}
 function updateBox() {
   if (box === 'other') return;
   const p = me(), key = `${G.opening}${G.day}`;
   const turn = prefs.turn && G.turnIdx === mySeat && (G.phase === "CHECK_OVEN" || G.phase === "DRAW") && !G.players.some(x => x.ask) && !(G.opening && mySeat === 0)
     && (G.turnSeen !== key || box === 'turn');
   // Tegn kun om, når noget er ændret. Ellers kan knappen forsvinde under fingeren, mens de andre spiller
-  const sig = JSON.stringify([lang, turn && [key, G.ovenChecked, mustPickOrder(p)], newNotes().map(n => n.id)]);
+  const order = mustPickOrder(p) && G.turnIdx === mySeat && G.phase === "ACTION" && !G.players.some(x => x.ask);
+  const sig = JSON.stringify([lang, order && [prefs.look, p.hand], turn && [key, G.ovenChecked], newNotes().map(n => n.id)]);
   if (box && sig === boxSig) return;
   boxSig = sig;
-  if (turn) {
+  if (order) {
+    openModal(L("Vælg din hemmelige bestilling"), orderBoxHTML(p), []);
+    box = 'order';
+  } else if (turn) {
     G.turnSeen = key;
     const go = fn => () => { closeModal(); switchTab('play'); fn(); };
-    const wait = mustPickOrder(p);
-    openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}${wait ? ` · ${L("Vælg først din hemmelige bestilling.")}` : ''}</p>`, wait
-      ? [{ label: "OK", primary: true, fn: go(() => {}) }]
-      : [{ label: "Se bordet først", fn: closeModal },
+    openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}</p>`, [{ label: "Se bordet først", fn: closeModal },
         ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
         { label: G.opening ? "▶ Start din tur" : ["Træk {0} kort", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
     box = 'turn';
@@ -8906,8 +8943,8 @@ function fitLayout() {
   let k = Math.max(.56, Math.min(.86, H / 1150)), side = 226, opp = 200, me;
   const height = dockH => (H - dockH - gap - meTop) * SHEET;
   if (tall) {
-    const sheets = G.sheet ? 2 : 1, piles = n + sheets < 4, unit = Math.min(260, (W - gap * (n + sheets)) / (n + sheets + (piles ? .9 : 0)));
-    opp = Math.min(unit - 14, H * .16 * SHEET);
+    const sheets = G.sheet ? 2 : 1, piles = n + sheets < 3, unit = Math.min(260, (W - gap * (n + sheets)) / (n + sheets + (piles ? .9 : 0)));
+    opp = Math.min(piles ? unit - 14 : (W - gap * n - 8 - sheets * 44) / (n + sheets) - 14, H * .16 * SHEET);
     side = Math.min(unit * sheets + 8 * (sheets - 1) + (piles ? 215 : 0), W * .55);
     k = Math.min(.8, k);
     me = Math.min(W - 18, (H - dock(k) - 2 * gap - meTop - opp / SHEET - oppTop) * SHEET);
@@ -8928,6 +8965,7 @@ function fitLayout() {
   }
   if (me < 380) { show(''); return; }
   const aim = show(fitMode), dockH = dock(k);
+  tab.classList.remove('aligned', 'tight'); // mål først vinduerne i deres egen højde
   if (aim) {
     const rows = Math.ceil((n + 1) / 2);
     const size = hand => Math.min((W - gap - (tall ? 0 : side + gap)) / 2 - 18, ((H - hand - gap * (rows - 1)) / rows - 48) * SHEET);
@@ -8946,13 +8984,34 @@ function fitLayout() {
     if (used > H) css('--me-w', me - (used - H) * SHEET - 1);
   }
   if (!tall) {
-    const turn = high('turn-box'), sheets = G.sheet ? 2 : 1, PILES = 128;
-    if (fitMode === 'side') css('--dock-h', Math.min(CARD_H * k * 2 + 84, H - turn - gap));
-    // Pladsen til kalender, scoreboard og bunker, når loggen eller hånden har fået sit
-    const left = H - turn - gap - (fitMode === 'side' ? high('game-dock') + gap : 102) - 8 * (sheets - 1);
-    const piles = left - sheets * 110 / SHEET > PILES;
-    tab.classList.toggle('no-piles', !piles);
-    css('--sheet-w', Math.max(110, Math.min(side, (left - (piles ? PILES : 0)) / sheets * SHEET)));
+    const sheets = G.sheet ? 2 : 1, LOG = 70, wide = fitMode === 'wide', hand = !tab.classList.contains('no-hand');
+    let turn = high('turn-box');
+    if (!wide) css('--dock-h', Math.min(CARD_H * k * 2 + 84, H - turn - gap));
+    // Vinduerne flugter: pladen slutter ud for scoreboardet, hånden og loggen begynder og slutter samme sted, og alle søjler når bunden.
+    // Kalender og scoreboard fylder hele bredden. Kan de ikke stå under hinanden, står de ved siden af hinanden
+    const stack = sheets * (side / SHEET + 8) - 8, rowH = (side - 8) / 2 / SHEET;
+    const top = wide && hand ? H - gap - dockH : H - (wide ? gap + LOG : 0); // så langt ned kan linjen højst ligge
+    if (wide && turn + gap + stack > top) { tab.classList.add('tight'); turn = high('turn-box'); }
+    const left = H - turn - gap - (wide ? 0 : aim ? 0 : high('game-dock') + gap), row = sheets > 1 && left < stack && (wide || !aim);
+    const base = row ? rowH : stack, log = wide && turn + gap + base <= top;
+    css('--sheet-w', row ? (side - 8) / 2 : Math.max(110, Math.min(side, left * SHEET)));
+    tab.classList.toggle('sheets-row', row);
+    tab.classList.toggle('no-log', !log);
+    tab.classList.remove('no-piles'); // bunkerne vises, hvis der er plads
+    if (document.getElementById('table-center').scrollHeight > Math.ceil(log ? top - turn - gap : left)) tab.classList.add('no-piles');
+    const mid = high('table-center');
+    css('--h', H);
+    const line = !hand ? turn + gap + mid + 2 : aim ? top : Math.min(top, Math.max(high('human-board-area'), turn + gap + mid));
+    css('--line', line);
+    css('--turn-h', (log ? line : H) - gap - mid);
+    tab.classList.toggle('aligned', wide || aim || left >= base);
+  } else {
+    // Kalender og scoreboard bliver lige så høje som modstandernes plader, og din plade fylder resten af højden
+    const oppH = aim ? 0 : high('opponents-area'), sheets = G.sheet ? 2 : 1;
+    if (!aim && tab.classList.contains('no-piles')) css('--mid-w', Math.min(W - n * (opp + 14 + gap), sheets * (oppH * SHEET + 8) - 8));
+    css('--h', H);
+    css('--line', H - oppH - dockH - 2 * gap);
+    tab.classList.add('aligned');
   }
   // Mange kort på hånden overlapper som en vifte
   const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = cards.clientWidth - 12, w = CARD_W * k + 6;
@@ -9010,7 +9069,7 @@ function tableBoardHTML(o, live) {
   }).join('');
   return `<div class="t-sheet"><div class="t-in t-board"><div class="board-frame has-art">${face('plade', () => boardArtHTML(false))}${rows}</div></div></div>`;
 }
-const canActNow = () => G.turnIdx === mySeat && G.phase === 'ACTION' && !othersAsked().length && !mandatoryCard(me());
+const canActNow = () => G.turnIdx === mySeat && G.phase === 'ACTION' && !othersAsked().length && !mustPickOrder(me()) && !mandatoryCard(me());
 const ovenButtonText = cid => G.clocks[cid] === 0 ? L("🍪 Bag færdig nu") : L("🔥 Sæt i ovn ({0} ur)", G.clocks[cid]);
 // Kalender, scoreboard, bunker og din egen bestilling midt på bordet
 function renderTableCenter() {
@@ -9100,7 +9159,7 @@ function renderGameUI() {
   // Din egen plade
   if (G.placing && (G.turnIdx !== mySeat || G.phase !== "ACTION" || h.hand[G.placing.idx] !== G.placing.card)) G.placing = null;
   const waiting = othersAsked(); // spillet venter på svar fra en anden
-  const myAction = G.turnIdx === mySeat && G.phase === 'ACTION' && !waiting.length;
+  const myAction = G.turnIdx === mySeat && G.phase === 'ACTION' && !waiting.length && !mustPickOrder(h);
   const hRows = COOKIE_DEFS.map(ck => {
     const slots = ck.reqs.map((req, idx) => {
       const val = h.rows[ck.id][idx];
@@ -9152,7 +9211,7 @@ function renderGameUI() {
     const cls = [
       (G.placing && G.placing.card === cid) || (T && T.card === cid) ? 'selected' : '',
       must ? 'must' : '',
-      !myAction || (firstCard && !must) ? 'dim' : '', table && counts[cid] > 1 ? 'many' : ''
+      (!myAction && !mustPickOrder(h)) || (firstCard && !must) ? 'dim' : '', table && counts[cid] > 1 ? 'many' : ''
     ].join(' ');
     return `<button type="button" class="hand-card-btn ${cls}" data-card="${cid}" style="--c:${def.color}" title="${def.title}${def.text ? ': ' + def.text : ''}"
       aria-label="${def.title}, ${L("{0} kort", counts[cid])}" onclick="humanClickHandCard(${h.hand.indexOf(cid)})">
@@ -9162,7 +9221,7 @@ function renderGameUI() {
     </button>`;
   }).join('');
 
-  // I første runde ligger kortene med bagsiden opad, til du starter din tur
+  // I første runde ligger kortene med bagsiden opad, til du starter din tur. Så vælger du også din bestilling
   const faceDown = G.opening && (G.turnIdx < mySeat || (G.turnIdx === mySeat && G.phase !== 'ACTION'));
   const backsHTML = h.hand.map(() => `<span class="hand-card-btn back">${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="hand-art">🃏</span>'}</span>`).join('');
 
@@ -9189,8 +9248,8 @@ function renderGameUI() {
   if (G.phase === "GAME_OVER") {
     ctrl.innerHTML = net && !net.host ? `<div style="color:var(--muted); font-weight:600;">${L("⏳ Værten kan starte et nyt spil.")}</div>`
       : `<button class="btn btn-green" onclick="playAgain()">${L("🎲 Spil igen")}</button>`;
-  } else if (mustPickOrder(h)) {
-    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name}</strong><small>${orderText(ORDER_CARDS[i]).replaceAll(' + ', '<br>')}</small><strong class="order-value">${G.orders[i]} ❤</strong>`}</button>`).join('')}</div>`;
+  } else if (mustPickOrder(h) && !faceDown) { // vælges i boksen, som updateBox() åbner
+    ctrl.innerHTML = `<div style="color:var(--muted); font-weight:600; text-align:center;">📜 ${L("Vælg din hemmelige bestilling")}</div>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
       ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
