@@ -1575,6 +1575,9 @@
   .home-steps li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.4; }
   .home-steps svg { flex: none; width: 46px; height: 46px; padding: 9px; border-radius: 11px; background: #eef1f5; fill: none; stroke: #0a6cff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .home-note { margin: 0 0 14px; padding: 9px 12px; border-left: 4px solid var(--gold); background: var(--cream); font-size: 13.5px; line-height: 1.4; }
+  #stats { --c: var(--gold); }
+  #stats p { margin: 12px 0; font-size: 14.5px; line-height: 1.45; }
+  #stats .chk-label { margin: 14px 0; font-size: 15px; }
   /* Lær spillet */
   #tutorial { --c: var(--green); width: min(94vw, 520px); max-height: 94vh; }
   .tut-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
@@ -2535,7 +2538,7 @@
 
 </main>
 
-<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
+<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="stats-btn" onclick="openStats()" hidden>Statistik</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -2551,6 +2554,7 @@
 <dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
 <dialog id="tutorial" oncancel="event.preventDefault(); tutClose()" class="info-dlg no-print" aria-labelledby="tut-title"></dialog>
 <dialog id="home-guide" class="info-dlg no-print" aria-labelledby="home-title"></dialog>
+<dialog id="stats" class="info-dlg no-print" aria-labelledby="stats-title"></dialog>
 <dialog id="rules-dlg" class="info-dlg no-print" aria-labelledby="rules-title"></dialog>
 <dialog id="feedback" class="info-dlg no-print" aria-labelledby="feedback-title"></dialog>
 <dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
@@ -2572,6 +2576,12 @@ const I18N_ROWS = [
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
+  // Statistik
+  ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
+  ["Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök och språk, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk og språk, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit ja kieli, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits and language, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
+  ["Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.", "Namn, rumskoder och dina egna siffror skickas inte, och inga cookies används. Siffrorna samlas hos <strong>GoatCounter</strong>, som inte sparar din IP-adress.", "Navn, romkoder og dine egne tall blir ikke sendt, og det brukes ingen informasjonskapsler. Tallene samles hos <strong>GoatCounter</strong>, som ikke lagrer IP-adressen din.", "Nimiä, huonekoodeja tai omia lukujasi ei lähetetä, eikä evästeitä käytetä. Luvut kerää <strong>GoatCounter</strong>, joka ei tallenna IP-osoitettasi.", "Names, room codes and your own numbers are not sent, and no cookies are used. The numbers are collected by <strong>GoatCounter</strong>, which does not store your IP address."],
+  ["Tæl mig med", "Räkna med mig", "Tell meg med", "Laske minut mukaan", "Count me in"],
+  ["Din browser beder om ikke at blive sporet, så du tælles ikke med.", "Din webbläsare ber om att inte bli spårad, så du räknas inte med.", "Nettleseren din ber om å ikke bli sporet, så du telles ikke med.", "Selaimesi pyytää, ettei sinua seurata, joten sinua ei lasketa mukaan.", "Your browser asks not to be tracked, so you are not counted."],
   // Hjemmeskærm på iPhone og iPad
   ["Føj til hjemmeskærmen", "Lägg till på hemskärmen", "Legg til på Hjem-skjermen", "Lisää Koti-valikkoon", "Add to your Home Screen"],
   ["Få Juleknas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.", "Få Julknas som ikon på din iPhone eller iPad, så är spelet bara ett tryck bort.", "Få Juleknas som ikon på iPhone eller iPad, så er spillet bare ett trykk unna.", "Lisää Meni pipariksi kuvakkeeksi iPhoneen tai iPadiin, niin peli on yhden napautuksen päässä.", "Get Christmas Crunch as an icon on your iPhone or iPad, so the game is just one tap away."],
@@ -3337,6 +3347,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
   { v: "2.28.0", items: ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden."] },
   { v: "2.27.0", items: ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden."] },
   { v: "2.26.0", items: ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst."] },
@@ -5745,7 +5756,10 @@ function drawPrintSheets(all) {
   fitPreview();
 }
 
+const PRINT_NAMES = { portrait: 'kort og regler', landscape: 'plader og kalender', report: 'rapport til producent', a3: 'plader A3', rules: 'regler A5' };
+const countPrint = () => count('Print: ' + (printSample ? 'prøveark' : PRINT_NAMES[getPrintOrient()] || 'andet'));
 function triggerDirectPrint() {
+  countPrint();
   let opened = false;
   const mark = () => { opened = true; };
   window.addEventListener('beforeprint', mark, { once: true });
@@ -5766,6 +5780,7 @@ function openCleanPrintWindow() {
     notify("Pop-up blev blokeret af browseren – brug knappen 'Udskriv / Gem som PDF' eller tillad ny fane.");
     return;
   }
+  countPrint();
   win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
@@ -6253,6 +6268,7 @@ function stratTableHTML(res) {
     <p class="heart-note">${L("Vinder = hvor ofte en spiller med strategien vinder. {0}% er lige godt med de andre.", (100 / res.nPlayers).toFixed(0))}</p>`;
 }
 function tryStrategy() {
+  count('Strategi: prøvet');
   const others = ["balanced", "big", "fast", "peaceful"].filter(id => id !== stratSel).slice(0, 3);
   document.getElementById('strat-result').innerHTML = stratTableHTML(runMonteCarlo(2000, 4, true, [stratSel, ...others]));
 }
@@ -6600,6 +6616,7 @@ function fmtDelta(val, baseVal, unit) {
 }
 
 function runSimulationUI() {
+  count('Test: kørt');
   const useExp = !isSimple();
   const nPlayers = parseInt(document.getElementById('sim-players').value, 10) || 4;
   const mode = document.getElementById('sim-strats').value;
@@ -7008,7 +7025,9 @@ function applyMove(seat, m) {
   const { when, run } = MOVES[m.t];
   if (when !== 'any' && (G.turnIdx !== seat || G.players.some(x => x.ask))) return false;
   if (when === 'action' && (G.phase !== "ACTION" || mandatoryCard(p))) return false;
-  return run(p, m) !== false;
+  const ok = run(p, m) !== false;
+  if (ok && m.t !== 'auto') countStart();
+  return ok;
 }
 function send(m) {
   if (!G.remote) return applyMove(mySeat, m);
@@ -7985,6 +8004,7 @@ function playAICard(ai, a, next) {
 const orderHearts = p => G.orders && orderDone(p) ? G.orders[p.order] : 0;
 const finalHearts = p => heartSum(p.tin) + orderHearts(p);
 function finishWholeGame() {
+  if (G.counted) count('Spil færdigt: ' + G.counted);
   G.phase = "GAME_OVER";
   G.smokeOpportunity = null;
   G.players.forEach(p => {
@@ -8072,6 +8092,54 @@ function startWelcomeGame() {
   playAgain();
   window.scrollTo(0, 0);
 }
+/* ---- Anonym statistik ----
+   Hændelserne tælles hos GoatCounter. STATS_CODE er navnet på kontoen (<navn>.goatcounter.com). Er det tomt, sendes intet.
+   Navnene herunder kan ses i oversigten. De må aldrig indeholde noget, brugeren selv har skrevet */
+const STATS_CODE = "";
+const STATS_HOST = "tjoenk.github.io"; // kopier og lokale udgaver tælles ikke
+const noTrack = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+const statsOff = () => { try { return localStorage.getItem('juleknas_statistik') === 'nej'; } catch (e) { return false; } };
+function count(name) {
+  if (!STATS_CODE || location.hostname !== STATS_HOST || noTrack || statsOff()) return;
+  const q = name === '/' ? { p: '/', t: 'Besøg' } : { p: name, t: name, e: 'true' };
+  try {
+    fetch(`https://${STATS_CODE}.goatcounter.com/count?${new URLSearchParams({ ...q, rnd: Math.random().toString(36).slice(2, 8) })}`,
+      { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+// Et spil tælles hos værten, når det første menneske gør noget. Siden lægger nemlig selv et spil klar, hver gang den åbnes
+function countStart() {
+  if (G.counted) return;
+  const key = G.edition, std = presetDeck(key), deck = editionDeck(key), diff = (...ks) => ks.some(k => !sameMap(deck[k], std[k]));
+  const rk = key === 'generous_base' ? 'baseRules' : 'expRules', a = state[rk], b = PRESETS[key][rk], humans = G.players.filter(p => !p.isAI).length;
+  const own = Object.entries({
+    'antal kort': diff('baseCounts', 'expCounts', 'recipeCounts'),
+    'kagernes værdi': diff('recipeHearts'),
+    'bagetid': diff('recipeClocks'),
+    'kort pr. tur': a.startHand !== b.startHand || a.drawPerTurn !== b.drawPerTurn || !sameMap(a.advent, b.advent),
+    'særregler': rk === 'expRules' && (!state.smokeRule || !state.risenDoor || !state.risenChain),
+    'scoreboard': !!G.sheet,
+    'åbne point': !!G.openUntil,
+    'senere startdato': G.startDay !== 1
+  }).filter(([, on]) => on);
+  G.counted = [EDITIONS[key].short, humans > 1 ? 'online' : 'mod computer', own.length ? 'tilpasset' : 'standard'].join(', ');
+  count('Spil startet: ' + G.counted);
+  own.forEach(([k]) => count('Tilpasset: ' + k));
+  count(`Spillere: ${G.players.length}, heraf ${humans} ${humans > 1 ? 'mennesker' : 'menneske'}`);
+  count('Udseende: ' + (tableLook() ? 'det printede spil' : 'skærmspil'));
+}
+function openStats() {
+  const el = document.getElementById('stats');
+  el.innerHTML = `<h3 id="stats-title" tabindex="-1" autofocus>${L("Statistik")}</h3>
+    <p>${L("Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.")}</p>
+    <p>${L("Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.")}</p>
+    ${noTrack ? `<p><strong>${L("Din browser beder om ikke at blive sporet, så du tælles ikke med.")}</strong></p>`
+      : `<label class="chk-label"><input type="checkbox" role="switch" class="switch" ${statsOff() ? '' : 'checked'} onchange="setStats(this.checked)"><strong>${L("Tæl mig med")}</strong></label>`}
+    <button type="button" class="btn btn-green" onclick="document.getElementById('stats').close()">${L("Luk")}</button>`;
+  el.showModal();
+}
+function setStats(on) { try { if (on) localStorage.removeItem('juleknas_statistik'); else localStorage.setItem('juleknas_statistik', 'nej'); } catch (e) {} }
+
 /* ---- Guide: føj siden til hjemmeskærmen på iPhone og iPad (iPad udgiver sig for at være en Mac) ---- */
 if (!navigator.standalone && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) document.documentElement.classList.add('ios');
 function openHomeGuide() {
@@ -8133,8 +8201,10 @@ function openTutorial(from = '') {
     <h3 id="tut-title" tabindex="-1" autofocus></h3><p id="tut-text" role="status"></p><div id="tut-stage"></div><div class="tut-nav"></div>`;
   tutGo(0);
   document.getElementById('tutorial').showModal();
+  count('Øvelse: startet');
 }
 function tutGo(step) {
+  if (step === TUT_STEPS.length - 1 && !tut.done) { tut.done = true; count('Øvelse: gennemført'); }
   Object.assign(tut, { step, n: 0, laid: [], hint: false });
   renderTutorial();
   document.getElementById('tutorial').scrollTop = 0;
@@ -9041,12 +9111,14 @@ function broadcastRoom() {
 }
 function createRoom() {
   if (!saveName()) return;
+  count('Online: rum oprettet');
   enterRoom({ host: true, code: randomCode(5), me: 'host', name: myName });
 }
 function joinRoom() {
   if (!saveName()) return;
   const code = joinCode.trim().toUpperCase();
   if (!/^[A-Z2-9]{5}$/.test(code)) { roomError = L("Skriv koden på 5 tegn."); renderRoom(); document.getElementById('room-code').focus(); return; }
+  count(invited ? 'Online: gæst via link' : 'Online: gæst med kode');
   enterRoom({ host: false, code, me: randomCode(12), name: myName });
 }
 function saveName() {
@@ -9196,6 +9268,9 @@ window.addEventListener('DOMContentLoaded', () => {
   checkVersion(returning);
   loadArt();
   resumeRoom();
+  document.getElementById('stats-btn').hidden = !STATS_CODE;
+  count('/');
+  count('Sprog: ' + LANGS.find(l => l[0] === lang)[2]);
 });
 </script>
 </body>
