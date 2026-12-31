@@ -948,7 +948,7 @@
   .mini-rule-table th { background: #f0ebe1; }
   .bw-mode .mini-rule-table th { background: #eee !important; }
   /* Rapport til producent: kun rapporten og dens valg vises */
-  html:not(.producent) .report-only, .producent :is(.nav-tabs, .view-switch, .workshop-left, .print-toolbar .not-report, .app-footer > button, #games-played) { display: none !important; }
+  html:not(.producent) .report-only, .producent :is(.nav-tabs, .view-switch, .workshop-left, .print-toolbar .not-report, .app-footer > button, .site-count) { display: none !important; }
   .producent .workshop-grid { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin: 0 auto; }
   .producent #workshop-main .workshop-right { display: block; }
   .producent .brand-title { display: flex; }
@@ -1685,7 +1685,7 @@
   @media (max-width: 480px) { .rules-top .seg { order: 1; flex: 1 0 100%; } .rules-top .seg button { flex: 1; } }
   .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
   .app-footer p { margin: 0; padding: 0 12px 4px; font-size: 11px; line-height: 1.5; color: var(--muted); }
-  #games-played { font-size: 13px; font-weight: 700; color: var(--green); }
+  .app-footer .site-count { font-size: 13px; font-weight: 700; color: var(--green); }
   .app-footer p span { white-space: nowrap; }
   .app-footer button { padding: 6px 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
   .app-footer button:hover { text-decoration: underline; }
@@ -2568,7 +2568,8 @@
 </main>
 
 <footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="stats-btn" onclick="openStats()" hidden>Statistik</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
-  <p id="games-played" hidden></p>
+  <p id="visits" class="site-count" hidden></p>
+  <p id="games-played" class="site-count" hidden></p>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span> · <span>Graphics by Nano Banana 3</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -2620,6 +2621,7 @@ const I18N_ROWS = [
   ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Du får ett meddelande när det är din tur och kan dra kort direkt. Det gäller även online.", "Du får beskjed når det er din tur, og kan trekke kort med en gang. Det gjelder også på nett.", "Saat ilmoituksen, kun on sinun vuorosi, ja voit nostaa kortit heti. Tämä toimii myös verkkopelissä.", "You get a message when it's your turn and can draw cards right away. This also works online."],
   ["Bliver du angrebet uden at kunne forsvare dig, samles det i én besked, og spillet fortsætter imens.", "Om du blir angripen utan att kunna försvara dig samlas det i ett meddelande, och spelet fortsätter under tiden.", "Blir du angrepet uten å kunne forsvare deg, samles det i én beskjed, og spillet fortsetter imens.", "Jos sinua vastaan hyökätään etkä voi puolustautua, tapahtumat kootaan yhteen ilmoitukseen ja peli jatkuu.", "If you are attacked and cannot defend yourself, it is gathered in one message while the game goes on."],
   // Statistik
+  ["👣 Besøg på siden: {0}", "👣 Besök på sidan: {0}", "👣 Besøk på siden: {0}", "👣 Käyntejä sivulla: {0}", "👣 Visits to this site: {0}"],
   ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
   ["Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök och språk, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk og språk, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit ja kieli, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits and language, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
@@ -3436,6 +3438,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.38.0", items: [] }, // antal besøg nederst på siden
   { v: "2.37.0", items: ["Bestillingerne giver nu ❤ efter, hvor svære de er. Den sværeste, Naboens kaffebord, giver 24 ❤, og den letteste, Bedstes kagefad, giver 14 ❤. Har du printet kortene, skal bestillingerne printes igen."] },
   { v: "2.36.0", items: ["Under Test kan du nu læse, hvordan reglerne er testet: 285.000 partier, med tal for startplads, strategier, regler og bestillinger."] },
   { v: "2.35.5", items: [] }, // hver kage på sin egen linje, når du vælger bestilling, og rødt ❤ på den valgte
@@ -3668,7 +3671,7 @@ function applyLang() {
   if (lastSimResult) renderSimResults();
   renderStudy();
   renderBaselineInfo();
-  renderGamesPlayed();
+  renderSiteCounts();
   if (G) renderGameUI();
 }
 
@@ -8293,21 +8296,29 @@ function count(name) {
       { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
   } catch (e) {}
 }
-// Tallet nederst på siden. Kræver "Allow adding visitor counts on your website" i GoatCounter. GoatCounter opdaterer det hver halve time
+// Tallene nederst på siden. Kræver "Allow adding visitor counts on your website" i GoatCounter. GoatCounter opdaterer dem hver halve time
 const ALL_GAMES = 'Spil i alt', GAMES_MIN = 100; // færre spil vises ikke
-let gamesPlayed = 0;
-function renderGamesPlayed() {
-  const el = document.getElementById('games-played');
-  el.hidden = gamesPlayed < GAMES_MIN;
-  el.textContent = !el.hidden ? L("🎄 Spil spillet på siden: {0}", gamesPlayed.toLocaleString(document.documentElement.lang)) : '';
+let gamesPlayed = 0, visits = 0;
+function renderSiteCounts() {
+  const show = (id, n, min, text) => {
+    const el = document.getElementById(id);
+    el.hidden = n < min;
+    el.textContent = el.hidden ? '' : L(text, n.toLocaleString(document.documentElement.lang));
+  };
+  show('visits', visits, 1, "👣 Besøg på siden: {0}");
+  show('games-played', gamesPlayed, GAMES_MIN, "🎄 Spil spillet på siden: {0}");
 }
-async function loadGamesPlayed() {
-  if (!statsOn()) return;
+async function loadCount(name) {
   try {
-    const res = await fetch(`https://${STATS_CODE}.goatcounter.com/counter/${encodeURIComponent(ALL_GAMES)}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (res.ok) gamesPlayed = +String((await res.json()).count).replace(/\D/g, '') || 0; // tallet kommer med tusindtalsskilletegn
-  } catch (e) {} // intet svar: linjen vises ikke
-  renderGamesPlayed();
+    const res = await fetch(`https://${STATS_CODE}.goatcounter.com/counter/${encodeURIComponent(name)}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (res.ok) return +String((await res.json()).count).replace(/\D/g, '') || 0; // tallet kommer med tusindtalsskilletegn
+  } catch (e) {}
+  return 0; // intet svar: linjen vises ikke
+}
+async function loadSiteCounts() {
+  if (!statsOn()) return;
+  [visits, gamesPlayed] = await Promise.all([loadCount('/'), loadCount(ALL_GAMES)]);
+  renderSiteCounts();
 }
 // Et spil tælles hos værten, når det første menneske gør noget. Siden lægger nemlig selv et spil klar, hver gang den åbnes
 function countStart() {
@@ -9519,7 +9530,7 @@ window.addEventListener('DOMContentLoaded', () => {
   resumeRoom();
   document.getElementById('stats-btn').hidden = !STATS_CODE;
   count('/');
-  loadGamesPlayed();
+  loadSiteCounts();
   count('Sprog: ' + LANGS.find(l => l[0] === lang)[2]);
 });
 </script>
