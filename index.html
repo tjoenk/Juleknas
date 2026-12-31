@@ -1659,6 +1659,7 @@
   @media (max-width: 480px) { .rules-top .seg { order: 1; flex: 1 0 100%; } .rules-top .seg button { flex: 1; } }
   .app-footer { padding: 0 0 calc(var(--dock, 0px) + 8px); text-align: center; }
   .app-footer p { margin: 0; padding: 0 12px 4px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  #games-played { font-size: 13px; font-weight: 700; color: var(--green); }
   .app-footer p span { white-space: nowrap; }
   .app-footer button { padding: 6px 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
   .app-footer button:hover { text-decoration: underline; }
@@ -2539,6 +2540,7 @@
 </main>
 
 <footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" class="ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="stats-btn" onclick="openStats()" hidden>Statistik</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
+  <p id="games-played" hidden></p>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -2577,6 +2579,8 @@ const I18N_ROWS = [
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Statistik
+  ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
+  ["Nederst på siden kan du se, hvor mange spil der er spillet.", "Längst ner på sidan kan du se hur många spel som har spelats.", "Nederst på siden kan du se hvor mange spill som er spilt.", "Sivun alareunasta näet, kuinka monta peliä on pelattu.", "At the bottom of the page you can see how many games have been played."],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
   ["Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök och språk, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk og språk, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit ja kieli, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits and language, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
   ["Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.", "Namn, rumskoder och dina egna siffror skickas inte, och inga cookies används. Siffrorna samlas hos <strong>GoatCounter</strong>, som inte sparar din IP-adress.", "Navn, romkoder og dine egne tall blir ikke sendt, og det brukes ingen informasjonskapsler. Tallene samles hos <strong>GoatCounter</strong>, som ikke lagrer IP-adressen din.", "Nimiä, huonekoodeja tai omia lukujasi ei lähetetä, eikä evästeitä käytetä. Luvut kerää <strong>GoatCounter</strong>, joka ei tallenna IP-osoitettasi.", "Names, room codes and your own numbers are not sent, and no cookies are used. The numbers are collected by <strong>GoatCounter</strong>, which does not store your IP address."],
@@ -3347,6 +3351,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.30.0", items: ["Nederst på siden kan du se, hvor mange spil der er spillet."] },
   { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
   { v: "2.28.0", items: ["På iPhone og iPad: En lille guide viser, hvordan du føjer Juleknas til hjemmeskærmen. Find den under ⚙️ og nederst på siden."] },
   { v: "2.27.0", items: ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden."] },
@@ -3565,6 +3570,7 @@ function applyLang() {
   renderPrintPreview();
   if (lastSimResult) renderSimResults();
   renderBaselineInfo();
+  renderGamesPlayed();
   if (G) renderGameUI();
 }
 
@@ -8099,13 +8105,30 @@ const STATS_CODE = "tjoenk";
 const STATS_HOST = "tjoenk.github.io"; // kopier og lokale udgaver tælles ikke
 const noTrack = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 const statsOff = () => { try { return localStorage.getItem('juleknas_statistik') === 'nej'; } catch (e) { return false; } };
+const statsOn = () => !!STATS_CODE && location.hostname === STATS_HOST && !noTrack && !statsOff();
 function count(name) {
-  if (!STATS_CODE || location.hostname !== STATS_HOST || noTrack || statsOff()) return;
+  if (!statsOn()) return;
   const q = name === '/' ? { p: '/', t: 'Besøg' } : { p: name, t: name, e: 'true' };
   try {
     fetch(`https://${STATS_CODE}.goatcounter.com/count?${new URLSearchParams({ ...q, rnd: Math.random().toString(36).slice(2, 8) })}`,
       { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => {});
   } catch (e) {}
+}
+// Tallet nederst på siden. Kræver "Allow adding visitor counts on your website" i GoatCounter. GoatCounter opdaterer det hver halve time
+const ALL_GAMES = 'Spil i alt';
+let gamesPlayed = 0;
+function renderGamesPlayed() {
+  const el = document.getElementById('games-played');
+  el.hidden = !gamesPlayed;
+  el.textContent = gamesPlayed ? L("🎄 Spil spillet på siden: {0}", gamesPlayed.toLocaleString(document.documentElement.lang)) : '';
+}
+async function loadGamesPlayed() {
+  if (!statsOn()) return;
+  try {
+    const res = await fetch(`https://${STATS_CODE}.goatcounter.com/counter/${encodeURIComponent(ALL_GAMES)}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (res.ok) gamesPlayed = +String((await res.json()).count).replace(/\D/g, '') || 0; // tallet kommer med tusindtalsskilletegn
+  } catch (e) {} // intet svar: linjen vises ikke
+  renderGamesPlayed();
 }
 // Et spil tælles hos værten, når det første menneske gør noget. Siden lægger nemlig selv et spil klar, hver gang den åbnes
 function countStart() {
@@ -8123,6 +8146,7 @@ function countStart() {
     'senere startdato': G.startDay !== 1
   }).filter(([, on]) => on);
   G.counted = [EDITIONS[key].short, humans > 1 ? 'online' : 'mod computer', own.length ? 'tilpasset' : 'standard'].join(', ');
+  count(ALL_GAMES);
   count('Spil startet: ' + G.counted);
   own.forEach(([k]) => count('Tilpasset: ' + k));
   count(`Spillere: ${G.players.length}, heraf ${humans} ${humans > 1 ? 'mennesker' : 'menneske'}`);
@@ -9270,6 +9294,7 @@ window.addEventListener('DOMContentLoaded', () => {
   resumeRoom();
   document.getElementById('stats-btn').hidden = !STATS_CODE;
   count('/');
+  loadGamesPlayed();
   count('Sprog: ' + LANGS.find(l => l[0] === lang)[2]);
 });
 </script>
