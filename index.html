@@ -15,7 +15,7 @@
   /* iPhone må ikke selv gøre teksten større. Det ødelægger arkenes mål */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* Sidens ikoner er emojier, der tegnes af vores egen farveskrift (assets/kilder/ikoner.py). Kan den ikke hentes, vises de almindelige emojier */
-  @font-face { font-family: Juleikoner; src: url(assets/juleikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+25B6, U+267B, U+2699, U+26A0, U+26A1, U+2702, U+270B, U+2714, U+FE0F, U+1F0CF, U+1F1E7, U+1F1E9, U+1F1EA, U+1F1EB, U+1F1EC, U+1F1EE, U+1F1F0, U+1F1F3, U+1F1F4, U+1F1F8, U+1F300, U+1F36A, U+1F36F, U+1F381, U+1F384, U+1F385, U+1F3B2, U+1F3C6, U+1F41E, U+1F446, U+1F451, U+1F465, U+1F475, U+1F4A1, U+1F4A8, U+1F4C5, U+1F4CB, U+1F4CC, U+1F4D6, U+1F4DC, U+1F4E5, U+1F504, U+1F512, U+1F513, U+1F517, U+1F525, U+1F5A8, U+1F608, U+1F648, U+1F6AA, U+1F916, U+1F963, U+1F96B; }
+  @font-face { font-family: Juleikoner; src: url(assets/juleikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+23F3, U+25B6, U+267B, U+2699, U+26A0, U+26A1, U+2702, U+270B, U+2714, U+FE0F, U+1F0CF, U+1F1E7, U+1F1E9, U+1F1EA, U+1F1EB, U+1F1EC, U+1F1EE, U+1F1F0, U+1F1F3, U+1F1F4, U+1F1F8, U+1F300, U+1F36A, U+1F36F, U+1F381, U+1F384, U+1F385, U+1F3B2, U+1F3C6, U+1F41E, U+1F446, U+1F451, U+1F465, U+1F475, U+1F4A1, U+1F4A8, U+1F4C5, U+1F4CB, U+1F4CC, U+1F4D6, U+1F4DC, U+1F4E5, U+1F504, U+1F512, U+1F513, U+1F517, U+1F525, U+1F5A8, U+1F608, U+1F648, U+1F6AA, U+1F916, U+1F963, U+1F96B; }
   @font-face { font-family: Juletitel; font-weight: 700; src: url(assets/juleknas-bold.woff2) format('woff2'); }
   :root {
     --bg: #f6f1e7;
@@ -1550,7 +1550,8 @@
   /* Velkomst */
   #welcome { max-height: 94vh; --c: var(--accent); width: min(94vw, 500px); }
   #welcome h3 { font-family: Juleikoner, Georgia, serif; font-size: 23px; line-height: 1.15; color: var(--green); display: flex; align-items: center; gap: 10px; }
-  #welcome h3 img { flex: none; margin: -4px 0; }
+  .logo-title { display: flex; align-items: center; gap: 10px; line-height: 1.15; }
+  .logo-title img, #welcome h3 img { flex: none; margin: -4px 0; }
   #welcome p, #welcome ul { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
   #welcome h4 { margin: 14px 0 0; font-size: 14px; }
   #welcome ul { margin-top: 4px; padding-left: 20px; }
@@ -2515,6 +2516,11 @@ const I18N_ROWS = [
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Onlinespil
+  ["Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.", "Spela mot datorn, skriv ut det och spela vid bordet, eller spela online med familj och vänner.", "Spill mot datamaskinen, skriv det ut og spill ved bordet, eller spill på nett med familie og venner.", "Pelaa tietokonetta vastaan, tulosta peli ja pelaa pöydän ääressä tai pelaa verkossa perheen ja ystävien kanssa.", "Play against the computer, print it and play at the table, or play online with family and friends."],
+  ["Opret et rum, og del linket. I kan være 2–4 spillere med hver sin telefon eller computer, og computeren kan tage de tomme pladser.", "Skapa ett rum och dela länken. Ni kan vara 2–4 spelare med varsin telefon eller dator, och datorn kan ta de tomma platserna.", "Opprett et rom, og del lenken. Dere kan være 2–4 spillere med hver sin telefon eller datamaskin, og datamaskinen kan ta de tomme plassene.", "Luo huone ja jaa linkki. Pelaajia voi olla 2–4, jokaisella oma puhelin tai tietokone, ja tietokone voi täyttää tyhjät paikat.", "Create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats."],
+  ["Du er inviteret til Juleknas!", "Du är inbjuden till Julknas!", "Du er invitert til Juleknas!", "Sinut on kutsuttu peliin Meni pipariksi!", "You are invited to Christmas Crunch!"],
+  ["Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.", "Samla ingredienser, baka julkakor och retas med de andra fram till julafton. Den med flest ❤ vinner. Skriv ditt namn och tryck på Gå med.", "Samle ingredienser, bak julekaker og ert de andre frem til julaften. Den med flest ❤ vinner. Skriv navnet ditt, og trykk på Bli med.", "Kerää aineksia, leivo joululeivonnaisia ja kiusoittele muita jouluaattoon asti. Eniten ❤ kerännyt voittaa. Kirjoita nimesi ja paina Liity.", "Collect ingredients, bake Christmas cookies and tease the others until Christmas Eve. Most ❤ wins. Enter your name and tap Join."],
+  ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst.", "Välkomsten berättar nu om onlinespel, och gäster med en delad länk får en egen välkomst.", "Velkomsten forteller nå om nettspill, og gjester med en delt lenke får sin egen velkomst.", "Tervetulotoivotus kertoo nyt verkkopelistä, ja jaetun linkin saaneet vieraat saavat oman tervetulotoivotuksensa.", "The welcome now covers online play, and guests with a shared link get their own welcome."],
   ["👥 Spil online med andre", "👥 Spela online med andra", "👥 Spill på nett med andre", "👥 Pelaa verkossa muiden kanssa", "👥 Play online with others"],
   ["Spil online", "Spela online", "Spill på nett", "Pelaa verkossa", "Play online"],
   ["Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.", "Spela med 1–3 andra som har varsin telefon eller dator. En skapar ett rum och delar länken.", "Spill med 1–3 andre som har hver sin telefon eller datamaskin. Én oppretter et rom og deler lenken.", "Pelaa 1–3 muun kanssa, jokainen omalla puhelimella tai tietokoneella. Yksi luo huoneen ja jakaa linkin.", "Play with 1–3 others, each on their own phone or computer. One creates a room and shares the link."],
@@ -3227,6 +3233,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.26.0", items: ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst."] },
   { v: "2.25.0", items: ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene."] },
   { v: "2.24.0", items: ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større."] },
   { v: "2.23.1", items: ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede."] },
@@ -7931,12 +7938,13 @@ function openWelcome() {
     <div class="welcome-langs" role="group" aria-label="Language">${LANGS.map(([id, flag, name]) =>
       `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
     <h3 id="welcome-title" tabindex="-1" autofocus><img src="assets/logo.webp" alt="" width="58" height="58">${L("Velkommen til Juleknas!")}</h3>
-    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")}</p>
+    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
     <p class="first-time">${L("<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
     <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>
     <h4>${L("Det kan du her på siden")}</h4>
     <ul>
       <li><strong>${L("Spil")}:</strong> ${L("Spil mod 1–3 computerspillere.")}</li>
+      <li><strong>${L("Spil online")}:</strong> ${L("Opret et rum, og del linket. I kan være 2–4 spillere med hver sin telefon eller computer, og computeren kan tage de tomme pladser.")}</li>
       <li><strong>${L("Kort og print")}:</strong> ${L("Print hele spillet på A4, og spil det ved bordet.")}</li>
       <li><strong>${L("Strategi")}:</strong> ${L("Bestem, hvordan computerspillerne spiller.")}</li>
       <li><strong>${L("Test")}:</strong> ${L("Lad computeren spille hundredvis af partier, og se, om dine regler er i balance.")}</li>
@@ -8889,6 +8897,7 @@ async function shareRoom() {
   if (navigator.share && mobileMQ.matches) { navigator.share({ title: 'Juleknas', url }).catch(() => {}); return; }
   try { await navigator.clipboard.writeText(url); notify("Linket er kopieret."); } catch (e) { prompt(L("Kopiér linket:"), url); }
 }
+let invited = false; // siden er åbnet med et delt link: rummet byder velkommen
 function openRoom() {
   document.querySelectorAll('dialog[open]').forEach(x => { if (x.id !== 'room') x.close(); });
   const el = document.getElementById('room');
@@ -8905,17 +8914,18 @@ function renderRoom() {
   const head = `<h3 id="room-title" tabindex="-1" autofocus>👥 ${L("Spil online")}</h3>`;
   const close = `<button type="button" class="btn" onclick="document.getElementById('room').close()">${L("Luk")}</button>`;
   if (!net) {
-    el.innerHTML = `${head}
-      <p>${L("Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.")}</p>
+    el.innerHTML = `${invited ? `<h3 id="room-title" class="logo-title" tabindex="-1" autofocus><img src="assets/logo.webp" alt="" width="58" height="58">${L("Du er inviteret til Juleknas!")}</h3>
+      <p>${L("Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.")}</p>` : `${head}
+      <p>${L("Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.")}</p>`}
       ${roomError ? `<p class="net-warn" role="alert"><strong>${esc(roomError)}</strong></p>` : ''}
       <label class="fb-field">${L("Dit navn")}<input id="room-name" maxlength="16" autocomplete="nickname" value="${esc(myName)}" oninput="myName = this.value"></label>
       <div class="room-acts">
         ${joinCode ? '' : `<button type="button" class="btn btn-green" onclick="createRoom()">${L("Opret et rum")}</button>`}
-        <label class="fb-field" style="margin:4px 0 0;">${L("Har du fået en kode?")}</label>
+        <label class="fb-field" style="margin:4px 0 0;">${invited ? L("Kode") : L("Har du fået en kode?")}</label>
       </div>
       <div class="room-join"><input id="room-code" maxlength="5" aria-label="${L("Kode")}" autocomplete="off" autocapitalize="characters" value="${esc(joinCode)}" oninput="joinCode = this.value" onkeydown="if (event.key === 'Enter') joinRoom()">
         <button type="button" class="btn ${joinCode ? 'btn-green' : ''}" onclick="joinRoom()">${L("Deltag")}</button></div>
-      <div class="room-acts">${close}</div>`;
+      <div class="room-acts">${invited ? `<button type="button" class="btn" onclick="openRules(currentPreset())">${L("📖 Læs reglerne")}</button>` : ''}${close}</div>`;
     return;
   }
   const status = net.status ? `<p class="room-status" role="status">${L(net.status)}</p>` : '';
@@ -8952,7 +8962,7 @@ function resumeRoom() {
   const code = (new URLSearchParams(location.search).get('rum') || '').toUpperCase().slice(0, 5), saved = roomStore.get();
   if (code) history.replaceState(null, '', location.pathname);
   if (saved && saved.code && (!code || code === saved.code)) { switchTab('play'); enterRoom(saved); openRoom(); }
-  else if (code) { joinCode = code; switchTab('play'); openRoom(); }
+  else if (code) { joinCode = code; invited = true; switchTab('play'); openRoom(); }
 }
 
 /* =========================================================================
