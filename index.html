@@ -1321,9 +1321,10 @@
   #turn-controls-area:has(.order-picks) .place-msg { flex: 1 0 100%; }
   .order-picks { display: flex; flex: 1 1 260px; gap: 8px; min-width: 0; }
   #turn-box .order-picks { flex: none; } /* på computer står de i en kolonne, hvor 260px ville være højden */
-  .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; text-align: left; }
+  .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; white-space: normal; text-align: center; }
   .order-pick small { font-weight: 500; }
-  .order-pick .order-value { color: #c92a2a; align-self: flex-end; margin-top: auto; white-space: nowrap; }
+  .order-pick .order-value { margin-top: auto; white-space: nowrap; }
+  .order-pick .order-value, .score-hearts { color: #c92a2a; }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
   @media screen and (max-width: 700px) { .heart-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; } }
   .mini-row-pill { gap: 6px; min-height: 28px; }
@@ -3374,6 +3375,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.35.4", items: [] }, // røde point på spillepladerne og centreret tekst, når du vælger bestilling
   { v: "2.35.3", items: [] }, // rødt ❤ og tal, når du vælger bestilling
   { v: "2.35.2", items: [] }, // ❤ nederst til højre, når du vælger bestilling
   { v: "2.35.1", items: [] }, // grafikkredit nederst på siden og i de printede regler
@@ -8565,9 +8567,9 @@ function orderStatusHTML() {
 }
 // Det, alle må se om en spillers færdige kager
 function scoreBadge(o) {
-  if (G.phase === "GAME_OVER") return `❤ ${finalHearts(o)}`;
+  if (G.phase === "GAME_OVER") return `<span class="score-hearts">❤ ${finalHearts(o)}</span>`;
   const hidden = o.tin.length - o.open.length;
-  if (G.openUntil > 0) return `❤ ${heartSum(o.open)}${G.day > G.openUntil ? ` + ${L("{0} skjulte", hidden)}` : ''}`;
+  if (G.openUntil > 0) return `<span class="score-hearts">❤ ${heartSum(o.open)}</span>${G.day > G.openUntil ? ` + ${L("{0} skjulte", hidden)}` : ''}`;
   return G.sheet ? `📋 ${L("{0} kager", o.tin.length)}`
     : `🥫 <span class="lg">${L("Lukket dåse ({0} kort)", o.tin.length)}</span><span class="sm">${o.tin.length}</span>`;
 }
@@ -8907,7 +8909,7 @@ function renderGameUI() {
   const boardHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
-      ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? '(' + finalHearts(h) + ' ❤)' : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
+      ${G.sheet || G.openUntil > 0 ? `<span style="font-weight:700;">${scoreBadge(h)}</span>` : `<span style="font-weight:700;"><span class="lg">🥫 ${L("Din lukkede kagedåse: {0} færdige opskriftskort", h.tin.length)}</span><span class="sm">🥫 ${L("{0} kager i dåsen", h.tin.length)}</span> ${G.phase === 'GAME_OVER' ? `<span class="score-hearts">(${finalHearts(h)} ❤)</span>` : `<span class="lg">${L("(åbnes 24. dec.)")}</span>`}</span>`}
     </div>
     ${orderStatusHTML()}
     ${table ? tableBoardHTML(h, true) : hRows}
