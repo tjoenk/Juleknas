@@ -43,6 +43,8 @@ The rules are included in the print.
 ## What else the site can do
 
 - **Play:** Play against 1–3 computer players.
+- **Play online:** Open ⚙️ under Play, create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats. The host's page runs the game, so it must stay open.
+- **Looks like the printed game:** Under ⚙️ you can choose to play with the real boards, cards and calendar.
 - **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
 - **Strategies:** Decide how the computer players play.
 - **Test:** Simulate many games and see how your changes affect the balance.
@@ -53,9 +55,11 @@ The rules are included in the print.
 
 ## For developers
 
-The whole site is `index.html`, with no build step and no dependencies. Artwork can be added as image files in [`assets`](assets/README.md). Clone the project and open the file in a browser.
+The whole site is `index.html`, with no build step. The only dependency is [PeerJS](https://peerjs.com) (`assets/peerjs.min.js`), which is loaded when someone plays online. Artwork can be added as image files in [`assets`](assets/README.md). Clone the project and open the file in a browser.
 
 - Versions and news are in `CHANGELOG` in `index.html`, newest first.
+- Online play uses WebRTC. PeerJS' public server helps the players find each other. Players send moves to the host, and each guest only receives what their seat may see.
+- `webrtc-test/` is a page for testing the connection between devices.
 - Translations are in `I18N_ROWS`: Danish, Swedish, Norwegian, Finnish and English.
 - **1 of each** in the print section makes one of each card, one player board for each edition and one calendar. It is meant for working on the graphics.
 
