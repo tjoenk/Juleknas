@@ -1415,6 +1415,97 @@
   .t-act { white-space: nowrap; }
   .table-on .player-board-ui .t-sheet { max-width: 84vh; margin: 0 auto; }
   .table-on #game-dock { position: sticky; bottom: 6px; z-index: 5; }
+  /* Hele bordet på én skærm: fitLayout() vælger fit-wide (liggende) eller fit-tall (højkant) og sætter målene */
+  .t-fit .game-layout { display: grid; gap: 10px; padding: 10px; height: var(--fit-h); overflow: hidden; align-items: start; align-content: start; }
+  .t-fit .game-layout > div:first-child { display: contents; }
+  .t-fit .game-layout > div > * { min-width: 0; min-height: 0; margin: 0 !important; }
+  .t-fit #opponents-area { grid-area: opp; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .t-fit #human-board-area { grid-area: me; padding: 8px; }
+  .t-fit #human-board-area > :first-child { margin-bottom: 5px !important; white-space: nowrap; }
+  .t-fit .order-status { margin-bottom: 6px; }
+  .t-fit #human-board-area .t-sheet { width: var(--me-w); max-width: 100%; }
+  .t-fit .opp-panel { padding: 6px; font-size: var(--opp-f); }
+  .t-fit .opp-panel .t-sheet { width: var(--opp-w); max-width: 100%; margin: 4px auto 0; }
+  .t-fit .opp-panel .lg { display: none; }
+  .t-fit .opp-panel .sm { display: inline; }
+  .t-fit .opp-panel > :first-child { gap: 6px; white-space: nowrap; }
+  .t-fit .opp-panel > :first-child > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .t-fit #game-dock { position: static; grid-area: hand; height: var(--dock-h); padding: 8px 12px; overflow: hidden; }
+  .t-fit #hand-area > strong, .t-fit .hand-hint { white-space: nowrap; }
+  .t-fit .hand-cards { flex-wrap: nowrap; gap: 0; margin-top: 4px; padding: 6px 4px; }
+  .t-fit .hand-card-btn { --k: var(--hand-k); flex: none; }
+  .t-fit .hand-card-btn + .hand-card-btn { margin-left: var(--fan); }
+  .t-fit .fan .hand-count { right: auto; left: -5px; } /* det næste kort dækker højre side */
+  .t-fit #turn-box { padding: 10px 12px; }
+  .t-fit #turn-box h2 { margin-bottom: 8px; }
+  .t-fit .t-act { white-space: normal; }
+  .t-fit #turn-controls-area .btn { padding-left: 6px; padding-right: 6px; }
+  .t-fit #turn-box .order-pick.real { --k: .8; }
+  .t-fit #table-center .t-sheet + .t-sheet { margin-top: 8px; }
+  .t-fit .t-piles { flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11px; }
+  .t-fit .t-piles .t-card { --k: .54; }
+  .t-fit .smoke-banner { position: fixed; top: 7px; left: 10px; z-index: 200; box-sizing: border-box; width: max(400px, calc(100vw - 780px)); height: 56px; gap: 10px; margin: 0; padding: 4px 10px; font-size: 13px; line-height: 1.2; } /* ligger over navnet i toppen, så bordet ikke flytter sig */
+  .fit-tall .smoke-banner { width: max(330px, calc(100vw - 580px)); }
+  .t-fit .game-top-bar { position: relative; flex-wrap: nowrap; padding: 3px 12px; margin-bottom: 8px; }
+  .t-fit #game-setup, .app-header #game-setup { flex: none; order: 1; }
+  .t-fit #game-setup[open] .setup-body, .app-header #game-setup[open] .setup-body { position: absolute; top: calc(100% + 6px); right: 0; z-index: 120; width: min(620px, 94vw); max-height: 76vh; overflow-y: auto; padding: 6px 16px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); color: var(--ink); }
+  .t-fit #play-status-badges, .app-header #play-status-badges { flex: 1 1 0; min-width: 0; align-items: center; white-space: nowrap; overflow: hidden; }
+  .app-header .game-top-bar { position: relative; flex: 1 1 0; flex-wrap: nowrap; min-width: 0; margin: 0 0 0 14px; padding: 0; border: 0; background: none; color: #fff; }
+  .app-header .game-top-bar #play-status-badges strong, .app-header .game-top-bar summary { color: #ffe8b3 !important; }
+  .app-header .game-top-bar .net-warn { color: #ffc9b8; overflow: hidden; text-overflow: ellipsis; }
+  .app-header #play-status-badges > span:nth-child(2), .app-header #play-status-badges > span:nth-child(3) { display: none; } /* står ved bunkerne */
+  .fit-page > .container { padding-top: 10px; padding-bottom: 10px; }
+  /* Liggende: modstandere til venstre, din plade og hånd i midten, resten til højre */
+  .fit-wide .game-layout { grid-template: "opp me side" auto "opp hand side" auto / var(--opp-col) minmax(0, 1fr) var(--side-w); }
+  .fit-wide .game-layout > div:last-child { grid-area: side; display: flex; flex-direction: column; gap: 10px; height: calc(var(--fit-h) - 20px); overflow-y: auto; }
+  .fit-wide .game-layout > div:last-child > * { flex: none; }
+  .fit-wide #game-log-box { flex: 1 1 0; min-height: 60px; max-height: none; }
+  /* Lave, brede skærme: hånden står til højre, så pladen får hele højden */
+  .fit-side .game-layout { grid-template: "opp me turn" auto "opp me hand" auto "opp me mid" minmax(0, 1fr) / var(--opp-col) minmax(0, 1fr) var(--side-w); align-content: stretch; }
+  .fit-side .game-layout > div:last-child, .fit-tall .game-layout > div:last-child { display: contents; }
+  .fit-side #turn-box, .fit-tall #turn-box { grid-area: turn; }
+  .fit-side #table-center { grid-area: mid; height: 100%; overflow-y: auto; }
+  .fit-side #game-log-box, .fit-tall #game-log-box { display: none; }
+  .fit-side #turn-box h2, .fit-tall #turn-box h2 { display: none; }
+  .fit-side #game-dock { height: auto; max-height: var(--dock-h); overflow-y: auto; }
+  .fit-side .hand-hint { white-space: normal; }
+  .fit-side .hand-cards { flex-wrap: wrap; gap: 8px; }
+  .fit-side .hand-card-btn + .hand-card-btn { margin-left: 0; }
+  /* Højkant: modstanderne på en række øverst sammen med kalenderen */
+  .fit-tall .game-layout { grid-template: "opp opp mid" auto "me me me" auto "hand turn turn" auto / minmax(0, 1fr) max(0px, 280px - var(--mid-w)) var(--mid-w); }
+  .fit-tall #opponents-area { grid-template-columns: repeat(var(--opps), minmax(0, 1fr)); }
+  .fit-tall.mid-wide .game-layout { grid-template: "opp mid mid" auto "me me me" auto "hand hand turn" auto / minmax(0, 1fr) calc(var(--mid-w) - 290px) 280px; }
+  .t-fit.fit-tall #table-center { grid-area: mid; display: flex; align-items: flex-start; gap: 8px; }
+  .fit-tall #table-center .t-sheet, .fit-tall #table-center .t-sheet + .t-sheet { flex: 1 1 0; margin: 0; }
+  .fit-tall #turn-box .card-pick.real { --k: .5; }
+  .fit-tall .t-piles { flex: none; margin: 0; }
+  .no-piles.t-fit .t-piles { display: none; }
+  .fit-wide #table-center .t-sheet, .fit-side #table-center .t-sheet { width: var(--sheet-w); margin-left: auto; margin-right: auto; }
+  .fit-tall #turn-box { max-height: var(--dock-h); min-height: var(--dock-h); overflow-y: auto; }
+  .fit-tall #turn-controls-area { flex-flow: row wrap !important; gap: 6px !important; }
+  .fit-tall #turn-controls-area > * { flex: 1 0 100%; }
+  .fit-tall #turn-controls-area > .t-act { flex: 1 0 40%; }
+  .fit-tall #turn-controls-area .btn { padding-top: 7px; padding-bottom: 7px; }
+  .fit-tall #turn-controls-area .t-act .lg { display: none; }
+  .fit-tall #turn-controls-area .t-act .sm { display: inline; }
+  .fit-tall #turn-box .order-pick.real { --k: .72; }
+  .fit-tall #last-events { display: block; height: 40px; margin-bottom: 8px; padding: 3px 12px; overflow: hidden; border-radius: 8px; background: #fff; color: var(--muted); font-size: 12px; line-height: 17px; }
+  .fit-tall #last-events div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .fit-tall #last-events div:first-child { color: var(--ink); font-weight: 700; }
+  /* Når du skal vælge hos modstanderne, bliver alle plader lige store, så kortene er nemme at ramme */
+  .fit-aim #opponents-area { display: contents; }
+  .fit-aim #human-board-area { grid-area: var(--aim-row) / var(--aim-col); }
+  .fit-aim .order-status, .fit-aim #human-board-area .lg { display: none; }
+  .fit-aim #human-board-area .sm { display: inline; }
+  .fit-aim .opp-panel { align-self: stretch; }
+  .fit-aim.fit-wide .game-layout, .fit-aim.fit-side .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
+  .fit-aim.fit-wide .game-layout > div:last-child { grid-area: 1 / 3 / span 3; }
+  .fit-aim.fit-wide #game-dock { grid-area: 3 / 1 / auto / span 2; }
+  .fit-aim.fit-side #turn-box { grid-area: 1 / 3 / span 2; }
+  .fit-aim.no-hand #game-dock, .fit-aim.fit-side #table-center, .fit-aim.fit-tall #table-center { display: none; }
+  .fit-aim.fit-tall .game-layout { grid-template: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fit-aim.fit-tall #game-dock { grid-area: 3 / 1; }
+  .fit-aim.fit-tall #turn-box { grid-area: 3 / 2; }
   /* Onlinerum */
   #room { --c: var(--green); width: min(94vw, 480px); max-height: 94vh; }
   #room p { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
@@ -2410,6 +2501,7 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Onlinespil
   ["👥 Spil online med andre", "👥 Spela online med andra", "👥 Spill på nett med andre", "👥 Pelaa verkossa muiden kanssa", "👥 Play online with others"],
@@ -3124,6 +3216,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.24.0", items: ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større."] },
   { v: "2.23.1", items: ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede."] },
   { v: "2.23.0", items: ["Spil online med 1–3 andre: Åbn ⚙️ under Spil, opret et rum, og del linket. Computeren kan tage de tomme pladser.", "Spillet kan nu ligne det printede spil med de rigtige plader, kort og kalender. Vælg Det printede spil under ⚙️."] },
   { v: "2.22.0", items: ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion."] },
@@ -3303,7 +3396,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
+    const dynamic = '#more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #toast, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -3836,6 +3929,7 @@ function switchTab(tabId) {
   });
   try { localStorage.setItem('juleknas_tab', tabId); } catch (e) {} // siden åbner samme sted næste gang
   if (tabId === 'print') fitPreview();
+  fitTable();
 }
 
 // Kopiér valgt værdi og bagetid til opskrifterne og vis dem i indstillingerne
@@ -6559,7 +6653,7 @@ function renderPrefs() {
   document.getElementById('pref-scale').value = prefs.scale;
   document.getElementById('pref-rules').value = prefs.rules;
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
-  document.getElementById('tab-play').classList.toggle('look-table', prefs.look === 'table');
+  document.body.classList.toggle('look-table', prefs.look === 'table');
   document.getElementById('rep-both').value = prefs.report.both ? '1' : '0';
   document.getElementById('rep-lang').innerHTML = LANGS.map(([id, , name]) => `<option value="${id}" ${id === reportLang() ? 'selected' : ''}>${name}</option>`).join('');
   ['qty', 'name', 'email'].forEach(k => { document.getElementById('rep-' + k).value = prefs.report[k]; });
@@ -7179,6 +7273,7 @@ function togglePlacing(handIdx) {
   G.placing = same ? null : { idx: handIdx, card: p.hand[handIdx] };
   renderGameUI();
   if (same) return;
+  if (fitMode) return;
   // Rul pladen frem, hvis et muligt felt er skjult bag top eller hånd
   const top = document.querySelector('.app-header').offsetHeight;
   const dock = mobileMQ.matches || tableLook() ? document.getElementById('game-dock').offsetHeight : 0;
@@ -7244,6 +7339,7 @@ function hasTarget(o) {
 // Rul frem til de plader, der kan trykkes på
 function focusTarget() {
   measureDock();
+  if (fitMode) { window.scrollTo(0, 0); return; } // alt er synligt
   const first = document.querySelector('#tab-play .tgt');
   if (!first) return;
   const top = document.querySelector('.app-header').offsetHeight;
@@ -8128,8 +8224,91 @@ function morph(el, html) {
   kids(el, next);
   fillFaces(el);
 }
+// Hele bordet på én skærm (iPad og computer): regn ud, hvor stor din plade kan være, så intet dækker noget andet
+const SHEET = 297 / 209.5;
+let fitMode = '';
+function fitLayout() {
+  const tab = document.getElementById('tab-play'), bar = document.querySelector('.game-top-bar'), header = document.querySelector('.app-header');
+  const vw = window.innerWidth, vh = window.innerHeight, on = !!G && tableLook() && tab.classList.contains('active') && !mobileMQ.matches;
+  const css = (k, v) => tab.style.setProperty(k, typeof v === 'number' && k !== '--opps' && k !== '--hand-k' ? Math.floor(v) + 'px' : v);
+  const show = mode => {
+    fitMode = mode;
+    const aim = !!mode && !!G.target && !G.target.own;
+    ['t-fit', 'fit-wide', 'fit-side', 'fit-tall', 'fit-aim'].forEach(c => tab.classList.toggle(c, !!mode && (c === 't-fit' || c === 'fit-' + mode || (c === 'fit-aim' && aim))));
+    document.body.classList.toggle('fit-page', !!mode);
+    // Liggende er der plads til dag og indstillinger i menuen
+    const top = mode && mode !== 'tall' && vw >= 1120;
+    if (top && bar.parentElement !== header) header.querySelector('.nav-tabs').before(bar);
+    if (!top && bar.parentElement !== tab) tab.prepend(bar);
+    return aim;
+  };
+  if (!on) { if (fitMode || bar.parentElement !== tab) show(''); return; }
+  const tall = vw < vh * 1.1, layout = tab.querySelector('.game-layout'), n = G.players.length - 1, gap = 10, pad = 20;
+  show(tall ? 'tall' : 'wide');
+  const W = layout.clientWidth - pad, H = vh - (layout.getBoundingClientRect().top + window.scrollY) - 10 - pad;
+  // Alt det omkring selve arket i din egen og i modstandernes rammer
+  const meTop = G.orders ? 72 : 48, oppTop = 38, CARD_W = 30 * 96 / 25.4, CARD_H = CARD_W * 1.5;
+  const dock = k => Math.ceil(CARD_H * k + 58);
+  let k = Math.max(.56, Math.min(.86, H / 1150)), side = 226, opp = 200, me;
+  const height = dockH => (H - dockH - gap - meTop) * SHEET;
+  if (tall) {
+    const sheets = G.sheet ? 2 : 1, piles = n + sheets < 4, unit = Math.min(260, (W - gap * (n + sheets)) / (n + sheets + (piles ? .9 : 0)));
+    opp = Math.min(unit - 14, H * .16 * SHEET);
+    side = Math.min(unit * sheets + 8 * (sheets - 1) + (piles ? 215 : 0), W * .55);
+    k = Math.min(.8, k);
+    me = Math.min(W - 18, (H - dock(k) - 2 * gap - meTop - opp / SHEET - oppTop) * SHEET);
+    tab.classList.toggle('no-piles', !piles);
+    tab.classList.toggle('mid-wide', side > 290);
+    css('--mid-w', side);
+  } else {
+    const oppMax = ((H - 8 * (n - 1)) / n - oppTop) * SHEET;
+    opp = Math.min(opp, oppMax);
+    const room = () => W - (opp + 14) - side - 2 * gap - 18;
+    me = Math.min(room(), height(dock(k)));
+    // Lav skærm: er pladen klart større med hånden til højre?
+    const alt = Math.min(W - (opp + 14) - 300 - 2 * gap - 18, (H - meTop) * SHEET);
+    if (alt > me * 1.18) { show('side'); me = alt; side = 300; k = .56; }
+    // Bliver der plads tilovers i bredden, får siderne den
+    const extra = room() - me;
+    if (extra > 0) { const o = Math.min(extra / 2, Math.max(0, Math.min(330, oppMax) - opp)); opp += o; side += Math.min(extra - o, fitMode === 'side' ? 200 : 100); }
+  }
+  if (me < 380) { show(''); return; }
+  const aim = show(fitMode), dockH = dock(k);
+  if (aim) {
+    const rows = Math.ceil((n + 1) / 2);
+    const size = hand => Math.min((W - gap - (tall ? 0 : side + gap)) / 2 - 18, ((H - hand - gap * (rows - 1)) / rows - 48) * SHEET);
+    const noHand = fitMode === 'side' || (!tall && size(dockH + gap) < 360); // på små skærme viger hånden, mens du vælger
+    me = opp = size(noHand ? 0 : dockH + gap);
+    tab.classList.toggle('no-hand', noHand);
+    css('--aim-row', String(rows));
+    css('--aim-col', String(n % 2 + 1));
+  }
+  css('--fit-h', H + pad); css('--me-w', me); css('--opp-w', opp); css('--opp-col', opp + 14); css('--side-w', side);
+  css('--opps', n); css('--opp-f', Math.max(10, Math.min(12.5, opp / 13)).toFixed(1) + 'px'); css('--hand-k', +k.toFixed(3)); css('--dock-h', fitMode === 'side' ? Math.min(H * .5, CARD_H * k * 2 + 84) : dockH);
+  // Mål efter: teksten over pladen kan fylde to linjer, og antallet af knapper skifter
+  const high = id => document.getElementById(id).offsetHeight;
+  if (!aim) {
+    const used = (tall ? Math.max(high('opponents-area'), high('table-center')) + gap : 0) + high('human-board-area') + (fitMode === 'side' ? 0 : gap + dockH);
+    if (used > H) css('--me-w', me - (used - H) * SHEET - 1);
+  }
+  if (!tall) {
+    const turn = high('turn-box'), sheets = G.sheet ? 2 : 1, PILES = 128;
+    if (fitMode === 'side') css('--dock-h', Math.min(CARD_H * k * 2 + 84, H - turn - gap));
+    // Pladsen til kalender, scoreboard og bunker, når loggen eller hånden har fået sit
+    const left = H - turn - gap - (fitMode === 'side' ? high('game-dock') + gap : 102) - 8 * (sheets - 1);
+    const piles = left - sheets * 110 / SHEET > PILES;
+    tab.classList.toggle('no-piles', !piles);
+    css('--sheet-w', Math.max(110, Math.min(side, (left - (piles ? PILES : 0)) / sheets * SHEET)));
+  }
+  // Mange kort på hånden overlapper som en vifte
+  const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = cards.clientWidth - 12, w = CARD_W * k + 6;
+  const fan = count > 1 ? Math.min(10, (free - w * count) / (count - 1)) : 0;
+  tab.style.setProperty('--fan', fan.toFixed(1) + 'px');
+  cards.classList.toggle('fan', fan < 0 && fitMode !== 'side');
+}
 // Skalér arkene til pladsen, og stil brikkerne på deres felter
 function fitTable() {
+  fitLayout();
   document.querySelectorAll('#tab-play .t-sheet').forEach(el => {
     if (!el.clientWidth) return;
     const k = el.clientWidth / (297 * 96 / 25.4), inner = el.firstElementChild;
@@ -8388,7 +8567,7 @@ function renderGameUI() {
     renderTableCenter();
     fillFaces(document.getElementById('tab-play'));
     fitTable();
-  }
+  } else fitLayout();
   pushSoon();
 }
 
@@ -8774,7 +8953,10 @@ window.addEventListener('DOMContentLoaded', () => {
   renderPrefs();
   applyFolds();
   layoutForScreen();
-  mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); });
+  mobileMQ.addEventListener('change', () => { layoutForScreen(); fitPreview(); measureDock(); fitTable(); });
+  window.addEventListener('resize', fitTable);
+  // Indstillingerne ligger som en menu over bordet: luk dem med et tryk udenfor
+  document.addEventListener('pointerdown', e => { if (fitMode && !e.target.closest('#game-setup')) document.getElementById('game-setup').open = false; });
   if (window.ResizeObserver) new ResizeObserver(measureDock).observe(document.getElementById('game-dock'));
   if (window.ResizeObserver) new ResizeObserver(fitTable).observe(document.querySelector('.game-layout'));
   let tab = null;
