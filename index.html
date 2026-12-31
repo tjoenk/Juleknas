@@ -2485,6 +2485,10 @@
             <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
             <strong>Læg kort automatisk, når de kun passer ét sted</strong>
           </label>
+          <label class="chk-label">
+            <input type="checkbox" role="switch" class="switch" id="pref-turn" onchange="setPref('turn', this.checked)">
+            <strong>Vis en besked, når det er min tur</strong>
+          </label>
           <div class="view-prefs">
           <div role="group" aria-labelledby="pref-look-label">
             <strong id="pref-look-label">Spillet ligner:</strong>
@@ -2590,6 +2594,15 @@ const I18N_ROWS = [
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
+  // Beskeder om tur og angreb
+  ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
+  ["Vælg først din hemmelige bestilling.", "Välj först din hemliga beställning.", "Velg først den hemmelige bestillingen din.", "Valitse ensin salainen tilauksesi.", "First choose your secret order."],
+  ["Se bordet først", "Se bordet först", "Se på bordet først", "Katso ensin pöytää", "Look at the table first"],
+  ["Vis en besked, når det er min tur", "Visa ett meddelande när det är min tur", "Vis en beskjed når det er min tur", "Näytä ilmoitus, kun on minun vuoroni", "Show a message when it's my turn"],
+  ["Du er blevet angrebet!", "Du har blivit angripen!", "Du er blitt angrepet!", "Sinua vastaan hyökättiin!", "You've been attacked!"],
+  ["{0} spillede <strong>{1}</strong> mod dig.", "{0} spelade <strong>{1}</strong> mot dig.", "{0} spilte <strong>{1}</strong> mot deg.", "{0} pelasi sinua vastaan kortin <strong>{1}</strong>.", "{0} played <strong>{1}</strong> against you."],
+  ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Du får ett meddelande när det är din tur och kan dra kort direkt. Det gäller även online.", "Du får beskjed når det er din tur, og kan trekke kort med en gang. Det gjelder også på nett.", "Saat ilmoituksen, kun on sinun vuorosi, ja voit nostaa kortit heti. Tämä toimii myös verkkopelissä.", "You get a message when it's your turn and can draw cards right away. This also works online."],
+  ["Det er tydeligere, når nogen spiller et drillekort mod dig.", "Det syns tydligare när någon spelar ett busekort mot dig.", "Det er tydeligere når noen spiller et rampekort mot deg.", "Näet selvemmin, kun joku pelaa jekkukortin sinua vastaan.", "It is clearer when someone plays a mischief card against you."],
   // Statistik
   ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
@@ -3362,6 +3375,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.32.0", items: ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Det er tydeligere, når nogen spiller et drillekort mod dig."] },
   { v: "2.31.0", items: [] },
   { v: "2.30.0", items: [] }, // antal spil nederst på siden, når der er mindst GAMES_MIN
   { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
@@ -6770,7 +6784,7 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, look: 'app', board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false, report: { both: true, lang: '', qty: '500, 1000, 3000', name: '', email: '' } }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, turn: true, look: 'app', board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false, report: { both: true, lang: '', qty: '500, 1000, 3000', name: '', email: '' } }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (saved.look === 'table') prefs.look = 'table';
@@ -6779,6 +6793,7 @@ try {
   if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
   if (['a4', 'booklet', 'a5'].includes(saved.rules)) prefs.rules = saved.rules;
   prefs.cover = saved.cover === true;
+  prefs.turn = saved.turn !== false;
   Object.keys(prefs.report).forEach(k => { if (saved.report && typeof saved.report[k] === typeof prefs.report[k]) prefs.report[k] = saved.report[k]; });
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
@@ -6809,6 +6824,7 @@ function toggleFold(btn) {
 }
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
+  document.getElementById('pref-turn').checked = prefs.turn;
   document.getElementById('pref-art').value = prefs.art;
   document.getElementById('pref-size').value = prefs.size;
   document.getElementById('pref-scale').value = prefs.scale;
@@ -7675,7 +7691,7 @@ function launchAttack(att, a, returned, next) {
     const events = [];
     if (!o.isAI && (!asked || card === "LOMMETYV")) events.push(returned
       ? { p: o, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: [["<strong>{0}</strong> sendte <strong>{1}</strong> tilbage mod dig.", { p: att }, { c: card }], hurt, loss] } }
-      : { p: o, q: { kind: 'event', card, text: [hurt, loss] } });
+      : { p: o, q: { kind: 'event', card, title: "Du er blevet angrebet!", text: [["{0} spillede <strong>{1}</strong> mod dig.", { p: att }, { c: card }], hurt, loss] } });
     if (!att.isAI && a.auto) events.push({ p: att, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: ["Kortet røg retur.", did, gain] } });
     else if (!att.isAI && gain) tell(att, gain);
     askAll(events, next);
@@ -7772,7 +7788,7 @@ function rodded(att, o, moves, next) {
   const hurt = ["<strong>{0}</strong> skabte rod på din plade: {1}.", { p: att }, list];
   pushLog(["🌀 {0} skabte rod hos {1}: {2}.", { p: att }, { p: o }, list], { [att.id]: ["🌀 Du skabte rod hos {0}: {1}.", { p: o }, list], [o.id]: ["🌀 {0}", hurt] });
   renderGameUI();
-  askAll(o.isAI ? [] : [{ p: o, q: { kind: 'event', card: "ROD_OPSKRIFT", text: [hurt] } }], next);
+  askAll(o.isAI ? [] : [{ p: o, q: { kind: 'event', card: "ROD_OPSKRIFT", title: "Du er blevet angrebet!", text: [hurt] } }], next);
 }
 function renderRod() {
   const { o, sel, moves } = G.rod;
@@ -8428,6 +8444,7 @@ document.addEventListener('click', e => {
 }, true);
 
 function openModal(title, bodyHTML, actions) {
+  turnOpen = false;
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').innerHTML = bodyHTML;
   const actEl = document.getElementById('modal-actions');
@@ -8447,7 +8464,27 @@ function openModal(title, bodyHTML, actions) {
 }
 
 function closeModal() {
+  turnOpen = false;
   document.getElementById('game-modal').classList.remove('open');
+}
+
+// Besked, når det bliver din tur. Den vises én gang pr. tur og har de samme knapper som feltet "Din tur".
+// Den første spiller har lige selv startet spillet og får den ikke i første runde
+let turnOpen = false;
+function turnPopup() {
+  const p = me(), key = `${G.opening}${G.day}`;
+  const now = prefs.turn && G.turnIdx === mySeat && (G.phase === "CHECK_OVEN" || G.phase === "DRAW") && !G.players.some(x => x.ask) && !(G.opening && mySeat === 0);
+  if (!now) { if (turnOpen) closeModal(); return; }
+  if (G.turnSeen === key && !turnOpen) return; // lukket af spilleren
+  G.turnSeen = key;
+  const go = fn => () => { closeModal(); switchTab('play'); fn(); };
+  const wait = mustPickOrder(p);
+  openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}${wait ? ` · ${L("Vælg først din hemmelige bestilling.")}` : ''}</p>`, wait
+    ? [{ label: "OK", primary: true, fn: go(() => {}) }]
+    : [{ label: "Se bordet først", fn: closeModal },
+      ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
+      { label: G.opening ? "▶ Start din tur" : ["Træk kort ({0} stk.)", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
+  turnOpen = true;
 }
 
 // Fælles design for din egen plade og en modspillers plade
@@ -8898,6 +8935,7 @@ function renderGameUI() {
     fillFaces(document.getElementById('tab-play'));
     fitTable();
   } else fitLayout();
+  turnPopup();
   pushSoon();
 }
 
