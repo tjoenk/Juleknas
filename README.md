@@ -44,6 +44,7 @@ The rules are included in the print.
 
 ## What else the site can do
 
+- **Learn to play:** A short hands-on lesson in eight steps. Find it in the welcome, under ⚙️ or at the bottom of the page.
 - **Play:** Play against 1–3 computer players.
 - **Play online:** Open ⚙️ under Play, create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats. The host's page runs the game, so it must stay open.
 - **Looks like the printed game:** Under ⚙️ you can choose to play with the real boards, cards and calendar. On a tablet or computer the whole table fits on one screen.

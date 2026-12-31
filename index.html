@@ -1563,6 +1563,49 @@
   #welcome .ed-card { padding: 7px 10px; }
   .welcome-actions { position: sticky; bottom: -18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px -18px -18px; padding: 10px 18px 18px; background: #fff; border-top: 1px solid var(--border); }
   .welcome-actions .btn-green { grid-column: 1 / -1; }
+  .btn-learn { border-color: var(--gold); background: #ffe7b0; }
+  .btn-learn:hover { background: #ffdc8f; }
+  /* Lær spillet */
+  #tutorial { --c: var(--green); width: min(94vw, 520px); max-height: 94vh; }
+  .tut-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+  .tut-top .btn { width: auto; min-height: 36px; }
+  .tut-dots { display: flex; gap: 5px; margin: 8px 0 12px; }
+  .tut-dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--border); }
+  .tut-dots i.on { background: var(--gold); }
+  #tutorial h3 { font-family: Juleikoner, Georgia, serif; font-size: 23px; color: var(--green); }
+  #tut-text { min-height: 5.6em; margin: 8px 0 12px; font-size: 15px; line-height: 1.45; }
+  #tut-stage { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 316px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+  .tut-label { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--green); }
+  .tut-row { display: flex; gap: 6px; }
+  .tut-mid { justify-content: center; align-items: center; gap: 14px; text-align: center; }
+  .tut-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; flex: 0 1 70px; min-width: 0; height: 94px; padding: 5px 1px 3px; border: 2px solid var(--k); border-radius: 7px; background: #fff; color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.1; text-align: center; }
+  .tut-card span { display: flex; align-items: center; min-height: 24px; }
+  .tut-card img { width: 54px; max-width: 94%; height: 54px; object-fit: contain; }
+  .tut-card.small { flex-basis: 60px; height: 78px; font-size: 10px; }
+  .tut-card.small img { width: 42px; height: 42px; }
+  .tut-card.empty { border: 2px dashed #b9ac98; background: none; color: var(--muted); }
+  .tut-card.empty img { opacity: .28; filter: grayscale(1); }
+  button.tut-card { cursor: pointer; }
+  .tut-go { box-shadow: 0 0 0 3px rgba(var(--pick), .75); animation: tut-pulse 1.4s ease-in-out infinite; }
+  .tut-new { animation: tut-in .35s ease-out; }
+  .tut-big { width: 150px; height: 150px; object-fit: contain; }
+  .tut-cake { font-size: 13px; font-weight: 700; }
+  .tut-cake img { display: block; width: 84px; height: 84px; margin: 0 auto 3px; object-fit: contain; }
+  .tut-cake span { color: var(--accent); white-space: nowrap; }
+  .tut-oven { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+  .tut-oven > img { width: 150px; height: 150px; object-fit: contain; }
+  .tut-oven .clock { position: absolute; left: 50%; top: 56%; width: 40px; height: 40px; transform: translate(-50%, -50%); }
+  .tut-pile { padding: 0; border: 2px solid #fff4d2; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+  .tut-pile img { display: block; width: 84px; height: 126px; object-fit: cover; }
+  .tut-day { width: 96px; padding: 8px 4px; border: 2px solid var(--gold); border-radius: 8px; background: #ffe7b0; font-weight: 700; color: #5c4308; }
+  .tut-day b { display: block; font: 700 40px/1.1 Georgia, serif; }
+  .tut-tip { margin: 0; font-size: 14px; line-height: 1.45; }
+  .tut-nav { position: sticky; bottom: -18px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px -18px -18px; padding: 10px 18px 18px; background: #fff; }
+  .tut-nav .btn { min-height: 42px; }
+  @keyframes tut-pulse { 50% { box-shadow: 0 0 0 5px rgba(var(--pick), .35); } }
+  @keyframes tut-in { from { opacity: 0; transform: translateY(-12px) scale(.9); } }
+  @media (prefers-reduced-motion: reduce) { .tut-go, .tut-new { animation: none; } }
+  @media (max-height: 700px) { .tut-top .btn { min-height: 32px; padding: 3px 12px; } .tut-dots { margin: 6px 0 8px; } #tutorial h3 { font-size: 20px; } #tut-text { min-height: 4.3em; margin: 5px 0 8px; font-size: 14px; } #tut-stage { min-height: 300px; padding: 8px 10px; gap: 6px; } .tut-big { width: 120px; height: 120px; } }
   /* Feedback */
   #feedback { --c: var(--gold); width: min(94vw, 500px); max-height: 94vh; }
   #feedback .seg { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0; }
@@ -2408,6 +2451,7 @@
         <p id="next-game-note" class="play-hint" hidden>Et nyt spil bruger dine nye valg. Spillet, der er i gang, fortsætter uændret.</p>
         <button class="btn btn-green" onclick="playAgain()">🎲 Start nyt spil</button>
         <button class="btn" onclick="openRoom()">👥 Spil online med andre</button>
+        <button class="btn" onclick="openTutorial()">👆 Lær spillet</button>
         <h3>Visning</h3>
         <div class="play-toggles">
           <label class="chk-label">
@@ -2480,7 +2524,7 @@
 
 </main>
 
-<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
+<footer class="app-footer no-print"><button type="button" onclick="welcomeEd = currentPreset(); openWelcome()">Velkomst</button><button type="button" onclick="openTutorial()">Lær spillet</button><button type="button" onclick="openRules(currentPreset())">Regler</button><button type="button" onclick="openFeedback()">Feedback</button><button type="button" id="app-version" onclick="openWhatsNew(CHANGELOG.filter(x => x.items.length))"></button>
   <p>© 2026 · <span>Idé og koncept:</span> <span>Thorbjørn Gude Weber</span> · <span>Made with Claude Code</span></p>
   <p>Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives.</p></footer>
 
@@ -2494,6 +2538,7 @@
 </div>
 
 <dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
+<dialog id="tutorial" oncancel="event.preventDefault(); tutClose()" class="info-dlg no-print" aria-labelledby="tut-title"></dialog>
 <dialog id="rules-dlg" class="info-dlg no-print" aria-labelledby="rules-title"></dialog>
 <dialog id="feedback" class="info-dlg no-print" aria-labelledby="feedback-title"></dialog>
 <dialog id="whats-new" class="info-dlg no-print" aria-labelledby="whats-new-title"></dialog>
@@ -2515,6 +2560,45 @@ const I18N_ROWS = [
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
+  // Lær spillet
+  ["+1 kort", "+1 kort", "+1 kort", "+1 kortti", "+1 card"],
+  ["Lær spillet", "Lär dig spelet", "Lær spillet", "Opettele peli", "Learn to play"],
+  ["👆 Lær spillet", "👆 Lär dig spelet", "👆 Lær spillet", "👆 Opettele peli", "👆 Learn to play"],
+  ["Trin {0} af {1}", "Steg {0} av {1}", "Trinn {0} av {1}", "Vaihe {0}/{1}", "Step {0} of {1}"],
+  ["Tilbage", "Tillbaka", "Tilbake", "Takaisin", "Back"],
+  ["Næste", "Nästa", "Neste", "Seuraava", "Next"],
+  ["Spring over", "Hoppa över", "Hopp over", "Ohita", "Skip"],
+  ["Tilbage til rummet", "Tillbaka till rummet", "Tilbake til rommet", "Takaisin huoneeseen", "Back to the room"],
+  ["Din hånd", "Din hand", "Hånden din", "Kätesi", "Your hand"],
+  ["Din plade", "Din spelplan", "Brettet ditt", "Lautasi", "Your board"],
+  ["Bos plade", "Bos spelplan", "Brettet til Bo", "Bon lauta", "Bo's board"],
+  ["Din dåse", "Din burk", "Boksen din", "Purkkisi", "Your tin"],
+  ["Ovnen", "Ugnen", "Ovnen", "Uuni", "The oven"],
+  ["Bag kagen", "Baka kakan", "Bak kaken", "Leivo kakku", "Bake the cookies"],
+  ["Din næste tur", "Din nästa tur", "Din neste tur", "Seuraava vuorosi", "Your next turn"],
+  ["Bag dine første kager", "Baka dina första kakor", "Bak dine første kaker", "Leivo ensimmäiset pikkuleipäsi", "Bake your first cookies"],
+  ["Saml ingredienser, bag julekager, og læg dem i din dåse. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.", "Samla ingredienser, baka julkakor och lägg dem i din burk. Varje kaka ger ❤, och den med flest ❤ på julafton vinner. Men se upp: tomten är hungrig.", "Samle ingredienser, bak julekaker, og legg dem i boksen din. Hver kake gir ❤, og den med flest ❤ på julaften vinner. Men pass på: Nissen er sulten.", "Kerää aineksia, leivo joululeivonnaisia ja laita ne purkkiisi. Jokaisesta saa ❤, ja jouluaattona eniten ❤ kerännyt voittaa. Mutta varo: tontulla on nälkä.", "Collect ingredients, bake Christmas cookies and put them in your tin. Each kind is worth ❤, and the player with the most ❤ on Christmas Eve wins. But watch out: the elf is hungry."],
+  ["Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.", "Pepparnötter kräver mjöl, socker och kryddor. Tryck på korten i din hand för att lägga dem på spelplanen.", "Peppernøtter krever mel, sukker og krydder. Trykk på kortene i hånden din for å legge dem på brettet.", "Piparpähkinöihin tarvitaan jauhoja, sokeria ja mausteita. Aseta kortit laudalle napauttamalla niitä kädessäsi.", "Peppernuts need flour, sugar and spice. Tap the cards in your hand to place them on the board."],
+  ["Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.", "Ägget passar inte i Pepparnötter, så det stannar på handen. Välj ett annat kort.", "Egget passer ikke i Peppernøtter, så det blir på hånden. Velg et annet kort.", "Muna ei sovi Piparpähkinöihin, joten se jää käteen. Valitse toinen kortti.", "The egg does not go in Peppernuts, so it stays in your hand. Choose another card."],
+  ["Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.", "Raden är full och kakan kan bakas. Ägget passar inte här, så det sparar du på handen.", "Raden er full, og kaken kan bakes. Egget passer ikke her, så det sparer du på hånden.", "Rivi on täynnä ja kakku voidaan leipoa. Muna ei sovi tähän, joten säästät sen kädessäsi.", "The row is full, and the cookies can be baked. The egg does not fit here, so you keep it in your hand."],
+  ["Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.", "När en rad är full får du baka. Radens kort slängs, så att platsen blir ledig igen.", "Når en rad er full, kan du bake. Kortene i raden kastes, så plassen er ledig igjen.", "Kun rivi on täynnä, saat leipoa. Rivin kortit hylätään, joten paikka vapautuu taas.", "When a row is full, you may bake. The cards in the row are discarded, so the space is free again."],
+  ["Pebernødder har ingen ure, så de er færdige med det samme. De ligger nu i din dåse og giver 2 ❤.", "Pepparnötter har inga klockor, så de är klara direkt. De ligger nu i din burk och ger 2 ❤.", "Peppernøtter har ingen klokker, så de er ferdige med en gang. De ligger nå i boksen din og gir 2 ❤.", "Piparpähkinöissä ei ole kelloja, joten ne ovat heti valmiita. Ne ovat nyt purkissasi ja antavat 2 ❤.", "Peppernuts have no clocks, so they are done at once. They are now in your tin and worth 2 ❤."],
+  ["Brug ovnen", "Använd ugnen", "Bruk ovnen", "Käytä uunia", "Use the oven"],
+  ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Finska pinnar har 1 klocka och ska vara i ugnen till din nästa tur. Raden är full, så sätt in dem.", "Finskbrød har 1 klokke og skal stekes i ovnen til din neste tur. Raden er full, så sett dem inn.", "Mantelipuikoissa on 1 kello, ja ne paistuvat uunissa seuraavaan vuoroosi asti. Rivi on täynnä, joten laita ne uuniin.", "Finnish Bread has 1 clock and bakes in the oven until your next turn. The row is full, so put it in."],
+  ["Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Klockan visar att kakan behöver 1 tur till. Under tiden kan du inte lägga nya kort på raden.", "Klokken viser at kaken mangler 1 tur. I mellomtiden kan du ikke legge nye kort på raden.", "Kello näyttää, että kakku tarvitsee vielä 1 vuoron. Sillä välin et voi asettaa riville uusia kortteja.", "The clock shows that the cookies need 1 more turn. Until then you cannot place new cards on the row."],
+  ["Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.", "Varje tur börjar med att du tar bort 1 klocka från dina kakor i ugnen. Nu är det 0 kvar, och Finska pinnar ger 3 ❤.", "Hver tur begynner med at du fjerner 1 klokke fra kakene dine i ovnen. Nå er det 0 igjen, og Finskbrød gir 3 ❤.", "Jokainen vuoro alkaa siitä, että poistat 1 kellon uunissa olevista kakuistasi. Nyt jäljellä on 0, ja Mantelipuikot antavat 3 ❤.", "Every turn starts by removing 1 clock from your cookies in the oven. Now there are 0 left, and Finnish Bread gives you 3 ❤."],
+  ["I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.", "Varje tur drar du 2 kort (3 i Julknas). På adventsdagar får alla extra kort. I dag är det 2 december, som ger 1 till. Tryck på kortleken.", "I hver tur trekker du 2 kort (3 i Juleknas). På adventsdager får alle ekstra kort. I dag er det 2. desember, som gir 1 til. Trykk på bunken.", "Nostat joka vuorolla 2 korttia (pelissä Meni pipariksi 3). Adventtipäivinä kaikki saavat lisäkortteja. Tänään on 2. joulukuuta, joten saat 1 lisää. Napauta pakkaa.", "You draw 2 cards each turn (3 in Christmas Crunch). On Advent days everyone gets extra cards. Today is 2 December, which gives 1 more. Tap the pile."],
+  ["Du fik en ingrediens, et drillekort og et reaktionskort. Dem får du brug for nu.", "Du fick en ingrediens, ett busekort och ett reaktionskort. Dem behöver du nu.", "Du fikk en ingrediens, et rampekort og et reaksjonskort. Dem får du bruk for nå.", "Sait ainesosan, jekkukortin ja reaktiokortin. Niille tulee nyt käyttöä.", "You got an ingredient, a mischief card and a reaction card. You will need them now."],
+  ["Dril de andre", "Busa med de andra", "Ert de andre", "Kiusaa muita", "Make mischief"],
+  ["Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.", "Du saknar bara smör, och Bo har det. Spela Tomten stjäl.", "Du mangler bare smør, og Bo har det. Spill Nissen stjeler.", "Sinulta puuttuu vain voi, ja Bolla on sitä. Pelaa Tonttu varastaa.", "You only need butter, and Bo has some. Play Elf steals."],
+  ["Tryk på smørret på Bos plade.", "Tryck på smöret på Bos spelplan.", "Trykk på smøret på brettet til Bo.", "Napauta voita Bon laudalla.", "Tap the butter on Bo's board."],
+  ["Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.", "Smöret är ditt! Det passar på din spelplan, så det läggs direkt.", "Smøret er ditt! Det passer på brettet ditt, så det blir lagt med en gang.", "Voi on sinun! Se sopii laudallesi, joten se asetetaan heti.", "The butter is yours! It fits on your board, so it is placed at once."],
+  ["Forsvar dig", "Försvara dig", "Forsvar deg", "Puolustaudu", "Defend yourself"],
+  ["Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!", "Nu är det Frejas tur, och hon vill stjäla ditt smör. Smäll igen dörren framför näsan på tomten!", "Nå er det Freja sin tur, og hun vil stjele smøret ditt. Smell igjen døren foran nesen på nissen!", "Nyt on Frejan vuoro, ja hän haluaa varastaa voisi. Paiskaa ovi kiinni tontun nenän edestä!", "Now it is Freja's turn, and she wants to steal your butter. Slam the door in the elf's face!"],
+  ["Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.", "Tomten fick gå tomhänt hem, och du behåller ditt smör. Reaktionskort får du spela utanför din tur, när någon busar med dig.", "Nissen gikk tomhendt hjem, og du beholder smøret ditt. Reaksjonskort kan du spille utenfor din tur, når noen erter deg.", "Tonttu lähti tyhjin käsin, ja pidät voisi. Reaktiokortteja saat pelata myös muiden vuorolla, kun joku kiusaa sinua.", "The elf left empty-handed, and you keep your butter. You may play reaction cards outside your turn, when someone makes mischief on you."],
+  ["Den 24. december får alle én sidste tur. Så åbner I dåserne og tæller ❤. Dine første kager gav 5 ❤!", "Den 24 december får alla en sista tur. Sedan öppnar ni burkarna och räknar ❤. Dina första kakor gav 5 ❤!", "Den 24. desember får alle én siste tur. Så åpner dere boksene og teller ❤. Dine første kaker ga 5 ❤!", "24. joulukuuta kaikki saavat vielä yhden vuoron. Sitten purkit avataan ja ❤ lasketaan. Ensimmäiset pikkuleipäsi antoivat 5 ❤!", "On 24 December everyone gets one last turn. Then you open the tins and count the ❤. Your first cookies gave you 5 ❤!"],
+  ["<strong>Godt at vide:</strong> Hold et kort nede, eller højreklik på det, for at se, hvad det gør. Du finder altid øvelsen igen under <strong>Lær spillet</strong> nederst på siden.", "<strong>Bra att veta:</strong> Håll ner ett kort, eller högerklicka på det, för att se vad det gör. Du hittar alltid övningen igen under <strong>Lär dig spelet</strong> längst ner på sidan.", "<strong>Greit å vite:</strong> Hold inne et kort, eller høyreklikk på det, for å se hva det gjør. Du finner alltid øvelsen igjen under <strong>Lær spillet</strong> nederst på siden.", "<strong>Hyvä tietää:</strong> Näet, mitä kortti tekee, painamalla sitä pitkään tai napsauttamalla hiiren oikealla painikkeella. Harjoitus löytyy aina sivun alareunasta kohdasta <strong>Opettele peli</strong>.", "<strong>Good to know:</strong> Press and hold a card, or right-click it, to see what it does. You can always find this lesson again under <strong>Learn to play</strong> at the bottom of the page."],
+  ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden.", "Ny övning: Lär dig spelet i åtta korta steg där du själv bakar, stjäl och smäller igen dörren. Du hittar den i välkomsten, under ⚙️ och längst ner på sidan.", "Ny øvelse: Lær spillet på åtte korte trinn der du selv baker, stjeler og smeller igjen døren. Du finner den i velkomsten, under ⚙️ og nederst på siden.", "Uusi harjoitus: opettele peli kahdeksassa lyhyessä vaiheessa, joissa leivot, varastat ja paiskaat oven kiinni itse. Löydät sen tervetulotoivotuksesta, ⚙️-valikosta ja sivun alareunasta.", "New lesson: learn to play in eight short steps where you bake, steal and slam the door yourself. Find it in the welcome, under ⚙️ and at the bottom of the page."],
   // Onlinespil
   ["Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.", "Spela mot datorn, skriv ut det och spela vid bordet, eller spela online med familj och vänner.", "Spill mot datamaskinen, skriv det ut og spill ved bordet, eller spill på nett med familie og venner.", "Pelaa tietokonetta vastaan, tulosta peli ja pelaa pöydän ääressä tai pelaa verkossa perheen ja ystävien kanssa.", "Play against the computer, print it and play at the table, or play online with family and friends."],
   ["Opret et rum, og del linket. I kan være 2–4 spillere med hver sin telefon eller computer, og computeren kan tage de tomme pladser.", "Skapa ett rum och dela länken. Ni kan vara 2–4 spelare med varsin telefon eller dator, och datorn kan ta de tomma platserna.", "Opprett et rom, og del lenken. Dere kan være 2–4 spillere med hver sin telefon eller datamaskin, og datamaskinen kan ta de tomme plassene.", "Luo huone ja jaa linkki. Pelaajia voi olla 2–4, jokaisella oma puhelin tai tietokone, ja tietokone voi täyttää tyhjät paikat.", "Create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats."],
@@ -3233,6 +3317,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.27.0", items: ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden."] },
   { v: "2.26.0", items: ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst."] },
   { v: "2.25.0", items: ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene."] },
   { v: "2.24.0", items: ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større."] },
@@ -7951,7 +8036,8 @@ function openWelcome() {
     </ul>
     <div class="welcome-actions">
       <button type="button" class="btn btn-green" onclick="startWelcomeGame()">${L("▶ Start {0}", [PRESETS[welcomeEd].name])}</button>
-      <button type="button" class="btn" style="grid-column:1 / -1;" onclick="document.getElementById('welcome').close(); selectEdition(welcomeEd); switchTab('play'); openRoom()">${L("👥 Spil online med andre")}</button>
+      <button type="button" class="btn btn-learn" onclick="document.getElementById('welcome').close(); openTutorial('welcome')">${L("👆 Lær spillet")}</button>
+      <button type="button" class="btn" onclick="document.getElementById('welcome').close(); selectEdition(welcomeEd); switchTab('play'); openRoom()">👥 ${L("Spil online")}</button>
       <button type="button" class="btn" onclick="openRules(welcomeEd)">${L("📖 Læs reglerne")}</button>
       <button type="button" class="btn" onclick="document.getElementById('welcome').close()">${L("Se dig omkring først")}</button>
     </div>`;
@@ -7964,6 +8050,85 @@ function startWelcomeGame() {
   playAgain();
   window.scrollTo(0, 0);
 }
+/* ---- Lær spillet: en øvelse i otte trin. Den har sine egne kort og rører ikke spillet, der er i gang ---- */
+let tut = null; // step: trin, n: hvor langt man er i trinnet, laid: kort lagt i trin 2, hint: ægget er prøvet, from: hvor øvelsen blev åbnet
+const tutImg = (id, cls = '') => `<img class="${cls}" src="${artURL(id)}" alt="">`;
+// go: teksten til onclick. Kortet er en knap og får en grøn kant
+function tutCard(id, { go, cls = '', empty, plain } = {}) {
+  const tag = go ? 'button' : 'div';
+  return `<${tag} ${go ? `type="button" onclick="${go}"` : ''} data-card="${id}" class="tut-card ${empty ? 'empty' : ''} ${go && !plain ? 'tut-go' : ''} ${cls}" style="--k:${CARD_BY_ID[id].color}">${tutImg(id)}<span>${SHORT_NAME[id]}</span></${tag}>`;
+}
+const tutPart = (label, body) => `<div><div class="tut-label">${label}</div><div class="tut-row">${body}</div></div>`;
+const tutCake = (id, cls = '') => `<div class="tut-cake ${cls}">${tutImg(id)}${COOKIE_BY_ID[id].name}<br><span>${heartsText(DEFAULT_HEARTS[id])}</span></div>`;
+const tutTin = (...ids) => `<div><div class="tut-label">🥫 ${L("Din dåse")}</div><div class="tut-row tut-mid">${ids.join('')}</div></div>`;
+const tutBtn = label => `<button type="button" class="btn btn-green tut-go" onclick="tutDo()">${label}</button>`;
+const PEB = ['MEL', 'SUKKER', 'KRYDDERI'], FINSK = ['MEL', 'SUKKER', 'SMØR', 'MANDLER'];
+// text: én tekst for hvert n. Trinnet er klaret ved den sidste
+const TUT_STEPS = [
+  { title: "Bag dine første kager", text: ["Saml ingredienser, bag julekager, og læg dem i din dåse. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten."],
+    stage: () => `<div class="tut-row tut-mid">${tutImg('NISSEN_STJÆLER', 'tut-big')}</div><div class="tut-row tut-mid">${tutCake('PEBERNØDDER')}${tutCake('FINSKBRØD')}</div>` },
+  { title: "Læg ingredienser", text: ["Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.", "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden."],
+    stage: () => tutPart(`${COOKIE_BY_ID.PEBERNØDDER.name} ${heartsText(DEFAULT_HEARTS.PEBERNØDDER)}`, PEB.map(id => tutCard(id, tut.laid.includes(id) ? { cls: id === tut.laid.at(-1) ? 'tut-new' : '' } : { empty: true })).join(''))
+      + tutPart(L("Din hånd"), ['SUKKER', 'ÆG', 'MEL', 'KRYDDERI'].filter(id => !tut.laid.includes(id)).map(id => tutCard(id, tut.n ? {} : { go: `tutLay('${id}')` })).join('')) },
+  { title: "Bag kagen", text: ["Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.", "Pebernødder har ingen ure, så de er færdige med det samme. De ligger nu i din dåse og giver 2 ❤."],
+    stage: n => n ? tutTin(tutCake('PEBERNØDDER', 'tut-new')) : tutPart(COOKIE_BY_ID.PEBERNØDDER.name, PEB.map(id => tutCard(id)).join('')) + tutBtn(L("Bag kagen")) },
+  { title: "Brug ovnen", text: ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤."],
+    stage: n => n === 0 ? tutPart(COOKIE_BY_ID.FINSKBRØD.name, FINSK.map(id => tutCard(id)).join('')) + tutBtn(L("Bag kagen"))
+      : n === 1 ? `<div class="tut-label">${L("Ovnen")}: ${COOKIE_BY_ID.FINSKBRØD.name}</div><div class="tut-oven tut-new">${tutImg('OVN')}${tutImg('UR', 'clock')}</div>${tutBtn(L("Din næste tur"))}`
+      : tutTin(tutCake('PEBERNØDDER'), tutCake('FINSKBRØD', 'tut-new')) },
+  { title: "Træk kort", text: ["I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.", "Du fik en ingrediens, et drillekort og et reaktionskort. Dem får du brug for nu."],
+    stage: n => `<div class="tut-row tut-mid"><div class="tut-day"><b>2</b>${L("+1 kort")}</div>
+        <${n ? 'div' : 'button type="button" onclick="tutDo()"'} class="tut-pile ${n ? '' : 'tut-go'}" ${n ? '' : `aria-label="${L("Træk kort")}"`}>${tutImg('BAGSIDE')}</${n ? 'div' : 'button'}></div>`
+      + tutPart(L("Din hånd"), n ? ['MANDLER', 'NISSEN_STJÆLER', 'DØREN_LUKKET'].map(id => tutCard(id, { cls: 'tut-new' })).join('') : '') },
+  { title: "Dril de andre", text: ["Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.", "Tryk på smørret på Bos plade.", "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme."],
+    stage: n => tutPart(L("Bos plade"), FINSK.map(id => tutCard(id, { cls: 'small', empty: id === 'SUKKER' || (id === 'SMØR' && n > 1), go: id === 'SMØR' && n === 1 ? 'tutDo()' : '' })).join(''))
+      + tutPart(L("Din plade"), FINSK.map(id => tutCard(id, { cls: `small ${id === 'SMØR' && n > 1 ? 'tut-new' : ''}`, empty: id === 'SMØR' && n < 2 })).join(''))
+      + tutPart(L("Din hånd"), (n < 2 ? tutCard('NISSEN_STJÆLER', { cls: 'small', go: n ? '' : 'tutDo()' }) : '') + tutCard('DØREN_LUKKET', { cls: 'small' })) },
+  { title: "Forsvar dig", text: ["Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!", "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig."],
+    stage: n => `<div class="tut-row tut-mid">${tutImg(n ? 'DØREN_LUKKET' : 'NISSEN_STJÆLER', 'tut-big tut-new')}</div>` + tutPart(L(n ? "Din plade" : "Din hånd"), n ? FINSK.map(id => tutCard(id, { cls: 'small' })).join('') : tutCard('DØREN_LUKKET', { go: 'tutDo()' })) },
+  { title: "Juleaften", text: ["Den 24. december får alle én sidste tur. Så åbner I dåserne og tæller ❤. Dine første kager gav 5 ❤!"],
+    stage: () => tutTin(tutCake('PEBERNØDDER'), tutCake('FINSKBRØD')) + `<p class="tut-tip">${L("<strong>Godt at vide:</strong> Hold et kort nede, eller højreklik på det, for at se, hvad det gør. Du finder altid øvelsen igen under <strong>Lær spillet</strong> nederst på siden.")}</p>` }
+];
+function openTutorial(from = '') {
+  tut = { from };
+  document.getElementById('tutorial').innerHTML = `<div class="tut-top"><span id="tut-count"></span><button type="button" class="btn" onclick="tutClose()">${L("Luk")}</button></div>
+    <div class="tut-dots" aria-hidden="true">${TUT_STEPS.map(() => '<i></i>').join('')}</div>
+    <h3 id="tut-title" tabindex="-1" autofocus></h3><p id="tut-text" role="status"></p><div id="tut-stage"></div><div class="tut-nav"></div>`;
+  tutGo(0);
+  document.getElementById('tutorial').showModal();
+}
+function tutGo(step) {
+  Object.assign(tut, { step, n: 0, laid: [], hint: false });
+  renderTutorial();
+  document.getElementById('tutorial').scrollTop = 0;
+  document.getElementById('tut-title').focus({ preventScroll: true });
+}
+function tutDo() { tut.n++; renderTutorial(true); }
+function tutLay(id) {
+  tut.hint = id === 'ÆG';
+  if (!tut.hint) tut.laid.push(id);
+  if (tut.laid.length === PEB.length) tut.n = 1;
+  renderTutorial(true);
+}
+function tutClose() {
+  document.getElementById('tutorial').close();
+  if (tut.from === 'room') openRoom();
+}
+function renderTutorial(focus) {
+  const { step, n } = tut, s = TUT_STEPS[step], done = n === s.text.length - 1, last = step === TUT_STEPS.length - 1;
+  const el = document.getElementById('tutorial');
+  el.querySelector('#tut-count').textContent = L("Trin {0} af {1}", step + 1, TUT_STEPS.length);
+  el.querySelectorAll('.tut-dots i').forEach((d, i) => d.classList.toggle('on', i <= step));
+  el.querySelector('#tut-title').textContent = L(s.title);
+  el.querySelector('#tut-text').textContent = L(tut.hint ? "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort." : s.text[n]);
+  el.querySelector('#tut-stage').innerHTML = s.stage(n);
+  const back = step ? `<button type="button" class="btn" onclick="tutGo(${step - 1})">${L("Tilbage")}</button>` : `<button type="button" class="btn" onclick="openRules(currentPreset())">${L("📖 Læs reglerne")}</button>`;
+  const end = tut.from === 'welcome' ? `<button type="button" class="btn btn-green" onclick="tutClose(); startWelcomeGame()">${L("▶ Start {0}", [PRESETS[welcomeEd].name])}</button>`
+    : `<button type="button" class="btn btn-green" onclick="tutClose()">${tut.from === 'room' ? L("Tilbage til rummet") : L("Luk")}</button>`;
+  el.querySelector('.tut-nav').innerHTML = back + (last ? end : `<button type="button" class="btn ${done ? 'btn-green' : ''}" onclick="tutGo(${step + 1})">${L(done ? "Næste" : "Spring over")}</button>`);
+  if (focus) (el.querySelector('#tut-stage button') || el.querySelector('.tut-nav .btn-green')).focus({ preventScroll: true });
+}
+
 // Samme tekst som regelarket, for en hvilken som helst udgave
 function openRules(key) {
   const sheets = withEdition(key, () => buildRulesSheetsHTML());
@@ -8925,7 +9090,7 @@ function renderRoom() {
       </div>
       <div class="room-join"><input id="room-code" maxlength="5" aria-label="${L("Kode")}" autocomplete="off" autocapitalize="characters" value="${esc(joinCode)}" oninput="joinCode = this.value" onkeydown="if (event.key === 'Enter') joinRoom()">
         <button type="button" class="btn ${joinCode ? 'btn-green' : ''}" onclick="joinRoom()">${L("Deltag")}</button></div>
-      <div class="room-acts">${invited ? `<button type="button" class="btn" onclick="openRules(currentPreset())">${L("📖 Læs reglerne")}</button>` : ''}${close}</div>`;
+      <div class="room-acts">${invited ? `<button type="button" class="btn" onclick="document.getElementById('room').close(); openTutorial('room')">${L("👆 Lær spillet")}</button><button type="button" class="btn" onclick="openRules(currentPreset())">${L("📖 Læs reglerne")}</button>` : ''}${close}</div>`;
     return;
   }
   const status = net.status ? `<p class="room-status" role="status">${L(net.status)}</p>` : '';
