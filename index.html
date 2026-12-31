@@ -1323,6 +1323,7 @@
   #turn-box .order-picks { flex: none; } /* på computer står de i en kolonne, hvor 260px ville være højden */
   .order-pick { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; text-align: left; }
   .order-pick small { font-weight: 500; }
+  .order-pick .order-value { align-self: flex-end; margin-top: auto; white-space: nowrap; }
   .heart-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
   @media screen and (max-width: 700px) { .heart-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; } }
   .mini-row-pill { gap: 6px; min-height: 28px; }
@@ -3373,6 +3374,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.35.2", items: [] }, // ❤ nederst til højre, når du vælger bestilling
   { v: "2.35.1", items: [] }, // grafikkredit nederst på siden og i de printede regler
   { v: "2.35.0", items: ["Scoreboard og åbne point er nu standard i begge udgaver, så I kan følge med i, hvem der fører. Vil I hellere tælle med opskriftskort, kan I vælge det under Kort og print."] },
   { v: "2.34.0", items: ["Computeren går ikke længere oftest efter dem, der begynder. Nu har alle pladser næsten lige store chancer for at vinde."] },
@@ -8925,7 +8927,7 @@ function renderGameUI() {
     ctrl.innerHTML = net && !net.host ? `<div style="color:var(--muted); font-weight:600;">${L("⏳ Værten kan starte et nyt spil.")}</div>`
       : `<button class="btn btn-green" onclick="playAgain()">${L("🎲 Spil igen")}</button>`;
   } else if (mustPickOrder(h)) {
-    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name} · ${G.orders[i]} ❤</strong><small>${orderText(ORDER_CARDS[i])}</small>`}</button>`).join('')}</div>`;
+    ctrl.innerHTML = `<span class="place-msg">📜 ${L("Vælg din hemmelige bestilling")}</span><div class="order-picks">${h.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name}</strong><small>${orderText(ORDER_CARDS[i])}</small><strong class="order-value">${G.orders[i]} ❤</strong>`}</button>`).join('')}</div>`;
   } else if (T) {
     ctrl.innerHTML = `<span class="place-msg">👆 ${L(T.msg)}${T.info ? `<small>${CARD_BY_ID[T.card].title}: ${cardText(T.card)}</small>` : ''}</span>
       ${(T.actions || []).some(a => a.card) ? `<div class="card-picks">${prefs.menu !== 'text' ? '<span aria-hidden="true">✋</span>' : ''}${T.actions.filter(a => a.card).map(a => cardPickHTML(a, a.fn)).join('')}</div>` : ''}
