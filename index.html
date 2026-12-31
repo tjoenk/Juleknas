@@ -1432,7 +1432,6 @@
   .card-pick.real { --k: .74; width: auto; height: auto; padding: 0; border: 0; background: none; }
   .order-pick.real { --k: .92; flex: 0 0 auto; padding: 0; border: 0; background: none; }
   #card-help .help-card { --k: 1.9; margin: 0 auto 12px; }
-  .table-on .event-art.real { --k: 1.1; width: auto; height: auto; }
   .t-act { white-space: nowrap; }
   .table-on .player-board-ui .t-sheet { max-width: 84vh; margin: 0 auto; }
   .table-on #game-dock { position: sticky; bottom: 6px; z-index: 5; }
@@ -1733,8 +1732,6 @@
   .hand-card-btn.must { outline: 3px solid var(--accent); }
   .hand-card-btn.dim { opacity: 0.68; }
   .hand-hint { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--accent); }
-  .event-box { display: flex; align-items: center; gap: 14px; font-size: 15px; }
-  .event-art:not(.real) svg { display: block; width: 72px; height: 72px; }
   .ui-slot.picked { box-shadow: 0 0 0 4px var(--ink); transform: scale(1.06); }
   .card-info { background: var(--cream); border-radius: 6px; padding: 8px 10px; }
   .log-box {
@@ -1772,6 +1769,12 @@
     padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
+  #modal-notes:empty, #modal-title:empty, #modal-body:empty { display: none; }
+  #modal-notes h3 { margin: 0 0 8px; color: var(--accent); }
+  #modal-notes ul { max-height: 42vh; margin: 0 0 14px; padding: 0; overflow-y: auto; list-style: none; }
+  #modal-notes li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line, #e2d8c6); font-size: 14px; line-height: 1.4; }
+  #modal-notes li > span { flex: 0 0 44px; height: 44px; }
+  #modal-notes svg { width: 100%; height: 100%; }
   .modal-card {
     background: #fff;
     border-radius: 10px;
@@ -2485,6 +2488,10 @@
             <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
             <strong>Læg kort automatisk, når de kun passer ét sted</strong>
           </label>
+          <label class="chk-label">
+            <input type="checkbox" role="switch" class="switch" id="pref-turn" onchange="setPref('turn', this.checked)">
+            <strong>Vis en besked, når det er min tur</strong>
+          </label>
           <div class="view-prefs">
           <div role="group" aria-labelledby="pref-look-label">
             <strong id="pref-look-label">Spillet ligner:</strong>
@@ -2559,6 +2566,7 @@
 <!-- MODAL FOR TARGETING & REACTIONS IN DIGITAL GAME -->
 <div id="game-modal" class="modal-backdrop no-print">
   <div class="modal-card">
+    <div id="modal-notes" role="status"></div>
     <h3 id="modal-title" style="margin-top:0; color:var(--green);">Vælg mål</h3>
     <div id="modal-body" style="margin:12px 0;"></div>
     <div id="modal-actions" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;"></div>
@@ -2590,6 +2598,15 @@ const I18N_ROWS = [
   ["Nyt logo: en brunkage med nissehue og et bid af. Siden har også fået sine egne ikoner og flag, tegnet i samme stil som kortene.", "Ny logotyp: en pepparkaka med tomteluva och ett bett taget. Sidan har också fått egna ikoner och flaggor, tecknade i samma stil som korten.", "Ny logo: en brunkake med nisselue og en bit tatt av. Siden har også fått sine egne ikoner og flagg, tegnet i samme stil som kortene.", "Uusi logo: tonttulakkinen piparkakku, josta on haukattu pala. Sivu on saanut myös omat kuvakkeet ja liput, jotka on piirretty korttien tyyliin.", "New logo: a cookie in an elf hat with a bite taken out. The site also has its own icons and flags, drawn in the same style as the cards."],
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
+  // Beskeder om tur og angreb
+  ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
+  ["Vælg først din hemmelige bestilling.", "Välj först din hemliga beställning.", "Velg først den hemmelige bestillingen din.", "Valitse ensin salainen tilauksesi.", "First choose your secret order."],
+  ["Se bordet først", "Se bordet först", "Se på bordet først", "Katso ensin pöytää", "Look at the table first"],
+  ["Vis en besked, når det er min tur", "Visa ett meddelande när det är min tur", "Vis en beskjed når det er min tur", "Näytä ilmoitus, kun on minun vuoroni", "Show a message when it's my turn"],
+  ["Du er blevet angrebet!", "Du har blivit angripen!", "Du er blitt angrepet!", "Sinua vastaan hyökättiin!", "You've been attacked!"],
+  ["Du er blevet angrebet {0} gange!", "Du har blivit angripen {0} gånger!", "Du er blitt angrepet {0} ganger!", "Sinua vastaan hyökättiin {0} kertaa!", "You've been attacked {0} times!"],
+  ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Du får ett meddelande när det är din tur och kan dra kort direkt. Det gäller även online.", "Du får beskjed når det er din tur, og kan trekke kort med en gang. Det gjelder også på nett.", "Saat ilmoituksen, kun on sinun vuorosi, ja voit nostaa kortit heti. Tämä toimii myös verkkopelissä.", "You get a message when it's your turn and can draw cards right away. This also works online."],
+  ["Bliver du angrebet uden at kunne forsvare dig, samles det i én besked, og spillet fortsætter imens.", "Om du blir angripen utan att kunna försvara dig samlas det i ett meddelande, och spelet fortsätter under tiden.", "Blir du angrepet uten å kunne forsvare deg, samles det i én beskjed, og spillet fortsetter imens.", "Jos sinua vastaan hyökätään etkä voi puolustautua, tapahtumat kootaan yhteen ilmoitukseen ja peli jatkuu.", "If you are attacked and cannot defend yourself, it is gathered in one message while the game goes on."],
   // Statistik
   ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
@@ -3362,6 +3379,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.32.0", items: ["Du får besked, når det er din tur, og kan trække kort med det samme. Det gælder også online.", "Bliver du angrebet uden at kunne forsvare dig, samles det i én besked, og spillet fortsætter imens."] },
   { v: "2.31.0", items: [] },
   { v: "2.30.0", items: [] }, // antal spil nederst på siden, når der er mindst GAMES_MIN
   { v: "2.29.0", items: [] }, // anonym statistik. Står i sin egen dialog nederst på siden
@@ -6770,7 +6788,7 @@ let G = null;
 
 // Spillerens egne valg i Spil. Gemmes for sig, så forudindstillinger og import ikke ændrer dem
 // board og menu: 'icons', 'text' eller 'both'
-const prefs = { v: 2, auto: false, look: 'app', board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false, report: { both: true, lang: '', qty: '500, 1000, 3000', name: '', email: '' } }; // art: 'new' som standard, når alle tegninger er klar
+const prefs = { v: 2, auto: false, turn: true, look: 'app', board: 'icons', menu: 'icons', art: 'simple', size: 'standard', scale: 100, rules: 'a4', cover: false, report: { both: true, lang: '', qty: '500, 1000, 3000', name: '', email: '' } }; // art: 'new' som standard, når alle tegninger er klar
 try {
   const saved = JSON.parse(localStorage.getItem('juleknas_prefs')) || {};
   if (saved.look === 'table') prefs.look = 'table';
@@ -6779,6 +6797,7 @@ try {
   if (saved.scale >= 50 && saved.scale <= 105) prefs.scale = +saved.scale;
   if (['a4', 'booklet', 'a5'].includes(saved.rules)) prefs.rules = saved.rules;
   prefs.cover = saved.cover === true;
+  prefs.turn = saved.turn !== false;
   Object.keys(prefs.report).forEach(k => { if (saved.report && typeof saved.report[k] === typeof prefs.report[k]) prefs.report[k] = saved.report[k]; });
   if (saved.v >= 2 && typeof saved.auto === 'boolean') prefs.auto = saved.auto; // var slået til som standard før v2
   // Før var valget kun ikoner til/fra (icons og menuIcons)
@@ -6809,6 +6828,7 @@ function toggleFold(btn) {
 }
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
+  document.getElementById('pref-turn').checked = prefs.turn;
   document.getElementById('pref-art').value = prefs.art;
   document.getElementById('pref-size').value = prefs.size;
   document.getElementById('pref-scale').value = prefs.scale;
@@ -7083,6 +7103,14 @@ function ask(p, q, done) {
   pushSoon();
   if (p.id === mySeat) showAsk(); else renderGameUI();
 }
+// Besked til en spiller om noget, der er sket. Spillet venter ikke. Beskederne samles i boksen, til spilleren lukker den.
+// Et angreb har ingen title: så står kortets navn
+function note(p, card, text, title) {
+  if (p.isAI) return;
+  p.notes = [...(p.notes || []), { id: ++G.askId, card, text, title }];
+  pushSoon();
+  if (p.id === mySeat) updateBox();
+}
 // Spørg flere på samme tid. done får svarene efter plads
 function askAll(list, done) {
   const got = {};
@@ -7091,7 +7119,6 @@ function askAll(list, done) {
   list.forEach(({ p, q }) => ask(p, q, val => { got[p.id] = val; if (!--left) done(got); else renderGameUI(); }));
 }
 const ANSWER_OK = {
-  event: () => true,
   gift: (p, q, val) => p.hand.includes(val),
   defend: (p, q, val) => val === null || (["RISENGRØD", "DØREN_LUKKET"].includes(val) && p.hand.includes(val) && mayDefend(val, q.returned)),
   return: (p, q, val) => val === null ? q.card === "FORVEKSLEDE" : returnTargets(p, q.o, q.card).some(t => t.cid === val.cid && t.si === val.si),
@@ -7116,9 +7143,6 @@ function showAsk() {
   if (q) ASK_UI[q.kind](p, q, val => { G.answered = q.id; send({ t: 'answer', id: q.id, val }); });
 }
 const ASK_UI = {
-  event(p, q, reply) {
-    showEvent(q.card, q.title ? L(q.title) : CARD_BY_ID[q.card].title, q.text.map(t => L(t)).join(' '), () => reply(true));
-  },
   gift(p, q, reply) {
     const count = c => p.hand.filter(x => x === c).length;
     openModal(L("🎁 Pakkeleg"),
@@ -7633,13 +7657,6 @@ function humanClickHandCard(handIdx) {
   }
 }
 
-// Besked med OK-knap. Spillet venter, til der er trykket OK
-function showEvent(cardId, title, html, next) {
-  openModal(title,
-    `<div class="event-box"><div class="event-art ${tableLook() ? 'real' : ''}" data-card="${cardId}">${tableLook() ? tableCard(cardId) : getCardSVG(cardId, false)}</div><div>${html}</div></div>`,
-    [{ label: "OK", primary: true, fn: () => { closeModal(); if (next) next(); } }]);
-}
-
 /* ---- Angreb i Spil ----
    att spiller a.card mod a.o. returned = kortet er sendt tilbage med Risengrød.
    next() kaldes, når kortet er helt afgjort. */
@@ -7672,17 +7689,15 @@ function launchAttack(att, a, returned, next) {
     pushLog(line([otherKey, ...args], ''), { [att.id]: line(did, gain), [o.id]: line(hurt, loss) });
     if (got && G.turnIdx === att.id) { if (att.isAI) aiAutoPlace(att); else autoPlaceUnambiguous(att); }
     renderGameUI();
-    const events = [];
-    if (!o.isAI && (!asked || card === "LOMMETYV")) events.push(returned
-      ? { p: o, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: [["<strong>{0}</strong> sendte <strong>{1}</strong> tilbage mod dig.", { p: att }, { c: card }], hurt, loss] } }
-      : { p: o, q: { kind: 'event', card, text: [hurt, loss] } });
-    if (!att.isAI && a.auto) events.push({ p: att, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: ["Kortet røg retur.", did, gain] } });
+    if (!asked || card === "LOMMETYV") note(o, card, returned ? [["<strong>{0}</strong> sendte <strong>{1}</strong> tilbage mod dig.", { p: att }, { c: card }], hurt, loss] : [hurt, loss]);
+    if (a.auto) note(att, "RISENGRØD", ["Kortet røg retur.", did, gain], "Risengrød på loftet!");
     else if (!att.isAI && gain) tell(att, gain);
-    askAll(events, next);
+    next();
   };
   const blocked = () => {
     renderGameUI();
-    askAll(att.isAI ? [] : [{ p: att, q: { kind: 'event', card: "DØREN_LUKKET", title: "Døren er lukket!", text: [["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>.", { p: o }, { c: card }]] } }], next);
+    note(att, "DØREN_LUKKET", [["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>.", { p: o }, { c: card }]], "Døren er lukket!");
+    next();
   };
 
   if (o.isAI) {
@@ -7709,14 +7724,13 @@ function launchAttack(att, a, returned, next) {
 
 // Risengrød: p sender kortet tilbage som et angreb mod o og vælger selv, hvad det rammer
 function sendBack(p, o, card, next) {
-  const tellSender = { p: o, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: [["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>, men sendte ikke noget tilbage.", { p }, { c: card }]] } };
+  const tellSender = () => note(o, "RISENGRØD", [["<strong>{0}</strong> stoppede dit kort <strong>{1}</strong>, men sendte ikke noget tilbage.", { p }, { c: card }]], "Risengrød på loftet!");
   const nothing = () => {
     addLog("🥣 Risengrød stoppede {0}. Der var intet at ramme.", { c: card });
     renderGameUI();
-    askAll([
-      { p, q: { kind: 'event', card: "RISENGRØD", title: "Risengrød på loftet!", text: [["Du stoppede <strong>{1}</strong>. Der var ikke noget at ramme hos <strong>{0}</strong>.", { p: o }, { c: card }]] } },
-      tellSender
-    ].filter(x => !x.p.isAI), next);
+    note(p, "RISENGRØD", [["Du stoppede <strong>{1}</strong>. Der var ikke noget at ramme hos <strong>{0}</strong>.", { p: o }, { c: card }]], "Risengrød på loftet!");
+    tellSender();
+    next();
   };
   const go = (t, auto) => launchAttack(p, { ...t, card, o, auto }, true, next);
   if (p.isAI) {
@@ -7732,7 +7746,8 @@ function sendBack(p, o, card, next) {
     if (t) { go({ cid: t.cid, si: t.si }, false); return; }
     logBoth(p, ["🚪 Du stoppede {0}s {1}.", { p: o }, { c: card }], ["🥣 {0} stoppede {1} med Risengrød.", { p }, { c: card }]);
     renderGameUI();
-    askAll(o.isAI ? [] : [tellSender], next);
+    tellSender();
+    next();
   });
 }
 
@@ -7772,7 +7787,8 @@ function rodded(att, o, moves, next) {
   const hurt = ["<strong>{0}</strong> skabte rod på din plade: {1}.", { p: att }, list];
   pushLog(["🌀 {0} skabte rod hos {1}: {2}.", { p: att }, { p: o }, list], { [att.id]: ["🌀 Du skabte rod hos {0}: {1}.", { p: o }, list], [o.id]: ["🌀 {0}", hurt] });
   renderGameUI();
-  askAll(o.isAI ? [] : [{ p: o, q: { kind: 'event', card: "ROD_OPSKRIFT", text: [hurt] } }], next);
+  note(o, "ROD_OPSKRIFT", [hurt]);
+  next();
 }
 function renderRod() {
   const { o, sel, moves } = G.rod;
@@ -7884,6 +7900,7 @@ function advanceTurn() {
       return;
     }
   }
+  G.players[G.turnIdx].notes = []; // set i spillerens egen tur
   G.turnIdx = (G.turnIdx + 1) % G.players.length;
   beginPlayerTurn();
 }
@@ -8428,6 +8445,8 @@ document.addEventListener('click', e => {
 }, true);
 
 function openModal(title, bodyHTML, actions) {
+  box = 'other';
+  renderNotes();
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').innerHTML = bodyHTML;
   const actEl = document.getElementById('modal-actions');
@@ -8447,7 +8466,48 @@ function openModal(title, bodyHTML, actions) {
 }
 
 function closeModal() {
+  box = '';
+  if (G) G.noteSeen = G.noteShown; // kun de beskeder, der har været vist
   document.getElementById('game-modal').classList.remove('open');
+}
+
+/* ---- Boksen med beskeder ----
+   Øverst står det, der er sket for dig, siden du sidst lukkede boksen. Under det står det, du kan gøre nu:
+   et spørgsmål, knapperne til din tur eller bare OK. Spillet venter kun på spørgsmål */
+let box = ''; // 'turn', 'notes', 'other' (spørgsmål, resultat m.m.) eller '' = lukket
+let boxSig = '';
+const newNotes = () => !G || G.phase === "GAME_OVER" ? [] : (me().notes || []).filter(n => n.id > (G.noteSeen || 0));
+function renderNotes() {
+  const el = document.getElementById('modal-notes'), list = newNotes(), hits = list.filter(n => !n.title).length;
+  if (list.length) G.noteShown = list.at(-1).id;
+  el.innerHTML = !list.length ? '' : `${hits ? `<h3>${hits > 1 ? L("Du er blevet angrebet {0} gange!", hits) : L("Du er blevet angrebet!")}</h3>` : ''}
+    <ul>${list.map(n => `<li><span data-card="${n.card}">${getCardSVG(n.card, false)}</span><div><strong>${n.title ? L(n.title) : CARD_BY_ID[n.card].title}</strong><br>${n.text.map(t => L(t)).join(' ')}</div></li>`).join('')}</ul>`;
+  if (list.length) el.lastElementChild.scrollTop = 1e5; // den nyeste
+}
+// Turen meldes én gang med de samme knapper som feltet "Din tur". Den første spiller har lige selv startet spillet og får den ikke i første runde
+function updateBox() {
+  if (box === 'other') return;
+  const p = me(), key = `${G.opening}${G.day}`;
+  const turn = prefs.turn && G.turnIdx === mySeat && (G.phase === "CHECK_OVEN" || G.phase === "DRAW") && !G.players.some(x => x.ask) && !(G.opening && mySeat === 0)
+    && (G.turnSeen !== key || box === 'turn');
+  // Tegn kun om, når noget er ændret. Ellers kan knappen forsvinde under fingeren, mens de andre spiller
+  const sig = JSON.stringify([lang, turn && [key, G.ovenChecked, mustPickOrder(p)], newNotes().map(n => n.id)]);
+  if (box && sig === boxSig) return;
+  boxSig = sig;
+  if (turn) {
+    G.turnSeen = key;
+    const go = fn => () => { closeModal(); switchTab('play'); fn(); };
+    const wait = mustPickOrder(p);
+    openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}${wait ? ` · ${L("Vælg først din hemmelige bestilling.")}` : ''}</p>`, wait
+      ? [{ label: "OK", primary: true, fn: go(() => {}) }]
+      : [{ label: "Se bordet først", fn: closeModal },
+        ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
+        { label: G.opening ? "▶ Start din tur" : ["Træk kort ({0} stk.)", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
+    box = 'turn';
+  } else if (newNotes().length) {
+    openModal('', '', [{ label: "OK", primary: true, fn: closeModal }]);
+    box = 'notes';
+  } else if (box) closeModal();
 }
 
 // Fælles design for din egen plade og en modspillers plade
@@ -8898,6 +8958,7 @@ function renderGameUI() {
     fillFaces(document.getElementById('tab-play'));
     fitTable();
   } else fitLayout();
+  updateBox();
   pushSoon();
 }
 
@@ -9094,7 +9155,7 @@ function snapshot(seat) {
     return {
       ...pick(p, ['name', 'isAI', 'rows', 'oven', 'hof', 'lock', 'stuck', 'open']),
       hand: own ? p.hand : hide(p.hand), tin: open ? p.tin : hide(p.tin), made: open ? p.made || {} : {},
-      order: open && p.order !== undefined ? p.order : null, offer: own ? p.offer || null : null, auto: own ? p.auto : false,
+      order: open && p.order !== undefined ? p.order : null, offer: own ? p.offer || null : null, notes: own ? pack(p.notes || []) : [], auto: own ? p.auto : false,
       ask: !p.ask ? null : own ? pack({ ...p.ask, done: null }) : { id: 0 },
       off: !p.isAI && p.id > 0 && !isLive(links.get(guestAt(p.id)))
     };
