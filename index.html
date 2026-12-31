@@ -2642,6 +2642,7 @@ const I18N_ROWS = [
   ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %.","Under utskrift kan du nu skala hela setet, t.ex. till 95 %, medan du fortfarande skriver ut i 100 %.","Under utskrift kan du nå skalere hele settet, f.eks. til 95 %, mens du fortsatt skriver ut i 100 %.","Tulostuksessa voit nyt skaalata koko setin, esim. 95 prosenttiin, ja tulostaa silti 100 prosentin koossa.","When printing, you can now scale the whole set, e.g. to 95%, while still printing at 100%."],
   ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir.","Regelboken kan nu skrivas ut i A5, antingen som ett häfte som du viker av A4-ark eller på A5-papper.","Regelboken kan nå skrives ut i A5, enten som et hefte du bretter av A4-ark, eller på A5-papir.","Sääntökirjan voi nyt tulostaa A5-koossa joko A4-arkeista taitettavana vihkona tai A5-paperille.","The rulebook can now be printed in A5, either as a booklet you fold from A4 sheets or on A5 paper."],
   ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads.","Regelboken kan få ett omslag. I ett A5-häfte får den också en baksida när det finns plats.","Regelboken kan få en forside. I et A5-hefte får den også en bakside når det er plass.","Sääntökirja voi saada kannen. A5-vihko saa myös takakannen, kun tilaa on.","The rulebook can have a front cover. An A5 booklet also gets a back cover when there is room."],
+  ["Teksten på regelbogens forside følger nu bannerets bue.","Texten på regelbokens omslag följer nu banderollens båge.","Teksten på regelbokens forside følger nå buen i banneret.","Sääntökirjan kannen teksti seuraa nyt nauhan kaarta.","The text on the rulebook cover now follows the curve of the banner."],
   ["Regelarkene er lettere at læse: større skrift, tegninger af kager og kort og hvert trin i sit eget felt. Light forklares helt færdig først.","Regelarken är lättare att läsa: större text, bilder av kakor och kort och varje steg i en egen ruta. Light förklaras helt först.","Regelarkene er lettere å lese: større skrift, tegninger av kaker og kort og hvert trinn i sitt eget felt. Light forklares helt ferdig først.","Sääntölehdet ovat helpompia lukea: suurempi teksti, kuvat leivonnaisista ja korteista ja jokainen vaihe omassa ruudussaan. Light selitetään kokonaan ensin.","The rule sheets are easier to read: larger text, pictures of bakes and cards, and each step in its own box. Light is explained in full first."],
   ["Er I nye? Læs kun til og med side {0}. Resten er til den fulde Juleknas.", "Är ni nya? Läs bara till och med sida {0}. Resten är för hela Julknas.", "Er dere nye? Les bare til og med side {0}. Resten er til den fulle Juleknas.", "Oletteko uusia? Lukekaa vain sivulle {0} asti. Loput koskevat koko peliä.", "New to the game? Read only up to page {0}. The rest is for the full Christmas Crunch."],
   ["Tag alle kort med ★ fra. Bland resten, og giv <strong>{0} kort</strong> til hver.", "Ta bort alla kort med ★. Blanda resten och ge <strong>{0} kort</strong> till varje spelare.", "Ta ut alle kort med ★. Stokk resten, og gi <strong>{0} kort</strong> til hver.", "Poistakaa kaikki ★-kortit. Sekoittakaa loput ja jakakaa jokaiselle <strong>{0} korttia</strong>.", "Take out all cards with ★. Shuffle the rest and deal <strong>{0} cards</strong> to each player."],
@@ -2690,6 +2691,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.19.1", items: ["Teksten på regelbogens forside følger nu bannerets bue."] },
   { v: "2.19.0", items: ["Regelbogen kan få en forside. I et A5-hæfte får den også en bagside, når der er plads."] },
   { v: "2.18.0", items: ["Regelbogen kan nu printes i A5, enten som et hæfte, du folder af A4-ark, eller på A5-papir."] },
   { v: "2.17.0", items: ["Under print kan du nu skalere hele sættet, fx til 95 %, mens du stadig printer i 100 %."] },
@@ -4500,15 +4502,16 @@ function buildRulesCoverHTML(bw, all, a5, back) {
     ${ring(1430)}
     ${painted ? artImage('SPILLEPLADE', 655, 955, 790, 869) : `<svg x="680" y="970" width="740" height="850" viewBox="98 50 100 115"><g stroke="#181818" stroke-width="2" stroke-linejoin="round">${simpleElfSVG(bw).replace(/<circle cx="104"[^>]*>/, '')}</g></svg>`}
     ${painted ? [235, 1665].map(x => artImage('ADVENTSLYS', x, 1430, 200, 555)).join('') : ''}
-    ${painted ? artImage('BANNER', 350, 1845, 1400, 307) : `<path d="M390 1880H1710L1650 1985L1710 2090H390L450 1985Z" fill="${bw ? '#fff' : '#a3282b'}" stroke="${bw ? '#111' : GOLD}" stroke-width="10" stroke-linejoin="round"/>`}
-    ${text('cover-text', painted ? 2018 : 2028, 130, 820, painted ? L("Regelbog").toUpperCase() : L("Regelbog"), painted || bw ? '#2b1510' : '#fff')}
-    ${cakes}
+    ${cakes}`;
+  // Teksterne står uden for gruppen med gråtonefilteret, som ville gøre dem uskarpe. Banneret er det samme som på kortene, med buet tekst
+  const labels = () => `${painted ? cardTitleHTML(L("Regelbog"), false, bw).match(/<svg[^]*<\/svg>/)[0].replace('<svg ', '<svg class="fig-title" x="300" y="1785" width="1500" height="410" ')
+      : `<path d="M390 1880H1710L1650 1985L1710 2090H390L450 1985Z" fill="${bw ? '#fff' : '#a3282b'}" stroke="${bw ? '#111' : GOLD}" stroke-width="10" stroke-linejoin="round"/>${text('cover-text', 2028, 130, 820, L("Regelbog"), bw ? '#111' : '#fff')}`}
     ${text('cover-text', 2700, 84, 1500, L(light ? "2–4 spillere · Fra 7 år" : "2–4 spillere"), bw ? '#111' : '#fbf1da')}`;
   const rear = () => painted ? `<g transform="translate(-105 -148) scale(1.1)">${ring(1520)}${artImage('PLADE_HJERTE', 640, 1200, 820, 675)}</g>`
     : `<svg x="650" y="846" width="800" height="1272" viewBox="0 0 254 404"><path d="${CARD_BACKS.card.shape}" fill="${bw ? '#fff' : GOLD}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/></svg>`;
   return `<div class="${a5 ? 'a5' : 'a4'}-portrait-sheet"><svg class="cover-art ${painted ? 'painted' : ''}" viewBox="0 0 2100 2965" preserveAspectRatio="none" role="img" aria-label="${name} – ${L("Regelbog")}">
     <defs><radialGradient id="${id}-glow"><stop offset="0.45" stop-color="#0d2a1a" stop-opacity="0"/><stop offset="1" stop-color="#0d2a1a" stop-opacity="0.55"/></radialGradient></defs>
-    ${ground}<g style="${painted ? artGray(bw) : ''}">${back ? rear() : front()}</g>
+    ${ground}<g style="${painted ? artGray(bw) : ''}">${back ? rear() : front()}</g>${back ? '' : labels()}
   </svg></div>`;
 }
 
