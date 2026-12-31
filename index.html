@@ -1456,7 +1456,7 @@
   .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; mix-blend-mode: multiply; border-color: transparent; }
   /* Mål for et angreb: lagte kort og hele rækker får samme grønne bund. Farverne kan stadig ses igennem */
   .t-row.tgt { position: relative; isolation: isolate; }
-  .t-row.tgt::after, .t-cell.laid.tgt::after { content: ''; position: absolute; inset: 0; border-radius: 1.5mm; background: #b5dabd; mix-blend-mode: multiply; pointer-events: none; }
+  .t-row.tgt::after, .t-cell.laid.tgt::after, .t-cell.act::after { content: ''; position: absolute; inset: 0; border-radius: 1.5mm; background: #b5dabd; mix-blend-mode: multiply; pointer-events: none; }
   .t-cell.picked { outline: 1.6mm solid var(--ink); }
   .t-mark { position: absolute; width: 17mm; height: 17mm; margin: -8.5mm 0 0 -8.5mm; border-radius: 50%; border: 1mm solid #fff; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.6); display: flex; align-items: center; justify-content: center; color: #fff; font: 800 22pt/1 Juleikoner, Georgia, serif; transition: left .5s, top .5s; }
   .t-mark.day { width: 25mm; height: 25mm; margin: -12.5mm 0 0 -12.5mm; border: 2.6mm solid #c0272d; background: none; box-shadow: 0 1mm 2.5mm rgba(30,12,0,.5), inset 0 1mm 2mm rgba(30,12,0,.35); }
@@ -1470,6 +1470,8 @@
   #table-center .t-sheet + .t-sheet { margin-top: 12px; }
   .table-on .hand-cards { display: flex; flex-wrap: wrap; gap: 10px; }
   .table-on .hand-card-btn { --k: .78; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: calc(1.6mm * var(--k)); background: none; }
+  .hand-card-btn.back { pointer-events: none; }
+  .hand-card-btn.back .hand-art { display: flex; align-items: center; justify-content: center; font-size: 30px; }
   .table-on .hand-card-btn.dim { opacity: .8; }
   .table-on .hand-card-btn:not(.dim):hover { transform: translateY(-4px); }
   .table-on .hand-card-btn.many .t-card { box-shadow: 2px 2px 0 #fff, 3px 3px 0 #8d7a5c, 5px 5px 0 #fff, 6px 6px 0 #8d7a5c; }
@@ -2636,6 +2638,7 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+  ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur.", "När spelet börjar ligger dina kort med baksidan upp tills du börjar din första tur.", "Når spillet begynner, ligger kortene dine med baksiden opp til du starter din første tur.", "Pelin alussa korttisi ovat kuvapuoli alaspäin, kunnes aloitat ensimmäisen vuorosi.", "When the game begins, your cards are face down until you start your first turn."],
   ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger.", "När någon spelar ett busekort mot dig kan du nu se vad det träffar och välja mellan stora rutor med teckningar.", "Når noen spiller et rampekort mot deg, kan du nå se hva det treffer, og velge mellom store felter med tegninger.", "Kun joku pelaa jekkukortin sinua vastaan, näet nyt mihin se osuu ja valitset suurista kuvallisista ruuduista.", "When someone plays a mischief card on you, you can now see what it hits and choose between big picture buttons."],
   // Drillekort mod dig: de store valg
   ["Hvad gør du?", "Vad gör du?", "Hva gjør du?", "Mitä teet?", "What do you do?"],
@@ -3301,7 +3304,7 @@ const I18N_ROWS = [
   ["Din Spilleplade","Din spelplan","Spillebrettet ditt","Pelilautasi","Your board"],["Din lukkede kagedåse: {0} færdige opskriftskort","Din stängda kakburk: {0} receptkort","Den lukkede kakeboksen din: {0} oppskriftskort","Suljettu keksipurkkisi: {0} reseptikorttia","Your closed cookie tin: {0} recipe cards"],["{0} kager i dåsen","{0} kakor i burken","{0} kaker i boksen","{0} purkissa","{0} in the tin"],["(åbnes 24. dec.)","(öppnas 24 dec)","(åpnes 24. des.)","(avataan 24.12.)","(opens 24 Dec)"],
   ["Færdig straks","Klar direkt","Ferdig straks","Heti valmis","Done at once"],["Ovn ({0} ur)","Ugn ({0} ⏲)","Ovn ({0} ⏲)","Uuni ({0} ⏲)","Oven ({0} ⏲)"],["🔥 I ovnen: {0} ur","🔥 I ugnen: {0} ⏲","🔥 I ovnen: {0} ⏲","🔥 Uunissa: {0} ⏲","🔥 Baking: {0} ⏲"],["🔥 I ovnen: {0} ur – vælg","🔥 I ugnen: {0} ⏲ – välj","🔥 I ovnen: {0} ⏲ – velg","🔥 Uunissa: {0} ⏲ – valitse","🔥 Baking: {0} ⏲ – choose"],["(★ Hof 2x)","(★ Hov 2x)","(★ Hoff 2x)","(★ Hovi 2x)","(★ Royal 2x)"],["🔒 Låst","🔒 Låst","🔒 Låst","🔒 Lukossa","🔒 Locked"],["🔒 Låst – Lås op (2 ens)","🔒 Låst – Lås upp (2 lika)","🔒 Låst – Lås opp (2 like)","🔒 Lukossa – Avaa (2 samaa)","🔒 Locked – Unlock (2 alike)"],["🍪 Bag færdig nu","🍪 Grädda klart nu","🍪 Stek ferdig nå","🍪 Paista valmiiksi","🍪 Finish now"],["🔥 Sæt i ovn ({0} ur)","🔥 In i ugnen ({0} ⏲)","🔥 Sett i ovnen ({0} ⏲)","🔥 Uuniin ({0} ⏲)","🔥 Bake ({0} ⏲)"],["👑 + Hofleverandør","👑 + Hovleverantör","👑 + Hoffleverandør","👑 + Hovihankkija","👑 + Royal warrant"],["Læg på {0}, felt {1}: {2}","Lägg på {0}, fält {1}: {2}","Legg på {0}, felt {1}: {2}","Aseta: {0}, ruutu {1}: {2}","Place on {0}, space {1}: {2}"],
   ["Din hånd ({0} kort)","Din hand ({0} kort)","Hånden din ({0} kort)","Kätesi ({0} korttia)","Your hand ({0} cards)"],["Rød kant: spilles først","Röd kant: spelas först","Rød kant: spilles først","Punainen reuna: pelaa ensin","Red edge: play first"],["Rød kant: skal lægges på pladen","Röd kant: måste läggas ut","Rød kant: må legges ut","Punainen reuna: aseta laudalle","Red edge: must be placed"],["Ingen kort på hånden.","Inga kort på handen.","Ingen kort på hånden.","Ei kortteja kädessä.","No cards in hand."],
-  ["🎲 Spil igen","🎲 Spela igen","🎲 Spill igjen","🎲 Pelaa uudelleen","🎲 Play again"],["Annuller","Avbryt","Avbryt","Peruuta","Cancel"],["⏳ {0} tager sin tur...","⏳ {0} spelar...","⏳ {0} spiller...","⏳ {0} pelaa...","⏳ {0} is playing..."],["Tjek ovnen (-1 bagetid)","Kolla ugnen (-1 tid)","Sjekk ovnen (-1 steketid)","Tarkista uuni (-1 aika)","Check the oven (-1 time)"],["Træk kort ({0} stk.)","Dra kort ({0} st.)","Trekk kort ({0} stk.)","Nosta kortit ({0} kpl)","Draw cards ({0})"],["🎁 Spil Pakkeleg (obligatorisk)","🎁 Spela Paketlek (obligatoriskt)","🎁 Spill Pakkelek (obligatorisk)","🎁 Pelaa Pakettileikki (pakollinen)","🎁 Play Pass the Parcel (mandatory)"],["👆 Tryk på et felt til <strong>{0}</strong>","👆 Tryck på ett fält för <strong>{0}</strong>","👆 Trykk på et felt til <strong>{0}</strong>","👆 Valitse ruutu kortille <strong>{0}</strong>","👆 Tap a space for <strong>{0}</strong>"],["✔ Afslut din tur","✔ Avsluta din tur","✔ Avslutt turen din","✔ Lopeta vuorosi","✔ End your turn"],
+  ["🎲 Spil igen","🎲 Spela igen","🎲 Spill igjen","🎲 Pelaa uudelleen","🎲 Play again"],["Annuller","Avbryt","Avbryt","Peruuta","Cancel"],["⏳ {0} tager sin tur...","⏳ {0} spelar...","⏳ {0} spiller...","⏳ {0} pelaa...","⏳ {0} is playing..."],["Tjek ovnen (-1 bagetid)","Kolla ugnen (-1 tid)","Sjekk ovnen (-1 steketid)","Tarkista uuni (-1 aika)","Check the oven (-1 time)"],["Træk {0} kort","Dra {0} kort","Trekk {0} kort","Nosta {0} korttia","Draw {0} cards"],["🎁 Spil Pakkeleg (obligatorisk)","🎁 Spela Paketlek (obligatoriskt)","🎁 Spill Pakkelek (obligatorisk)","🎁 Pelaa Pakettileikki (pakollinen)","🎁 Play Pass the Parcel (mandatory)"],["👆 Tryk på et felt til <strong>{0}</strong>","👆 Tryck på ett fält för <strong>{0}</strong>","👆 Trykk på et felt til <strong>{0}</strong>","👆 Valitse ruutu kortille <strong>{0}</strong>","👆 Tap a space for <strong>{0}</strong>"],["✔ Afslut din tur","✔ Avsluta din tur","✔ Avslutt turen din","✔ Lopeta vuorosi","✔ End your turn"],
   // Spil: log
   ["🎄 Nyt spil startet ({0}) med {1} spillere og {2} kort. {3}.","🎄 Nytt spel ({0}) med {1} spelare och {2} kort. {3}.","🎄 Nytt spill ({0}) med {1} spillere og {2} kort. {3}.","🎄 Uusi peli ({0}): {1} pelaajaa, {2} korttia. {3}.","🎄 New game ({0}) with {1} players and {2} cards. {3}."],["🔄 Afkastbunken blev blandet til ny trækbunke.","🔄 Slänghögen blandades till en ny kortlek.","🔄 Kastebunken ble stokket til ny trekkbunke.","🔄 Poistopakka sekoitettiin uudeksi nostopakaksi.","🔄 The discard pile was shuffled into a new draw pile."],["📅 Kalenderen rykker til {0}. december.","📅 Kalendern flyttas till {0} december.","📅 Kalenderen flyttes til {0}. desember.","📅 Kalenteri siirtyy: {0}.12.","📅 The calendar moves to {0} December."],["🎅 Det er 24. december! Alle får én sidste tur.","🎅 Det är 24 december! Alla får en sista tur.","🎅 Det er 24. desember! Alle får én siste tur.","🎅 On 24.12.! Kaikki saavat yhden viimeisen vuoron.","🎅 It is 24 December! Everyone gets one last turn."],
   ["🍪 Du bagte {0} færdig og lagde {1} opskriftskort i din kagedåse!","🍪 Du bakade klart {0} och lade {1} receptkort i din kakburk!","🍪 Du bakte ferdig {0} og la {1} oppskriftskort i kakeboksen din!","🍪 Sinulla valmistui: {0}. Laitoit purkkiisi {1} reseptikorttia!","🍪 You finished {0} and put {1} recipe cards in your tin!"],["🍪 {2} bagte {0} færdig og lagde {1} opskriftskort i sin kagedåse!","🍪 {2} bakade klart {0} och lade {1} receptkort i sin kakburk!","🍪 {2} bakte ferdig {0} og la {1} oppskriftskort i kakeboksen sin!","🍪 {2}: valmistui {0}, {1} reseptikorttia purkkiin!","🍪 {2} finished {0} and put {1} recipe cards in the tin!"],["🔥 RØG I KØKKENET! Du glemte at tjekke ovnen før korttræk – dine {0} brændte på!","🔥 RÖK I KÖKET! Du glömde kolla ugnen innan du drog – dina {0} brändes vid!","🔥 RØYK PÅ KJØKKENET! Du glemte å sjekke ovnen før du trakk – {0} ble svidd!","🔥 SAVUA KEITTIÖSSÄ! Unohdit tarkistaa uunin ennen nostamista – paloi: {0}!","🔥 SMOKE IN THE KITCHEN! You forgot to check the oven before drawing – your {0} burned!"],["⚠️ Du glemte ovnen til {0} – de {1} bagetider bliver liggende!","⚠️ Du glömde ugnen för {0} – {1} gräddningstider ligger kvar!","⚠️ Du glemte ovnen til {0} – {1} steketider blir liggende!","⚠️ Unohdit uunin ({0}) – {1} paistoaikaa jää jäljelle!","⚠️ You forgot the oven for {0} – {1} baking times stay!"],["🃏 Du trak {0} kort.","🃏 Du drog {0} kort.","🃏 Du trakk {0} kort.","🃏 Nostit {0} korttia.","🃏 You drew {0} cards."],["🃏 Du trak {0} kort (inkl. +{1} adventsbonus).","🃏 Du drog {0} kort (inkl. +{1} adventsbonus).","🃏 Du trakk {0} kort (inkl. +{1} adventsbonus).","🃏 Nostit {0} korttia (sis. +{1} adventtibonus).","🃏 You drew {0} cards (incl. +{1} Advent bonus)."],
@@ -3503,6 +3506,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.41.0", items: ["Når spillet begynder, ligger dine kort med bagsiden opad, til du starter din første tur."] },
   { v: "2.40.1", items: [] }, // grøn bund på de felter, rækker og plader, du kan angribe
   { v: "2.40.0", items: ["Når nogen spiller et drillekort mod dig, kan du nu se, hvad det rammer, og vælge mellem store felter med tegninger."] },
   { v: "2.39.4", items: [] }, // tegninger af drillekortet og det, det rammer, når du kan forsvare dig
@@ -3683,7 +3687,7 @@ const ONE = {
   da: [[/(?<![\d.,])1 kager/g, "1 kage"], [/(?<![\d.,])1 bagetider/g, "1 bagetid"]],
   sv: [[/(?<![\d.,])1 kakor/g, "1 kaka"], [/(?<![\d.,])1 gräddningstider/g, "1 gräddningstid"]],
   no: [[/(?<![\d.,])1 kaker/g, "1 kake"], [/(?<![\d.,])1 steketider/g, "1 steketid"]],
-  fi: [[/\(1 korttia\)/g, "(1 kortti)"], [/^1 korttia$/, "1 kortti"], [/^\+1 KORTTIA$/, "+1 KORTTI"], [/^\+1 korttia/, "+1 kortti"]],
+  fi: [[/\(1 korttia\)/g, "(1 kortti)"], [/^1 korttia$/, "1 kortti"], [/^Nosta 1 korttia$/, "Nosta 1 kortti"], [/^\+1 KORTTIA$/, "+1 KORTTI"], [/^\+1 korttia/, "+1 kortti"]],
   en: [[/^\+1 CARDS$/, "+1 CARD"], [/(?<![\d.,])1 (recipe card|card|bake|baking time)s/g, "1 $1"]]
 };
 function langArg(a) {
@@ -7635,18 +7639,19 @@ function humanStartRowOven(cid, useHof) {
   send({ t: 'bake', cid, hof: useHof });
 }
 
+// Ingredienser, som p har mindst 2 af på hånden og pladen tilsammen: de kan låse en ovn op
+function unlockPairs(p) {
+  const all = p.hand.concat(...COOKIE_DEFS.map(ck => p.rows[ck.id])).filter(c => INGREDIENT_SET.has(c));
+  return [...new Set(all.filter((c, i) => all.indexOf(c) !== i))];
+}
+// Har p en ingrediens på hånden eller pladen, der kan få opskriften fri?
+const canFree = (p, cid) => COOKIE_BY_ID[cid].reqs.some(c => p.hand.includes(c) || COOKIE_DEFS.some(ck => p.rows[ck.id].includes(c)));
 function humanUnlockOven(cid) {
   const p = me();
   if (G.turnIdx !== mySeat || G.phase !== "ACTION") { notify("Du kan låse ovnen op, når du har trukket kort i din tur."); return; }
   if (mandatoryCard(p)) { notify("{0} skal spilles først.", { c: mandatoryCard(p) }); return; }
   if (!p.lock[cid]) return;
-  const counts = {};
-  p.hand.forEach(c => { if (INGREDIENT_SET.has(c)) counts[c] = (counts[c] || 0) + 1; });
-  COOKIE_DEFS.forEach(ck => {
-    p.rows[ck.id].forEach(v => { if (INGREDIENT_SET.has(v)) counts[v] = (counts[v] || 0) + 1; });
-  });
-  const pairs = Object.keys(counts).filter(k => counts[k] >= 2);
-  if (!pairs.length) {
+  if (!unlockPairs(p).length) {
     notify("Du skal have 2 ens ingredienskort (på hånden og/eller spillepladen) for at låse ovnen op.");
     return;
   }
@@ -7660,9 +7665,8 @@ function humanFreeRecipe(cid) {
   if (mandatoryCard(p)) { notify("{0} skal spilles først.", { c: mandatoryCard(p) }); return; }
   if (!p.stuck[cid]) return;
   const uses = [...new Set(COOKIE_BY_ID[cid].reqs)];
-  const onBoard = COOKIE_DEFS.some(ck => p.rows[ck.id].some(v => uses.includes(v)));
   const kinds = uses.filter(c => p.hand.includes(c));
-  if (!kinds.length && !onBoard) { notify("Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.", { list: uses.map(c => ({ c })) }); return; }
+  if (!canFree(p, cid)) { notify("Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.", { list: uses.map(c => ({ c })) }); return; }
   const pay = (ing, at) => { endTarget(); send({ t: 'free', cid, pay: [{ ing, ...at }] }); };
   startTarget({
     own: true, cancel: true, msg: ["Vælg 1 ingrediens, der skal kasseres for at få {0} fri.", { k: cid }],
@@ -8762,7 +8766,7 @@ function updateBox() {
       ? [{ label: "OK", primary: true, fn: go(() => {}) }]
       : [{ label: "Se bordet først", fn: closeModal },
         ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
-        { label: G.opening ? "▶ Start din tur" : ["Træk kort ({0} stk.)", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
+        { label: G.opening ? "▶ Start din tur" : ["Træk {0} kort", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
     box = 'turn';
   } else if (newNotes().length) {
     openModal('', '', [{ label: "OK", primary: true, fn: closeModal }]);
@@ -8975,6 +8979,7 @@ function fitTable() {
 // En spillers plade med de kort, der ligger på den. Felter og rækker kan være mål som i den enkle visning
 function tableBoardHTML(o, live) {
   const mine = o.id === mySeat, T = G.target;
+  const canAct = mine && !T && !G.placing && canActNow(); // ovne og opskrifter, du kan trykke på nu, bliver grønne
   const rows = COOKIE_DEFS.map(ck => {
     const cid = ck.id, rowHit = live && T && targetAction('row', o, cid);
     const cell = (html, x = {}) => {
@@ -8982,7 +8987,7 @@ function tableBoardHTML(o, live) {
       return `<${hit ? 'button type="button"' : 'span'} class="t-cell ${x.cls || ''}" ${x.card ? `data-card="${x.card}"` : ''} ${hit ? `onclick="${x.on}" aria-label="${x.label}"` : ''} title="${x.label || ''}">${html}</${hit ? 'button' : 'span'}>`;
     };
     const recipe = cell(face(`${cid}:${G.hearts[cid]}`, () => renderRecipeCardHTML({ ...ck, hearts: G.hearts[cid] }, false)) + (o.stuck[cid] ? cardFace("KLISTRET", 't-over') : ''),
-      o.stuck[cid] ? { card: "KLISTRET", label: L("🍯 Klistret – få fri (1 ingrediens)"), on: mine && !T ? `humanFreeRecipe('${cid}')` : '' } : { label: `${ck.name}: ${G.hearts[cid]} ❤` });
+      o.stuck[cid] ? { card: "KLISTRET", label: L("🍯 Klistret – få fri (1 ingrediens)"), cls: canAct && canFree(o, cid) ? 'tgt act' : '', on: mine && !T ? `humanFreeRecipe('${cid}')` : '' } : { label: `${ck.name}: ${G.hearts[cid]} ❤` });
     const slots = ck.reqs.map((req, k) => {
       const val = o.rows[cid][k], hit = live && T && targetAction('slot', o, cid, k);
       const mark = hit && T.picked && T.picked(o, cid, k) ? 'picked' : '';
@@ -8998,8 +9003,8 @@ function tableBoardHTML(o, live) {
       + (n > 0 ? `<span class="t-token">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : '')
       + (o.lock[cid] ? cardFace("SPRÆNGT_SIKRING", 't-over') : ''),
       n > 0 ? { label: L("🔥 I ovnen: {0} ur", n) }
-        : o.lock[cid] ? { card: "SPRÆNGT_SIKRING", label: L("🔒 Låst – Lås op (2 ens)"), on: mine && !T ? `humanUnlockOven('${cid}')` : '' }
-        : full && mine && !T && canActNow() ? { cls: 'tgt', label: ovenButtonText(cid), on: `humanStartRowOven('${cid}', false)` } : { label: ovenText(cid) });
+        : o.lock[cid] ? { card: "SPRÆNGT_SIKRING", label: L("🔒 Låst – Lås op (2 ens)"), cls: canAct && unlockPairs(o).length ? 'tgt act' : '', on: mine && !T ? `humanUnlockOven('${cid}')` : '' }
+        : full && mine && !T && canActNow() ? { cls: canAct ? 'tgt act' : '', label: ovenButtonText(cid), on: `humanStartRowOven('${cid}', false)` } : { label: ovenText(cid) });
     const tag = rowHit ? 'button' : 'div';
     return `<${tag} ${rowHit ? `type="button" onclick="hitTarget('row', ${o.id}, '${cid}')" aria-label="${ck.name}"` : ''} class="t-row ${rowHit ? 'tgt' : ''}">${recipe}${slots}${oven}</${tag}>`;
   }).join('');
@@ -9157,6 +9162,10 @@ function renderGameUI() {
     </button>`;
   }).join('');
 
+  // I første runde ligger kortene med bagsiden opad, til du starter din tur
+  const faceDown = G.opening && (G.turnIdx < mySeat || (G.turnIdx === mySeat && G.phase !== 'ACTION'));
+  const backsHTML = h.hand.map(() => `<span class="hand-card-btn back">${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="hand-art">🃏</span>'}</span>`).join('');
+
   const boardHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>
@@ -9170,7 +9179,7 @@ function renderGameUI() {
   const handScroll = oldHand ? oldHand.scrollTop : 0;
   document.getElementById('hand-area').innerHTML = `
     <strong>${L("Din hånd ({0} kort)", h.hand.length)}</strong>${anyMust ? `<span class="hand-hint">${firstCard ? L("Rød kant: spilles først") : L("Rød kant: skal lægges på pladen")}</span>` : ''}
-    <div class="hand-cards">${handHTML || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
+    <div class="hand-cards">${(faceDown ? backsHTML : handHTML) || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
   `;
   document.querySelector('#hand-area .hand-cards').scrollTop = handScroll;
   document.getElementById('last-events').innerHTML = visibleLogs().slice(0, 2).map(l => `<div>${stripTags(logText(l))}</div>`).join('');
@@ -9203,7 +9212,7 @@ function renderGameUI() {
     }).join('') : '';
     ctrl.innerHTML = `${rowActs}
       ${needOvenBtn ? `<button class="btn btn-green" onclick="humanCheckOven()">${L("Tjek ovnen (-1 bagetid)")}</button>` : ''}
-      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk kort ({0} stk.)", cardsToDraw())}</button>` : ''}
+      ${(G.phase === 'CHECK_OVEN' || G.phase === 'DRAW') ? `<button class="btn btn-green" onclick="humanDrawCards()">${G.opening ? L("▶ Start din tur") : L("Træk {0} kort", cardsToDraw())}</button>` : ''}
       ${G.phase === 'ACTION' && firstCard ? `<button class="btn btn-green" data-card="PAKKELEG" onclick="humanPlayMandatory()">${L("🎁 Spil Pakkeleg (obligatorisk)")}</button>` : ''}
       ${G.placing ? `<span class="place-msg">${L("👆 Tryk på et felt til <strong>{0}</strong>", { c: G.placing.card })}</span>
         <button class="btn" onclick="togglePlacing(${G.placing.idx})">${L("Annuller")}</button>` : ''}
