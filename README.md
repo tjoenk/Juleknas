@@ -28,6 +28,8 @@ The site opens in Danish. Tap a flag at the top to switch to English, Swedish, N
 
 Want bigger cards? Set **Card size** to **Mini European** (44 × 68 mm, fits standard sleeves). The player boards are scaled up to match and print on **Landscape A3**. Everything else stays on A4.
 
+Want a smaller rulebook? Set **Rulebook** to an A5 booklet, printed two-sided on A4 and flipped on the short edge, or to A5 paper.
+
 Want a slightly smaller set? Set **Scale the set** to, for example, 95%. Cards, boards and all other sheets are scaled alike, and you still print at 100%.
 
 Want a back on the cards? Turn on **Card backs** and print two-sided, flipped on the long edge.
