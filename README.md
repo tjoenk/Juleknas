@@ -49,7 +49,7 @@ The rules are included in the print.
 - **Home Screen:** On iPhone and iPad, a short guide under ⚙️ and at the bottom of the page shows how to add the game as an icon.
 - **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
 - **Strategies:** Decide how the computer players play.
-- **Test:** Simulate many games and see how your changes affect the balance.
+- **Test:** Simulate many games and see how your changes affect the balance. The same page explains in detail how the standard rules were tested.
 
 ## Bugs and ideas
 
