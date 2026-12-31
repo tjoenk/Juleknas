@@ -934,7 +934,9 @@
   .bw-mode .mini-rule-table th { background: #eee !important; }
   /* Rapport til producent */
   .field input { width: 100%; min-height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #c9bda6; border-radius: 6px; background: #fff; font-size: inherit; color: inherit; }
-  #report-filters { flex: 1 1 100%; min-width: 0; }
+  #report-filters, #report-lock { flex: 1 1 100%; min-width: 0; }
+  .lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; } .lock-row .field { flex: 0 1 260px; }
+  #report-lock .opt-hint { display: block; margin-top: 6px; } #report-lock .lock-error { color: #9e2a2b; font-weight: 700; } #report-lock .lock-error:empty { display: none; }
   .rep { font-size: 9.5pt; line-height: 1.35; color: #1d1a16; }
   .rep h1 { margin: 0 0 1mm; font: 700 20pt/1.15 Georgia, serif; color: #23533a; }
   .rep h2 { margin: 5mm 0 1.5mm; font-size: 12pt; color: #9e2a2b; border-bottom: 0.3mm solid #ccc; padding-bottom: 0.7mm; }
@@ -2050,6 +2052,15 @@
                 <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
                 <span class="opt-hint backs-tip">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
               </div>
+              <form id="report-lock" style="display:none;" onsubmit="unlockReport(event)">
+                <input type="text" name="username" value="Juleknas" autocomplete="username" hidden>
+                <div class="lock-row">
+                  <label class="field"><span>Adgangskode</span><input type="password" id="rep-pass" maxlength="100" autocomplete="current-password" required aria-describedby="rep-pass-error" oninput="showReportError('')"></label>
+                  <button type="submit" class="btn btn-green" id="rep-unlock">Lås op</button>
+                </div>
+                <span class="opt-hint lock-error" id="rep-pass-error" role="alert"></span>
+                <span class="opt-hint">Rapporten kræver en adgangskode. Du skal kun skrive den én gang i denne browser.</span>
+              </form>
               <div id="report-filters" style="display:none;">
                 <div class="field-grid">
                   <label class="field"><span>Udgave i æsken</span>
@@ -2317,6 +2328,13 @@
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
   // Rapport til producent
+  ["Adgangskode", "Lösenord", "Passord", "Salasana", "Password"],
+  ["Lås op", "Lås upp", "Lås opp", "Avaa", "Unlock"],
+  ["Rapporten kræver en adgangskode. Du skal kun skrive den én gang i denne browser.", "Rapporten kräver ett lösenord. Du behöver bara skriva det en gång i den här webbläsaren.", "Rapporten krever et passord. Du trenger bare å skrive det én gang i denne nettleseren.", "Raportti vaatii salasanan. Sinun tarvitsee kirjoittaa se vain kerran tässä selaimessa.", "The report requires a password. You only need to enter it once in this browser."],
+  ["Adgangskoden er forkert.", "Lösenordet är fel.", "Passordet er feil.", "Salasana on väärin.", "The password is incorrect."],
+  ["Adgangskoden kan ikke tjekkes her. Åbn siden på nettet i en nyere browser.", "Lösenordet kan inte kontrolleras här. Öppna sidan på nätet i en nyare webbläsare.", "Passordet kan ikke sjekkes her. Åpne siden på nettet i en nyere nettleser.", "Salasanaa ei voi tarkistaa täällä. Avaa sivu verkossa uudemmalla selaimella.", "The password cannot be checked here. Open the site online in a newer browser."],
+  ["🔒 Skriv adgangskoden ovenfor for at se rapporten.", "🔒 Skriv lösenordet ovan för att se rapporten.", "🔒 Skriv passordet ovenfor for å se rapporten.", "🔒 Kirjoita salasana yllä nähdäksesi raportin.", "🔒 Enter the password above to see the report."],
+  ["Rapporten til producenter kræver nu en adgangskode.", "Rapporten till tillverkare kräver nu ett lösenord.", "Rapporten til produsenter krever nå et passord.", "Raportti valmistajille vaatii nyt salasanan.", "The report for manufacturers now requires a password."],
   ["Antal", "Antal", "Antall", "Määrä", "Quantity"],
   ["Rapport til producent", "Rapport till tillverkare", "Rapport til produsent", "Raportti valmistajalle", "Report for manufacturers"],
   ["Til at indhente tilbud", "För att begära offert", "For å hente inn tilbud", "Tarjouspyyntöä varten", "For requesting quotes"],
@@ -2975,6 +2993,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.22.1", items: ["Rapporten til producenter kræver nu en adgangskode."] },
   { v: "2.22.0", items: ["Ny rapport til producenter: Under print kan du lave en liste over kort, plader og mål, som du kan sende, når du vil have et tilbud på produktion."] },
   { v: "2.21.1", items: ["Scoreboardet er roligere: Hvert femte felt har samme farve, og hjerterne er væk."] },
   { v: "2.21.0", items: ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik."] },
@@ -4288,7 +4307,8 @@ function onPrintFilterChange() {
   document.getElementById('portrait-filters').style.display  = orient === 'portrait' ? 'flex' : 'none';
   document.getElementById('landscape-filters').style.display = ['landscape', 'a3'].includes(orient) ? 'flex' : 'none';
   document.getElementById('rules-filters').style.display = orient === 'rules' ? 'flex' : 'none';
-  document.getElementById('report-filters').style.display = orient === 'report' ? 'block' : 'none';
+  document.getElementById('report-filters').style.display = orient === 'report' && reportOpen ? 'block' : 'none';
+  document.getElementById('report-lock').style.display = orient === 'report' && !reportOpen ? 'block' : 'none';
   document.getElementById('landscape-filters').classList.toggle('a3', orient === 'a3');
   document.getElementById('dynamic-page-css').textContent =
     `@page { size: ${orient === 'a3' ? 'A3 landscape' : orient === 'report' ? 'A4 portrait' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
@@ -5060,6 +5080,34 @@ function buildCalendarSheetHTML(bw) {
 
 /* ---- Rapport til producent: alt, hvad der skal i æsken, med antal, mål, tryk og forslag til materiale ----
    Tallene kommer fra de samme indstillinger som printet. Sproget kan være et andet end sidens */
+// Adgangskoden står her kun som PBKDF2-hash. Låsen skjuler rapporten for almindelige besøgende, men siden og
+// koden er offentlige, så den er ikke en sikring af hemmeligheder. Ny adgangskode: Skriv
+// await reportHash('ny kode') i browserens konsol, og sæt resultatet ind som REPORT_HASH
+const REPORT_SALT = '488062b73a64e8ee236fbcbc5c6ccb0b';
+const REPORT_HASH = 'd940fd7e0f03f02435f300833b2b38e78e63660bc9e1622bee9182d50e77c665';
+let reportOpen = false;
+try { reportOpen = localStorage.getItem('juleknas_report') === REPORT_HASH; } catch (e) {} // en ny adgangskode låser igen
+async function reportHash(pass) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.trim()), 'PBKDF2', false, ['deriveBits']);
+  const salt = Uint8Array.from(REPORT_SALT.match(/../g), x => parseInt(x, 16));
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, key, 256);
+  return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+}
+const showReportError = key => { document.getElementById('rep-pass-error').textContent = key && L(key); };
+async function unlockReport(e) {
+  e.preventDefault();
+  const input = document.getElementById('rep-pass'), btn = document.getElementById('rep-unlock');
+  btn.disabled = true;
+  showReportError('');
+  try {
+    if (await reportHash(input.value) !== REPORT_HASH) { showReportError("Adgangskoden er forkert."); input.select(); return; }
+    reportOpen = true;
+    input.value = '';
+    try { localStorage.setItem('juleknas_report', REPORT_HASH); } catch (err) {}
+    onPrintFilterChange();
+  } catch (err) { showReportError("Adgangskoden kan ikke tjekkes her. Åbn siden på nettet i en nyere browser."); }
+  finally { btn.disabled = false; }
+}
 const SCORE_TOKENS = 4, MAX_PLAYERS = 4, CARD_MM = 0.3; // 0,3 mm pr. kort, når bunkens højde regnes ud
 function buildReportSheets(bw, sheetsOut, captionsOut) {
   const own = lang;
@@ -5247,6 +5295,7 @@ function renderPrintSheets(all) {
   const captions = [];
 
   if (printSample) sampleSheets(bw, sheets, captions);
+  else if (orient === 'report' && !reportOpen) {} // låst: ingen ark
   else if (orient === 'report') buildReportSheets(bw, sheets, captions);
   else if (orient === 'rules') {
     const pages = buildRulesSheetsHTML(bw, all, true), cover = prefs.cover ? [buildRulesCoverHTML(bw, all, true)] : [];
@@ -5354,7 +5403,7 @@ function renderPrintSheets(all) {
     .filter(Boolean).map(t => `<span class="ed-badge">${t}</span>`).join('');
 
   if (sheets.length === 0) {
-    stage.innerHTML = `<div class="card-box" style="max-width:480px; text-align:center;">${pageText(L("Vælg mindst én kategori ovenfor for at generere A4-printark."))}</div>`;
+    stage.innerHTML = `<div class="card-box" style="max-width:480px; text-align:center;">${orient === 'report' ? L("🔒 Skriv adgangskoden ovenfor for at se rapporten.") : pageText(L("Vælg mindst én kategori ovenfor for at generere A4-printark."))}</div>`;
     return;
   }
 
