@@ -3534,11 +3534,13 @@ const I18N_ROWS = [
   ["Partier", "Partier", "Partier", "Pelejä", "Games"],
   ["{0} mio.", "{0} milj.", "{0} mill.", "{0} milj.", "{0} million"],
   ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."],
-  ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."]
+  ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."],
+  ["Siden åbner hurtigere og henter færre billeder.", "Sidan öppnas snabbare och hämtar färre bilder.", "Siden åpnes raskere og henter færre bilder.", "Sivu avautuu nopeammin ja lataa vähemmän kuvia.", "The page opens faster and downloads fewer images."]
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.42.1", items: ["Siden åbner hurtigere og henter færre billeder."] },
   { v: "2.42.0", items: ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap."] },
   { v: "2.41.3", items: [] }, // kortene på hånden er centreret
   { v: "2.41.2", items: [] }, // vinduernes kanter flugter på iPad og computer, og overskriften på bestillingerne er centreret
@@ -3878,10 +3880,11 @@ const newArt = () => prefs.art === 'new' || (prefs.look === 'table' && !printing
 const hasArt = id => newArt() && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
 const artURL = id => reportArt && smallArt.get(id) || new URL(`assets/${artFolder(id)}${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
-// Spillet på skærmen bruger lette udgaver af nogle tegninger (assets/kilder/skaerm.js og skaerm.py), så siden ikke bruger for meget hukommelse på iPhone
-const GRAY_ART = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "BANNER"], SCREEN_ART = [...Object.keys(ART_SIZE), "BANNER"];
+// onScreen: et ark bliver tegnet til spillet og ikke til print.
+// Alt andet end print bruger lette udgaver af nogle tegninger (assets/kilder/skaerm.js og skaerm.py), så siden ikke bruger for meget hukommelse på iPhone
+const GRAY_ART = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "BANNER"], SCREEN_ART = [...Object.keys(ART_SIZE), "BANNER", "TAL", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS"];
 let onScreen = false, inGray = false;
-const artFolder = id => inGray && GRAY_ART.includes(id) ? 'graa/' : onScreen && SCREEN_ART.includes(id) ? 'skaerm/' : '';
+const artFolder = id => inGray && GRAY_ART.includes(id) ? 'graa/' : !printing && SCREEN_ART.includes(id) ? 'skaerm/' : '';
 // Tegn i gråt uden CSS-filter: grå billedfiler, og alle farvekoder skrives om til deres lysstyrke
 function drawGray(draw) {
   inGray = true;
@@ -3929,7 +3932,8 @@ function loadTitleFont() {
 function loadArt() {
   if (!newArt()) return;
   loadTitleFont();
-  Promise.all(ART_READY.map(id => new Promise(done => {
+  // Spillepladens dele hentes kun, når den printes. På skærmen er de ét billede
+  Promise.all(ART_READY.filter(id => !['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].includes(id)).map(id => new Promise(done => {
     const img = new Image();
     img.onload = () => done(true);
     img.onerror = () => { artMissing.add(id); done(false); };
@@ -4301,7 +4305,7 @@ function switchTab(tabId) {
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
   if (!producent) try { localStorage.setItem('juleknas_tab', tabId); } catch (e) {} // siden åbner samme sted næste gang
-  if (tabId === 'print') fitPreview();
+  if (tabId === 'print') { flushPrint(); fitPreview(); }
   fitTable();
 }
 
@@ -5860,7 +5864,15 @@ function sampleSheets(bw, sheets, captions) {
   const calendars = both ? boards.map(k => withEdition(k, () => buildCalendarSheetHTML(bw))) : [buildCalendarSheetHTML(bw)];
   sheets.push(...[...boards.map(k => withEdition(k, () => buildPlayerBoardSheetHTML(1, bw))), ...calendars].map(html => `<div class="turn-page">${html}</div>`));
 }
-function renderPrintPreview() {
+// Printet består af tusindvis af elementer. Det bygges først, når det skal ses eller printes.
+// Med ny grafik på computer bygges det med det samme, så billederne er hentet, hvis man printer direkte fra spillet
+let printStale = false;
+const printOpen = () => document.getElementById('tab-print').classList.contains('active');
+const flushPrint = () => { if (printStale) renderPrintPreview(true); };
+window.addEventListener('beforeprint', flushPrint);
+function renderPrintPreview(now) {
+  printStale = !now && !printOpen() && (prefs.art !== 'new' || mobileMQ.matches);
+  if (printStale) return;
   // Det samlede print tager udgangspunkt i Juleknas
   if (!printSample && getPrintOrient() !== 'report' && document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
   else renderPrintSheets(null);
@@ -6017,6 +6029,7 @@ function triggerDirectPrint() {
 function openCleanPrintWindow() {
   const orient = getPrintOrient();
   const bw = document.getElementById('print-color-mode').value !== 'color';
+  flushPrint();
   const stageHTML = document.getElementById('print-preview-stage').innerHTML;
   const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('\n');
   const win = window.open('', '_blank');
@@ -9091,18 +9104,17 @@ function fitLayout() {
 // Skalér arkene til pladsen, og stil brikkerne på deres felter
 function fitTable() {
   fitLayout();
-  document.querySelectorAll('#tab-play .t-sheet').forEach(el => {
-    if (!el.clientWidth) return;
-    const k = el.clientWidth / (297 * 96 / 25.4), inner = el.firstElementChild;
-    el.style.setProperty('--s', k.toFixed(4));
+  // Mål alt, før noget ændres. Skiftes der mellem de to, regner browseren hele layoutet om for hvert ark
+  const sheets = [...document.querySelectorAll('#tab-play .t-sheet')].map(el => ({ el, k: el.clientWidth / (297 * 96 / 25.4), inner: el.firstElementChild })).filter(x => x.k);
+  sheets.forEach(x => x.el.style.setProperty('--s', x.k.toFixed(4)));
+  const moves = sheets.flatMap(({ k, inner }) => {
     const box = inner.getBoundingClientRect();
-    inner.querySelectorAll('.t-mark').forEach(m => {
+    return [...inner.querySelectorAll('.t-mark')].map(m => {
       const at = inner.querySelector(m.dataset.at), b = at && at.getBoundingClientRect(), n = +m.dataset.n || 0;
-      if (!b) return;
-      m.style.left = ((b.left + b.width / 2 - box.left) / k + n * 22) + 'px';
-      m.style.top = ((b.top + b.height / 2 - box.top) / k + n * 12) + 'px';
+      return b && [m, ((b.left + b.width / 2 - box.left) / k + n * 22) + 'px', ((b.top + b.height / 2 - box.top) / k + n * 12) + 'px'];
     });
   });
+  moves.forEach(x => { if (x) { x[0].style.left = x[1]; x[0].style.top = x[2]; } });
 }
 // En spillers plade med de kort, der ligger på den. Felter og rækker kan være mål som i den enkle visning
 function tableBoardHTML(o, live) {
@@ -9309,7 +9321,7 @@ function renderGameUI() {
     <strong>${L("Din hånd ({0} kort)", h.hand.length)}</strong>${anyMust ? `<span class="hand-hint">${firstCard ? L("Rød kant: spilles først") : L("Rød kant: skal lægges på pladen")}</span>` : ''}
     <div class="hand-cards">${(faceDown ? backsHTML : handHTML) || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
   `;
-  document.querySelector('#hand-area .hand-cards').scrollTop = handScroll;
+  if (handScroll) document.querySelector('#hand-area .hand-cards').scrollTop = handScroll;
   document.getElementById('last-events').innerHTML = visibleLogs().slice(0, 2).map(l => `<div>${stripTags(logText(l))}</div>`).join('');
 
   // Turn Controls
@@ -9349,7 +9361,8 @@ function renderGameUI() {
     `;
   }
 
-  document.getElementById('game-log-box').innerHTML = visibleLogs().map(l => `<div class="log-entry">${logText(l)}</div>`).join('');
+  const logBox = document.getElementById('game-log-box'), logHTML = visibleLogs().map(l => `<div class="log-entry">${logText(l)}</div>`).join('');
+  if (logBox.shownLog !== logHTML) { logBox.shownLog = logHTML; logBox.innerHTML = logHTML; } // op til 400 linjer
   if (table) {
     renderTableCenter();
     fillFaces(document.getElementById('tab-play'));
@@ -9758,10 +9771,8 @@ window.addEventListener('DOMContentLoaded', () => {
   loadFromStorage();
   syncInputsFromState();
   syncEdition();
-  buildDistTable();
-  renderPrintPreview();
-  if (!restoreGame()) startNewGame();
   applyLang();
+  if (!restoreGame()) startNewGame();
   if (!producent) checkVersion(returning);
   loadArt();
   if (producent) { onPrintFilterChange(); return; }

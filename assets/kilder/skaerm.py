@@ -33,9 +33,9 @@ save(Image.merge('RGBA', (gray, gray, gray, banner.getchannel('A'))), 'graa', 'b
 for name in ['mel', 'sukker', 'smoer', 'mandler', 'krydderi', 'aeg', 'pebernoedder', 'finskbroed', 'vaniljekranse', 'brunkager',
              'ovn', 'ovn-aaben', 'bedstes-hjaelp', 'varmluft', 'turbo-bagning', 'doeren-er-lukket', 'risengroed', 'pakkeleg', 'hofleverandoer',
              'nissen-stjaeler', 'nissen-aabner-ovnen', 'rod-i-opskriften', 'lommetyv-nissen', 'braendt-paa', 'spraengt-sikring',
-             'klistrede-sider', 'forvekslede-plader', 'banner']:
+             'klistrede-sider', 'forvekslede-plader', 'banner', 'kal-tal', 'titel-juleknas-flad', 'titel-smaaknas-flad']:
     img = Image.open(ASSETS / f'{name}.webp').convert('RGBA')
-    k = 1 / 2 if name == 'banner' else 2 / 3
+    k = 1 / 2 if name == 'banner' or name.startswith(('kal-', 'titel-')) else 2 / 3
     save(img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS), 'skaerm', name)
 
 # Spillepladens bund, som skaerm.js har tegnet
