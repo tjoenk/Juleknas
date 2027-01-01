@@ -144,4 +144,4 @@ const logo = () => `<rect width="200" height="200" fill="#f0a9a4"/>` + G('transl
 
 // Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
 const day = { bg: '#7d2030', glow: '#c05a60', flags: [YELLOW, '#8fd0ea', WHITE], left: () => ART.brunkager(), right: () => clown(100, 112, 1.5) };
-render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-17 -22 234 234' } });
+render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-24 -21 248 248' } });
