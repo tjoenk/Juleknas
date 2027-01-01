@@ -103,8 +103,7 @@
   [data-theme="opf"] .app-header { background: linear-gradient(135deg, #5c3f60 0%, #2b1d30 100%); }
   [data-theme="opf"] .lang-bar { background: #2b1d30; }
   .app-header #play-status-badges .adv { color: var(--ink); }
-  .theme-note { display: block; grid-column: 1 / -1; flex-basis: 100%; margin-top: 4px; color: var(--muted); }
-  .theme-note[hidden] { display: none; }
+  .art-note { grid-column: 1 / -1; color: var(--muted); }
   .town { flex: 1; min-width: 0; height: 24px; margin: 0 8px; display: flex; justify-content: flex-end; overflow: hidden; }
   .town img { width: 26px; height: 26px; margin-left: -5px; flex: 0 1 auto; min-width: 8px; object-fit: contain; }
   .opp-panel .town { height: 20px; }
@@ -1593,6 +1592,7 @@
   .table-on .hand-card-btn { --k: .78; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: calc(1.6mm * var(--k)); background: none; }
   .hand-card-btn.back { pointer-events: none; }
   .hand-card-btn.back .hand-art { display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .hand-card-btn.back.painted { background-position: center; background-size: cover; }
   .table-on .hand-card-btn.dim { opacity: .8; }
   .table-on .hand-card-btn:not(.dim):hover { transform: translateY(-4px); }
   .table-on .hand-card-btn.many .t-card { box-shadow: 2px 2px 0 #fff, 3px 3px 0 #8d7a5c, 5px 5px 0 #fff, 6px 6px 0 #8d7a5c; }
@@ -1851,8 +1851,11 @@
   .theme-btn img { border-radius: 5px; }
   .app-header .lang-bar .theme-btn { padding: 0 9px 0 6px; }
   #themes { width: min(94vw, 500px); max-height: 94vh; }
-  #themes h4 { margin: 0; font-size: 19px; color: var(--green); }
-  #themes > .btn { width: 100%; }
+  #themes h3 { color: var(--green); }
+  #themes h4 { margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 15px; color: var(--green); }
+  #themes > .btn { position: sticky; bottom: 0; margin-top: 14px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 18px 0 6px #fff; }
+  @media (max-width: 480px) { #themes .view-prefs { grid-template-columns: 1fr; row-gap: 4px; } #themes .view-prefs .seg { margin-bottom: 6px; } }
+  @media (max-width: 960px) { .theme-btn .lg { display: none; } .theme-btn .sm { display: inline; } }
   .welcome-themes { margin: 12px 0; }
   #welcome .welcome-themes p { margin: 4px 0 8px; }
   .welcome-themes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -1987,6 +1990,7 @@
   .seg button { min-height: 30px; padding: 4px 12px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
   .seg button:focus-visible { outline: 3px solid var(--gold); }
+  .seg button:disabled { opacity: .45; cursor: default; }
   button.ui-slot { font-family: inherit; line-height: inherit; cursor: pointer; }
   .ui-slot.clickable-slot { background: var(--pick-bg); color: var(--ink); border: 1px solid rgb(var(--pick)); }
   .ui-slot.hint-slot { border: 1px solid rgb(var(--pick)); color: var(--ink); }
@@ -2790,7 +2794,7 @@
        =================================================================== -->
   <section id="tab-play" class="tab-panel no-print">
     <div class="game-top-bar">
-      <details id="game-setup"><summary>⚙️ <span class="lg">Nyt spil og visning</span><span class="sm">Indstillinger</span></summary>
+      <details id="game-setup"><summary>⚙️ Nyt spil</summary>
       <div class="setup-body">
         <h3>Nyt spil</h3>
         <div class="editions"></div>
@@ -2807,67 +2811,7 @@
         <button class="btn" onclick="openRoom()">👥 Spil online med andre</button>
         <button class="btn" onclick="openTutorial()">👆 Lær spillet</button>
         <button class="btn ios-only" onclick="openHomeGuide()">Føj til hjemmeskærmen</button>
-        <h3>Visning</h3>
-        <div class="play-toggles">
-          <label class="chk-label">
-            <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
-            <strong>Læg kort automatisk, når de kun passer ét sted</strong>
-          </label>
-          <label class="chk-label">
-            <input type="checkbox" role="switch" class="switch" id="pref-turn" onchange="setPref('turn', this.checked)">
-            <strong>Vis en besked, når det er min tur</strong>
-          </label>
-          <div class="view-prefs">
-          <div class="theme-pref" role="group" aria-labelledby="pref-theme-label">
-            <strong id="pref-theme-label">Tema (prøveversion):</strong>
-            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
-              <button type="button" data-pref="theme" data-val="" onclick="pickTheme('')"><span translate="no">Juleknas</span></button>
-              <button type="button" data-pref="theme" data-val="murer" onclick="pickTheme('murer')"><span translate="no">Murermester</span></button>
-              <button type="button" data-pref="theme" data-val="have" onclick="pickTheme('have')"><span translate="no">Køkkenhaven</span></button>
-              <button type="button" data-pref="theme" data-val="fabrik" onclick="pickTheme('fabrik')"><span translate="no">Fabrik</span></button>
-              <button type="button" data-pref="theme" data-val="heks" onclick="pickTheme('heks')"><span translate="no">Heksegryden</span></button>
-              <button type="button" data-pref="theme" data-val="pizza" onclick="pickTheme('pizza')"><span translate="no">Pizzeria</span></button>
-              <button type="button" data-pref="theme" data-val="skib" onclick="pickTheme('skib')"><span translate="no">Skibsreder</span></button>
-              <button type="button" data-pref="theme" data-val="choko" onclick="pickTheme('choko')"><span translate="no">Chokoladeriet</span></button>
-              <button type="button" data-pref="theme" data-val="west" onclick="pickTheme('west')"><span translate="no">Diligencen</span></button>
-              <button type="button" data-pref="theme" data-val="rod" onclick="pickTheme('rod')"><span translate="no">Hotrod</span></button>
-              <button type="button" data-pref="theme" data-val="opf" onclick="pickTheme('opf')"><span translate="no">Opfinder</span></button>
-            </span>
-            <small class="theme-note" hidden>Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.</small>
-          </div>
-          <div role="group" aria-labelledby="pref-look-label">
-            <strong id="pref-look-label">Spillet ligner:</strong>
-            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
-              <button type="button" data-pref="look" data-val="app" onclick="setPref('look', 'app')">Et skærmspil</button>
-              <button type="button" data-pref="look" data-val="table" onclick="setPref('look', 'table')">Det printede spil</button>
-            </span>
-          </div>
-          <div class="app-only" role="group" aria-labelledby="pref-board-label">
-            <strong id="pref-board-label">Spillepladen viser:</strong>
-            <span class="seg">
-              <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
-              <button type="button" data-pref="board" data-val="text" onclick="setPref('board', 'text')">Tekst</button>
-              <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
-            </span>
-          </div>
-          <div class="app-only" role="group" aria-labelledby="pref-art-label">
-            <strong id="pref-art-label">Tegninger:</strong>
-            <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
-              <button type="button" data-pref="art" data-val="simple" onclick="setPref('art', 'simple')">Enkle streger</button>
-              <button type="button" data-pref="art" data-val="new" onclick="setPref('art', 'new')">Ny grafik</button>
-            </span>
-          </div>
-          <div role="group" aria-labelledby="pref-menu-label">
-            <strong id="pref-menu-label">Menuerne viser:</strong>
-            <span class="seg">
-              <button type="button" data-pref="menu" data-val="icons" onclick="setPref('menu', 'icons')">Ikoner</button>
-              <button type="button" data-pref="menu" data-val="text" onclick="setPref('menu', 'text')">Tekst</button>
-              <button type="button" data-pref="menu" data-val="both" onclick="setPref('menu', 'both')">Begge</button>
-            </span>
-          </div>
-          </div>
-          <p class="play-hint">Hold et kort nede, eller højreklik på det, for at se dets regler.</p>
-        </div>
+        <button type="button" class="btn" onclick="openThemes()">🎨 Tema og visning</button>
       </div>
       </details>
       <div id="play-status-badges" style="display:flex; gap:12px; font-weight:700; font-size:13.5px;"></div>
@@ -2917,7 +2861,60 @@
 </div>
 
 <dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
-<dialog id="themes" class="info-dlg no-print" aria-labelledby="welcome-themes-title"></dialog>
+<!-- Tema og visning: alt, der kun ændrer udseendet. Åbnes med knappen øverst på siden og under ⚙️ i Spil -->
+<dialog id="themes" class="info-dlg no-print" aria-labelledby="themes-title">
+    <h3 id="themes-title">Tema og visning</h3>
+    <div class="welcome-themes theme-pref" role="group" aria-labelledby="themes-title">
+      <div id="theme-grid" translate="no"></div>
+      <small>Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.</small>
+    </div>
+    <h4>Visning</h4>
+    <div class="play-toggles">
+      <label class="chk-label">
+        <input type="checkbox" role="switch" class="switch" id="pref-auto" onchange="setPref('auto', this.checked)">
+        <strong>Læg kort automatisk, når de kun passer ét sted</strong>
+      </label>
+      <label class="chk-label">
+        <input type="checkbox" role="switch" class="switch" id="pref-turn" onchange="setPref('turn', this.checked)">
+        <strong>Vis en besked, når det er min tur</strong>
+      </label>
+      <div class="view-prefs">
+      <div role="group" aria-labelledby="pref-look-label">
+        <strong id="pref-look-label">Spillet ligner:</strong>
+        <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
+          <button type="button" data-pref="look" data-val="app" onclick="setPref('look', 'app')">Et skærmspil</button>
+          <button type="button" data-pref="look" data-val="table" onclick="setPref('look', 'table')">Det printede spil</button>
+        </span>
+      </div>
+      <div class="app-only" role="group" aria-labelledby="pref-board-label">
+        <strong id="pref-board-label">Spillepladen viser:</strong>
+        <span class="seg">
+          <button type="button" data-pref="board" data-val="icons" onclick="setPref('board', 'icons')">Ikoner</button>
+          <button type="button" data-pref="board" data-val="text" onclick="setPref('board', 'text')">Tekst</button>
+          <button type="button" data-pref="board" data-val="both" onclick="setPref('board', 'both')">Begge</button>
+        </span>
+      </div>
+      <div class="app-only" role="group" aria-labelledby="pref-art-label">
+        <strong id="pref-art-label">Tegninger:</strong>
+        <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
+          <button type="button" data-pref="art" data-val="simple" onclick="setPref('art', 'simple')">Enkle streger</button>
+          <button type="button" data-pref="art" data-val="new" onclick="setPref('art', 'new')">Ny grafik</button>
+        </span>
+        <small class="art-note theme-pref" hidden>Temaet har altid ny grafik. Enkle streger findes kun i Juleknas.</small>
+      </div>
+      <div role="group" aria-labelledby="pref-menu-label">
+        <strong id="pref-menu-label">Menuerne viser:</strong>
+        <span class="seg">
+          <button type="button" data-pref="menu" data-val="icons" onclick="setPref('menu', 'icons')">Ikoner</button>
+          <button type="button" data-pref="menu" data-val="text" onclick="setPref('menu', 'text')">Tekst</button>
+          <button type="button" data-pref="menu" data-val="both" onclick="setPref('menu', 'both')">Begge</button>
+        </span>
+      </div>
+      </div>
+      <p class="play-hint">Hold et kort nede, eller højreklik på det, for at se dets regler.</p>
+    </div>
+    <button type="button" class="btn" onclick="this.closest('dialog').close()">Luk</button>
+</dialog>
 <dialog id="tutorial" oncancel="event.preventDefault(); tutClose()" class="info-dlg no-print" aria-labelledby="tut-title"></dialog>
 <dialog id="home-guide" class="info-dlg no-print" aria-labelledby="home-title"></dialog>
 <dialog id="stats" class="info-dlg no-print" aria-labelledby="stats-title"></dialog>
@@ -2952,7 +2949,6 @@ const I18N_ROWS = [
   ["Knas er et kortspil for 2–4 spillere om at samle, bygge og drille hinanden. Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer.", "Knas är ett kortspel för 2–4 spelare om att samla, bygga och busa med varandra. Spela om julkakor, hus, pizzor eller något helt annat. Temat byter bara namn och teckningar. Mekaniken bakom är densamma, så regler, antal kort och poäng är lika i alla teman.", "Knas er et kortspill for 2–4 spillere om å samle, bygge og erte hverandre. Spill om julekaker, hus, pizzaer eller noe helt annet. Temaet bytter bare navn og tegninger. Mekanikken bak er den samme, så regler, antall kort og poeng er like i alle temaer.", "Knas on 2–4 pelaajan korttipeli, jossa kerätään, rakennetaan ja kiusoitellaan muita. Pelaa joululeivonnaisista, taloista, pizzoista tai jostain aivan muusta. Teema vaihtaa vain nimet ja piirrokset. Pelin mekaniikka on sama, joten säännöt, korttimäärät ja pisteet ovat samat kaikissa teemoissa.", "Knas is a card game for 2–4 players about collecting, building and teasing each other. Play with Christmas cookies, houses, pizzas or something else entirely. A theme only changes names and drawings. The mechanics behind it are the same, so rules, card counts and points are identical in every theme."],
   ["Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil.", "Temat gäller både på skärmen och i utskriften. Du kan alltid byta med knappen Tema högst upp på sidan, även mitt i ett spel.", "Temaet gjelder både på skjermen og i utskriften. Du kan alltid bytte med knappen Tema øverst på siden, også midt i et spill.", "Teema on käytössä sekä näytöllä että tulosteissa. Voit vaihtaa sitä aina sivun yläreunan Teema-painikkeella, myös kesken pelin.", "The theme applies both on screen and in print. You can always change it with the Theme button at the top of the page, even in the middle of a game."],
   ["Tema", "Tema", "Tema", "Teema", "Theme"],
-  ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
   ["Har du mange slags kort på hånden på telefonen, bladrer du nu gennem dem med fingeren. Kortet i midten er stort, og et tryk på det spiller det.", "Har du många olika kort på handen på telefonen bläddrar du nu genom dem med fingret. Kortet i mitten är stort, och ett tryck på det spelar det.", "Har du mange ulike kort på hånden på telefonen, blar du nå gjennom dem med fingeren. Kortet i midten er stort, og et trykk på det spiller det.", "Jos kädessäsi on puhelimella monta erilaista korttia, voit nyt selata niitä sormella. Keskimmäinen kortti on suuri, ja napautus pelaa sen.", "With many different cards in your hand on a phone, you now flick through them with your finger. The middle card is large, and tapping it plays it."],
@@ -3721,7 +3717,11 @@ const I18N_ROWS = [
   ["Resultatet kommer her, når du trykker på <strong>Kør test</strong>.", "Resultatet visas här när du trycker på <strong>Kör testet</strong>.", "Resultatet kommer her når du trykker på <strong>Kjør test</strong>.", "Tulos näkyy tässä, kun painat <strong>Aja testi</strong>.", "The result appears here when you press <strong>Run test</strong>."],
   ["<strong>Gemt til sammenligning:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Ret indstillingerne, og kør testen igen for at se forskellen.", "<strong>Sparat för jämförelse:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra inställningarna och kör testet igen för att se skillnaden.", "<strong>Lagret for sammenligning:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Endre innstillingene, og kjør testen igjen for å se forskjellen.", "<strong>Tallennettu vertailuun:</strong> {0} ❤ · {1} pipari(a) · {2} korttia ({3} pelaajaa). Muuta asetuksia ja aja testi uudelleen, niin näet eron.", "<strong>Saved for comparison:</strong> {0} ❤ · {1} cookies · {2} cards ({3} players). Change the settings and run the test again to see the difference."],
   ["{0} i forhold til det gemte", "{0} jämfört med det sparade", "{0} i forhold til det lagrede", "{0} tallennettuun verrattuna", "{0} vs. saved"],
-  ["Nyt spil og visning", "Nytt spel och visning", "Nytt spill og visning", "Uusi peli ja näkymä", "New game and display"],
+  ["Tema og visning", "Tema och visning", "Tema og visning", "Teema ja näkymä", "Theme and display"],
+  ["🎨 Tema og visning", "🎨 Tema och visning", "🎨 Tema og visning", "🎨 Teema ja näkymä", "🎨 Theme and display"],
+  ["Temaet har altid ny grafik. Enkle streger findes kun i Juleknas.", "Temat har alltid ny grafik. Enkla streck finns bara i Julknas.", "Temaet har alltid ny grafikk. Enkle streker finnes bare i Juleknas.", "Teemassa on aina uusi grafiikka. Yksinkertaiset viivat ovat vain teemassa Meni pipariksi.", "The theme always uses new artwork. Simple lines are only in Christmas Crunch."],
+  ["Tema og visning er nu samlet i én menu. Åbn den med knappen øverst på siden eller under ⚙️ i Spil.", "Tema och visning finns nu i en och samma meny. Öppna den med knappen högst upp på sidan eller under ⚙️ i Spela.", "Tema og visning er nå samlet i én meny. Åpne den med knappen øverst på siden eller under ⚙️ i Spill.", "Teema ja näkymä ovat nyt samassa valikossa. Avaa se sivun yläreunan painikkeella tai Pelaa-sivun ⚙️-valikosta.", "Theme and display are now in one menu. Open it with the button at the top of the page or under ⚙️ in Play."],
+  ["Ny grafik vises nu rigtigt i alle temaer: Kortene på hånden har temaets egen bagside, og menuen viser det rigtige valg.", "Ny grafik visas nu rätt i alla teman: Korten på handen har temats egen baksida, och menyn visar rätt val.", "Ny grafikk vises nå riktig i alle temaer: Kortene på hånden har temaets egen bakside, og menyen viser riktig valg.", "Uusi grafiikka näkyy nyt oikein kaikissa teemoissa: käsikorteilla on teeman oma kääntöpuoli, ja valikko näyttää oikean valinnan.", "New artwork now shows correctly in every theme: cards in your hand have the theme's own back, and the menu shows the right choice."],
   ["Nyt spil", "Nytt spel", "Nytt spill", "Uusi peli", "New game"],
   ["Visning", "Visning", "Visning", "Näkymä", "Display"],
   ["Modstandere", "Motståndare", "Motstandere", "Vastustajat", "Opponents"],
@@ -3886,6 +3886,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.61.0", items: ["Tema og visning er nu samlet i én menu. Åbn den med knappen øverst på siden eller under ⚙️ i Spil.", "Ny grafik vises nu rigtigt i alle temaer: Kortene på hånden har temaets egen bagside, og menuen viser det rigtige valg."] },
   { v: "2.60.0", items: ["Har du mange slags kort på hånden på telefonen, bladrer du nu gennem dem med fingeren. Kortet i midten er stort, og et tryk på det spiller det.", "På telefonen ligger kortene på hånden nu i én række med lidt overlap, så der er mere plads til spillepladen."] },
   { v: "2.59.0", items: ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print."] },
   { v: "2.58.3", items: ["Felt 24 på kalenderen har nu sin egen tegning og farve i hvert tema.", "Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen."] },
@@ -6550,7 +6551,7 @@ function translateStatic() {
   staticTexts.forEach(x => { if (x.html) x.html.innerHTML = sizeText(L(x.da)); else x.node.nodeValue = x.pre + sizeText(x.plain ? plain(() => L(x.da)) : L(x.da)) + x.post; });
 }
 function renderLangBar() {
-  document.getElementById('lang-bar').innerHTML = `<button type="button" class="theme-btn" aria-haspopup="dialog" title="${plain(() => L('Vælg et tema'))}" onclick="openThemes()"><img src="${logoSrc()}" alt="" width="24" height="24"><span>${plain(() => L('Tema'))}</span></button>` + LANGS.map(([id, flag, name]) =>
+  document.getElementById('lang-bar').innerHTML = `<button type="button" class="theme-btn" aria-haspopup="dialog" title="${plain(() => L('Tema og visning'))}" aria-label="${plain(() => L('Tema og visning'))}" onclick="openThemes()"><img src="${logoSrc()}" alt="" width="24" height="24"><span class="lg">${plain(() => L('Tema og visning'))}</span><span class="sm">${plain(() => L('Tema'))}</span></button>` + LANGS.map(([id, flag, name]) =>
     `<button type="button" lang="${id}" class="${id === lang ? 'active' : ''}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}')">${flag}</button>`).join('');
 }
 function setLang(id) {
@@ -10010,8 +10011,7 @@ function renderPrefs() {
   document.body.classList.toggle('look-table', prefs.look === 'table');
   document.documentElement.dataset.theme = theme() ? themeId : '';
   document.getElementById('brand-theme').textContent = `${plain(() => L("Tema"))}: ${themeName(themeId).replace(/\u00ad/g, '')}`;
-  document.querySelector('.theme-note').hidden = !themeId;
-  document.querySelectorAll('[data-pref="theme"]').forEach(b => { const name = themeName(b.dataset.val); b.firstElementChild.textContent = name; });
+  document.querySelector('.art-note').hidden = !themeId;
   document.getElementById('rep-edition').hidden = prefs.report.both;
   document.getElementById('rep-both').value = prefs.report.both ? '1' : '0';
   document.getElementById('rep-lang').innerHTML = LANGS.map(([id, , name]) => `<option value="${id}" ${id === reportLang() ? 'selected' : ''}>${name}</option>`).join('');
@@ -10020,6 +10020,9 @@ function renderPrefs() {
   document.querySelector('.print-toolbar').classList.toggle('a5-booklet', prefs.rules === 'booklet');
   document.querySelector('.print-toolbar').classList.toggle('mini-size', prefs.size === 'mini');
   document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.pref] === b.dataset.val));
+  // Et tema har kun ny grafik. Dit eget valg huskes til Juleknas
+  if (themeId) document.querySelectorAll('[data-pref="art"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === 'new'));
+  document.querySelector('[data-pref="art"][data-val="simple"]').disabled = !!themeId;
 }
 // Rapport til producent: valgene gemmes sammen med de andre, men kun i browseren
 const reportLang = () => LANGS.some(x => x[0] === prefs.report.lang) ? prefs.report.lang : lang;
@@ -11367,43 +11370,41 @@ function pickWelcome(key) {
   openWelcome();
   document.querySelector(`#welcome [data-edition="${key}"]`).focus({ preventScroll: true });
 }
-// Knapperne hentes fra valget under ⚙️, så nye temaer kommer med af sig selv
-// Temaets navn på det valgte sprog. De danske navne står i knapperne under ⚙️
+// Temaernes danske navne i den rækkefølge, de vises. Navnene bruges også i statistikken
+const THEME_NAMES = { '': 'Juleknas', murer: 'Murermester', have: 'Køkkenhaven', fabrik: 'Fabrik', heks: 'Heksegryden', pizza: 'Pizzeria', skib: 'Skibsreder', choko: 'Chokoladeriet', west: 'Diligencen', rod: 'Hotrod', opf: 'Opfinder' };
+// Temaets navn på det valgte sprog
 function themeName(id) {
-  const b = document.querySelector(`[data-pref="theme"][data-val="${id}"]`);
-  b.dataset.name = b.dataset.name || b.textContent;
-  return !id ? plain(() => L("Juleknas")) : lang === 'da' ? b.dataset.name : THEME_WORDS[id][lang].N.split('|')[0];
+  return !id ? plain(() => L("Juleknas")) : lang === 'da' ? THEME_NAMES[id] : THEME_WORDS[id][lang].N.split('|')[0];
 }
-function welcomeThemesHTML(pick = 'pickWelcomeTheme') {
-  const buttons = [...document.querySelectorAll('[data-pref="theme"]')].map(b => {
-    const id = b.dataset.val;
-    return `<button type="button" data-theme-pick="${id}" aria-pressed="${id === themeId}" onclick="${pick}('${id}')"><img src="assets/${id ? THEMES[id].dir + '/' : ''}logo.webp" alt="" width="40" height="40">${themeName(id)}</button>`;
-  });
+const themeButtonsHTML = pick => Object.keys(THEME_NAMES).map(id =>
+  `<button type="button" data-theme-pick="${id}" aria-pressed="${id === themeId}" onclick="${pick}('${id}')"><img src="assets/${id ? THEMES[id].dir + '/' : ''}logo.webp" alt="" width="40" height="40">${themeName(id)}</button>`).join('');
+function welcomeThemesHTML() {
   return `<div class="welcome-themes" role="group" aria-labelledby="welcome-themes-title">
       <h4 id="welcome-themes-title">${plain(() => L("Vælg et tema"))}</h4>
       <p>${plain(() => L("Knas er et kortspil for 2–4 spillere om at samle, bygge og drille hinanden. Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer."))}</p>
-      <div>${buttons.join('')}</div>
+      <div>${themeButtonsHTML('pickWelcomeTheme')}</div>
       <small>${plain(() => L("Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil."))}</small>
     </div>`;
 }
 // Temaet skiftes af brugeren. Valget tælles i statistikken med temaets danske navn
-const themeStat = () => document.querySelector(`[data-pref="theme"][data-val="${themeId}"]`).dataset.name;
+const themeStat = () => THEME_NAMES[themeId];
 function pickTheme(id) {
   const changed = id !== themeId;
   setPref('theme', id);
   if (changed) count('Tema valgt: ' + themeStat());
 }
-// Knappen Tema øverst på siden. Et tryk på et tema skifter med det samme, og spillet fortsætter
+// Menuen Tema og visning. Et valg gælder med det samme, spillet fortsætter, og menuen bliver åben, så man kan vælge mere
 function openThemes() {
   const el = document.getElementById('themes');
-  el.innerHTML = welcomeThemesHTML('pickThemeAndClose') + `<button type="button" class="btn" onclick="document.getElementById('themes').close()">${plain(() => L("Luk"))}</button>`;
+  document.getElementById('game-setup').open = false;
+  document.getElementById('theme-grid').innerHTML = themeButtonsHTML('pickMenuTheme');
   el.showModal();
-  el.querySelector('[aria-pressed="true"]').focus();
+  el.scrollTop = 0;
+  el.querySelector('#theme-grid [aria-pressed="true"]').focus({ preventScroll: true });
 }
-function pickThemeAndClose(id) {
-  document.getElementById('themes').close();
+function pickMenuTheme(id) {
   pickTheme(id);
-  document.querySelector('.theme-btn').focus();
+  document.querySelectorAll('#theme-grid button').forEach(b => b.setAttribute('aria-pressed', b.dataset.themePick === id));
 }
 function pickWelcomeTheme(id) {
   const top = document.getElementById('welcome').scrollTop;
@@ -12365,7 +12366,7 @@ function renderGameUI() {
 
   // I første runde ligger kortene med bagsiden opad, til du starter din tur. Så vælger du også din bestilling
   const faceDown = G.opening && (G.turnIdx < mySeat || (G.turnIdx === mySeat && G.phase !== 'ACTION'));
-  const backsHTML = h.hand.map(() => `<span class="hand-card-btn back">${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="hand-art">🃏</span>'}</span>`).join('');
+  const backsHTML = h.hand.map(() => `<span class="hand-card-btn back ${!table && hasArt('BAGSIDE') ? 'painted' : ''}" ${!table && hasArt('BAGSIDE') ? `style="background-image:url('${artURL('BAGSIDE')}')"` : ''}>${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : hasArt('BAGSIDE') ? '' : '<span class="hand-art">🃏</span>'}</span>`).join('');
 
   document.getElementById('human-board-area').className = `player-board-ui seat-${mySeat}`;
   const boardHTML = `
