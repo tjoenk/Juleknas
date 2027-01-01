@@ -60,10 +60,11 @@ const snow = (x, y, r, w = 3) => [0, 60, 120].map(a => G(`translate(${x} ${y}) r
 const arrow = (d, tip, col) => L(d, 11) + P(tip, col, 3) + L(d, 6, col);
 const hand = (x, y, rot = 0, k = 1) => G(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, P('M-12 -6C-13 -14 12 -15 14 -6C17 4 12 12 2 12C-8 12 -12 6 -12 -6Z', SKIN, 2.8) + L('M-5 -11v8M1 -12v9M7 -11v8', 1.8));
 
-const title = (t, size, arc, col = '#c9702f', light = '#f3c05a') => { const id = 't' + (++uid); return `<path id="${id}" d="${arc}" fill="none"/><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="${col}" stroke="${INK}" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"><textPath href="#${id}" startOffset="50%">${t}</textPath></text><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="none" stroke="${light}" stroke-width="${size * .016}"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`; };
+// Hængelås i stedet for ordet lukket, så tegningen kan bruges på alle sprog
+const lock = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 8) + L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 4, WHITE) + R(-14, -3, 28, 20, GOLD, 3, 4) + E(0, 6, 3, 3, INK, 0));
 
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
-async function render({ dir, size, names, art, view = {}, load, back, scene, emblem, frame, logo, col, light }) {
+async function render({ dir, art, view = {}, load, back, scene, emblem, frame, logo }) {
   const out = path.join(root, 'assets', dir);
   fs.mkdirSync(out, { recursive: true });
   const jobs = [];
@@ -80,11 +81,11 @@ async function render({ dir, size, names, art, view = {}, load, back, scene, emb
   }
   shot('adventslys', 130, 360, '-2 -2 104 288', load());
   shot('kort-bagside', 426, 705, '0 0 284 470', back());
-  for (const t of names) shot(`titel-${fileName(t)}-flad`, 550, 190, '0 0 1100 381', title(t, size ? size : t.length > 8 ? 226 : 270, 'M10 265H1090', col, light), { k: 3, f: 4 });
   const paper = `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`, fr = frame();
   const H = Math.round(1400 * 209.5 / 297);
-  for (const t of [...names, ''])
-    shot('plade-' + (t ? fileName(t) : 'bund'), 1400, H, '0 0 2970 2095', fr + (t ? title(t, size ? size : t.length > 8 ? 205 : t.length > 6 ? 260 : 225, 'M1740 420Q2250 310 2760 420', col, light) + G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem()) : ''), { k: 7, f: 6, bg: paper });
+  // Titlen skrives af siden selv, så den følger sproget (se titleHTML i index.html)
+  for (const [name, more] of [['scene', G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem())], ['bund', '']])
+    shot('plade-' + name, 1400, H, '0 0 2970 2095', fr + more, { k: 7, f: 6, bg: paper });
   shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
   shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
   // Alt er tegnet som SVG. Gem det som png, fire ad gangen
@@ -100,6 +101,5 @@ async function render({ dir, size, names, art, view = {}, load, back, scene, emb
   }));
   await browser.close();
 }
-const fileName = t => t.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa');
 
-module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, title, render };
+module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, lock, render };

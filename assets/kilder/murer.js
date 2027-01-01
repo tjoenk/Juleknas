@@ -102,7 +102,7 @@ function frame() {
 }
 
 render({
-  dir: 'murer', names: ['Murermester', 'Lærling'], art: ART, load, scene, emblem, frame,
+  dir: 'murer', art: ART, load, scene, emblem, frame,
   view: { brunkager: '-16 -14 232 232', 'spraengt-sikring': '-34 -18 250 250' },
   back: () => `<rect width="284" height="470" fill="#7d2b1c"/>` + rect(-4, -4, 292, 478, 40, 18, '#8c3423', 0) + `<circle cx="142" cy="235" r="82" fill="#5d1d12" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + trowel(116, 290, 1.25, 26),
   logo: () => R(4, 4, 192, 192, '#8c3423', 0, 40) + rect(4, 4, 192, 192, 48, 24, '#a8442d', 0) + trowel(64, 168, 1.62, 32)
