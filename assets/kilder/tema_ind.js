@@ -2,12 +2,12 @@
 // Kør fra projektets mappe: node assets/kilder/tema_ind.js <id>
 // Kan køres igen, når temaet er rettet: det, der blev sat ind sidst, bliver byttet ud. Ret derfor aldrig direkte mellem mærkerne
 const fs = require('fs'), path = require('path');
-const { TEKST, ORD, EGNE, ENTAL, ALLE } = require('./temaer/skabelon');
+const { TEKST, ORD, EGNE, ENTAL, ALLE, ET } = require('./temaer/skabelon');
 const root = path.join(__dirname, '../..'), q = JSON.stringify, SPROG = ['sv', 'no', 'fi', 'en'];
 const KORT = 'grand hot turbo door porr parcel royal steal open mix pick burn fuse swap stick', VARER = 'mel suk smo man kry aeg', KAGER = 'peb fin van bru';
 // Pladserne på dansk. Navneord står som "en udgravning|udgravningen|udgravninger|udgravningerne"
 const PLADSER = { N: 'G g', B: 'b bd B Bd', V: 'v go vt', O: 'oa oo O o', U: 'u ud U Ud', tid: 'tid0 tid', D: 'do', T: 't td T Td', rk: 'rk', I: 'I ik', A: 'a an', F: 'f fw dag24', W: 'W Wf pd', S: 'S', ikon: 'ikon', C: KORT, M: VARER, Md: VARER.replace(/\w+/g, '$&d'), K: KAGER, Kd: 'pebd find', Q: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => 'q' + i).join(' '), stop: 'stop', saet: 'saet', igang: 'igang', faerdig: 'faerdig' };
-const BOEJ = { en: 'en et', den: 'den det', din: 'din dit', sin: 'sin sit', tom: 'tom tomt', 'færdig': 'færdig færdigt' };
+const BOEJ = { en: 'en et', den: 'den det', din: 'din dit', sin: 'sin sit', hver: 'hver hvert', tom: 'tom tomt', 'færdig': 'færdig færdigt' };
 const fejl = [];
 
 function dansk(t) {
@@ -36,7 +36,7 @@ function dansk(t) {
   if (!tid) fejl.push('da.W skal begynde med uge, dag eller time');
   const et1 = (mange, en) => mange === en ? '' : `[/(?<![\\d.,])1 ${mange}/g, ${q('1 ' + en)}]`;
   return {
-    uge: typeof tid === 'string' ? tid : '', tekst, ord: [...(t.da.ord || []), ...ORD].map(([a, b]) => [fyld(a), fyld(b)]),
+    uge: typeof tid === 'string' ? tid : '', tekst, ord: [...(t.da.ord || []), ...ORD, ...(koen.b === 'et' ? ET : []), ...(koen.oa === 'et' ? [['en {oa}', 'et {oa}'], ['den {oa}', 'det {oa}']] : [])].map(([a, b]) => [fyld(a), fyld(b)]),
     en: [et1(ord.B, ord.b), et1(ord.U, ord.u)].filter(Boolean).join(', ')
   };
 }
@@ -48,7 +48,7 @@ const stor = s => s[0].toUpperCase() + s.slice(1);
 
 // Rettelser på de færdige sætninger på et af de andre sprog: temaets egne først og så de fælles
 function bloede(t, g) {
-  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], pick: c[9] };
+  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], pick: c[10] };
   return [...egne, ...[...ALLE[g], ...(t.ental ? ENTAL[g] : [])].filter(([a]) => !egne.some(([b]) => b === a)).map(([a, b]) => [a, b.replace(/\{(g|parcel|pick)\}/g, (m, k) => ord[k].replace(/\u00ad/g, ''))])];
 }
 

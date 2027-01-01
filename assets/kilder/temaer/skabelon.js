@@ -169,14 +169,14 @@ const TEKST = {
   "+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!": "+1 {u}. Færdig før {W} 24: {^bd} tæller dobbelt!",
   "+1 bagetid. Færdig før 24. dec.: Tag 2 opskriftskort!": "+1 {u}. Færdig før {W} 24: Tag 2 {rk}!",
   "Læg 1 bagetid på en kage, der er i ovnen.": "Læg 1 {u} på {en:b} {b}, der er {o}.",
-  "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens {b} {o}, hvis den har 3+ {U}.",
+  "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens {b} {o}, hvis {den:b} har 3+ {U}.",
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du starter {en:b} {b}, højst 1 pr. {b}. Giver 1 ekstra {u}, men {bd} tæller som 2, hvis {den:b} er {færdig:b} før {W} 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ {^royal}', når en række på din plade er fuld!",
   "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 {U} fra en af dine {B}, men kasser 2 kort fra din plade.",
   "Opskrifter · {0}": "{^rk} · {0}",
-  "Den mindste opskrift": "Den mindste {b}",
+  "Den mindste opskrift": "{^den:b} mindste {b}",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med {^g}. Det har færre slags kort og ingen {S}, så du lærer hurtigt at {v}. Bagefter er du klar til hele {^G}.",
-  "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^do}. Hver {b} giver ❤, og den med flest ❤, {fw}, vinder. Men pas på {^steal}!",
+  "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^do}. {^Hver:b} {b} giver ❤, og den med flest ❤, {fw}, vinder. Men pas på {^steal}!",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do}. Dril de andre, til {f}. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
   "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.": "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. {^fw}, viser alle deres bestilling. Har du klaret alt på den, får du dens ❤. Ellers sker der ikke noget.",
   "Du får 2 bestillinger, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.": "Du får 2 bestillinger, før spillet starter, og beholder 1. Klarer du alt på den, før spillet er slut, får du dens ❤.",
@@ -203,10 +203,12 @@ const TEKST = {
   "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senere vil Freja stjæle {smod} fra Alma. Alma spiller {0}, så {^steal} bliver stoppet. Begge kort kasseres.",
   "Hurtige småkager": "Hurtige {B}",
   "🍯 Klistret": "🍯 {^stick}",
-  "Der er ikke noget Pakkeleg, så trin 4 springes over.": "{^parcel} er ikke med, så trin 4 springes over."
+  "Der er ikke noget Pakkeleg, så trin 4 springes over.": "{^parcel} er ikke med, så trin 4 springes over.",
+  "Ingen gyldige rækker uden ovn/Bedste at bytte.": "Ingen rækker kan byttes lige nu."
 };
 // Ord, der byttes i alle andre sætninger, i rækkefølge
 const ORD = [
+  ["Kun at bage små kager", "Kun at satse på små {B}"],
   ["noget Pakkeleg", "{^parcel}"],
   ["et Pakkeleg", "{^parcel}"],
   ["juleaften rykker", "{^fw}, rykker"],
@@ -249,7 +251,7 @@ const ORD = [
   ["sætter {0} i ovnen", "lægger {0} {o}"],
   ["satte {0} i ovnen", "satte i gang: {0}"],
   ["satte {1} i ovnen", "satte i gang: {1}"],
-  ["og læg 1 bagetid på ovnen pr. ur", "og læg {Ud} {o}"],
+  ["og læg 1 bagetid på ovnen pr. ur", "og læg {Ud} på {oo}"],
   ["sæt i ovnen", "{go}"],
   ["i ovnen", "{o}"],
   ["ovnen", "{oo}"],
@@ -324,6 +326,12 @@ const ORD = [
   ["fra dine {3}", "fra {3} hos dig"],
   ["fra {1}s {3}", "fra {3} hos {1}"]
 ];
+// Byttes til sidst, når temaets ord for en kage er et et-ord
+const ET = [
+  ["en af dine {B}", "et af dine {B}"], ["én af dine {B}", "ét af dine {B}"], ["hver af dine {B}", "hvert af dine {B}"], ["et af dine {B} er færdig", "et af dine {B} er færdigt"], ["en {b}", "et {b}"], ["den {b}", "det {b}"], ["hvilken {b}", "hvilket {b}"],
+  ["den mindste {b}", "det mindste {b}"], ["Den mindste {b}", "Det mindste {b}"], ["den mest værdifulde {b}", "det mest værdifulde {b}"], ["undtagen den billigste", "undtagen det billigste"], ["hver færdig {b}", "hvert færdigt {b}"], ["færdig {b}", "færdigt {b}"], ["{b} er færdig", "{b} er færdigt"], ["{bd} er færdig", "{bd} er færdigt"], ["{bd} færdig", "{bd} færdigt"],
+  ["hvis den har 3 eller flere {U}. Den giver", "hvis det har 3 eller flere {U}. Det giver"], ["hvis den har 3+", "hvis det har 3+"], ["kryds ud for den", "kryds ud for det"], ["er den reddet", "er det reddet"], ["Den tælles ned", "Det tælles ned"], ["{b} uden {U} er færdig", "{b} uden {U} er færdigt"]
+];
 // Sætninger, som hvert tema skal skrive selv i `tekst`, for de sætter stemningen
 const EGNE = [
   "Adventskalender",
@@ -340,16 +348,16 @@ const EGNE = [
 ];
 // Rettelser på de andre sprog, når rækkernes navne er ental (ental: true i temaet)
 const ENTAL = {
-  sv: [["från {1}s {3}","från {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["från dina {3}","från {3} hos dig"],["– dina {0}","– {0}"],["dina <strong>{3}</strong>","<strong>{3}</strong> hos dig"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["saknar bara","saknar bara en"]],
-  no: [["fra {1}s {3}","fra {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["blir ferdige i din","blir ferdig i din"],["mangler bare","mangler bare en"]],
-  fi: [["joten ne ovat heti valmiita. Ne antavat","joten se on heti valmis. Se antaa"],["joten ne valmistuvat","joten se valmistuu"]],
+  sv: [["från {1}s {3}","från {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["från dina {3}","från {3} hos dig"],["– dina {0}","– {0}"],["dina <strong>{3}</strong>","<strong>{3}</strong> hos dig"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["saknar bara","saknar bara en"],["så de är klara direkt. De ger","så den är klar direkt. Den ger"],["så de är klara direkt och ger","så den är klar direkt och ger"],["blir klara i din","blir klar i din"]],
+  no: [["fra {1}s {3}","fra {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["blir ferdige i din","blir ferdig i din"],["mangler bare","mangler bare en"],["så de er ferdige med en gang. De gir","så den er ferdig med en gang. Den gir"],["så de er ferdige med en gang og gir","så den er ferdig med en gang og gir"]],
+  fi: [["joten ne ovat heti valmiita. Ne antavat","joten se on heti valmis. Se antaa"],["joten ne ovat heti valmiita ja antavat","joten se on heti valmis ja antaa"],["joten ne valmistuvat","joten se valmistuu"]],
   en: [["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"]]
 };
 // Rettelser på de andre sprog i alle nye temaer. {g}, {parcel} og {pick} er temaets lille udgave og to af kortene
 const ALLE = {
   sv: [["Att bara baka små", "Att bara satsa på små"], ["lägga, baka eller", "lägga, använda en rad eller"], ["adventskort", "extrakort"]],
   no: [["Å bare bake små", "Å bare satse på små"], ["legge, bake eller", "legge, bruke en rad eller"], ["adventskort", "ekstrakort"]],
-  fi: [["Sait ainesosan, jekkukortin", "Sait tavallisen kortin, jekkukortin"], ["Paketti­leikki", "{parcel}"], ["Pakettileikki", "{parcel}"], ["Isot leivonnaiset", "Isot rivit"], ["Leivonnaisten arvoiksi", "Rivien arvoiksi"], ["vaihdettiin ainesosiin", "vaihdettiin tavallisiin kortteihin"], ["Taskuvarastonttu", "{pick}"], ["Pikku piparin", "{g}-pelin"]],
-  en: []
+  fi: [["Sait ainesosan, jekkukortin", "Sait tavallisen kortin, jekkukortin"], ["Paketti­leikki", "{parcel}"], ["Pakettileikki", "{parcel}"], ["Isot leivonnaiset", "Isot rivit"], ["Leivonnaisten arvoiksi", "Rivien arvoiksi"], ["vaihdettiin ainesosiin", "vaihdettiin tavallisiin kortteihin"], ["Taskuvarastonttu", "{pick}"], ["Pikku piparin", "{g}-pelin"], ["Pikku piparissa", "{g}-pelissä"], ["adventtikortit, uuni, jekkukortit", "lisäkortit, jekkukortit"], ["eniten leivonnaisia", "eniten valmiita rivejä"]],
+  en: [["Baking only small", "Going only for small"], ["with Advent cards", "with extra cards"], ["place, bake or", "place, use a row or"]]
 };
-module.exports = { ALLE, TEKST, ORD, EGNE, ENTAL };
+module.exports = { ALLE, ET, TEKST, ORD, EGNE, ENTAL };
