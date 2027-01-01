@@ -48,8 +48,8 @@ const stor = s => s[0].toUpperCase() + s.slice(1);
 
 // Rettelser på de færdige sætninger på et af de andre sprog: temaets egne først og så de fælles
 function bloede(t, g) {
-  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], pick: c[10] };
-  return [...egne, ...[...ALLE[g], ...(t.ental ? ENTAL[g] : [])].filter(([a]) => !egne.some(([b]) => b === a)).map(([a, b]) => [a, b.replace(/\{(g|parcel|pick)\}/g, (m, k) => ord[k].replace(/\u00ad/g, ''))])];
+  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], mix: c[9], pick: c[10] };
+  return [...egne, ...[...ALLE[g], ...(t.ental ? ENTAL[g] : [])].filter(([a]) => !egne.some(([b]) => b === a)).map(([a, b]) => [a, b.replace(/\{(g|parcel|mix|pick)\}/g, (m, k) => ord[k].replace(/\u00ad/g, ''))])];
 }
 
 function saetInd(t, filer) {
