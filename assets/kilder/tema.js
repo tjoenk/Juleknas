@@ -1,0 +1,105 @@
+// Fælles for temaernes tegninger (murer.js og have.js): farver, streger, små motiver og render(), der gemmer billederne som png.
+// tema.py laver dem bagefter om til webp
+const { chromium } = require('playwright');
+const path = require('path'), fs = require('fs');
+const root = path.join(__dirname, '../..');
+
+const INK = '#1d1512', RED = '#b5482f', TILE = '#c8502f', GREEN = '#3f6b4c', GOLD = '#dda43c', CREAM = '#f8ebcf', WOOD = '#c98f4e', DARKWOOD = '#8f5a2c';
+const SKIN = '#f0b58c', GREY = '#9a9c9b', BLUE = '#4f7696', COPPER = '#c9743a', WHITE = '#fffaf0', LIME = '#efe7d6';
+let seed = 1, uid = 0;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const shade = (c, t) => mix(c, t < 0 ? '#1d1512' : '#ffffff', Math.abs(t));
+
+// P = flade med blækkant, L = blækstreg, S = skygge eller lys uden kant
+const P = (d, fill, w = 3) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}"/>`;
+const L = (d, w = 2.4, col = INK) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+const S = (d, fill, o = 1) => `<path d="${d}" fill="${fill}" opacity="${o}"/>`;
+const R = (x, y, w, h, fill, sw = 3, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+const E = (x, y, rx, ry, fill, sw = 3) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+const G = (t, s) => `<g transform="${t}">${s}</g>`;
+const clip = (d, s) => { const id = 'c' + (++uid); return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${s}</g>`; };
+const box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+
+// Murværk i forbandt inden for en form
+function wall(d, [x, y, w, h], bw = 13, bh = 5.5, col = RED, sw = 3) {
+  let s = S(box(x, y, w, h), '#e2c8ab');
+  for (let r = 0; r * bh < h; r++) for (let c = -1; c * bw < w; c++)
+    s += S(box(x + c * bw + (r % 2 ? bw / 2 : 0) + .5, y + r * bh + .5, bw - 1, bh - 1), shade(col, rnd() * .36 - .2));
+  return clip(d, s) + `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw}"/>`;
+}
+// Tag af vingetegl
+function roof(d, [x, y, w, h], k = 8, col = TILE) {
+  let s = S(box(x, y, w, h), col);
+  for (let r = 0; r * k < h; r++) for (let c = -1; c * k < w; c++) {
+    const a = x + c * k, b = y + r * k;
+    s += S(`M${a} ${b}h${k}v${k * .8}q${-k / 2} ${k * .5} ${-k} 0Z`, shade(col, rnd() * .3 - .17)) + L(`M${a} ${b + k * .8}q${k / 2} ${k * .5} ${k} 0`, .9, '#6d2415');
+  }
+  return clip(d, s) + `<path d="${d}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+}
+const rect = (x, y, w, h, ...a) => wall(box(x, y, w, h), [x, y, w, h], ...a);
+// Hvidt sprossevindue med muret stik over
+function win(x, y, w, h, cols = 2, rows = 3) {
+  let s = S(`M${x - 2} ${y - 1}l-1.5 -5h${w + 7}l-1.5 5Z`, '#8d3120') + R(x, y, w, h, WHITE, 1.8);
+  const pw = (w - 2) / cols, ph = (h - 2) / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) s += S(box(x + 1 + i * pw + .8, y + 1 + j * ph + .8, pw - 1.6, ph - 1.6), j ? '#55707f' : '#86a3ae');
+  return s + R(x - 1.5, y + h, w + 3, 2.4, '#d9d2c4', 1);
+}
+const door = (x, y, w, h, col = GREEN) => R(x, y, w, h, col, 2.2) + L(`M${x + w / 2} ${y}v${h}M${x + 2} ${y + h * .55}h${w - 4}`, 1.3) + S(box(x + 2.5, y + 3, w / 2 - 4, h * .3), '#bcd0d4') + S(box(x + w / 2 + 1.5, y + 3, w / 2 - 4, h * .3), '#bcd0d4');
+const chimney = (x, y, w, h) => rect(x, y, w, h, 6, 4, RED, 2.4) + R(x - 2, y - 3, w + 4, 5, '#8d3120', 2);
+const granite = (x, y, w, h, r = 2, sw = 2.4) => R(x, y, w, h, GREY, sw, r) + Array.from({ length: Math.round(w * h / 28) }, () => `<circle cx="${(x + 3 + rnd() * (w - 6)).toFixed(1)}" cy="${(y + 2.5 + rnd() * (h - 5)).toFixed(1)}" r="${(.5 + rnd() * .7).toFixed(1)}" fill="${rnd() > .5 ? '#5d5f61' : '#d9dada'}"/>`).join('');
+const grass = (x0, x1, y) => S(`M${x0} ${y}Q${(x0 + x1) / 2} ${y - 7} ${x1} ${y}Q${(x0 + x1) / 2} ${y + 12} ${x0} ${y}Z`, '#8fa865', .9);
+const tree = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, R(-3, -18, 6, 20, DARKWOOD, 2) + P('M0 -70C18 -72 26 -56 20 -46C30 -38 24 -20 10 -19C2 -12 -14 -14 -18 -22C-30 -28 -26 -42 -18 -46C-24 -60 -12 -70 0 -70Z', '#5f8a4e', 2.6) + S('M-4 -62C6 -64 12 -56 8 -50C2 -54 -6 -50 -10 -46C-14 -52 -10 -60 -4 -62Z', '#9bbb6f', .7));
+
+// En mursten set skråt fra oven. x, y er forreste nederste venstre hjørne
+const brick = (x, y, k = 1, col = RED) => { const c = shade(col, rnd() * .24 - .12); return G(`translate(${x} ${y}) scale(${k})`, P('M0 0V-15H44V0Z', c) + P('M0 -15L11 -24H55L44 -15Z', shade(c, .22)) + P('M44 0V-15L55 -24V-9Z', shade(c, -.28)) + L('M7 -5h9M26 -10h8', 1.4, shade(c, -.35))); };
+// Murske: spidsen peger mod 0,0 og skaftet opad til højre
+const trowel = (x, y, k, rot) => G(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, L('M0 -46V-60', 7) + L('M0 -46V-60', 3, '#c9cdd0') + R(-5.5, -92, 11, 33, WOOD, 3, 5) + S('M-2.5 -88h3v26h-3Z', '#ecc58b', .8) + R(-6, -64, 12, 6, GOLD, 2.4, 2) + P('M0 0C-10 -10 -24 -34 -21 -44C-14 -50 14 -50 21 -44C24 -34 10 -10 0 0Z', '#b9c0c4') + S('M-2 -8C-10 -18 -18 -34 -16 -41C-10 -44 -4 -45 -2 -45Z', '#eef1f2', .8));
+const bucket = (x, y, k = 1, full = true) => G(`translate(${x} ${y}) scale(${k})`, L('M-34 -52C-34 -96 34 -96 34 -52', 6) + L('M-34 -52C-34 -96 34 -96 34 -52', 2.4, '#c9cdd0') + P('M-36 -54L-26 2C-14 10 14 10 26 2L36 -54Z', '#8b9195', 4) + S('M-30 -46L-22 0C-18 3 -14 4 -11 4L-15 -42Z', '#d3d8da', .7) + L('M-33 -36C-14 -27 14 -27 33 -36', 2.6) + E(0, -54, 36, 12, full ? LIME : '#565b5e', 4) + (full ? P('M-28 -56C-22 -74 -10 -66 -4 -78C6 -84 12 -66 22 -66C28 -62 30 -56 28 -54C14 -46 -16 -46 -28 -56Z', '#f6f0e3', 3) + L('M-12 -62q8 -4 12 0M6 -68q6 2 8 6', 1.8, '#b8ab94') : ''));
+const snow = (x, y, r, w = 3) => [0, 60, 120].map(a => G(`translate(${x} ${y}) rotate(${a})`, L(`M0 ${-r}V${r}M${-r * .3} ${-r * .8}L0 ${-r * .5}L${r * .3} ${-r * .8}M${-r * .3} ${r * .8}L0 ${r * .5}L${r * .3} ${r * .8}`, w + 2.6) + L(`M0 ${-r}V${r}M${-r * .3} ${-r * .8}L0 ${-r * .5}L${r * .3} ${-r * .8}M${-r * .3} ${r * .8}L0 ${r * .5}L${r * .3} ${r * .8}`, w, '#a9d3e8'))).join('');
+const arrow = (d, tip, col) => L(d, 11) + P(tip, col, 3) + L(d, 6, col);
+const hand = (x, y, rot = 0, k = 1) => G(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, P('M-12 -6C-13 -14 12 -15 14 -6C17 4 12 12 2 12C-8 12 -12 6 -12 -6Z', SKIN, 2.8) + L('M-5 -11v8M1 -12v9M7 -11v8', 1.8));
+
+const title = (t, size, arc, col = '#c9702f', light = '#f3c05a') => { const id = 't' + (++uid); return `<path id="${id}" d="${arc}" fill="none"/><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="${col}" stroke="${INK}" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"><textPath href="#${id}" startOffset="50%">${t}</textPath></text><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="none" stroke="${light}" stroke-width="${size * .016}"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`; };
+
+// Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
+async function render({ dir, names, art, view = {}, load, back, scene, emblem, frame, logo, col, light }) {
+  const out = path.join(root, 'assets', dir);
+  fs.mkdirSync(out, { recursive: true });
+  const jobs = [];
+  const uri = f => `data:${f.endsWith('woff2') ? 'font/woff2' : 'image/webp'};base64,${fs.readFileSync(path.join(root, 'assets', f)).toString('base64')}`;
+  const css = `@font-face{font-family:Juletitel;font-weight:700;src:url(${uri('juleknas-bold.woff2')})}body{margin:0}svg{display:block;stroke-linejoin:round;stroke-linecap:round}`;
+  // Let ujævne streger og et skær af akvarel, så stilen ligner de andre tegninger
+  const filter = (k, f = 1) => `<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${.03 / f}" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${k}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${.022 / f}" numOctaves="4" seed="8" result="m"/><feColorMatrix in="m" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .05  1.3 0 0 0 -.58" result="t"/><feComposite in="t" in2="d" operator="in" result="tt"/><feMerge><feMergeNode in="d"/><feMergeNode in="tt"/></feMerge></filter>`;
+  const shot = (name, w, h, vb, body, { k = 2.2, f = 1, bg = '' } = {}) => jobs.push({ name, w, h, html: `<style>${css}</style><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}">${filter(k, f)}${bg}<g filter="url(#w)">${body}</g></svg>` });
+  let no = 0;
+  for (const [name, draw] of Object.entries(art)) {
+    seed = 1000 + ++no * 77;
+    if (name.startsWith('ovn')) shot(name, 400, 592, '0 0 200 296', draw());
+    else shot(name, 400, 400, view[name] || '-6 -6 212 212', draw());
+  }
+  shot('adventslys', 130, 360, '-2 -2 104 288', load());
+  shot('kort-bagside', 426, 705, '0 0 284 470', back());
+  for (const t of names) shot(`titel-${fileName(t)}-flad`, 550, 190, '0 0 1100 381', title(t, t.length > 8 ? 226 : 270, 'M10 265H1090', col, light), { k: 3, f: 4 });
+  const paper = `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`, fr = frame();
+  const H = Math.round(1400 * 209.5 / 297);
+  for (const t of [...names, ''])
+    shot('plade-' + (t ? fileName(t) : 'bund'), 1400, H, '0 0 2970 2095', fr + (t ? title(t, t.length > 8 ? 205 : 260, 'M1740 420Q2250 310 2760 420', col, light) + G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem()) : ''), { k: 7, f: 6, bg: paper });
+  shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
+  shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
+  // Alt er tegnet som SVG. Gem det som png, fire ad gangen
+  const browser = await chromium.launch();
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    const page = await browser.newPage();
+    for (let j; (j = jobs.pop());) {
+      await page.setViewportSize({ width: j.w, height: j.h });
+      await page.setContent(j.html);
+      await page.evaluate(() => document.fonts.load('700 50px Juletitel'));
+      await page.screenshot({ path: path.join(out, j.name + '.png'), omitBackground: true });
+    }
+  }));
+  await browser.close();
+}
+const fileName = t => t.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa');
+
+module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, title, render };

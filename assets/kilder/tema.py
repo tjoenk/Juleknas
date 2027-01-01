@@ -1,11 +1,12 @@
-"""Laver billederne fra murer.js om til webp, og de grå udgaver til tomme felter. Kræver Pillow.
+"""Laver billederne fra et tema (murer.js eller have.js) om til webp, og de grå udgaver til tomme felter. Kræver Pillow.
 
-    python3 assets/kilder/murer.py
+    python3 assets/kilder/tema.py <mappe>
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageOps
 
-OUT = Path(__file__).resolve().parent.parent / 'murer'
+OUT = Path(__file__).resolve().parent.parent / sys.argv[1]
 (OUT / 'graa').mkdir(exist_ok=True)
 for png in sorted(OUT.glob('*.png')):
     img = Image.open(png).convert('RGB' if png.stem.startswith('plade-') else 'RGBA')
