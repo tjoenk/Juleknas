@@ -3612,6 +3612,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
   { v: "2.43.0", items: ["Skal du teste spillet med andre? Print et feedbackark under Kort og print."] },
   { v: "2.42.1", items: ["Siden åbner hurtigere og henter færre billeder."] },
   { v: "2.42.0", items: ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap."] },
@@ -9149,7 +9150,7 @@ function fitLayout() {
   }
   if (me < 380) { show(''); return; }
   const aim = show(fitMode), dockH = dock(k);
-  tab.classList.remove('aligned', 'tight'); // mål først vinduerne i deres egen højde
+  tab.classList.remove('aligned', 'tight', 'no-hand'); // mål først vinduerne i deres egen højde, og vis hånden igen efter et valg
   if (aim) {
     const rows = Math.ceil((n + 1) / 2);
     const size = hand => Math.min((W - gap - (tall ? 0 : side + gap)) / 2 - 18, ((H - hand - gap * (rows - 1)) / rows - 48) * SHEET);
