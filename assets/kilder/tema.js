@@ -63,6 +63,27 @@ const hand = (x, y, rot = 0, k = 1) => G(`translate(${x} ${y}) rotate(${rot}) sc
 // Hængelås i stedet for ordet lukket, så tegningen kan bruges på alle sprog
 const lock = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 8) + L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 4, WHITE) + R(-14, -3, 28, 20, GOLD, 3, 4) + E(0, 6, 3, 3, INK, 0));
 
+// Motiver, der går igen i de nyeste temaer. w(k) holder stregen lige tyk, når noget skaleres med k.
+// face: ansigt med 64 enheders bredde. HAIR har frisurerne, og more er det, der tegnes ovenpå, fx en hat
+const w = k => 1 / Math.sqrt(k);
+const dot = (x, y, r, fill, s = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${s}"/>`;
+const txt = (x, y, s, t, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Juletitel" font-weight="700" font-size="${s}" fill="${fill}">${t}</text>`;
+const star = (x, y, r, col = '#f6cb45', s = 3) => P(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .48 : r; return `${i ? 'L' : 'M'}${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join('') + 'Z', col, s);
+const spark = (x, y, r, col = '#fff3b8') => P(`M${x} ${y - r}L${x + r * .24} ${y - r * .24}L${x + r} ${y}L${x + r * .24} ${y + r * .24}L${x} ${y + r}L${x - r * .24} ${y + r * .24}L${x - r} ${y}L${x - r * .24} ${y - r * .24}Z`, col, 2.4);
+const cloud = (x, y, k = 1, col = WHITE) => G(`translate(${x} ${y}) scale(${k})`, P('M-26 12C-42 10 -40 -10 -24 -10C-22 -26 2 -28 8 -16C22 -24 38 -8 28 4C28 14 16 14 10 12Z', col, 3.4 * w(k)));
+const HAIR = {
+  kort: c => P('M-32 -2C-40 -46 40 -46 32 -2C26 -16 16 -22 4 -20C-6 -26 -24 -18 -32 -2Z', c, 3.4),
+  rotter: c => dot(-36, -14, 13, c, 3.4) + dot(36, -14, 13, c, 3.4) + P('M-32 -2C-40 -46 40 -46 32 -2C24 -20 8 -24 0 -30C-8 -24 -24 -20 -32 -2Z', c, 3.4),
+  krol: c => [[-30, -10], [-26, -26], [-11, -36], [7, -37], [23, -28], [31, -12]].map(([a, b]) => dot(a, b, 13, c, 3.2)).join('') + S('M-28 -8C-24 -30 24 -30 28 -8C14 -22 -14 -22 -28 -8Z', c),
+  langt: c => P('M-33 0C-42 -46 42 -46 33 0C28 -14 12 -20 4 -24C-6 -16 -22 -12 -33 0Z', c, 3.6)
+};
+const glad = P('M-13 11Q0 17 13 11Q10 25 0 25Q-10 25 -13 11Z', '#8a2f34', 2.6) + S('M-9 13Q0 17 9 13L8 17Q0 19 -8 17Z', WHITE);
+const face = (skin, hair, col, mouth = glad, more = '') => dot(-31, 4, 7, skin, 3) + dot(31, 4, 7, skin, 3) + E(0, 2, 31, 31, skin, 3.6) + HAIR[hair](col) + [-11, 12].map(a => dot(a, 1, 4, INK, 0) + dot(a + 1, -.5, 1.5, WHITE, 0)).join('') + L('M-17 -8q6 -4 11 -1M7 -9q6 -3 11 1', 2.6) + S('M-26 11a6 4.5 0 1 0 12 0a6 4.5 0 1 0 -12 0M15 11a6 4.5 0 1 0 12 0a6 4.5 0 1 0 -12 0', '#ee7f6e', .6) + mouth + more;
+// Kongekrone i guld med rødt fór, bøjler og ædelsten. Bunden ligger i y
+const crown = (x, y, k) => G(`translate(${x} ${y}) scale(${k})`, P('M-30 -6C-38 -40 -14 -44 0 -38C14 -44 38 -40 30 -6Z', '#d2453f', 3.6) + S('M-22 -12C-26 -32 -16 -36 -8 -34C-16 -28 -18 -20 -16 -12Z', '#ee8a80', .7)
+  + ['M-34 -6C-54 -40 -18 -52 0 -42', 'M34 -6C54 -40 18 -52 0 -42', 'M0 -6V-42'].map(d => L(d, 11) + L(d, 5.4, GOLD)).join('') + [[-41, -26], [-31, -42], [-15, -46], [41, -26], [31, -42], [15, -46], [0, -17], [0, -29]].map(([a, b]) => dot(a, b, 2.5, '#fff3c4', 1.4)).join('')
+  + P('M-38 -14Q0 -4 38 -14L35 8Q0 18 -35 8Z', GOLD, 4.2) + L('M-34 -8Q0 2 34 -8', 1.8, '#fff0b8') + E(0, 4, 6, 4.6, '#d2453f', 2.4) + E(-20, 1, 4.6, 4, '#4fae7a', 2.2) + E(20, 1, 4.6, 4, '#4fae7a', 2.2) + dot(0, -47, 7, GOLD, 3.4) + P('M-3 -53V-58H-8V-64H-3V-69H3V-64H8V-58H3V-53Z', GOLD, 3));
+
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
 async function render({ dir, art, view = {}, load, day, back, scene, emblem, frame, logo }) {
   const out = path.join(root, 'assets', dir);
@@ -123,4 +144,4 @@ async function render({ dir, art, view = {}, load, day, back, scene, emblem, fra
   await browser.close();
 }
 
-module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, lock, render };
+module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, lock, w, dot, txt, star, spark, cloud, HAIR, glad, face, crown, render };
