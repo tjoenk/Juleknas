@@ -46,7 +46,7 @@ The rules are included in the print.
 - **Play:** Play against 1–3 computer players.
 - **Play online:** Open ⚙️ under Play, create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats. The host's page runs the game, so it must stay open.
 - **Looks like the printed game:** Under ⚙️ you can choose to play with the real boards, cards and calendar. On a tablet or computer the whole table fits on one screen.
-- **Themes (trial):** Under ⚙️ you can switch the screen game to *Murermester*, where you build a Danish village, *Køkkenhaven*, where you grow vegetables, *Fabrik*, where you ship goods to customers, *Heksegryden*, where you brew potions for Halloween, or *Pizzeria*, where you bake pizzas. The rules are the same, only names and artwork change. Danish only, and prints are always Juleknas.
+- **Themes (trial):** Under ⚙️ you can switch the screen game to *Murermester*, where you build a Danish village, *Køkkenhaven*, where you grow vegetables, *Fabrik*, where you ship goods to customers, *Heksegryden*, where you brew potions for Halloween, *Pizzeria*, where you bake pizzas, or *Skibsreder*, where you send ships around the world. The rules are the same, only names and artwork change. Danish only, and prints are always Juleknas.
 - **Home Screen:** On iPhone and iPad, a short guide under ⚙️ and at the bottom of the page shows how to add the game as an icon.
 - **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
 - **Strategies:** Decide how the computer players play.
@@ -63,7 +63,7 @@ The whole site is `index.html`, with no build step. The only dependency is [Peer
 - Versions and news are in `CHANGELOG` in `index.html`, newest first.
 - Online play uses WebRTC. PeerJS' public server helps the players find each other. Players send moves to the host, and each guest only receives what their seat may see.
 - Anonymous statistics are counted by [GoatCounter](https://www.goatcounter.com). Set `STATS_CODE` in `index.html` to the name of the account. While it is empty, nothing is sent. Turn off **Settings → Data collection → Sessions** in GoatCounter, or two games by the same person within 8 hours count as one. The bottom of the page shows the number of visits, and the number of games from 100 games (`GAMES_MIN`). Both need **Allow adding visitor counts on your website** in the GoatCounter settings. Event names must never contain anything the user has typed.
-- Themes are in `THEMES` in `index.html`: a list of texts, word replacements and artwork in `assets/<dir>`. They never touch card ids or rules. The artwork is drawn by `murer.js`, `have.js`, `fabrik.js`, `heks.js` and `pizza.js` (shared parts in `tema.js`), `tema.py` and `*_ikoner.py` in `assets/kilder/`.
+- Themes are in `THEMES` in `index.html`: a list of texts, word replacements and artwork in `assets/<dir>`. They never touch card ids or rules. The artwork is drawn by `murer.js`, `have.js`, `fabrik.js`, `heks.js`, `pizza.js` and `skib.js` (shared parts in `tema.js`), `tema.py` and `*_ikoner.py` in `assets/kilder/`.
 - `webrtc-test/` is a page for testing the connection between devices.
 - Translations are in `I18N_ROWS`: Danish, Swedish, Norwegian, Finnish and English.
 - **1 of each** in the print section makes one of each card, one player board for each edition and one calendar. It is meant for working on the graphics.
