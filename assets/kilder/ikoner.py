@@ -268,4 +268,5 @@ def build(out):
     print('unicode-range:', ', '.join('U+%X' % c for c in sorted(cmap)))
 
 
-build(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'juleikoner.woff2'))
+if __name__ == '__main__':
+    build(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'juleikoner.woff2'))
