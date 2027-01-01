@@ -2,7 +2,7 @@
 
     python3 assets/kilder/tema.py <mappe>
 
-Billederne i <mappe>/print er de store udgaver til print. Kun dem: node assets/kilder/<tema>.js print
+Billederne i <mappe>/print er de store udgaver til print. Kun dem: node assets/kilder/<tema>.js print. Kun pladen på skærmen: plade
 """
 import sys
 from pathlib import Path

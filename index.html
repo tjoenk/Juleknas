@@ -2929,6 +2929,7 @@ const I18N_ROWS = [
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen.", "Korten ligger inte längre över ramen på temanas spelplaner på skärmen.", "Kortene ligger ikke lenger over rammen på temaenes spillebrett på skjermen.", "Kortit eivät enää peitä teemojen pelilautojen kehystä näytöllä.", "Cards no longer overlap the frame on the themed boards on screen."],
   ["Urene i ovnen er blevet større og tydeligere i alle temaer. Det gælder både på skærmen og i print.", "Klockorna i ugnen är nu större och tydligare i alla teman. Det gäller både på skärmen och i utskriften.", "Klokkene i ovnen er blitt større og tydeligere i alle temaer. Det gjelder både på skjermen og i utskriften.", "Uunin kellot ovat nyt suurempia ja selkeämpiä kaikissa teemoissa, sekä näytöllä että tulosteissa.", "The clocks in the oven are now bigger and clearer in every theme, both on screen and in print."],
   ["Beskeden om, at det er din tur, har ikke længere knappen Se bordet først.", "Meddelandet om att det är din tur har inte längre knappen Se bordet först.", "Beskjeden om at det er din tur, har ikke lenger knappen Se på bordet først.", "Vuorosi alkamisesta kertovassa ilmoituksessa ei ole enää Katso ensin pöytää -painiketta.", "The message that it's your turn no longer has the Look at the table first button."],
   ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme.", "Spelet heter nu Knas på alla språk. Julknas finns kvar som jultemat, och regler, teman och dina inställningar är desamma.", "Spillet heter nå Knas på alle språk. Juleknas er fortsatt med som juletemaet, og regler, temaer og innstillingene dine er de samme.", "Pelin nimi on nyt Knas kaikilla kielillä. Meni pipariksi on edelleen mukana jouluteemana, ja säännöt, teemat ja asetuksesi ovat ennallaan.", "The game is now called Knas in every language. Christmas Crunch is still here as the Christmas theme, and the rules, themes and your settings are the same."],
@@ -3850,6 +3851,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.58.3", items: ["Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen."] },
   { v: "2.58.2", items: ["Urene i ovnen er blevet større og tydeligere i alle temaer. Det gælder både på skærmen og i print."] },
   { v: "2.58.1", items: ["Beskeden om, at det er din tur, har ikke længere knappen Se bordet først."] },
   { v: "2.58.0", items: ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme."] },
@@ -8318,7 +8320,9 @@ function boardPaperHTML(bw) {
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   // Temaernes ramme er bredere end Juleknas'. Den trækkes lidt ud mod kanten, så der er plads til indholdet
   const wide = theme() ? 'transform="translate(1485 1047.5) scale(1.026 1.04) translate(-1485 -1047.5)"' : '';
-  return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}" ${wide}>${page('PLADE_KANT')}</g>`;
+  // Papiret har Juleknas' ramme malet på. I temaerne forstørres det, så kun det rene papir indenfor ses
+  const paper = theme() ? `<g transform="translate(1485 1047.5) scale(1.15 1.235) translate(-1485 -1047.5)">${page('PLADE_PAPIR')}</g>` : page('PLADE_PAPIR');
+  return `${bw ? '' : paper}<g style="${artGray(bw)}" ${wide}>${page('PLADE_KANT')}</g>`;
 }
 function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;

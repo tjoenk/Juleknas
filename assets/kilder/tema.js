@@ -66,7 +66,7 @@ const lock = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, L('M-8 -2V-9
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
 async function render({ dir, art, view = {}, load, back, scene, emblem, frame, logo }) {
   const out = path.join(root, 'assets', dir);
-  const only = process.argv[2] === 'print'; // tegn kun de store udgaver til print
+  const only = process.argv[2] || ''; // tegn kun de billeder, hvis navn begynder sådan: print (de store udgaver) eller plade (pladen på skærmen)
   fs.mkdirSync(path.join(out, 'print'), { recursive: true });
   const jobs = [];
   const uri = f => `data:${f.endsWith('woff2') ? 'font/woff2' : 'image/webp'};base64,${fs.readFileSync(path.join(root, 'assets', f)).toString('base64')}`;
@@ -82,14 +82,16 @@ async function render({ dir, art, view = {}, load, back, scene, emblem, frame, l
   }
   shot('adventslys', 130, 360, '-2 -2 104 288', load());
   shot('kort-bagside', 426, 705, '0 0 284 470', back());
-  const paper = `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`, fr = frame();
+  // Papiret har Juleknas' ramme malet på. Det forstørres, så kun det rene papir indenfor ses. Samme mål som i index.html
+  const paper = G('translate(1485 1047.5) scale(1.15 1.235) translate(-1485 -1047.5)', `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`);
+  // Rammen er bredere end Juleknas' og trækkes ud mod kanten, så kortene ikke ligger på den. På skærmen trækkes den mere ud i højden end i print (boardPaperHTML i index.html), hvor printeren skal have sin margen
+  const fr = G('translate(1485 1047.5) scale(1.03 1.085) translate(-1485 -1047.5)', frame());
   const H = Math.round(1400 * 209.5 / 297);
   // Titlen skrives af siden selv, så den følger sproget (se titleHTML i index.html)
   for (const [name, more] of [['scene', G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem())], ['bund', '']])
     shot('plade-' + name, 1400, H, '0 0 2970 2095', fr + more, { k: 7, f: 6, bg: paper });
   shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
   shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
-  if (only) jobs.length = 0;
   // Print: større udgaver af det, der fylder meget på papiret. Rammen er uden papir, så den også kan bruges i sort/hvid
   shot('print/spilleplade-kant', 2970, 2095, '0 0 2970 2095', frame(), { k: 7, f: 6 });
   shot('print/spilleplade', 1100, 1210, '-22 -25 420 462', scene());
@@ -100,6 +102,7 @@ async function render({ dir, art, view = {}, load, back, scene, emblem, frame, l
   shot('print/kort-bagside', 852, 1410, '0 0 284 470', back());
   shot('print/opskrift-bagside', 852, 1410, '0 0 284 470', medal('#a5473d', art.vaniljekranse));
   shot('print/bestilling-bagside', 852, 1410, '0 0 284 470', medal('#3d7380', art.hofleverandoer));
+  jobs.splice(0, jobs.length, ...jobs.filter(j => j.name.startsWith(only)));
   // Alt er tegnet som SVG. Gem det som png, fire ad gangen
   const browser = await chromium.launch();
   await Promise.all([0, 1, 2, 3].map(async () => {
