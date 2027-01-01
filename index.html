@@ -44,7 +44,9 @@
     --muted: #665d54;
     --accent: #9e2a2b;
     --accent-dark: #781d1e;
-    --green: #23533a;
+    --green: #23533a; /* hovedfarven til knapper, valg og overskrifter. Hvert tema har sin egen */
+    --green-dark: #193d2a;
+    --sel-bg: #e6f0e8; /* bag det valgte */
     --gold: #c68b2c;
     --border: #dfd5c5;
     --cream: #fcf8f0;
@@ -53,52 +55,52 @@
   }
   /* Temaet Murermester. Dets ikoner ligger i en lille skrift, der bruges før den fælles */
   @font-face { font-family: Murerikoner; src: url(assets/murer/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+1F0CF, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3E0, U+1F475, U+1F525, U+1F963, U+1F96B; }
-  [data-theme="murer"] { --accent: #a33a28; --accent-dark: #7c2a1c; }
+  [data-theme="murer"] { --accent: #a33a28; --accent-dark: #7c2a1c; --green: #86331f; --green-dark: #632617; --sel-bg: #f2e9e6; }
   [data-theme="murer"] :is(body, button, input, select, textarea) { font-family: Murerikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="murer"] .app-header { background: linear-gradient(135deg, #9a3f2b 0%, #6f291a 100%); }
   [data-theme="murer"] .lang-bar { background: #6f291a; }
   @font-face { font-family: Haveikoner; src: url(assets/have/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F33B, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F475, U+1F525, U+1F955, U+1F963, U+1F96B; }
-  [data-theme="have"] { --accent: #b04f14; --accent-dark: #86390b; }
+  [data-theme="have"] { --accent: #b04f14; --accent-dark: #86390b; --green: #3a6429; --green-dark: #2b4a1e; --sel-bg: #e9eee7; }
   [data-theme="have"] :is(body, button, input, select, textarea) { font-family: Haveikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="have"] .app-header { background: linear-gradient(135deg, #4a7430 0%, #2c5226 100%); }
   [data-theme="have"] .lang-bar { background: #2c5226; }
   @font-face { font-family: Fabrikikoner; src: url(assets/fabrik/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3ED, U+1F475, U+1F4E6, U+1F525, U+1F963, U+1F96B; }
-  [data-theme="fabrik"] { --accent: #b8500f; --accent-dark: #8a3a08; }
+  [data-theme="fabrik"] { --accent: #b8500f; --accent-dark: #8a3a08; --green: #345264; --green-dark: #263d4a; --sel-bg: #e9ecee; }
   [data-theme="fabrik"] :is(body, button, input, select, textarea) { font-family: Fabrikikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="fabrik"] .app-header { background: linear-gradient(135deg, #456577 0%, #263f4d 100%); }
   [data-theme="fabrik"] .lang-bar { background: #263f4d; }
   @font-face { font-family: Hekseikoner; src: url(assets/heks/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F383, U+1F384, U+1F385, U+1F475, U+1F525, U+1F963, U+1F96B, U+1F9EA; }
-  [data-theme="heks"] { --accent: #b8500f; --accent-dark: #8a3a08; }
+  [data-theme="heks"] { --accent: #b8500f; --accent-dark: #8a3a08; --green: #553578; --green-dark: #3f2759; --sel-bg: #ece9f0; }
   [data-theme="heks"] :is(body, button, input, select, textarea) { font-family: Hekseikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="heks"] .app-header { background: linear-gradient(135deg, #5b3a80 0%, #2d1a47 100%); }
   [data-theme="heks"] .lang-bar { background: #2d1a47; }
   @font-face { font-family: Pizzaikoner; src: url(assets/pizza/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F34D, U+1F355, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F389, U+1F475, U+1F525, U+1F963, U+1F96B; }
-  [data-theme="pizza"] { --accent: #b5371f; --accent-dark: #862413; }
+  [data-theme="pizza"] { --accent: #b5371f; --accent-dark: #862413; --green: #23633a; --green-dark: #1a492b; --sel-bg: #e7eee9; }
   [data-theme="pizza"] :is(body, button, input, select, textarea) { font-family: Pizzaikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="pizza"] .app-header { background: linear-gradient(135deg, #2f7a46 0%, #17472a 100%); }
   [data-theme="pizza"] .lang-bar { background: #17472a; }
   @font-face { font-family: Skibsikoner; src: url(assets/skib/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2693, U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F475, U+1F525, U+1F963, U+1F96B; }
-  [data-theme="skib"] { --accent: #a8452c; --accent-dark: #7a2e1b; }
+  [data-theme="skib"] { --accent: #a8452c; --accent-dark: #7a2e1b; --green: #245a87; --green-dark: #1b4364; --sel-bg: #e7edf2; }
   [data-theme="skib"] :is(body, button, input, select, textarea) { font-family: Skibsikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="skib"] .app-header { background: linear-gradient(135deg, #2f6fa3 0%, #173a5c 100%); }
   [data-theme="skib"] .lang-bar { background: #173a5c; }
   @font-face { font-family: Chokoikoner; src: url(assets/choko/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F336, U+1F36A, U+1F36B, U+1F36F, U+1F384, U+1F385, U+1F423, U+1F475, U+1F525, U+1F963, U+1F96B; }
-  [data-theme="choko"] { --accent: #b03a5b; --accent-dark: #832742; }
+  [data-theme="choko"] { --accent: #b03a5b; --accent-dark: #832742; --green: #7d3348; --green-dark: #5c2635; --sel-bg: #f1e9eb; }
   [data-theme="choko"] :is(body, button, input, select, textarea) { font-family: Chokoikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="choko"] .app-header { background: linear-gradient(135deg, #8e3b52 0%, #4a1b2b 100%); }
   [data-theme="choko"] .lang-bar { background: #4a1b2b; }
   @font-face { font-family: Westikoner; src: url(assets/west/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F475, U+1F4EF, U+1F525, U+1F920, U+1F963, U+1F96B; }
-  [data-theme="west"] { --accent: #a8452c; --accent-dark: #7a2e1b; }
+  [data-theme="west"] { --accent: #a8452c; --accent-dark: #7a2e1b; --green: #7a3c20; --green-dark: #5a2c18; --sel-bg: #f0eae6; }
   [data-theme="west"] :is(body, button, input, select, textarea) { font-family: Westikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="west"] .app-header { background: linear-gradient(135deg, #8a4526 0%, #43200f 100%); }
   [data-theme="west"] .lang-bar { background: #43200f; }
   @font-face { font-family: Hotrodikoner; src: url(assets/rod/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3C1, U+1F475, U+1F525, U+1F697, U+1F963, U+1F96B; }
-  [data-theme="rod"] { --accent: #c2410c; --accent-dark: #8f2d08; }
+  [data-theme="rod"] { --accent: #c2410c; --accent-dark: #8f2d08; --green: #333d45; --green-dark: #262d33; --sel-bg: #e9eaeb; }
   [data-theme="rod"] :is(body, button, input, select, textarea) { font-family: Hotrodikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="rod"] .app-header { background: linear-gradient(135deg, #3d474f 0%, #171c20 100%); }
   [data-theme="rod"] .lang-bar { background: #171c20; }
   @font-face { font-family: Opfinderikoner; src: url(assets/opf/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3A9, U+1F475, U+1F525, U+1F963, U+1F96B, U+1FA9E; }
-  [data-theme="opf"] { --accent: #a04f22; --accent-dark: #73340f; }
+  [data-theme="opf"] { --accent: #a04f22; --accent-dark: #73340f; --green: #573b5b; --green-dark: #402c43; --sel-bg: #ede9ed; }
   [data-theme="opf"] :is(body, button, input, select, textarea) { font-family: Opfinderikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="opf"] .app-header { background: linear-gradient(135deg, #5c3f60 0%, #2b1d30 100%); }
   [data-theme="opf"] .lang-bar { background: #2b1d30; }
@@ -257,9 +259,9 @@
   .btn-green {
     background: var(--green);
     color: #fff;
-    border-color: #173826;
+    border-color: var(--green-dark);
   }
-  .btn-green:hover { background: #193d2a; }
+  .btn-green:hover { background: var(--green-dark); }
   .btn-sm { padding: 4px 9px; font-size: 12px; }
 
   /* Udgavekort: liste på smal plads (den valgte er foldet ud), tre ved siden af hinanden på bred */
@@ -268,7 +270,7 @@
   .ed-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; padding: 9px 12px; border: 2px solid var(--border); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
   .ed-card:hover { border-color: rgb(var(--pick)); }
   .ed-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .ed-card[aria-pressed="true"] { border-color: var(--green); background: var(--pick-bg); }
+  .ed-card[aria-pressed="true"] { border-color: var(--green); background: var(--sel-bg); }
   .ed-icon { grid-row: span 2; font-size: 28px; line-height: 1; }
   .ed-name { font-size: 15px; font-weight: 800; color: var(--green); }
   .ed-badge { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 9px; background: #ffe7b0; color: #5c4308; font-size: 11px; font-weight: 700; }
@@ -457,7 +459,7 @@
   .choices { display: flex; flex-wrap: wrap; gap: 8px; }
   .choice { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 145px; padding: 9px 12px; border: 2px solid var(--border); border-radius: 9px; cursor: pointer; }
   .choice:hover { border-color: rgb(var(--pick)); }
-  .choice:has(input:checked) { border-color: var(--green); background: var(--pick-bg); }
+  .choice:has(input:checked) { border-color: var(--green); background: var(--sel-bg); }
   .choice input { flex: none; margin: 3px 0 0; accent-color: var(--green); }
   .choice strong { display: block; font-size: 13.5px; }
   .choice small { font-size: 12.5px; color: var(--muted); }
@@ -1530,7 +1532,7 @@
   .choice-q { flex: 1 0 100%; margin: 0; text-align: center; font-size: 16px; font-weight: 800; }
   .choice-tiles { flex: 1 0 100%; display: flex; gap: 8px; }
   .choice-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border: 3px solid #cfc5b2; border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; line-height: 1.2; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
-  .choice-tile.go { border-color: var(--green); background: var(--pick-bg); }
+  .choice-tile.go { border-color: var(--green); background: var(--sel-bg); }
   .choice-tile:hover { box-shadow: 0 3px 8px rgba(0,0,0,.18); }
   .choice-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .choice-tile svg { width: 76px; height: 76px; }
@@ -1818,7 +1820,7 @@
   .room-list li.ai::before { background: #b7ab98; }
   .room-acts { display: grid; gap: 8px; margin-top: 14px; }
   .room-status { min-height: 1.4em; color: var(--muted); }
-  .room-chip { padding: 2px 9px; border: 1px solid var(--green); border-radius: 12px; background: var(--pick-bg); color: var(--green); font: inherit; cursor: pointer; }
+  .room-chip { padding: 2px 9px; border: 1px solid var(--green); border-radius: 12px; background: var(--sel-bg); color: var(--green); font: inherit; cursor: pointer; }
   .net-warn { color: var(--accent); }
   /* Kort med hjælpetekst: langt tryk eller højreklik */
   [data-card] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -1846,7 +1848,7 @@
   #welcome p, #welcome ul { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
   #welcome h4 { margin: 14px 0 0; font-size: 14px; }
   #welcome ul { margin-top: 4px; padding-left: 20px; }
-  #welcome .first-time { padding: 9px 12px; border-left: 4px solid var(--green); background: var(--pick-bg); }
+  #welcome .first-time { padding: 9px 12px; border-left: 4px solid var(--green); background: var(--sel-bg); }
   .lang-bar .theme-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin-right: 6px; font-size: 13px; font-weight: 800; }
   .theme-btn img { border-radius: 5px; }
   .app-header .lang-bar .theme-btn { padding: 0 9px 0 6px; }
@@ -1860,7 +1862,7 @@
   #welcome .welcome-themes p { margin: 4px 0 8px; }
   .welcome-themes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .welcome-themes button { min-width: 0; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 2px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .welcome-themes button[aria-pressed="true"] { border-color: var(--green); background: var(--pick-bg); }
+  .welcome-themes button[aria-pressed="true"] { border-color: var(--green); background: var(--sel-bg); }
   .welcome-themes button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
   .welcome-themes img { border-radius: 8px; }
   .welcome-themes small { display: block; margin-top: 6px; color: var(--muted); }
@@ -3717,6 +3719,7 @@ const I18N_ROWS = [
   ["Resultatet kommer her, når du trykker på <strong>Kør test</strong>.", "Resultatet visas här när du trycker på <strong>Kör testet</strong>.", "Resultatet kommer her når du trykker på <strong>Kjør test</strong>.", "Tulos näkyy tässä, kun painat <strong>Aja testi</strong>.", "The result appears here when you press <strong>Run test</strong>."],
   ["<strong>Gemt til sammenligning:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Ret indstillingerne, og kør testen igen for at se forskellen.", "<strong>Sparat för jämförelse:</strong> {0} ❤ · {1} kakor · {2} kort ({3} spelare). Ändra inställningarna och kör testet igen för att se skillnaden.", "<strong>Lagret for sammenligning:</strong> {0} ❤ · {1} kaker · {2} kort ({3} spillere). Endre innstillingene, og kjør testen igjen for å se forskjellen.", "<strong>Tallennettu vertailuun:</strong> {0} ❤ · {1} pipari(a) · {2} korttia ({3} pelaajaa). Muuta asetuksia ja aja testi uudelleen, niin näet eron.", "<strong>Saved for comparison:</strong> {0} ❤ · {1} cookies · {2} cards ({3} players). Change the settings and run the test again to see the difference."],
   ["{0} i forhold til det gemte", "{0} jämfört med det sparade", "{0} i forhold til det lagrede", "{0} tallennettuun verrattuna", "{0} vs. saved"],
+  ["Knapper, valg og overskrifter skifter nu farve efter det valgte tema.", "Knappar, val och rubriker byter nu färg efter det valda temat.", "Knapper, valg og overskrifter skifter nå farge etter det valgte temaet.", "Painikkeet, valinnat ja otsikot vaihtavat nyt väriä valitun teeman mukaan.", "Buttons, selections and headings now change color to match the chosen theme."],
   ["Tema og visning", "Tema och visning", "Tema og visning", "Teema ja näkymä", "Theme and display"],
   ["🎨 Tema og visning", "🎨 Tema och visning", "🎨 Tema og visning", "🎨 Teema ja näkymä", "🎨 Theme and display"],
   ["Temaet har altid ny grafik. Enkle streger findes kun i Juleknas.", "Temat har alltid ny grafik. Enkla streck finns bara i Julknas.", "Temaet har alltid ny grafikk. Enkle streker finnes bare i Juleknas.", "Teemassa on aina uusi grafiikka. Yksinkertaiset viivat ovat vain teemassa Meni pipariksi.", "The theme always uses new artwork. Simple lines are only in Christmas Crunch."],
@@ -3886,6 +3889,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.62.0", items: ["Knapper, valg og overskrifter skifter nu farve efter det valgte tema."] },
   { v: "2.61.0", items: ["Tema og visning er nu samlet i én menu. Åbn den med knappen øverst på siden eller under ⚙️ i Spil.", "Ny grafik vises nu rigtigt i alle temaer: Kortene på hånden har temaets egen bagside, og menuen viser det rigtige valg."] },
   { v: "2.60.0", items: ["Har du mange slags kort på hånden på telefonen, bladrer du nu gennem dem med fingeren. Kortet i midten er stort, og et tryk på det spiller det.", "På telefonen ligger kortene på hånden nu i én række med lidt overlap, så der er mere plads til spillepladen."] },
   { v: "2.59.0", items: ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print."] },
@@ -10010,6 +10014,7 @@ function renderPrefs() {
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
   document.body.classList.toggle('look-table', prefs.look === 'table');
   document.documentElement.dataset.theme = theme() ? themeId : '';
+  document.querySelector('meta[name="theme-color"]').content = theme() ? getComputedStyle(document.documentElement).getPropertyValue('--green-dark').trim() : '#1e4631'; // browserens egen bjælke
   document.getElementById('brand-theme').textContent = `${plain(() => L("Tema"))}: ${themeName(themeId).replace(/\u00ad/g, '')}`;
   document.querySelector('.art-note').hidden = !themeId;
   document.getElementById('rep-edition').hidden = prefs.report.both;
