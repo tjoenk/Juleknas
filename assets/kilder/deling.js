@@ -12,10 +12,10 @@ const html = `<!DOCTYPE html><meta charset="UTF-8"><style>
   p { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font-family: Juletitel; font-weight: 700; }
 </style>
 ${img('logo-bred.webp', 'left:215px;top:18px;width:740px')}
-<p style="top:352px;font-size:46px;color:#9e2a2b">Elleve temaer, samme spil.</p>
+<p style="top:352px;font-size:46px;color:#9e2a2b">Tolv temaer, samme spil.</p>
 <p style="top:410px;font-size:34px;color:#23533a">Saml, byg, og dril hinanden.</p>
 <p style="top:458px;font-size:28px;color:#231f1c">Kortspil for 2–4 spillere</p>
-${['', 'murer', 'have', 'fabrik', 'heks', 'pizza', 'skib', 'choko', 'west', 'rod', 'opf'].map((t, i) => img(`${t && t + '/'}logo.webp`, `left:${41 + i * 103}px;bottom:34px;width:88px;border-radius:14px`)).join('')}`;
+${['', 'murer', 'have', 'fabrik', 'heks', 'pizza', 'skib', 'choko', 'west', 'rod', 'opf', 'leg'].map((t, i) => img(`${t && t + '/'}logo.webp`, `left:${41 + i * 94}px;bottom:34px;width:82px;border-radius:14px`)).join('')}`;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
