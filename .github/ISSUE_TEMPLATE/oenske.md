@@ -1,6 +1,6 @@
 ---
 name: Ønske
-about: Foreslå noget nyt eller en forbedring til Juleknas
+about: Foreslå noget nyt eller en forbedring til Knas
 title: "[Ønske] "
 labels: enhancement
 ---

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Juleknas – forbindelsestest</title>
+<title>Knas – forbindelsestest</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 16px; background: #f6efe0; color: #1d1a16; font: 16px/1.45 system-ui, sans-serif; }
@@ -28,7 +28,7 @@
 <body>
 <main>
   <h1>Forbindelsestest</h1>
-  <p>Test af, om Juleknas kan spilles online med WebRTC.</p>
+  <p>Test af, om Knas kan spilles online med WebRTC.</p>
 
   <section id="start">
     <label class="row"><input type="checkbox" id="relay"> <span>Tving forbindelsen gennem en mellemstation (TURN)</span></label>
@@ -319,7 +319,7 @@ $('plus').onclick = add;
 $('leave').onclick = leave;
 $('copy').onclick = e => copyText(lines.join('\n'), e.target);
 $('share').onclick = e => {
-  if (navigator.share) navigator.share({ title: 'Juleknas – forbindelsestest', url: inviteURL() }).catch(() => {});
+  if (navigator.share) navigator.share({ title: 'Knas – forbindelsestest', url: inviteURL() }).catch(() => {});
   else copyText(inviteURL(), e.target);
 };
 

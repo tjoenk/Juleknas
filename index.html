@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Ikon: SVG til browserfanen, PNG til ældre browsere og til hjemmeskærmen. Tegnes af assets/kilder/logo.js -->
-<link rel="icon" href="favicon.png?v=2" sizes="48x48" type="image/png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.png?v=3" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1e4631">
-<meta name="apple-mobile-web-app-title" content="Juleknas">
-<title>Juleknas – kortspil til print og computer</title>
+<meta name="apple-mobile-web-app-title" content="Knas">
+<title>Knas – kortspil til print og computer</title>
 <!-- Linkvisning på fx Facebook. Billedet tegnes af assets/kilder/deling.js. Ingen og:url, for så kan links til et onlinerum miste rummet -->
-<meta name="description" content="Bag julekager, og stjæl fra hinanden frem til juleaften. Et kortspil for 2–4 spillere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta name="description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 11 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Juleknas">
+<meta property="og:site_name" content="Knas">
 <meta property="og:locale" content="da_DK">
-<meta property="og:title" content="Juleknas – kortspil til print og computer">
-<meta property="og:description" content="Bag julekager, og stjæl fra hinanden frem til juleaften. Et kortspil for 2–4 spillere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
-<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg">
+<meta property="og:title" content="Knas – kortspil til print og computer">
+<meta property="og:description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 11 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Juleknas: Nissen er sulten. Og han har set dine småkager.">
+<meta property="og:image:alt" content="Knas: Elleve temaer, samme spil. Saml, byg, og dril hinanden.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   // Rapporten til producenter har sin egen adresse, producent/, som sender videre til ?producent. Siden linker ikke til den
@@ -2390,10 +2390,10 @@
 <div class="lang-bar no-print" id="lang-bar" role="group" aria-label="Language"></div>
 <header class="app-header no-print">
   <a class="brand-title" href="./" onclick="event.preventDefault(); location.reload()">
-    <img src="assets/logo.webp" alt="" width="50" height="50">
+    <img src="assets/knas-logo.webp" alt="" width="50" height="50">
     <div>
-      <h1>Juleknas</h1>
-      <div class="brand-sub">Kortspil for 2–4 spillere</div>
+      <h1>Knas</h1>
+      <div class="brand-sub" id="brand-theme"></div>
     </div>
   </a>
   <a class="btn btn-sm report-only" href="./">Til spillet</a>
@@ -2923,12 +2923,13 @@ const I18N_ROWS = [
   ["Nyt tema: Hotrod. Saml dele hos skrothandleren, og byg gamle biler om til hotrods inden det store biltræf. Vælg det under ⚙️ i Spil.", "Nytt tema: Hotrod. Samla delar hos skrothandlaren och bygg om gamla bilar till hotrods. Välj det under ⚙️ i Spela.", "Nytt tema: Hotrod. Samle deler hos skraphandleren og bygg gamle biler om til hotrods. Velg det under ⚙️ i Spill.", "Uusi teema: Hotrod. Kerää osia romukauppiaalta ja rakenna vanhoista autoista hotrodeja. Valitse se ⚙️-valikosta.", "New theme: Hotrod. Collect parts at the scrapyard and turn old cars into hot rods. Choose it under ⚙️ in Play."],
   ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil.", "Nytt tema: Opfinder (uppfinnare). Samla kugghjul och kopparrör och bygg fantasifulla maskiner. Välj det under ⚙️ i Spela.", "Nytt tema: Opfinder (oppfinner). Samle tannhjul og kobberrør og bygg fantasifulle maskiner. Velg det under ⚙️ i Spill.", "Uusi teema: Opfinder (keksijä). Kerää hammasrattaita ja kupariputkia ja rakenna mielikuvituksellisia koneita. Valitse se ⚙️-valikosta.", "New theme: Opfinder (the inventor). Collect cogs and copper pipes and build fanciful machines. Choose it under ⚙️ in Play."],
   ["Vælg et tema", "Välj ett tema", "Velg et tema", "Valitse teema", "Choose a theme"],
-  ["Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer.", "Spela om julkakor, hus, pizzor eller något helt annat. Temat byter bara namn och teckningar. Mekaniken bakom är densamma, så regler, antal kort och poäng är lika i alla teman.", "Spill om julekaker, hus, pizzaer eller noe helt annet. Temaet bytter bare navn og tegninger. Mekanikken bak er den samme, så regler, antall kort og poeng er like i alle temaer.", "Pelaa joululeivonnaisista, taloista, pizzoista tai jostain aivan muusta. Teema vaihtaa vain nimet ja piirrokset. Pelin mekaniikka on sama, joten säännöt, korttimäärät ja pisteet ovat samat kaikissa teemoissa.", "Play with Christmas cookies, houses, pizzas or something else entirely. A theme only changes names and drawings. The mechanics behind it are the same, so rules, card counts and points are identical in every theme."],
+  ["Knas er et kortspil for 2–4 spillere om at samle, bygge og drille hinanden. Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer.", "Knas är ett kortspel för 2–4 spelare om att samla, bygga och busa med varandra. Spela om julkakor, hus, pizzor eller något helt annat. Temat byter bara namn och teckningar. Mekaniken bakom är densamma, så regler, antal kort och poäng är lika i alla teman.", "Knas er et kortspill for 2–4 spillere om å samle, bygge og erte hverandre. Spill om julekaker, hus, pizzaer eller noe helt annet. Temaet bytter bare navn og tegninger. Mekanikken bak er den samme, så regler, antall kort og poeng er like i alle temaer.", "Knas on 2–4 pelaajan korttipeli, jossa kerätään, rakennetaan ja kiusoitellaan muita. Pelaa joululeivonnaisista, taloista, pizzoista tai jostain aivan muusta. Teema vaihtaa vain nimet ja piirrokset. Pelin mekaniikka on sama, joten säännöt, korttimäärät ja pisteet ovat samat kaikissa teemoissa.", "Knas is a card game for 2–4 players about collecting, building and teasing each other. Play with Christmas cookies, houses, pizzas or something else entirely. A theme only changes names and drawings. The mechanics behind it are the same, so rules, card counts and points are identical in every theme."],
   ["Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil.", "Temat gäller både på skärmen och i utskriften. Du kan alltid byta med knappen Tema högst upp på sidan, även mitt i ett spel.", "Temaet gjelder både på skjermen og i utskriften. Du kan alltid bytte med knappen Tema øverst på siden, også midt i et spill.", "Teema on käytössä sekä näytöllä että tulosteissa. Voit vaihtaa sitä aina sivun yläreunan Teema-painikkeella, myös kesken pelin.", "The theme applies both on screen and in print. You can always change it with the Theme button at the top of the page, even in the middle of a game."],
   ["Tema", "Tema", "Tema", "Teema", "Theme"],
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme.", "Spelet heter nu Knas på alla språk. Julknas finns kvar som jultemat, och regler, teman och dina inställningar är desamma.", "Spillet heter nå Knas på alle språk. Juleknas er fortsatt med som juletemaet, og regler, temaer og innstillingene dine er de samme.", "Pelin nimi on nyt Knas kaikilla kielillä. Meni pipariksi on edelleen mukana jouluteemana, ja säännöt, teemat ja asetuksesi ovat ennallaan.", "The game is now called Knas in every language. Christmas Crunch is still here as the Christmas theme, and the rules, themes and your settings are the same."],
   ["Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første.", "Byt tema med knappen Tema högst upp på sidan. I välkomstrutan väljer du tema först av allt.", "Bytt tema med knappen Tema øverst på siden. I velkomsten velger du tema først av alt.", "Vaihda teemaa sivun yläreunan Teema-painikkeella. Tervetuloikkunassa valitset teeman ensimmäiseksi.", "Change the theme with the Theme button at the top of the page. In the welcome window, the theme is the first thing you choose."],
   ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil.", "Temana finns nu på alla fem språken: danska, svenska, norska, finska och engelska. Välj dem i välkomstrutan eller under ⚙️ i Spela.", "Temaene finnes nå på alle fem språk: dansk, svensk, norsk, finsk og engelsk. Velg dem i velkomsten eller under ⚙️ i Spill.", "Teemat ovat nyt saatavilla kaikilla viidellä kielellä: tanskaksi, ruotsiksi, norjaksi, suomeksi ja englanniksi. Valitse teema tervetuloikkunasta tai ⚙️-valikosta.", "The themes are now available in all five languages: Danish, Swedish, Norwegian, Finnish and English. Choose them in the welcome or under ⚙️ in Play."],
   ["Nyt tema: Køkkenhaven. Dyrk radiser, kartofler, tomater og græskar, og hold dræbersneglen ude. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Køkkenhaven (köksträdgården). Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Køkkenhaven (kjøkkenhagen). Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Køkkenhaven (kasvimaa). Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Køkkenhaven (the kitchen garden). Choose it under ⚙️ in Play, in Danish only."],
@@ -2976,7 +2977,7 @@ const I18N_ROWS = [
   ["Din browser beder om ikke at blive sporet, så du tælles ikke med.", "Din webbläsare ber om att inte bli spårad, så du räknas inte med.", "Nettleseren din ber om å ikke bli sporet, så du telles ikke med.", "Selaimesi pyytää, ettei sinua seurata, joten sinua ei lasketa mukaan.", "Your browser asks not to be tracked, so you are not counted."],
   // Hjemmeskærm på iPhone og iPad
   ["Føj til hjemmeskærmen", "Lägg till på hemskärmen", "Legg til på Hjem-skjermen", "Lisää Koti-valikkoon", "Add to your Home Screen"],
-  ["Få Juleknas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.", "Få Julknas som ikon på din iPhone eller iPad, så är spelet bara ett tryck bort.", "Få Juleknas som ikon på iPhone eller iPad, så er spillet bare ett trykk unna.", "Lisää Meni pipariksi kuvakkeeksi iPhoneen tai iPadiin, niin peli on yhden napautuksen päässä.", "Get Christmas Crunch as an icon on your iPhone or iPad, so the game is just one tap away."],
+  ["Få Knas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.", "Få Knas som ikon på din iPhone eller iPad, så är spelet bara ett tryck bort.", "Få Knas som ikon på iPhone eller iPad, så er spillet bare ett trykk unna.", "Lisää Knas kuvakkeeksi iPhoneen tai iPadiin, niin peli on yhden napautuksen päässä.", "Get Knas as an icon on your iPhone or iPad, so the game is just one tap away."],
   ["Tryk på <strong>Del</strong> i Safari. Kan du ikke se knappen, så tryk først på <strong>•••</strong>.", "Tryck på <strong>Dela</strong> i Safari. Om du inte ser knappen trycker du först på <strong>•••</strong>.", "Trykk på <strong>Del</strong> i Safari. Ser du ikke knappen, trykker du først på <strong>•••</strong>.", "Napauta Safarissa <strong>Jaa</strong>. Jos et näe painiketta, napauta ensin <strong>•••</strong>.", "Tap <strong>Share</strong> in Safari. If you cannot see the button, tap <strong>•••</strong> first."],
   ["Rul ned, og vælg <strong>Føj til hjemmeskærm</strong>. Den kan ligge under <strong>Se mere</strong>.", "Bläddra ner och välj <strong>Lägg till på hemskärmen</strong>. Du kan behöva visa fler val först.", "Bla ned, og velg <strong>Legg til på Hjem-skjerm</strong>. Du må kanskje vise flere valg først.", "Vieritä alas ja valitse <strong>Lisää Koti-valikkoon</strong>. Voit joutua ensin näyttämään lisää vaihtoehtoja.", "Scroll down and choose <strong>Add to Home Screen</strong>. You may have to show more options first."],
   ["Tryk på <strong>Tilføj</strong> øverst til højre.", "Tryck på <strong>Lägg till</strong> uppe till höger.", "Trykk på <strong>Legg til</strong> øverst til høyre.", "Napauta oikeasta yläkulmasta <strong>Lisää</strong>.", "Tap <strong>Add</strong> in the top right corner."],
@@ -3024,7 +3025,7 @@ const I18N_ROWS = [
   // Onlinespil
   ["Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.", "Spela mot datorn, skriv ut det och spela vid bordet, eller spela online med familj och vänner.", "Spill mot datamaskinen, skriv det ut og spill ved bordet, eller spill på nett med familie og venner.", "Pelaa tietokonetta vastaan, tulosta peli ja pelaa pöydän ääressä tai pelaa verkossa perheen ja ystävien kanssa.", "Play against the computer, print it and play at the table, or play online with family and friends."],
   ["Opret et rum, og del linket. I kan være 2–4 spillere med hver sin telefon eller computer, og computeren kan tage de tomme pladser.", "Skapa ett rum och dela länken. Ni kan vara 2–4 spelare med varsin telefon eller dator, och datorn kan ta de tomma platserna.", "Opprett et rom, og del lenken. Dere kan være 2–4 spillere med hver sin telefon eller datamaskin, og datamaskinen kan ta de tomme plassene.", "Luo huone ja jaa linkki. Pelaajia voi olla 2–4, jokaisella oma puhelin tai tietokone, ja tietokone voi täyttää tyhjät paikat.", "Create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats."],
-  ["Du er inviteret til Juleknas!", "Du är inbjuden till Julknas!", "Du er invitert til Juleknas!", "Sinut on kutsuttu peliin Meni pipariksi!", "You are invited to Christmas Crunch!"],
+  ["Du er inviteret til Knas!", "Du är inbjuden till Knas!", "Du er invitert til Knas!", "Sinut on kutsuttu Knas-peliin!", "You are invited to Knas!"],
   ["Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.", "Samla ingredienser, baka julkakor och retas med de andra fram till julafton. Den med flest ❤ vinner. Skriv ditt namn och tryck på Gå med.", "Samle ingredienser, bak julekaker og ert de andre frem til julaften. Den med flest ❤ vinner. Skriv navnet ditt, og trykk på Bli med.", "Kerää aineksia, leivo joululeivonnaisia ja kiusoittele muita jouluaattoon asti. Eniten ❤ kerännyt voittaa. Kirjoita nimesi ja paina Liity.", "Collect ingredients, bake Christmas cookies and tease the others until Christmas Eve. Most ❤ wins. Enter your name and tap Join."],
   ["Velkomsten fortæller nu om onlinespil, og gæster med et delt link får deres egen velkomst.", "Välkomsten berättar nu om onlinespel, och gäster med en delad länk får en egen välkomst.", "Velkomsten forteller nå om nettspill, og gjester med en delt lenke får sin egen velkomst.", "Tervetulotoivotus kertoo nyt verkkopelistä, ja jaetun linkin saaneet vieraat saavat oman tervetulotoivotuksensa.", "The welcome now covers online play, and guests with a shared link get their own welcome."],
   ["👥 Spil online med andre", "👥 Spela online med andra", "👥 Spill på nett med andre", "👥 Pelaa verkossa muiden kanssa", "👥 Play online with others"],
@@ -3305,8 +3306,8 @@ const I18N_ROWS = [
   // Velkomst og regler på skærmen
   ["Velkomst", "Välkommen", "Velkomst", "Tervetuloa", "Welcome"],
   ["Regler", "Regler", "Regler", "Säännöt", "Rules"],
-  ["Velkommen til Juleknas!", "Välkommen till Julknas!", "Velkommen til Juleknas!", "Tervetuloa peliin Meni pipariksi!", "Welcome to Christmas Crunch!"],
-  ["Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.", "Tomten är hungrig, och han har sett dina småkakor. Julknas är ett kortspel för 2–4 spelare där ni samlar ingredienser, bakar julkakor och retas med varandra fram till julafton. Den med flest ❤ vinner.", "Nissen er sulten, og han har sett småkakene dine. Juleknas er et kortspill for 2–4 spillere der dere samler ingredienser, baker julekaker og erter hverandre frem til julaften. Den med flest ❤ vinner.", "Tontulla on nälkä, ja se on nähnyt pikkuleipäsi. Meni pipariksi on 2–4 pelaajan korttipeli, jossa keräätte aineksia, leivotte joululeivonnaisia ja kiusoittelette toisianne jouluaattoon asti. Eniten ❤ kerännyt voittaa.", "The elf is hungry, and he has seen your cookies. Christmas Crunch is a card game for 2–4 players. Collect ingredients, bake Christmas cookies and tease each other until Christmas Eve. Most ❤ wins."],
+  ["Velkommen til Knas!", "Välkommen till Knas!", "Velkommen til Knas!", "Tervetuloa Knas-peliin!", "Welcome to Knas!"],
+  ["Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.", "Tomten är hungrig, och han har sett dina småkakor. Julknas är ett tema där ni samlar ingredienser, bakar julkakor och retas med varandra fram till julafton. Den med flest ❤ vinner.", "Nissen er sulten, og han har sett småkakene dine. Juleknas er et tema der dere samler ingredienser, baker julekaker og erter hverandre frem til julaften. Den med flest ❤ vinner.", "Tontulla on nälkä, ja se on nähnyt pikkuleipäsi. Meni pipariksi on teema, jossa keräätte aineksia, leivotte joululeivonnaisia ja kiusoittelette toisianne jouluaattoon asti. Eniten ❤ kerännyt voittaa.", "The elf is hungry, and he has seen your cookies. Christmas Crunch is a theme. Collect ingredients, bake Christmas cookies and tease each other until Christmas Eve. Most ❤ wins."],
   ["Det kan du her på siden", "Det här kan du göra på sidan", "Dette kan du gjøre på siden", "Tällä sivulla voit", "What you can do here"],
   ["Spil mod 1–3 computerspillere.", "Spela mot 1–3 datorspelare.", "Spill mot 1–3 datamaskinspillere.", "Pelaa 1–3 tietokonepelaajaa vastaan.", "Play against 1–3 computer players."],
   ["Print hele spillet på A4, og spil det ved bordet.", "Skriv ut hela spelet på A4 och spela det vid bordet.", "Skriv ut hele spillet på A4, og spill det ved bordet.", "Tulosta koko peli A4-arkeille ja pelaa pöydän ääressä.", "Print the whole game on A4 and play it at the table."],
@@ -3520,7 +3521,7 @@ const I18N_ROWS = [
   ["Opskriftskort (Kagedåse-pointkort)","Receptkort (poängkort i kakburken)","Oppskriftskort (poengkort i kakeboksen)","Reseptikortit (pistekortit keksipurkkiin)","Recipe cards (score cards for the tin)"],
   ["{0} kort","{0} kort","{0} kort","{0} korttia","{0} cards"],["{0} ark (fyldt)","{0} ark (fullt)","{0} ark (fullt)","{0} arkkia (täynnä)","{0} sheets (full)"],["{0} ark ({1} fri)","{0} ark ({1} lediga)","{0} ark ({1} ledige)","{0} arkkia ({1} vapaana)","{0} sheets ({1} free)"],
   ["Uden ★ · {0}","Utan ★ · {0}","Uten ★ · {0}","Ilman ★ · {0}","Without ★ · {0}"],["Med ★ · {0}","Med ★ · {0}","Med ★ · {0}","★-kortit · {0}","With ★ · {0}"],["Opskrifter · {0}","Recept · {0}","Oppskrifter · {0}","Reseptit · {0}","Recipes · {0}"],
-  ["Indstillingerne er indlæst.","Inställningarna har lästs in.","Innstillingene er lastet inn.","Asetukset on ladattu.","Settings loaded."],["Filen ligner ikke en Juleknas-indstillingsfil.","Filen verkar inte vara en Julknas-fil.","Filen ser ikke ut som en Juleknas-fil.","Tiedosto ei näytä Meni pipariksi -asetustiedostolta.","This does not look like a Christmas Crunch settings file."],["Kunne ikke læse JSON-filen.","Det gick inte att läsa JSON-filen.","Kunne ikke lese JSON-filen.","JSON-tiedostoa ei voitu lukea.","Could not read the JSON file."],
+  ["Indstillingerne er indlæst.","Inställningarna har lästs in.","Innstillingene er lastet inn.","Asetukset on ladattu.","Settings loaded."],["Filen ligner ikke en Knas-indstillingsfil.","Filen verkar inte vara en Knas-fil.","Filen ser ikke ut som en Knas-fil.","Tiedosto ei näytä Knas-asetustiedostolta.","This does not look like a Knas settings file."],["Kunne ikke læse JSON-filen.","Det gick inte att läsa JSON-filen.","Kunne ikke lese JSON-filen.","JSON-tiedostoa ei voitu lukea.","Could not read the JSON file."],
   // Print
   
   
@@ -3689,7 +3690,7 @@ const I18N_ROWS = [
   ["Modstandere", "Motståndare", "Motstandere", "Vastustajat", "Opponents"],
   ["🎲 Start nyt spil", "🎲 Starta nytt spel", "🎲 Start nytt spill", "🎲 Aloita uusi peli", "🎲 Start new game"],
   ["Din tur", "Din tur", "Din tur", "Sinun vuorosi", "Your turn"],
-  ["Juleknas – kortspil til print og computer", "Julknas – kortspel att skriva ut och spela på datorn", "Juleknas – kortspill til utskrift og datamaskin", "Meni pipariksi – tulostettava ja tietokoneella pelattava korttipeli", "Christmas Crunch – a card game to print and play online"],
+  ["Knas – kortspil til print og computer", "Knas – kortspel att skriva ut och spela på datorn", "Knas – kortspill til utskrift og datamaskin", "Knas – tulostettava ja tietokoneella pelattava korttipeli", "Knas – a card game to print and play online"],
   ["Spillet er øverst under Spil. Nyt spil og visning åbnes med ⚙️. Siden åbner den fane, du brugte sidst.", "Spelet visas överst under Spela. Nytt spel och visning öppnas med ⚙️. Sidan öppnar den flik du använde senast.", "Spillet står øverst under Spill. Nytt spill og visning åpnes med ⚙️. Siden åpner den fanen du brukte sist.", "Peli on ylimpänä kohdassa Pelaa. Uusi peli ja näkymä avataan kohdasta ⚙️. Sivu avaa viimeksi käyttämäsi välilehden.", "The game is at the top under Play. Open new game and display with ⚙️. The page opens the tab you used last."],
   ["Siden er blevet mere overskuelig: kortere menu, tydeligere valg til print, og de tekniske indstillinger er foldet sammen fra start.","Sidan har blivit mer överskådlig: kortare meny, tydligare val för utskrift och de tekniska inställningarna är hopfällda från början.","Siden er blitt mer oversiktlig: kortere meny, tydeligere valg for utskrift, og de tekniske innstillingene er foldet sammen fra start.","Sivu on nyt selkeämpi: lyhyempi valikko, selvemmät tulostusvalinnat ja tekniset asetukset ovat aluksi suljettuina.","The page is easier to overview: a shorter menu, clearer print options, and the technical settings are folded from the start."],
   ["Scoreboardet er tegnet i samme stil som kalenderen, når du bruger den nye grafik.", "Poängtavlan är ritad i samma stil som kalendern när du använder den nya grafiken.", "Poengtavlen er tegnet i samme stil som kalenderen når du bruker den nye grafikken.", "Pistetaulu on piirretty kalenterin tyyliin, kun käytät uutta grafiikkaa.", "The score board is drawn in the same style as the calendar when you use the new artwork."],
@@ -3848,6 +3849,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.58.0", items: ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme."] },
   { v: "2.57.0", items: ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første."] },
   { v: "2.56.0", items: ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil."] },
   { v: "2.55.0", items: ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil."] },
@@ -4061,7 +4063,6 @@ const UGE_TEXT = {
 const UGE_WORDS = [["den 24.", "uge 24"], ["24. december", "uge 24"], ["den {0}. december", "uge {0}"], ["til den {1}.", "til uge {1}"], ["<strong>{0}. december</strong>", "<strong>uge {0}</strong>"], ["{0}. december", "uge {0}"], ["1. december", "uge 1"]];
 const MURER_TEXT = {
   ...UGE_TEXT,
-  "Juleknas – kortspil til print og computer": "Murermester – et tema til Juleknas",
   // Materialer og bygninger
   "MEL": "MURSTEN", "SUKKER": "KALK", "SMØR": "TAGSTEN", "MANDLER": "TØMMER", "KRYDDERI": "GRANIT", "ÆG": "KOBBERKAR",
   "Mel": "Mursten", "Sukker": "Kalk", "Smør": "Tagsten", "Mandler": "Tømmer", "Krydderi": "Granit", "Æg": "Kobberkar",
@@ -4141,8 +4142,7 @@ const MURER_TEXT = {
   "Tag 1 ingrediens fra en andens plade op på hånden. Passer den hos dig, skal den lægges.": "Tag 1 materiale fra en andens plade op på hånden. Passer det hos dig, skal det lægges.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Præmieret byggeri', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Murermester!", "Du er inviteret til Juleknas!": "Du er inviteret til Murermester!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Der skal bygges en landsby i Bedre Byggeskik, og Fuskeren har set dine mursten. Murermester er et kortspil for 2–4 spillere, hvor I samler materialer, bygger huse og driller hinanden frem til rejsegildet. Den med flest ❤ har bygget den fineste by.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Der skal bygges en landsby i Bedre Byggeskik, og Fuskeren har set dine mursten. Murermester er et tema, hvor I samler materialer, bygger huse og driller hinanden frem til rejsegildet. Den med flest ❤ har bygget den fineste by.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Lærling. Det har færre slags kort, og muren kan ikke skride, så du lærer hurtigt at bygge. Bagefter er du klar til det fulde Murermester.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml materialer, og byg huse. Hver bygning giver ❤, og den med flest ❤ til rejsegildet vinder. Men pas på: Fuskeren er på vej.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml materialer, byg huse, og dril de andre frem til rejsegildet. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4200,7 +4200,6 @@ const MURER_WORDS = [
 ];
 const HAVE_TEXT = {
   ...UGE_TEXT,
-  "Juleknas – kortspil til print og computer": "Køkkenhaven – et tema til Juleknas",
   // Ingredienser og afgrøder
   "MEL": "JORD", "SUKKER": "VAND", "SMØR": "KOMPOST", "MANDLER": "SOLSKIN", "KRYDDERI": "FRØ", "ÆG": "DRIVHUS",
   "Mel": "Jord", "Sukker": "Vand", "Smør": "Kompost", "Mandler": "Solskin", "Krydderi": "Frø", "Æg": "Drivhus",
@@ -4273,8 +4272,7 @@ const HAVE_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du planter en afgrøde i bedet, højst 1 pr. afgrøde. Giver 1 ekstra groetid, men afgrøden tæller som 2, hvis den er høstet før uge 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Førstepræmie', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Køkkenhaven!", "Du er inviteret til Juleknas!": "Du er inviteret til Køkkenhaven!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Dræbersneglen er sulten, og den har set dine radiser. Køkkenhaven er et kortspil for 2–4 spillere, hvor I samler jord, vand og frø, dyrker grøntsager og driller hinanden frem til høstfesten. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Dræbersneglen er sulten, og den har set dine radiser. Køkkenhaven er et tema, hvor I samler jord, vand og frø, dyrker grøntsager og driller hinanden frem til høstfesten. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Skolehaven. Den har færre slags kort, og intet går i stok, så du lærer hurtigt at dyrke. Bagefter er du klar til den fulde Køkkenhave.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml ingredienser, og dyrk grøntsager. Hver afgrøde giver ❤, og den med flest ❤ til høstfesten vinder. Men pas på: Dræbersneglen er sulten.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml ingredienser, dyrk grøntsager, og dril de andre frem til høstfesten. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4330,7 +4328,6 @@ const HAVE_WORDS = [
 const dayText = t => t.replace(/\bi uge\b/g, 'på dag').replace(/\buge\b/g, 'dag').replace(/\bUge\b/g, 'Dag');
 const FABRIK_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Fabrik – et tema til Juleknas",
   // Materialer og varer
   "MEL": "STÅL", "SUKKER": "SKRUER", "SMØR": "GUMMI", "MANDLER": "PLAST", "KRYDDERI": "MALING", "ÆG": "MIKROCHIP",
   "Mel": "Stål", "Sukker": "Skruer", "Smør": "Gummi", "Mandler": "Plast", "Krydderi": "Maling", "Æg": "Mikrochip",
@@ -4406,8 +4403,7 @@ const FABRIK_TEXT = {
   "Tag 1 ingrediens fra en andens plade op på hånden. Passer den hos dig, skal den lægges.": "Tag 1 materiale fra en andens plade op på hånden. Passer det hos dig, skal det lægges.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Storordre', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Fabrik!", "Du er inviteret til Juleknas!": "Du er inviteret til Fabrik!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Maskinerne kører, og Spionen har set dine tegninger. Fabrik er et kortspil for 2–4 spillere, hvor I samler materialer, producerer fire slags varer, sender dem til kunden og driller hinanden frem til regnskabsdagen. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Maskinerne kører, og Spionen har set dine tegninger. Fabrik er et tema, hvor I samler materialer, producerer fire slags varer, sender dem til kunden og driller hinanden frem til regnskabsdagen. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Værksted. Det har færre slags kort, og ingen kunder afbestiller, så du lærer hurtigt at producere. Bagefter er du klar til det fulde Fabrik.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml materialer, producér varer, og send dem til kunden. Hver leveret vare giver ❤, og den med flest ❤ på regnskabsdagen vinder. Men pas på: Spionen er på vej.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml materialer, producér varer, og dril de andre frem til regnskabsdagen. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4466,7 +4462,6 @@ const FABRIK_WORDS = [
 const nightText = t => t.replace(/\bi uge\b/g, 'nat').replace(/\buge\b/g, 'nat').replace(/\bUge\b/g, 'Nat');
 const HEKS_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, nightText(v)])),
-  "Juleknas – kortspil til print og computer": "Heksegryden – et tema til Juleknas",
   // Ingredienser og eliksirer
   "MEL": "FLAGERMUS", "SUKKER": "ØGLEHALER", "SMØR": "TUDSESLIM", "MANDLER": "EDDERKOPPER", "KRYDDERI": "STJERNESTØV", "ÆG": "DRAGEÆG",
   "Mel": "Flagermus", "Sukker": "Øglehaler", "Smør": "Tudseslim", "Mandler": "Edderkopper", "Krydderi": "Stjernestøv", "Æg": "Drageæg",
@@ -4536,8 +4531,7 @@ const HEKS_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du kommer en eliksir i gryden, højst 1 pr. eliksir. Giver 1 ekstra simretid, men eliksiren tæller som 2, hvis den er færdig før nat 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Dobbelt bryg', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Heksegryden!", "Du er inviteret til Juleknas!": "Du er inviteret til Heksegryden!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Goblinen er tørstig, og han har set dine flasker. Heksegryden er et kortspil for 2–4 spillere, hvor I samler flagermus og øglehaler, koger miksturer og eliksirer og driller hinanden frem til halloween. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Goblinen er tørstig, og han har set dine flasker. Heksegryden er et tema, hvor I samler flagermus og øglehaler, koger miksturer og eliksirer og driller hinanden frem til halloween. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Hekselærling. Det har færre slags kort, og intet koger over, så du lærer hurtigt at brygge. Bagefter er du klar til den fulde Heksegryde.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml ingredienser, og kog miksturer og eliksirer. Hver af dem giver ❤, og den med flest ❤ til halloween vinder. Men pas på: Goblinen er på vej.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml ingredienser, kog eliksirer, og dril de andre frem til halloween. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4590,7 +4584,6 @@ const HEKS_WORDS = [
 ];
 const PIZZA_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Pizzeria – et tema til Juleknas",
   // Ingredienser og pizzaer
   "MEL": "DEJ", "SUKKER": "TOMATSAUCE", "SMØR": "MOZZARELLA", "MANDLER": "SKINKE", "KRYDDERI": "OREGANO", "ÆG": "TRØFFEL",
   "Mel": "Dej", "Sukker": "Tomatsauce", "Smør": "Mozzarella", "Mandler": "Skinke", "Krydderi": "Oregano", "Æg": "Trøffel",
@@ -4644,8 +4637,7 @@ const PIZZA_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du sætter en pizza i ovnen, højst 1 pr. pizza. Giver 1 ekstra bagetid, men pizzaen tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Familiepizza', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Pizzeria!", "Du er inviteret til Juleknas!": "Du er inviteret til Pizzeria!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Mågen er sulten, og den har set dine pizzaer. Pizzeria er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager pizzaer og driller hinanden frem til byfesten. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Mågen er sulten, og den har set dine pizzaer. Pizzeria er et tema, hvor I samler ingredienser, bager pizzaer og driller hinanden frem til byfesten. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Pizzavogn. Den har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Pizzeria.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml ingredienser, og bag pizzaer. Hver pizza giver ❤, og den med flest ❤ til byfesten vinder. Men pas på: Mågen er sulten.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml ingredienser, bag pizzaer, og dril de andre frem til byfesten. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4691,7 +4683,6 @@ const PIZZA_WORDS = [
 ];
 const SKIB_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Skibsreder – et tema til Juleknas",
   // Last og havne
   "MEL": "KORN", "SUKKER": "TØMMER", "SMØR": "KAFFE", "MANDLER": "BANANER", "KRYDDERI": "OLIE", "ÆG": "GULDBARRER",
   "Mel": "Korn", "Sukker": "Tømmer", "Smør": "Kaffe", "Mandler": "Bananer", "Krydderi": "Olie", "Æg": "Guldbarrer",
@@ -4779,8 +4770,7 @@ const SKIB_TEXT = {
   "Læg 1 ekstra bagetid på en andens kage i ovnen. Der er ingen øvre grænse.": "Læg 1 ekstra sejldag på en andens skib til søs. Der er ingen øvre grænse.",
   "Fjern en andens kage i ovnen, hvis den har 3 eller flere bagetider. Den giver ingen ❤.": "Sænk en andens skib til søs, hvis det har 3 eller flere sejldage. Det giver ingen ❤.",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Skibsreder!", "Du er inviteret til Juleknas!": "Du er inviteret til Skibsreder!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Piraten ligger på lur, og han har set din last. Skibsreder er et kortspil for 2–4 spillere, hvor I samler varer, laster skibe, sender dem ud i verden og driller hinanden frem til havnefesten. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Piraten ligger på lur, og han har set din last. Skibsreder er et tema, hvor I samler varer, laster skibe, sender dem ud i verden og driller hinanden frem til havnefesten. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Skipper. Det har færre slags kort, og ingen falder over bord, så du lærer hurtigt at sejle. Bagefter er du klar til det fulde Skibsreder.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml varer, last skibene, og send dem afsted. Hver rejse giver ❤, og den med flest ❤ til havnefesten vinder. Men pas på: Piraten ligger på lur.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml varer, send skibe ud i verden, og dril de andre frem til havnefesten. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4839,7 +4829,6 @@ const SKIB_WORDS = [
 ];
 const CHOKO_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Chokoladeriet – et tema til Juleknas",
   // Ingredienser og godter
   "MEL": "CHOKOLADE", "SUKKER": "MARCIPAN", "SMØR": "NOUGAT", "MANDLER": "KARAMEL", "KRYDDERI": "KOKOS", "ÆG": "HINDBÆR",
   "Mel": "Chokolade", "Sukker": "Marcipan", "Smør": "Nougat", "Mandler": "Karamel", "Krydderi": "Kokos", "Æg": "Hindbær",
@@ -4905,8 +4894,7 @@ const CHOKO_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du stiller en godte på køl, højst 1 pr. godte. Giver 1 ekstra størknetid, men godten tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Gaveæske', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Chokoladeriet!", "Du er inviteret til Juleknas!": "Du er inviteret til Chokoladeriet!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Musen er lækkersulten, og den har set dine flødeboller. Chokoladeriet er et kortspil for 2–4 spillere, hvor I samler ingredienser, støber chokolade, stiller den på køl og driller hinanden frem til påskedag. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Musen er lækkersulten, og den har set dine flødeboller. Chokoladeriet er et tema, hvor I samler ingredienser, støber chokolade, stiller den på køl og driller hinanden frem til påskedag. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Slikbutikken. Den har færre slags kort, og intet smelter, så du lærer hurtigt at lave chokolade. Bagefter er du klar til det fulde Chokoladeriet.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml ingredienser, og lav godter. Hver godte giver ❤, og den med flest ❤ påskedag vinder. Men pas på: Musen er lækkersulten.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml ingredienser, lav godter, og dril de andre frem til påskedag. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -4958,7 +4946,6 @@ const CHOKO_WORDS = [
 ];
 const WEST_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Diligencen – et tema til Juleknas",
   // Udstyr og gods
   "MEL": "HESTE", "SUKKER": "PROVIANT", "SMØR": "VAND", "MANDLER": "VOGNHJUL", "KRYDDERI": "REB", "ÆG": "PENGESKAB",
   "Mel": "Heste", "Sukker": "Proviant", "Smør": "Vand", "Mandler": "Vognhjul", "Krydderi": "Reb", "Æg": "Penge­skab",
@@ -5045,8 +5032,7 @@ const WEST_TEXT = {
   "Læg 1 ekstra bagetid på en andens kage i ovnen. Der er ingen øvre grænse.": "Læg 1 ekstra mil på en andens diligence på vej. Der er ingen øvre grænse.",
   "Fjern en andens kage i ovnen, hvis den har 3 eller flere bagetider. Den giver ingen ❤.": "Røv en andens diligence på vej, hvis den har 3 eller flere mil igen. Den giver ingen ❤.",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Diligencen!", "Du er inviteret til Juleknas!": "Du er inviteret til Diligencen!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Banditten ligger på lur, og han har set dit guld. Diligencen er et kortspil for 2–4 spillere, hvor I samler udstyr, fragter værdigenstande over prærien og driller hinanden frem til rodeoen. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Banditten ligger på lur, og han har set dit guld. Diligencen er et tema, hvor I samler udstyr, fragter værdigenstande over prærien og driller hinanden frem til rodeoen. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Ponyekspressen. Den har færre slags kort og ingen bagholdsangreb, så du lærer hurtigt at køre. Bagefter er du klar til det fulde Diligencen.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml udstyr, og send diligencen afsted. Hver leverance giver ❤, og den med flest ❤ til rodeoen vinder. Men pas på: Banditten ligger på lur.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml udstyr, fragt værdigenstande over prærien, og dril de andre frem til rodeoen. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -5106,7 +5092,6 @@ const WEST_WORDS = [
 ];
 const ROD_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Hotrod – et tema til Juleknas",
   // Dele og biler
   "MEL": "MOTOR", "SUKKER": "DÆK", "SMØR": "LAK", "MANDLER": "SIDERØR", "KRYDDERI": "KROM", "ÆG": "KOMPRESSOR",
   "Mel": "Motor", "Sukker": "Dæk", "Smør": "Lak", "Mandler": "Siderør", "Krydderi": "Krom", "Æg": "Kompres­sor",
@@ -5174,8 +5159,7 @@ const ROD_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du sætter en bil i garagen, højst 1 pr. bil. Giver 1 ekstra byggedag, men bilen tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Forsidebil', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Hotrod!", "Du er inviteret til Juleknas!": "Du er inviteret til Hotrod!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Garagen roder, og rotten har set dine dæk. Hotrod er et kortspil for 2–4 spillere, hvor I samler dele hos skrothandleren, bygger gamle biler om til hotrods og driller hinanden frem til det store biltræf. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Garagen roder, og rotten har set dine dæk. Hotrod er et tema, hvor I samler dele hos skrothandleren, bygger gamle biler om til hotrods og driller hinanden frem til det store biltræf. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Skrotpladsen. Den har færre slags kort og ingen røg i garagen, så du lærer hurtigt at bygge. Bagefter er du klar til det fulde Hotrod.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml dele hos skrothandleren, og byg hotrods. Hver bil giver ❤, og den med flest ❤ til biltræffet vinder. Men pas på: Rotten stjæler.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml dele, byg hotrods, og dril de andre frem til biltræffet. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -5230,7 +5214,6 @@ const ROD_WORDS = [
 ];
 const OPF_TEXT = {
   ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
-  "Juleknas – kortspil til print og computer": "Opfinder – et tema til Juleknas",
   // Dele og biler
   "MEL": "TANDHJUL", "SUKKER": "KOBBERRØR", "SMØR": "DAMPKEDEL", "MANDLER": "FJEDRE", "KRYDDERI": "PROPEL", "ÆG": "LYNFLASKE",
   "Mel": "Tandhjul", "Sukker": "Kobberrør", "Smør": "Damp­kedel", "Mandler": "Fjedre", "Krydderi": "Propel", "Æg": "Lynflaske",
@@ -5298,8 +5281,7 @@ const OPF_TEXT = {
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du sætter en maskine på arbejdsbænken, højst 1 pr. maskine. Giver 1 ekstra byggedag, men maskinen tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Patent', når en række på din plade er fuld!",
   // Velkomst og regler
-  "Velkommen til Juleknas!": "Velkommen til Opfinder!", "Du er inviteret til Juleknas!": "Du er inviteret til Opfinder!",
-  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Spionen lurer, og han har set dine tandhjul. Opfinder er et kortspil for 2–4 spillere, hvor I samler dele, bygger fantasifulde maskiner og driller hinanden frem til den store opvisning for kongen. Den med flest ❤ vinder.",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Spionen lurer, og han har set dine tandhjul. Opfinder er et tema, hvor I samler dele, bygger fantasifulde maskiner og driller hinanden frem til den store opvisning for kongen. Den med flest ❤ vinder.",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Urmager. Det har færre slags kort og intet overtryk, så du lærer hurtigt at bygge. Bagefter er du klar til det fulde Opfinder.",
   "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml dele, og byg fantasifulde maskiner. Hver maskine giver ❤, og den med flest ❤ til opvisningen vinder. Men pas på: Spionen lurer.",
   "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml dele, byg fantasifulde maskiner, og dril de andre frem til den store opvisning. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
@@ -5440,7 +5422,7 @@ const THEME_ROWS = {
     "Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.": "Raden är full. Alma kastar korten och sätter i gång med {0} ({1}). Tiden räknas ned från Almas nästa tur.",
     "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senare vill Freja stjäla kortet från Alma. Alma spelar {0}, så {w} stoppas. Båda korten kastas.",
     "Hofbager": "Prisjägare",
-    "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} är ett kortspel för 2–4 spelare: {do} och busa med varandra fram till {f}. Den med flest ❤ vinner.",
+    "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} är ett tema: {do} och busa med varandra fram till {f}. Den med flest ❤ vinner.",
     "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Första gången?</strong> Börja med {g}. Där finns färre sorters kort och enklare regler, så du lär dig snabbt. Sedan är du redo för hela {G}.",
     "Til og med den {0}. december rykker du din brik 1 felt frem på scoreboardet pr. ❤, hver gang en kage er færdig. Når kalenderen rykker til den {1}., bliver brikkerne stående, og nye kager krydses af på jeres hemmelige sedler.": "Till och med {W} {0} flyttar du din bricka 1 ruta på poängtavlan per ❤ varje gång en {b} är klar. När kalendern flyttas till {W} {1} står brickorna kvar, och nya {B} kryssas på era hemliga lappar.",
     "Til og med {0}. december": "Till och med {W} {0}",
@@ -5554,7 +5536,6 @@ const THEME_ROWS = {
     "🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!": "🔥 {S}! {0} glömde tiden på {1}!",
     "Adventskalender": "Kalender",
     "Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.": "Ställ kalenderpjäsen på <strong>{W} {0}</strong> och ta fram brickor för {U}.",
-    "Juleknas – kortspil til print og computer": "{G} – ett tema till Julknas",
     "En fuld række med låst ovn tæller ikke med.": "En full rad som är låst räknas inte.",
     "Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.": "{^B} {o} och fulla rader räknas precis som i {g}, men bara om raden inte är låst.",
     "🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!": "🏆 SPELET ÄR SLUT! Vinnare: {0} med {1} ❤ ({2} {B})!",
@@ -5616,7 +5597,7 @@ const THEME_ROWS = {
     "Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.": "Raden er full. Alma kaster kortene og setter i gang med {0} ({1}). Tiden telles ned fra Almas neste tur.",
     "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senere vil Freja stjele kortet fra Alma. Alma spiller {0}, så {w} blir stoppet. Begge kortene kastes.",
     "Hofbager": "Prisjeger",
-    "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} er et kortspill for 2–4 spillere: {^do}, og ert hverandre frem til {f}. Den med flest ❤ vinner.",
+    "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} er et tema: {^do}, og ert hverandre frem til {f}. Den med flest ❤ vinner.",
     "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med {g}. Der er det færre slags kort og enklere regler, så du lærer fort. Etterpå er du klar for hele {G}.",
     "Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.": "Hver gang en {b} er ferdig, flytter du brikken din 1 felt på poengtavlen per ❤ den er verdt. Alle kan se hvem som leder.",
     "Hver gang en af dine kager er færdig, sætter du 1 kryds ud for den på din hemmelige seddel. Alle må få antallet at vide, men ikke hvilke det er. Brikkerne bliver på START til juleaften.": "Hver gang en {b} er ferdig, setter du 1 kryss ved den på den hemmelige lappen din. Alle kan få vite antallet, men ikke hvilke det er. Brikkene blir på START til {f}.",
@@ -5747,7 +5728,6 @@ const THEME_ROWS = {
     "🔓 {0} låste sin ovn til {1} op.": "🔓 {0} låste opp raden {1}.",
     "Adventskalender": "Kalender",
     "Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.": "Sett kalenderbrikken på <strong>{W} {0}</strong>, og finn brikker til {U}.",
-    "Juleknas – kortspil til print og computer": "{G} – et tema til Juleknas",
     "En fuld række med låst ovn tæller ikke med.": "En full rad som er låst, teller ikke.",
     "Den fulde Juleknas": "Hele {G}",
     "Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.": "{^B} {o} og fulle rader teller akkurat som i {g}, men bare hvis raden ikke er låst.",
@@ -5783,7 +5763,6 @@ const THEME_ROWS = {
     "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nyt on Frejan vuoro, ja hän haluaa varastaa uuden korttisi. Pysäytä hänet kortilla {door}!",
     "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Varkaus pysäytettiin, ja pidät korttisi. Reaktiokortteja saat pelata myös muiden vuorolla, kun joku kiusaa sinua.",
     "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "{^fp} kaikki saavat vielä yhden vuoron. Sitten eniten ❤ kerännyt voittaa. Ensimmäiset {B} antoivat 5 ❤!",
-    "Du er inviteret til Juleknas!": "Sinut on kutsuttu peliin {G}!",
     "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do} ja kiusoittele muita, kunnes on {f}. Eniten ❤ kerännyt voittaa. Kirjoita nimesi ja paina Liity.",
     "🥣 {0} stoppede {1} med Risengrød.": "🥣 {0} pysäytti kortin {1}: {porr}.",
     "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 {!S}! {0} unohti tarkistaa: {oo}. Pilalle meni: {1}!",
@@ -5833,7 +5812,7 @@ const THEME_ROWS = {
     "Alle kager undtagen den billigste": "Kaikkiin paitsi halvimpaan",
     "Kun den mest værdifulde kage": "Vain arvokkaimpaan",
     "Alle kager": "Kaikkiin",
-    "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} on 2–4 pelaajan korttipeli. {^do} ja kiusoittele muita, kunnes on {f}. Eniten ❤ kerännyt voittaa.",
+    "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} on teema. {^do} ja kiusoittele muita, kunnes on {f}. Eniten ❤ kerännyt voittaa.",
     "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Ensimmäinen kerta?</strong> Aloita versiosta {g}. Siinä on vähemmän erilaisia kortteja ja helpommat säännöt, joten opit nopeasti. Sen jälkeen olet valmis koko peliin.",
     "Juleaften rykker I brikkerne på scoreboardet efter sedlerne.": "Lopussa siirrätte nappuloita pistetaululla lappujen mukaan.",
     "Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.": "Aina kun saat jotain valmiiksi, siirrä nappulaasi pistetaululla 1 ruutu jokaista sen ❤ kohti. Kaikki näkevät, kuka johtaa.",
@@ -5952,7 +5931,6 @@ const THEME_ROWS = {
     "<em>Risengrød</em> kan spilles på <em>Risengrød</em>, så kortet sendes tilbage igen": "Korttiin <em>{porr}</em> voi vastata toisella samanlaisella, jolloin kortti palaa taas takaisin",
     "Opskriftskort (Kagedåse-pointkort)": "{^rk}: pistekortit",
     "Opskrifter · {0}": "Rivit · {0}",
-    "Filen ligner ikke en Juleknas-indstillingsfil.": "Tiedosto ei näytä oikealta asetustiedostolta.",
     "Opskriftskort": "{^rk}",
     "Juleknas – Opskriftskort": "{G} – {rk}",
     "ADVENT": "{!a}",
@@ -6080,7 +6058,6 @@ const THEME_ROWS = {
     "Adventskalender": "Kalenteri",
     "Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.": "Aseta kalenterinappula kohtaan <strong>{W} {0}</strong> ja ota esiin aikamerkit.",
     "<strong>Gemt til sammenligning:</strong> {0} ❤ · {1} kager · {2} kort ({3} spillere). Ret indstillingerne, og kør testen igen for at se forskellen.": "<strong>Tallennettu vertailuun:</strong> {0} ❤ · {1} valmista · {2} korttia ({3} pelaajaa). Muuta asetuksia ja aja testi uudelleen, niin näet eron.",
-    "Juleknas – kortspil til print og computer": "{G} – teema peliin Meni pipariksi",
     "En fuld række med låst ovn tæller ikke med.": "Täyttä riviä, joka on lukossa, ei lasketa.",
     "Lægges på en tom plads og tæller som den ingrediens, der mangler. Ingen kan stjæle fra den række.": "Asetetaan tyhjään ruutuun puuttuvan kortin tilalle. Kukaan ei voi varastaa siltä riviltä.",
     "Bedstes hjælp beskytter også mod bytte og kan ikke bruges som betaling.": "{grand} suojaa myös vaihdolta, eikä se kelpaa maksuksi.",
@@ -6161,7 +6138,7 @@ const THEME_ROWS = {
     "Rækken er fuld. Alma kasserer kortene, sætter {0} i ovnen og lægger bagetid på ({1}). Den tælles ned fra Almas næste tur.": "The row is full. Alma discards the cards and starts on {0} ({1}). It counts down from Alma's next turn.",
     "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Later Freja tries to steal the card from Alma. Alma plays {0}, so {w} is stopped. Both cards are discarded.",
     "Hofbager": "Prize hunter",
-    "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} is a card game for 2–4 players: {do}, and tease each other until {f}. Most ❤ wins.",
+    "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "{hook} {G} is a theme: {do}, and tease each other until {f}. Most ❤ wins.",
     "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>First time?</strong> Start with {g}. It has fewer kinds of cards and simpler rules, so you learn quickly. Then you are ready for the full {G}.",
     "Hver gang en af dine kager er færdig, rykker du din brik 1 felt frem på scoreboardet pr. ❤, kagen er værd. Alle kan se, hvem der fører.": "Each time one of your {B} is finished, move your token 1 space on the score board per ❤ it is worth. Everyone can see who is leading.",
     "Hver gang en af dine kager er færdig, sætter du 1 kryds ud for den på din hemmelige seddel. Alle må få antallet at vide, men ikke hvilke det er. Brikkerne bliver på START til juleaften.": "Each time one of your {B} is finished, cross off 1 box for it on your secret slip. Everyone may know how many, but not which ones. The tokens stay on START until {f}.",
@@ -6304,7 +6281,6 @@ const THEME_ROWS = {
     "🔓 {0} låste sin ovn til {1} op.": "🔓 {0} unlocked the row for {1}.",
     "Adventskalender": "Calendar",
     "Sæt kalenderbrikken på <strong>{0}. december</strong>, og find brikker til bagetid.": "Put the marker on <strong>{W} {0}</strong>. Find tokens for {U}.",
-    "Juleknas – kortspil til print og computer": "{G} – a theme for Christmas Crunch",
     "En fuld række med låst ovn tæller ikke med.": "A full row that is locked does not count.",
     "Lægges på en tom plads og tæller som den ingrediens, der mangler. Ingen kan stjæle fra den række.": "Goes on an empty space and counts as whatever is missing. No one can steal from that row.",
     "Kager i ovnen og fulde rækker tæller med ligesom i Småknas, men kun hvis ovnen ikke er låst.": "{^B} {o} and full rows count just as in {g}, but only if the row is not locked.",
@@ -6519,7 +6495,7 @@ function translateStatic() {
   if (!staticTexts) {
     staticTexts = [];
     const norm = t => t.replace(/\s+/g, ' ').trim();
-    const dynamic = '#study, #more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #message, script, style';
+    const dynamic = '#brand-theme, #study, #more-active, .editions, #score-track, #score-settings, #lang-bar, #heart-grid, #sheet-summary-pills, #dist-tbody, #print-preview-stage, #sheet-count-badge, #strat-list, #strat-editor, #sim-lineup, #play-lineup, #sim-baseline-info, #play-status-badges, #last-events, #opponents-area, #human-board-area, #hand-area, #turn-controls-area, #table-center, #game-log-box, #modal-body, #modal-actions, #card-help, #whats-new, #welcome, #rules-dlg, #feedback, #app-version, #message, script, style';
     document.querySelectorAll('[data-h]').forEach(el => staticTexts.push({ html: el, da: norm(el.innerHTML) }));
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -6543,7 +6519,7 @@ function setLang(id) {
 function applyLang() {
   document.documentElement.lang = lang === 'no' ? 'nb' : lang;
   document.documentElement.dataset.lang = lang;
-  document.title = (producent ? `${L("Juleknas")} – ${L("Rapport til producent")}` : L("Juleknas – kortspil til print og computer")).replace(/\u00ad/g, "");
+  document.title = (producent ? `Knas – ${L("Juleknas")} – ${L("Rapport til producent")}` : plain(() => L("Knas – kortspil til print og computer"))).replace(/\u00ad/g, "");
   renderLangBar();
   renderPrefs(); // rapportens sprog følger sidens, til man vælger et andet
   translateStatic();
@@ -7657,7 +7633,7 @@ function importSettingsJSON(ev) {
         saveToStorage();
         notify("Indstillingerne er indlæst.");
       } else {
-        notify("Filen ligner ikke en Juleknas-indstillingsfil.");
+        notify("Filen ligner ikke en Knas-indstillingsfil.");
       }
     } catch (err) {
       notify("Kunne ikke læse JSON-filen.");
@@ -8185,7 +8161,7 @@ function buildRulesSheetsHTML(bw, all, a5) {
 ${body.replace(/ ❤/g, '\u00a0❤')}
       </div>
     </div>
-    ${page === total ? `<p class="sheet-credit">© 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code · Graphics by Nano Banana 3<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives uden aftale med ophavsmanden.")}</p>` : ''}
+    ${page === total ? `<p class="sheet-credit">Knas · © 2026 · ${L("Idé og koncept:")} Thorbjørn Gude Weber · Made with Claude Code · Graphics by Nano Banana 3<br>${L("Alle rettigheder forbeholdes. Må printes til privat brug, men ikke sælges eller udgives uden aftale med ophavsmanden.")}</p>` : ''}
   </div>`;
   // Hver del begynder på en ny side og fortsætter på flere, hvis den ikke kan være på én.
   // Skriften er altid den samme (.rules-text) og må aldrig gøres mindre for at få plads
@@ -8240,7 +8216,7 @@ function buildRulesCoverHTML(bw, all, a5, back) {
   // Teksterne står uden for gruppen med gråtonefilteret, som ville gøre dem uskarpe. Banneret er det samme som på kortene, med buet tekst
   const labels = () => `${painted ? cardTitleHTML(L("Regelbog"), false, bw).match(/<svg[^]*<\/svg>/)[0].replace('<svg ', '<svg class="fig-title" x="300" y="1785" width="1500" height="410" ')
       : `<path d="M390 1880H1710L1650 1985L1710 2090H390L450 1985Z" fill="${bw ? '#fff' : '#a3282b'}" stroke="${bw ? '#111' : GOLD}" stroke-width="10" stroke-linejoin="round"/>${text('cover-text', 2028, 130, 820, L("Regelbog"), bw ? '#111' : '#fff')}`}
-    ${text('cover-text', 2700, 84, 1500, L(light ? "2–4 spillere · Fra 7 år" : "2–4 spillere"), bw ? '#111' : '#fbf1da')}`;
+    ${text('cover-text', 2700, 84, 1500, 'Knas · ' + L(light ? "2–4 spillere · Fra 7 år" : "2–4 spillere"), bw ? '#111' : '#fbf1da')}`;
   const rear = () => painted ? `<g transform="translate(-105 -148) scale(1.1)">${ring(1520)}${artImage('PLADE_HJERTE', 640, 1200, 820, 675)}</g>`
     : `<svg x="650" y="846" width="800" height="1272" viewBox="0 0 254 404"><path d="${CARD_BACKS.card.shape}" fill="${bw ? '#fff' : GOLD}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/></svg>`;
   return `<div class="${a5 ? 'a5' : 'a4'}-portrait-sheet"><svg class="cover-art ${painted ? 'painted' : ''}" viewBox="0 0 2100 2965" preserveAspectRatio="none" role="img" aria-label="${name} – ${L("Regelbog")}">
@@ -8550,7 +8526,7 @@ function reportPages(bw, all) {
   const boardDpi = dpi(2336, 297 * d.k), backDpi = dpi(theme() ? 852 : 568, 24.6 * d.k), motifDpi = dpi(theme() ? 400 : 600, 25 * d.k);
 
   const blocks = [
-    `<h1>${name}</h1><p>${L("Oplæg til tilbud på produktion af et brætspil")}</p>
+    `<h1>Knas: ${name}</h1><p>${L("Oplæg til tilbud på produktion af et brætspil")}</p>
       <dl class="rep-facts">${[
         [L("Dato"), date],
         [L("Kontakt"), [r.name.trim(), r.email.trim()].filter(Boolean).map(esc).join(', ')],
@@ -8855,7 +8831,7 @@ function openCleanPrintWindow() {
     return;
   }
   countPrint();
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}" data-theme="${theme() ? themeId : ''}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : orient === 'feedback' ? L("Feedbackark") : `A4 (${orient})`}</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}" data-theme="${theme() ? themeId : ''}"><head><meta charset="UTF-8"><title>Knas – ${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : orient === 'feedback' ? L("Feedbackark") : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
@@ -9966,7 +9942,7 @@ function renderPrefs() {
   document.querySelectorAll('[data-cover]').forEach(x => { x.checked = prefs.cover; });
   document.body.classList.toggle('look-table', prefs.look === 'table');
   document.documentElement.dataset.theme = theme() ? themeId : '';
-  document.querySelector('.brand-title img').src = logoSrc();
+  document.getElementById('brand-theme').textContent = `${plain(() => L("Tema"))}: ${themeName(themeId).replace(/\u00ad/g, '')}`;
   document.querySelector('.theme-note').hidden = !themeId;
   document.querySelectorAll('[data-pref="theme"]').forEach(b => { const name = themeName(b.dataset.val); b.firstElementChild.textContent = name; });
   document.getElementById('rep-edition').hidden = prefs.report.both;
@@ -11297,7 +11273,7 @@ function welcomeThemesHTML(pick = 'pickWelcomeTheme') {
   });
   return `<div class="welcome-themes" role="group" aria-labelledby="welcome-themes-title">
       <h4 id="welcome-themes-title">${plain(() => L("Vælg et tema"))}</h4>
-      <p>${plain(() => L("Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer."))}</p>
+      <p>${plain(() => L("Knas er et kortspil for 2–4 spillere om at samle, bygge og drille hinanden. Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer."))}</p>
       <div>${buttons.join('')}</div>
       <small>${plain(() => L("Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil."))}</small>
     </div>`;
@@ -11333,9 +11309,9 @@ function openWelcome() {
   el.innerHTML = `
     <div class="welcome-langs" role="group" aria-label="Language">${LANGS.map(([id, flag, name]) =>
       `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
-    <h3 id="welcome-title" tabindex="-1" autofocus><img src="${logoSrc()}" alt="" width="58" height="58">${L("Velkommen til Juleknas!")}</h3>
+    <h3 id="welcome-title" tabindex="-1" autofocus><img src="assets/knas-logo.webp" alt="" width="58" height="58">${plain(() => L("Velkommen til Knas!"))}</h3>
     ${welcomeThemesHTML()}
-    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
+    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
     <p class="first-time">${L("<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
     <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>
     <h4>${L("Det kan du her på siden")}</h4>
@@ -11442,7 +11418,7 @@ function setStats(on) { try { if (on) localStorage.removeItem('juleknas_statisti
 if (!navigator.standalone && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) document.documentElement.classList.add('ios');
 function openHomeGuide() {
   const el = document.getElementById('home-guide'), icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  el.innerHTML = `<div class="home-top"><img src="apple-touch-icon.png?v=2" alt=""><div><h3 id="home-title" tabindex="-1" autofocus>${L("Føj til hjemmeskærmen")}</h3><p>${L("Få Juleknas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.")}</p></div></div>
+  el.innerHTML = `<div class="home-top"><img src="apple-touch-icon.png?v=3" alt=""><div><h3 id="home-title" tabindex="-1" autofocus>${L("Føj til hjemmeskærmen")}</h3><p>${L("Få Knas som ikon på din iPhone eller iPad, så er spillet kun ét tryk væk.")}</p></div></div>
     <ol class="home-steps">
       <li>${icon('M12 15V2.5M7.5 6.5L12 2.5l4.5 4M8 10H5v11.5h14V10h-3')}<span>${L("Tryk på <strong>Del</strong> i Safari. Kan du ikke se knappen, så tryk først på <strong>•••</strong>.")}</span></li>
       <li>${icon('M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8v8M8 12h8')}<span>${L("Rul ned, og vælg <strong>Føj til hjemmeskærm</strong>. Den kan ligge under <strong>Se mere</strong>.")}</span></li>
@@ -12676,7 +12652,7 @@ function renderRoom() {
   const head = `<h3 id="room-title" tabindex="-1" autofocus>👥 ${L("Spil online")}</h3>`;
   const close = `<button type="button" class="btn" onclick="document.getElementById('room').close()">${L("Luk")}</button>`;
   if (!net) {
-    el.innerHTML = `${invited ? `<h3 id="room-title" class="logo-title" tabindex="-1" autofocus><img src="${logoSrc()}" alt="" width="58" height="58">${L("Du er inviteret til Juleknas!")}</h3>
+    el.innerHTML = `${invited ? `<h3 id="room-title" class="logo-title" tabindex="-1" autofocus><img src="assets/knas-logo.webp" alt="" width="58" height="58">${plain(() => L("Du er inviteret til Knas!"))}</h3>
       <p>${L("Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.")}</p>` : `${head}
       <p>${L("Spil med 1–3 andre, der hver har en telefon eller computer. Én opretter et rum og deler linket.")}</p>`}
       ${roomError ? `<p class="net-warn" role="alert"><strong>${esc(roomError)}</strong></p>` : ''}

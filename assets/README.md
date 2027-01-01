@@ -92,7 +92,8 @@ The mark is a brown cookie with a bite taken out, wearing the elf's hat. `kilder
 
 | File | Use |
 |---|---|
-| `logo.webp` | the mark, in the menu and the welcome dialog |
+| `knas-logo.webp` | the mark of the game, in the menu and the welcome dialog |
+| `logo.webp` | the mark of the Christmas theme, Juleknas |
 | `logo-bred.webp` | the mark with the painted name, for the README and posts |
 | `deling.jpg` | the picture shown when the link is shared, for example on Facebook. Drawn by `kilder/deling.js` |
 | `../favicon.svg`, `../favicon.png` | the browser tab: a simpler drawing for small sizes |

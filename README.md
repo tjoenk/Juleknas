@@ -1,12 +1,14 @@
 <img src="assets/logo-bred.webp" alt="" width="460">
 
-# Juleknas
+# Knas
 
 **▶️ Play and print here: https://tjoenk.github.io/Juleknas/**
 
-*The elf is hungry. And he has seen your cookies.*
+*Eleven themes, one game.*
 
-Juleknas (*Christmas Crunch* in English) is a card game for 2–4 players. Collect ingredients, bake Christmas cookies and get them in the tin before Christmas Eve. Meanwhile, the others steal from your board and open your oven. Whoever has the most ❤ on Christmas Eve wins.
+Knas is a card game for 2–4 players. Collect, build and tease each other, and choose what the game is about: Christmas cookies, pizzas, hot rods or one of eight other themes. The rules are the same in all of them.
+
+It began as the Christmas game *Juleknas* (*Christmas Crunch* in English), which is still the first theme. Collect ingredients, bake Christmas cookies and get them in the tin before Christmas Eve. Meanwhile, the others steal from your board and open your oven. Whoever has the most ❤ on Christmas Eve wins.
 
 On the site you can print the whole game or play it against the computer. It is free for private use.
 
@@ -46,7 +48,7 @@ The rules are included in the print.
 - **Play:** Play against 1–3 computer players.
 - **Play online:** Open ⚙️ under Play, create a room and share the link. 2–4 people can play, each on their own phone or computer, and the computer can take the empty seats. The host's page runs the game, so it must stay open.
 - **Looks like the printed game:** Under ⚙️ you can choose to play with the real boards, cards and calendar. On a tablet or computer the whole table fits on one screen.
-- **Themes (trial):** With the Theme button at the top of the page you can switch the game to *Murermester*, where you build a Danish village, *Køkkenhaven*, where you grow vegetables, *Fabrik*, where you ship goods to customers, *Heksegryden*, where you brew potions for Halloween, *Pizzeria*, where you bake pizzas, *Skibsreder*, where you send ships around the world, *Chokoladeriet*, where you make chocolates, *Diligencen*, where you carry valuables across the prairie, *Hotrod*, where you build hot rods from scrap, or *Opfinder*, where you build steampunk machines. The rules are the same, only names and artwork change. Themes work in all five languages, on screen and in print.
+- **Themes:** With the Theme button at the top of the page you can switch from *Juleknas* to *Murermester*, where you build a Danish village, *Køkkenhaven*, where you grow vegetables, *Fabrik*, where you ship goods to customers, *Heksegryden*, where you brew potions for Halloween, *Pizzeria*, where you bake pizzas, *Skibsreder*, where you send ships around the world, *Chokoladeriet*, where you make chocolates, *Diligencen*, where you carry valuables across the prairie, *Hotrod*, where you build hot rods from scrap, or *Opfinder*, where you build steampunk machines. The rules are the same, only names and artwork change. Themes work in all five languages, on screen and in print.
 - **Home Screen:** On iPhone and iPad, a short guide under ⚙️ and at the bottom of the page shows how to add the game as an icon.
 - **Customise:** Change the number of cards, the value and baking time of the cookies, and how you keep score. You can save your settings to a file and load them again.
 - **Strategies:** Decide how the computer players play.
@@ -72,6 +74,6 @@ The whole site is `index.html`, with no build step. The only dependency is [Peer
 
 © 2026 Thorbjørn Gude Weber. All rights reserved.
 
-You may play and print Juleknas for private use and share the link to the site. You may not sell, publish or adapt the game without permission. See [LICENSE](LICENSE).
+You may play and print Knas for private use and share the link to the site. You may not sell, publish or adapt the game without permission. See [LICENSE](LICENSE).
 
 Made with Claude Code. Graphics by Nano Banana 3.

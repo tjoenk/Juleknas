@@ -1,6 +1,6 @@
 ---
 name: Fejl
-about: Fortæl om noget, der ikke virker i Juleknas
+about: Fortæl om noget, der ikke virker i Knas
 title: "[Fejl] "
 labels: bug
 ---
