@@ -64,9 +64,9 @@ const staff = () => {
   const d = (a, b) => 'M' + pts.slice(a, b + 1).map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('L');
   const tube = (a, b) => `<path d="${d(Math.max(0, a - 1), Math.min(N, b + 1))}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="butt"/><path d="${d(Math.max(0, a - 5), Math.min(N, b + 5))}" fill="none" stroke="${TUBE}" stroke-width="8.4" stroke-linecap="butt"/><path d="${d(a, b)}" fill="none" stroke="#a6d8ee" stroke-width="2" stroke-linecap="butt" transform="translate(-1.6 -1.8)"/>`;
   const q = N / SWINGS, [ex, ey] = pts[N];
-  const rod = P('M95 30L96.500 198Q100 202 103.500 198L105 30Z', WOOD, 4) + S('M97 34L98 195H99.500V34Z', '#f0cf97') + L('M102 70V86M101.500 124V140M101 168V182', 1.5, DARKWOOD);
+  const rod = P('M95 38L96.500 198Q100 202 103.500 198L105 38Z', WOOD, 4) + S('M97 42L98 195H99.500V42Z', '#f0cf97') + L('M102 70V86M101.500 124V140M101 168V182', 1.5, DARKWOOD);
   // Ørebøjlerne: to blanke rør, der samles i et Y, med bløde propper i enderne
-  const ear = [-1, 1].map(m => `<g transform="translate(100 0) scale(${m} 1)">` + L('M3 97C6 82 42 86 41 62C40 53 36 50 35 44', 10.5) + L('M3 97C6 82 42 86 41 62C40 53 36 50 35 44', 4.8, '#d3dde3') + G('translate(34 37) rotate(-12)', P('M-6.500 7C-9 -2 -5 -11 0 -11C5 -11 9 -2 6.500 7Z', DARK, 3.6) + L('M-2.500 -5V2', 1.8, '#a9b6bf')) + '</g>').join('');
+  const ear = [-1, 1].map(m => `<g transform="translate(100 0) scale(${m} 1)">` + L('M3 97C6 82 42 88 41 70C40 62 37 59 36 54', 10.5) + L('M3 97C6 82 42 88 41 70C40 62 37 59 36 54', 4.8, '#d3dde3') + G('translate(35 47) rotate(-12)', P('M-6.500 7C-9 -2 -5 -11 0 -11C5 -11 9 -2 6.500 7Z', DARK, 3.6) + L('M-2.500 -5V2', 1.8, '#a9b6bf')) + '</g>').join('');
   const cup = G(`translate(${(ex + 14).toFixed(1)} ${(ey + 11).toFixed(1)})`, G('rotate(-52)', R(-5.5, -24, 11, 13, STEEL, 3.6, 2)) + dot(0, 0, 17, STEEL, 4.4) + dot(0, 0, 11.5, '#f4f8fa', 3) + S('M-9 2C-9 -6 -4 -9 1 -9C-3 -6 -5 -3 -5 3Z', '#a6d8ee'));
   return tube(2 * q, 3 * q) + rod + tube(q, 2 * q) + tube(3 * q, N) + tube(0, q) + ear + P('M92 93Q100 87 108 93L106 106H94Z', TUBE, 3.8) + cup;
 };
@@ -108,8 +108,8 @@ const ART = {
   'doeren-er-lukket': () => R(30, 8, 140, 186, WHITE, 5, 6) + R(42, 20, 116, 174, '#8fc3cf', 4, 3) + R(62, 32, 76, 44, GLASS, 4, 5) + S('M70 72L92 36H104L82 72Z', WHITE, .8) + dot(146, 142, 6, STEEL, 3) + dot(100, 128, 40, RED, 5) + R(70, 117, 60, 22, WHITE, 3.6, 3),
   risengroed: () => P('M70 62H118V80C134 88 140 98 140 112V180C140 188 136 192 128 192H60C52 192 48 188 48 180V112C48 98 54 88 70 80Z', WHITE, 4.8) + S('M122 92C132 98 134 106 134 114V178C134 184 130 187 124 187H116V92Z', '#d5e0e6') + R(64, 40, 60, 24, WHITE, 4.4, 5) + L('M76 46V58M88 46V58M100 46V58M112 46V58', 3, '#b9c7cf') + plus(94, 136, 33, RED, 4) + G('translate(164 130) rotate(20)', L('M0 60V4', 11) + L('M0 60V4', 5, STEEL) + E(0, -12, 16, 22, STEEL, 4) + E(0, -12, 10, 15, PINK, 2.6)) + arrow('M176 66C160 8 78 -2 40 30', 'M28 10L18 50L58 42Z', RED),
   pakkeleg: () => [[36, SKIN, 'kort', '#d9a23a', BLUE], [100, BROWNSKIN, 'krol', '#3a241a', GREEN], [164, TAN, 'rotter', '#3a241c', BLUE]].map(([a, s, h, c, t]) => P(`M${a - 32} 140C${a - 32} 108 ${a - 18} 100 ${a} 100C${a + 18} 100 ${a + 32} 108 ${a + 32} 140Z`, t, 3.8) + P(`M${a - 9} 101L${a} 116L${a + 9} 101Z`, s, 2.8) + plus(a + 15, 126, 7, WHITE, 2) + G(`translate(${a} 66) scale(.88)`, face(s, h, c))).join('') + arrow('M182 172H46', 'M54 148L10 172L54 196Z', RED),
-  // Guldplaster: seks stykker gylden forbinding som redningsfolkenes stjerne, foran dem staven og et stetoskop, og en guldkrone over
-  hofleverandoer: () => [90, 30, 150].map(a => `<g transform="translate(100 117) rotate(${a}) scale(.9 1.08)">${goldStrip}</g>`).join('') + staff() + crown(100, 29, .68),
+  // Guldplaster: seks stykker gylden forbinding som redningsfolkenes stjerne, foran dem staven og et stetoskop. Guldkronen svæver frit over
+  hofleverandoer: () => G('translate(21 55) scale(.79)', [90, 30, 150].map(a => `<g transform="translate(100 117) rotate(${a}) scale(.84 1.08)">${goldStrip}</g>`).join('') + staff()) + crown(100, 62, .92),
 
   'nissen-stjaeler': () => L('M0 74h16M-2 100h12M0 126h16', 6, '#b9b0b4') + magpie(0, 0, 1),
   // Tilbagefald: patienten ligger i sengen igen, og pilen går baglæns
@@ -144,4 +144,4 @@ const logo = () => `<rect width="200" height="200" fill="#f0a9a4"/>` + G('transl
 
 // Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
 const day = { bg: '#7d2030', glow: '#c05a60', flags: [YELLOW, '#8fd0ea', WHITE], left: () => ART.brunkager(), right: () => clown(100, 112, 1.5) };
-render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-24 -21 248 248' } });
+render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-25 -8 250 250' } });
