@@ -66,7 +66,8 @@ const lock = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, L('M-8 -2V-9
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
 async function render({ dir, art, view = {}, load, back, scene, emblem, frame, logo }) {
   const out = path.join(root, 'assets', dir);
-  fs.mkdirSync(out, { recursive: true });
+  const only = process.argv[2] === 'print'; // tegn kun de store udgaver til print
+  fs.mkdirSync(path.join(out, 'print'), { recursive: true });
   const jobs = [];
   const uri = f => `data:${f.endsWith('woff2') ? 'font/woff2' : 'image/webp'};base64,${fs.readFileSync(path.join(root, 'assets', f)).toString('base64')}`;
   const css = `@font-face{font-family:Juletitel;font-weight:700;src:url(${uri('juleknas-bold.woff2')})}body{margin:0}svg{display:block;stroke-linejoin:round;stroke-linecap:round}`;
@@ -88,6 +89,17 @@ async function render({ dir, art, view = {}, load, back, scene, emblem, frame, l
     shot('plade-' + name, 1400, H, '0 0 2970 2095', fr + more, { k: 7, f: 6, bg: paper });
   shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
   shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
+  if (only) jobs.length = 0;
+  // Print: større udgaver af det, der fylder meget på papiret. Rammen er uden papir, så den også kan bruges i sort/hvid
+  shot('print/spilleplade-kant', 2970, 2095, '0 0 2970 2095', frame(), { k: 7, f: 6 });
+  shot('print/spilleplade', 1100, 1210, '-22 -25 420 462', scene());
+  shot('print/spilleplade-hjerte', 600, 600, '-10 -10 220 220', emblem());
+  shot('print/adventslys', 312, 864, '-2 -2 104 288', load());
+  // Opskrifter og bestillinger har samme mønster i en anden farve og deres eget motiv i midten
+  const medal = (tint, motif) => back() + `<rect width="284" height="470" fill="${tint}" style="mix-blend-mode:color"/>` + E(142, 235, 96, 96, GOLD, 4) + E(142, 235, 87, 87, CREAM, 3) + G('translate(70 163) scale(.72)', motif());
+  shot('print/kort-bagside', 852, 1410, '0 0 284 470', back());
+  shot('print/opskrift-bagside', 852, 1410, '0 0 284 470', medal('#a5473d', art.vaniljekranse));
+  shot('print/bestilling-bagside', 852, 1410, '0 0 284 470', medal('#3d7380', art.hofleverandoer));
   // Alt er tegnet som SVG. Gem det som png, fire ad gangen
   const browser = await chromium.launch();
   await Promise.all([0, 1, 2, 3].map(async () => {

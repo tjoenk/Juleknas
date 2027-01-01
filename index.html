@@ -412,7 +412,7 @@
     margin-top: 10px;
   }
   #pr-sample[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-  .print-toolbar.sampling :is(.chk-label, .choice:not(:hover), .field:not(:has(#pref-art, #print-color-mode))) { opacity: .45; }
+  .print-toolbar.sampling :is(.chk-label, .choice:not(:hover), .field:not(:has(#pref-art, #print-theme, #print-color-mode))) { opacity: .45; }
   .turn-page { display: contents; }
   .sheet-pill {
     background: var(--cream);
@@ -1228,6 +1228,12 @@
   .a5-portrait-sheet .framed .r-head.first { margin: 0; padding: 0; }
   .a5-portrait-sheet .r-head.first h1, .a5-portrait-sheet .framed.rules-sheet-inner .r-head.first h1, .a5-portrait-sheet .framed .r-head h1 span { font-size: 15pt; }
   .a5-portrait-sheet .framed .r-head h1 svg { width: 33mm; height: 11.4mm; }
+  /* Temaerne: bredere ramme, og titlen skrives, som den er */
+  .r-head h1 svg text { text-transform: none; letter-spacing: 0; }
+  [data-theme]:not([data-theme=""]) .rules-sheet-inner.framed { padding: 9mm 10mm; }
+  [data-theme]:not([data-theme=""]) .a5-portrait-sheet .rules-sheet-inner.framed { padding: 7mm 8mm; }
+  [data-theme]:not([data-theme=""]) .cal-frame.sb-art { padding: 10.4mm 8.4mm 10mm; }
+  .order-hearts span { font-size: 12pt; }
   .a5-portrait-sheet .rules-intro .hook { font-size: 11.5pt; }
   .a5-portrait-sheet .intro-art { width: 20mm; height: 20mm; }
   .a5-portrait-sheet .cake-row, .a5-portrait-sheet .adv-row { gap: 0.5em; }
@@ -1834,6 +1840,12 @@
   #welcome h4 { margin: 14px 0 0; font-size: 14px; }
   #welcome ul { margin-top: 4px; padding-left: 20px; }
   #welcome .first-time { padding: 9px 12px; border-left: 4px solid var(--green); background: var(--pick-bg); }
+  .lang-bar .theme-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin-right: 6px; font-size: 13px; font-weight: 800; }
+  .theme-btn img { border-radius: 5px; }
+  .app-header .lang-bar .theme-btn { padding: 0 9px 0 6px; }
+  #themes { width: min(94vw, 500px); max-height: 94vh; }
+  #themes h4 { margin: 0; font-size: 19px; color: var(--green); }
+  #themes > .btn { width: 100%; }
   .welcome-themes { margin: 12px 0; }
   #welcome .welcome-themes p { margin: 4px 0 8px; }
   .welcome-themes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -2187,6 +2199,7 @@
     /* Top */
     .lang-bar { justify-content: space-between; padding: 4px 10px; }
     .lang-bar button { flex: 1; min-width: 0; height: 36px; }
+    .lang-bar .theme-btn { flex: 1.9; margin-right: 2px; padding: 0 4px; }
     .app-header { padding: 5px 10px; }
     .brand-title { display: none; }
     .nav-tabs { width: 100%; flex-wrap: nowrap; }
@@ -2622,6 +2635,9 @@
             <span class="opt-name" id="opt-look">Udseende og størrelse</span>
             <div class="opt-body">
               <div class="field-grid">
+                <label class="field theme-pref"><span>Tema</span>
+                  <select id="print-theme" translate="no" onchange="pickTheme(this.value)"></select>
+                </label>
                 <label class="field"><span>Tegninger</span>
                   <select id="pref-art" onchange="setPref('art', this.value)">
                     <option value="simple">Enkle streger</option>
@@ -2779,19 +2795,19 @@
           <div class="theme-pref" role="group" aria-labelledby="pref-theme-label">
             <strong id="pref-theme-label">Tema (prøveversion):</strong>
             <span class="seg" style="grid-template-columns:repeat(2, 1fr);">
-              <button type="button" data-pref="theme" data-val="" onclick="setPref('theme', '')"><span translate="no">Juleknas</span></button>
-              <button type="button" data-pref="theme" data-val="murer" onclick="setPref('theme', 'murer')"><span translate="no">Murermester</span></button>
-              <button type="button" data-pref="theme" data-val="have" onclick="setPref('theme', 'have')"><span translate="no">Køkkenhaven</span></button>
-              <button type="button" data-pref="theme" data-val="fabrik" onclick="setPref('theme', 'fabrik')"><span translate="no">Fabrik</span></button>
-              <button type="button" data-pref="theme" data-val="heks" onclick="setPref('theme', 'heks')"><span translate="no">Heksegryden</span></button>
-              <button type="button" data-pref="theme" data-val="pizza" onclick="setPref('theme', 'pizza')"><span translate="no">Pizzeria</span></button>
-              <button type="button" data-pref="theme" data-val="skib" onclick="setPref('theme', 'skib')"><span translate="no">Skibsreder</span></button>
-              <button type="button" data-pref="theme" data-val="choko" onclick="setPref('theme', 'choko')"><span translate="no">Chokoladeriet</span></button>
-              <button type="button" data-pref="theme" data-val="west" onclick="setPref('theme', 'west')"><span translate="no">Diligencen</span></button>
-              <button type="button" data-pref="theme" data-val="rod" onclick="setPref('theme', 'rod')"><span translate="no">Hotrod</span></button>
-              <button type="button" data-pref="theme" data-val="opf" onclick="setPref('theme', 'opf')"><span translate="no">Opfinder</span></button>
+              <button type="button" data-pref="theme" data-val="" onclick="pickTheme('')"><span translate="no">Juleknas</span></button>
+              <button type="button" data-pref="theme" data-val="murer" onclick="pickTheme('murer')"><span translate="no">Murermester</span></button>
+              <button type="button" data-pref="theme" data-val="have" onclick="pickTheme('have')"><span translate="no">Køkkenhaven</span></button>
+              <button type="button" data-pref="theme" data-val="fabrik" onclick="pickTheme('fabrik')"><span translate="no">Fabrik</span></button>
+              <button type="button" data-pref="theme" data-val="heks" onclick="pickTheme('heks')"><span translate="no">Heksegryden</span></button>
+              <button type="button" data-pref="theme" data-val="pizza" onclick="pickTheme('pizza')"><span translate="no">Pizzeria</span></button>
+              <button type="button" data-pref="theme" data-val="skib" onclick="pickTheme('skib')"><span translate="no">Skibsreder</span></button>
+              <button type="button" data-pref="theme" data-val="choko" onclick="pickTheme('choko')"><span translate="no">Chokoladeriet</span></button>
+              <button type="button" data-pref="theme" data-val="west" onclick="pickTheme('west')"><span translate="no">Diligencen</span></button>
+              <button type="button" data-pref="theme" data-val="rod" onclick="pickTheme('rod')"><span translate="no">Hotrod</span></button>
+              <button type="button" data-pref="theme" data-val="opf" onclick="pickTheme('opf')"><span translate="no">Opfinder</span></button>
             </span>
-            <small class="theme-note" hidden>Samme regler, nye navne og tegninger. Gælder kun på skærmen. Print er stadig Juleknas.</small>
+            <small class="theme-note" hidden>Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.</small>
           </div>
           <div role="group" aria-labelledby="pref-look-label">
             <strong id="pref-look-label">Spillet ligner:</strong>
@@ -2875,6 +2891,7 @@
 </div>
 
 <dialog id="welcome" class="info-dlg no-print" aria-labelledby="welcome-title"></dialog>
+<dialog id="themes" class="info-dlg no-print" aria-labelledby="welcome-themes-title"></dialog>
 <dialog id="tutorial" oncancel="event.preventDefault(); tutClose()" class="info-dlg no-print" aria-labelledby="tut-title"></dialog>
 <dialog id="home-guide" class="info-dlg no-print" aria-labelledby="home-title"></dialog>
 <dialog id="stats" class="info-dlg no-print" aria-labelledby="stats-title"></dialog>
@@ -2907,9 +2924,12 @@ const I18N_ROWS = [
   ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil.", "Nytt tema: Opfinder (uppfinnare). Samla kugghjul och kopparrör och bygg fantasifulla maskiner. Välj det under ⚙️ i Spela.", "Nytt tema: Opfinder (oppfinner). Samle tannhjul og kobberrør og bygg fantasifulle maskiner. Velg det under ⚙️ i Spill.", "Uusi teema: Opfinder (keksijä). Kerää hammasrattaita ja kupariputkia ja rakenna mielikuvituksellisia koneita. Valitse se ⚙️-valikosta.", "New theme: Opfinder (the inventor). Collect cogs and copper pipes and build fanciful machines. Choose it under ⚙️ in Play."],
   ["Vælg et tema", "Välj ett tema", "Velg et tema", "Valitse teema", "Choose a theme"],
   ["Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer.", "Spela om julkakor, hus, pizzor eller något helt annat. Temat byter bara namn och teckningar. Mekaniken bakom är densamma, så regler, antal kort och poäng är lika i alla teman.", "Spill om julekaker, hus, pizzaer eller noe helt annet. Temaet bytter bare navn og tegninger. Mekanikken bak er den samme, så regler, antall kort og poeng er like i alle temaer.", "Pelaa joululeivonnaisista, taloista, pizzoista tai jostain aivan muusta. Teema vaihtaa vain nimet ja piirrokset. Pelin mekaniikka on sama, joten säännöt, korttimäärät ja pisteet ovat samat kaikissa teemoissa.", "Play with Christmas cookies, houses, pizzas or something else entirely. A theme only changes names and drawings. The mechanics behind it are the same, so rules, card counts and points are identical in every theme."],
-  ["Temaerne gælder på skærmen. Print er altid Juleknas. Du kan skifte når som helst under ⚙️ i Spil.", "Temana gäller på skärmen. Utskriften är alltid Julknas. Du kan byta när som helst under ⚙️ i Spela.", "Temaene gjelder på skjermen. Utskriften er alltid Juleknas. Du kan bytte når som helst under ⚙️ i Spill.", "Teemat näkyvät ruudulla. Tulosteet ovat aina Meni pipariksi. Voit vaihtaa teemaa milloin tahansa ⚙️-valikosta.", "Themes apply on screen. Printouts are always Christmas Crunch. You can switch at any time under ⚙️ in Play."],
+  ["Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil.", "Temat gäller både på skärmen och i utskriften. Du kan alltid byta med knappen Tema högst upp på sidan, även mitt i ett spel.", "Temaet gjelder både på skjermen og i utskriften. Du kan alltid bytte med knappen Tema øverst på siden, også midt i et spill.", "Teema on käytössä sekä näytöllä että tulosteissa. Voit vaihtaa sitä aina sivun yläreunan Teema-painikkeella, myös kesken pelin.", "The theme applies both on screen and in print. You can always change it with the Theme button at the top of the page, even in the middle of a game."],
+  ["Tema", "Tema", "Tema", "Teema", "Theme"],
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
-  ["Samme regler, nye navne og tegninger. Gælder kun på skærmen. Print er stadig Juleknas.", "Samma regler, nya namn och teckningar. Gäller bara på skärmen. Utskriften är fortfarande Julknas.", "Samme regler, nye navn og tegninger. Gjelder bare på skjermen. Utskriften er fortsatt Juleknas.", "Samat säännöt, uudet nimet ja piirrokset. Koskee vain ruutua. Tulosteet ovat edelleen Meni pipariksi.", "Same rules, new names and drawings. On screen only. Printouts are still Christmas Crunch."],
+  ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
+  ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første.", "Byt tema med knappen Tema högst upp på sidan. I välkomstrutan väljer du tema först av allt.", "Bytt tema med knappen Tema øverst på siden. I velkomsten velger du tema først av alt.", "Vaihda teemaa sivun yläreunan Teema-painikkeella. Tervetuloikkunassa valitset teeman ensimmäiseksi.", "Change the theme with the Theme button at the top of the page. In the welcome window, the theme is the first thing you choose."],
   ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil.", "Temana finns nu på alla fem språken: danska, svenska, norska, finska och engelska. Välj dem i välkomstrutan eller under ⚙️ i Spela.", "Temaene finnes nå på alle fem språk: dansk, svensk, norsk, finsk og engelsk. Velg dem i velkomsten eller under ⚙️ i Spill.", "Teemat ovat nyt saatavilla kaikilla viidellä kielellä: tanskaksi, ruotsiksi, norjaksi, suomeksi ja englanniksi. Valitse teema tervetuloikkunasta tai ⚙️-valikosta.", "The themes are now available in all five languages: Danish, Swedish, Norwegian, Finnish and English. Choose them in the welcome or under ⚙️ in Play."],
   ["Nyt tema: Køkkenhaven. Dyrk radiser, kartofler, tomater og græskar, og hold dræbersneglen ude. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Køkkenhaven (köksträdgården). Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Køkkenhaven (kjøkkenhagen). Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Køkkenhaven (kasvimaa). Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Køkkenhaven (the kitchen garden). Choose it under ⚙️ in Play, in Danish only."],
   ["Prøv temaet Murermester: samme spil, men du bygger en landsby. Vælg det under ⚙️ i Spil. Det findes kun på dansk og kun på skærmen.", "Prova temat Murermester: samma spel, men du bygger en by. Det finns bara på danska och bara på skärmen.", "Prøv temaet Murermester: samme spill, men du bygger en landsby. Det finnes bare på dansk og bare på skjermen.", "Kokeile Murermester-teemaa: sama peli, mutta rakennat kylän. Se on vain tanskaksi ja vain näytöllä.", "Try the Murermester theme: the same game, but you build a village. It is only in Danish and only on screen."],
@@ -2950,7 +2970,7 @@ const I18N_ROWS = [
   ["👣 Besøg på siden: {0}", "👣 Besök på sidan: {0}", "👣 Besøk på siden: {0}", "👣 Käyntejä sivulla: {0}", "👣 Visits to this site: {0}"],
   ["🎄 Spil spillet på siden: {0}", "🎄 Spelade spel på sidan: {0}", "🎄 Spill spilt på siden: {0}", "🎄 Sivulla pelattuja pelejä: {0}", "🎄 Games played on this site: {0}"],
   ["Statistik", "Statistik", "Statistikk", "Tilastot", "Statistics"],
-  ["Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök och språk, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk og språk, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit ja kieli, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits and language, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
+  ["Siden tæller anonymt, hvor meget den bliver brugt: besøg, sprog og tema, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.", "Sidan räknar anonymt hur mycket den används: besök, språk och tema, spel som startas och spelas klart, utgåva, typ av ändringar i reglerna, antal spelare, onlinespel, utskrifter, test och övningen.", "Siden teller anonymt hvor mye den blir brukt: besøk, språk og tema, spill som startes og spilles ferdig, utgave, typer endringer i reglene, antall spillere, nettspill, utskrifter, test og øvelsen.", "Sivu laskee nimettömästi, kuinka paljon sitä käytetään: käynnit, kieli ja teema, aloitetut ja loppuun pelatut pelit, versio, sääntömuutosten tyypit, pelaajamäärä, verkkopelit, tulosteet, testit ja harjoitus.", "The site anonymously counts how much it is used: visits, language and theme, games started and finished, edition, kinds of rule changes, number of players, online games, prints, tests and the lesson."],
   ["Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.", "Namn, rumskoder och dina egna siffror skickas inte, och inga cookies används. Siffrorna samlas hos <strong>GoatCounter</strong>, som inte sparar din IP-adress.", "Navn, romkoder og dine egne tall blir ikke sendt, og det brukes ingen informasjonskapsler. Tallene samles hos <strong>GoatCounter</strong>, som ikke lagrer IP-adressen din.", "Nimiä, huonekoodeja tai omia lukujasi ei lähetetä, eikä evästeitä käytetä. Luvut kerää <strong>GoatCounter</strong>, joka ei tallenna IP-osoitettasi.", "Names, room codes and your own numbers are not sent, and no cookies are used. The numbers are collected by <strong>GoatCounter</strong>, which does not store your IP address."],
   ["Tæl mig med", "Räkna med mig", "Tell meg med", "Laske minut mukaan", "Count me in"],
   ["Din browser beder om ikke at blive sporet, så du tælles ikke med.", "Din webbläsare ber om att inte bli spårad, så du räknas inte med.", "Nettleseren din ber om å ikke bli sporet, så du telles ikke med.", "Selaimesi pyytää, ettei sinua seurata, joten sinua ei lasketa mukaan.", "Your browser asks not to be tracked, so you are not counted."],
@@ -3078,6 +3098,9 @@ const I18N_ROWS = [
   ["4/0 (farve på forsiden)", "4/0 (färg på framsidan)", "4/0 (farge på forsiden)", "4/0 (värit etupuolella)", "4/0 (colour on the front)"],
   ["1/0 (sort)", "1/0 (svart)", "1/0 (svart)", "1/0 (musta)", "1/0 (black)"],
   ["{0} forskellige forsider, {1} fælles bagside", "{0} olika framsidor, {1} gemensam baksida", "{0} ulike forsider, {1} felles bakside", "{0} erilaista etupuolta, {1} yhteinen kääntöpuoli", "{0} different fronts, {1} shared back"],
+  ["temaets motiv", "temats motiv", "temaets motiv", "teeman kuvio", "theme motif"],
+  ["temaets motiv på rød", "temats motiv på rött", "temaets motiv på rødt", "teeman kuvio punaisella", "theme motif on red"],
+  ["temaets motiv på blå", "temats motiv på blått", "temaets motiv på blått", "teeman kuvio sinisellä", "theme motif on blue"],
   ["guldstjerne på grøn", "guldstjärna på grönt", "gullstjerne på grønt", "kultatähti vihreällä", "gold star on green"],
   ["krone på blå", "krona på blått", "krone på blått", "kruunu sinisellä", "crown on blue"],
   ["hjerte på rød", "hjärta på rött", "hjerte på rødt", "sydän punaisella", "heart on red"],
@@ -3825,6 +3848,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.57.0", items: ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første."] },
   { v: "2.56.0", items: ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil."] },
   { v: "2.55.0", items: ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil."] },
   { v: "2.54.0", items: ["Nyt tema: Hotrod. Saml dele hos skrothandleren, og byg gamle biler om til hotrods inden det store biltræf. Vælg det under ⚙️ i Spil."] },
@@ -4018,7 +4042,7 @@ try { const l = localStorage.getItem('juleknas_lang'); if (LANGS.some(x => x[0] 
 /* ---- Temaer: andre navne og tegninger til det samme spil ----
    Et tema skifter kun det, man ser. Kortenes id'er, regler og tal er de samme, så to spillere online kan have hver sit tema.
    text: hele tekster, slået op på den danske nøgle. words: ordskift i alle andre tekster, i rækkefølge.
-   art: motiver i assets/<dir>. Andre motiver er de fælles. Ordene på de andre sprog står i THEME_WORDS. Temaer findes kun på skærmen: print er altid Juleknas */
+   art: motiver i assets/<dir>. Andre motiver er de fælles. Ordene på de andre sprog står i THEME_WORDS. Temaer gælder både på skærmen og i print */
 // Fælles: kalenderen tæller uger i stedet for dage i december
 const UGE_TEXT = {
   "Dag:": "", "dec.": "uge",
@@ -6407,10 +6431,10 @@ const THEMES = {
     colors: { MEL: "#a87a1e", SUKKER: "#a8552a", SMØR: "#7a3f2a", MANDLER: "#5d6c78", KRYDDERI: "#2f7a76", ÆG: "#2f7fb0" }
   }
 };
-let printing = false; // print følger kun valget Tegninger og har aldrig et tema
+let printing = false; // et ark bliver tegnet til print
 let themeId = '', untouched = false; // untouched: tekster, der altid er Juleknas (nyheder og testens resultater)
 try { const t = (JSON.parse(localStorage.getItem('juleknas_prefs')) || {}).theme; if (THEMES[t]) themeId = t; } catch (e) {}
-const theme = () => !untouched && !printing && THEMES[themeId] || null;
+const theme = () => !untouched && THEMES[themeId] || null;
 function plain(draw) { const was = untouched; untouched = true; try { return draw(); } finally { untouched = was; } }
 const themed = new Map();
 function themeText(t, text) {
@@ -6508,7 +6532,7 @@ function translateStatic() {
   staticTexts.forEach(x => { if (x.html) x.html.innerHTML = sizeText(L(x.da)); else x.node.nodeValue = x.pre + sizeText(x.plain ? plain(() => L(x.da)) : L(x.da)) + x.post; });
 }
 function renderLangBar() {
-  document.getElementById('lang-bar').innerHTML = LANGS.map(([id, flag, name]) =>
+  document.getElementById('lang-bar').innerHTML = `<button type="button" class="theme-btn" aria-haspopup="dialog" title="${plain(() => L('Vælg et tema'))}" onclick="openThemes()"><img src="${logoSrc()}" alt="" width="24" height="24"><span>${plain(() => L('Tema'))}</span></button>` + LANGS.map(([id, flag, name]) =>
     `<button type="button" lang="${id}" class="${id === lang ? 'active' : ''}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}')">${flag}</button>`).join('');
 }
 function setLang(id) {
@@ -6621,8 +6645,13 @@ const artMissing = new Set(); // filer, der ikke kunne hentes
 const newArt = () => !!theme() || prefs.art === 'new' || (prefs.look === 'table' && !printing);
 const hasArt = id => newArt() && ART_READY.includes(id) && !artMissing.has(id);
 // Fuld adresse, så billedet også findes i den rene print-side. Versionen gør, at en ny udgave af filen bliver hentet
-const themeArt = id => { const t = theme(); return t && t.art.has(id) ? `${t.dir}/${inGray && GRAY_ART.includes(id) ? 'graa/' : ''}` : ''; };
-const artURL = id => reportArt && smallArt.get(id) || new URL(`assets/${themeArt(id) || artFolder(id)}${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
+// Temaets store udgaver til print ligger i assets/<dir>/print
+const PRINT_ART = ["PLADE_KANT", "PLADE_HJERTE", "SPILLEPLADE", "ADVENTSLYS", "BAGSIDE", "BAGSIDE_OPSKRIFT", "BAGSIDE_BESTILLING"];
+const themeArt = id => {
+  const t = theme();
+  return !t ? '' : printing && PRINT_ART.includes(id) ? t.dir + '/print/' : t.art.has(id) ? `${t.dir}/${inGray && GRAY_ART.includes(id) ? 'graa/' : ''}` : '';
+};
+const artURL = id => reportArt && smallArt.get(themeId + id) || new URL(`assets/${themeArt(id) || artFolder(id)}${ART_NAMES[id]}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href;
 // onScreen: et ark bliver tegnet til spillet og ikke til print.
 // Alt andet end print bruger lette udgaver af nogle tegninger (assets/kilder/skaerm.js og skaerm.py), så siden ikke bruger for meget hukommelse på iPhone
 const GRAY_ART = ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "BANNER"], SCREEN_ART = [...Object.keys(ART_SIZE), "BANNER", "TAL", "TITEL_FLAD", "TITEL_FLAD_SMÅKNAS"];
@@ -6640,13 +6669,17 @@ function drawGray(draw) {
 }
 // Rapporten til producenter viser billederne små. Nedskalerede kopier gør PDF'en lille nok til en mail
 const smallArt = new Map();
-let reportArt = false, smallArtJob = null;
+let reportArt = false, smallArtJob = null, smallArtFor;
 function makeSmallArt() {
-  if (smallArtJob || prefs.art !== 'new') return;
-  smallArtJob = Promise.all(ART_READY.filter(hasArt).map(async id => {
+  const of = themeId;
+  if (smallArtFor !== of) smallArtJob = null;
+  if (smallArtJob || !newArt()) return;
+  smallArtFor = of;
+  const ids = ART_READY.filter(hasArt), urls = Object.fromEntries(ids.map(id => [id, artURL(id)]));
+  smallArtJob = Promise.all(ids.map(async id => {
     try {
       const img = new Image();
-      img.src = artURL(id);
+      img.src = urls[id];
       await img.decode();
       const c = document.createElement('canvas');
       c.width = Math.round(img.naturalWidth * .42); c.height = Math.round(img.naturalHeight * .42);
@@ -6654,7 +6687,7 @@ function makeSmallArt() {
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, 0, 0, c.width, c.height);
       const blob = await new Promise(done => c.toBlob(done)); // må ikke, når siden er åbnet som fil. Så bruges originalen
-      if (blob) smallArt.set(id, URL.createObjectURL(blob));
+      if (blob) smallArt.set(of + id, URL.createObjectURL(blob));
     } catch (e) {}
   })).then(() => { if (smallArt.size && getPrintOrient() === 'report') renderPrintPreview(); });
 }
@@ -7672,12 +7705,12 @@ function onPrintFilterChange() {
 const boardName = () => L(isSimple() ? "Småknas" : "Juleknas");
 // Temaets egen titel til kalender og scoreboard
 // Temaets titel skrives af siden selv, så den følger sproget. arc er den bue, titlen ligger på
-function titleHTML(arc, wide, max) {
-  const name = boardName().replace(/\u00ad/g, ''), id = `title-arc-${++bannerNo}`, [fill, light] = theme().title, size = Math.min(max, wide / name.length);
-  const text = more => `<text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" ${more}><textPath href="#${id}" startOffset="50%">${name}</textPath></text>`;
+function titleHTML(arc, wide, max, bw, title = boardName()) {
+  const name = title.replace(/\u00ad/g, ''), id = `title-arc-${++bannerNo}`, [fill, light] = bw ? ['#ffffff', '#ffffff'] : theme().title, size = Math.min(max, wide / name.length);
+  const text = more => `<text font-family="Juleknas, Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" ${more}><textPath href="#${id}" startOffset="50%">${name}</textPath></text>`;
   return `<path id="${id}" d="${arc}" fill="none"/>${text(`fill="${fill}" stroke="#2b1a12" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"`)}${text(`fill="none" stroke="${light}" stroke-width="${size * .016}"`)}`;
 }
-const themeTitle = () => theme() && `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${boardName()}">${titleHTML('M10 265H1090', 2450, 270)}</svg>`;
+const themeTitle = (bw, name = boardName()) => theme() && `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name.replace(/\u00ad/g, '')}">${titleHTML('M10 265H1090', 2450, 270, bw, name)}</svg>`;
 // Linjen øverst på kalenderen. I Juleknas står Småknas med, for kalenderen er fælles
 const calRules = () => isSimple() ? state.baseRules : state.expRules;
 const calendarNote = () => isSimple() ? L("Træk {0} kort/tur", state.baseRules.drawPerTurn)
@@ -7773,7 +7806,7 @@ function renderOrderCardHTML(o, bw) {
       </div>
       ${cardTitleHTML(o.name, o.name.length >= 13, bw)}
       <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<p><b>${x.n} ×</b><span class="${COOKIE_BY_ID[x.cid].name.length > 13 ? 'long' : ''}">${bannerCaps(COOKIE_BY_ID[x.cid].name)}</span></p></div>`).join('')}</div>
-      <div class="order-hearts"><b>${o.hearts}</b><svg viewBox="0 0 20 18" role="img" aria-label="❤"><path d="M10 18C4 13 0 9.6 0 5.4C0 2.3 2.3 0 5.2 0C7.2 0 9 1.1 10 2.9C11 1.1 12.8 0 14.8 0C17.7 0 20 2.3 20 5.4C20 9.6 16 13 10 18Z"/></svg></div>
+      <div class="order-hearts"><b>${o.hearts}</b>${theme() ? '<span>❤</span>' : `<svg viewBox="0 0 20 18" role="img" aria-label="❤"><path d="M10 18C4 13 0 9.6 0 5.4C0 2.3 2.3 0 5.2 0C7.2 0 9 1.1 10 2.9C11 1.1 12.8 0 14.8 0C17.7 0 20 2.3 20 5.4C20 9.6 16 13 10 18Z"/></svg>`}</div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
         <span class="order-tag">${L("BESTILLING")}</span>
@@ -7902,7 +7935,7 @@ function exampleArt(bw) {
     const c = o.ghost ? '#8a8a8a' : bw ? '#111' : color, long = title.length * 1.6 > 25;
     const label = !title ? '' : hasArt('BANNER') ? cardTitleHTML(title, false, bw || o.ghost).match(/<svg[^]*<\/svg>/)[0].replace('<svg ', '<svg class="fig-title" x="0.9" y="4.71" width="28.2" height="7.71" ')
       : `<path d="M1.9 5.6H28.1V10.8H1.9Z" fill="#fff"/><path d="M1.9 5.6H28.1M1.9 10.8H28.1" stroke="#222" stroke-width="0.35"/><text x="15" y="9.1" font-size="2.5" font-weight="800" text-anchor="middle" fill="#111" ${long ? 'textLength="25" lengthAdjust="spacingAndGlyphs"' : ''}>${title.toUpperCase()}</text>`;
-    const curls = prefs.art !== 'new' ? '' : ['', 'translate(30 0) scale(-1 1)', 'translate(0 45) scale(1 -1)', 'translate(30 45) scale(-1 -1)'].map(t => `<g transform="${t} translate(1.95 1.95) scale(0.00786)" fill="${c}"><path d="${CORNER_CURL}"/><path d="${CORNER_HEART}"/></g>`).join('');
+    const curls = !newArt() ? '' : ['', 'translate(30 0) scale(-1 1)', 'translate(0 45) scale(1 -1)', 'translate(30 45) scale(-1 -1)'].map(t => `<g transform="${t} translate(1.95 1.95) scale(0.00786)" fill="${c}"><path d="${CORNER_CURL}"/><path d="${CORNER_HEART}"/></g>`).join('');
     return `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.5}" viewBox="0 0 30 45"><rect x="0.2" y="0.2" width="29.6" height="44.6" rx="1.2" fill="#fff" stroke="${o.ghost ? '#777' : '#555'}" stroke-width="0.3" ${o.ghost ? 'stroke-dasharray="1.2 0.9"' : ''}/>
       <g ${o.ghost ? 'opacity="0.4"' : ''}><rect x="1.5" y="1.5" width="27" height="42" rx="1.7" fill="${bw || o.ghost ? '#fff' : o.bg}" stroke="${c}" stroke-width="0.85"/>${curls}${body}${label}</g>
       ${o.hot ? `<rect x="0.7" y="0.7" width="28.6" height="43.6" rx="1.2" fill="none" stroke="${RED}" stroke-width="1.7"/>` : ''}</svg>`;
@@ -8136,10 +8169,10 @@ function buildRulesSheetsHTML(bw, all, a5) {
   if (a5) parts = [false, true].map(full => ({ full, blocks: splitRuleBlocks(parts.filter(p => !p.full === !full).flatMap(p => p.blocks).join('')) })).filter(p => p.blocks.length);
 
   // Ny grafik: første side i hver del har spillepladens papir, kant og malede titel. De andre har kortenes snirkler. Sort/hvid er uden kanten, som bruger meget toner
-  const art = prefs.art === 'new', framed = calendarArtReady() && !bw;
+  const art = newArt(), framed = calendarArtReady() && !bw;
   const heading = (full, first) => {
     const text = full ? L("Juleknas – Regler") : L("Småknas – Regler"), id = { Juleknas: 'TITEL_FLAD', 'Småknas': 'TITEL_FLAD_SMÅKNAS' }[full ? L("Juleknas") : L("Småknas")];
-    return first && framed && id ? `<h1><svg viewBox="0 0 1100 381" role="img" aria-label="${text}" style="${artGray(bw)}">${artImage(id, 0, 0, 1100, 381)}</svg><span>${L("Regler")}</span></h1>` : `<h1>${text}</h1>`;
+    return first && framed && theme() ? `<h1>${themeTitle(bw, L(full ? "Juleknas" : "Småknas")).replace('class="cal-title" ', '')}<span>${L("Regler")}</span></h1>` : first && framed && id ? `<h1><svg viewBox="0 0 1100 381" role="img" aria-label="${text}" style="${artGray(bw)}">${artImage(id, 0, 0, 1100, 381)}</svg><span>${L("Regler")}</span></h1>` : `<h1>${text}</h1>`;
   };
   const sheet = (page, total, body, full, first) => `<div class="${a5 ? 'a5' : 'a4'}-portrait-sheet">
     ${first && framed ? `<svg class="rules-paper" viewBox="0 0 2100 2965" preserveAspectRatio="none"><g transform="translate(2100 0) rotate(90)">${boardPaperHTML(bw)}</g></svg>` : ''}
@@ -8199,7 +8232,7 @@ function buildRulesCoverHTML(bw, all, a5, back) {
   const cakes = COOKIE_DEFS.map((c, i) => `<svg x="${265 + i * 400}" y="2195" width="370" height="370" viewBox="0 0 100 100">${hasArt(c.id) ? artImage(c.id, 0, 0, 100, 100) : `<circle cx="50" cy="50" r="47" fill="${PAPER}" stroke="${GOLD}" stroke-width="3"/>${getCardSVG(c.id, bw).replace('<svg ', '<svg x="16" y="16" width="68" height="68" ')}`}</svg>`).join('');
   const ring = y => `<circle cx="1050" cy="${y}" r="575" fill="${GOLD}" stroke="${LINE}" stroke-width="8"/><circle cx="1050" cy="${y}" r="545" fill="${PAPER}" stroke="${LINE}" stroke-width="6"/>`;
   const front = () => `${stars.map(a => star(...a)).join('')}
-    ${title ? artImage(title, 300, 270, 1500, 519) : text('cover-name', 640, 330, 1560, name, bw ? '#111' : GOLD, bw ? '' : `stroke="${LINE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"`)}
+    ${painted && theme() ? titleHTML('M250 700Q1050 420 1850 700', 2950, 330, bw, name) : title ? artImage(title, 300, 270, 1500, 519) : text('cover-name', 640, 330, 1560, name, bw ? '#111' : GOLD, bw ? '' : `stroke="${LINE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"`)}
     ${ring(1430)}
     ${painted ? artImage('SPILLEPLADE', 655, 955, 790, 869) : `<svg x="680" y="970" width="740" height="850" viewBox="98 50 100 115"><g stroke="#181818" stroke-width="2" stroke-linejoin="round">${simpleElfSVG(bw).replace(/<circle cx="104"[^>]*>/, '')}</g></svg>`}
     ${painted ? [235, 1665].map(x => artImage('ADVENTSLYS', x, 1430, 200, 555)).join('') : ''}
@@ -8273,7 +8306,7 @@ function buildScoreBoardHTML(all, bw) {
     <div class="cal-frame has-art sb-frame sb-art">${paperArtHTML(bw)}
       <div class="sb-head">
         <div class="sb-side"><div class="sb-start">${start[0] + start.slice(1).toLowerCase()}</div>${hasArt('SNIRKEL') ? `<svg class="sb-curl" viewBox="0 0 1200 135" style="${artGray(bw)}">${artImage('SNIRKEL', 0, 0, 1200, 135)}</svg>` : ''}</div>
-        ${themeTitle() || title ? themeTitle() || `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name}" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}
+        ${theme() || title ? themeTitle(bw, name) || `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name}" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}
         <div class="sb-side sb-cakes">${COOKIE_DEFS.map(c => `<div title="${c.name}">${getCardSVG(c.id, bw)}<strong>${String(worth(c)).replace(/^(\d+)( \((.*)\))?$/, (m, n, x, more) => `${n} ❤${more ? `<small>${more} ❤</small>` : ''}`)}</strong></div>`).join('')}</div>
       </div>
       <div class="sb-grid">${cells}</div>
@@ -8290,7 +8323,9 @@ const flatBoard = file => `<div class="board-art" style="background:url('${new U
 const paperArtHTML = bw => onScreen ? flatBoard('bund') : `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>`;
 function boardPaperHTML(bw) {
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
-  return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}">${page('PLADE_KANT')}</g>`;
+  // Temaernes ramme er bredere end Juleknas'. Den trækkes lidt ud mod kanten, så der er plads til indholdet
+  const wide = theme() ? 'transform="translate(1485 1047.5) scale(1.026 1.04) translate(-1485 -1047.5)"' : '';
+  return `${bw ? '' : page('PLADE_PAPIR')}<g style="${artGray(bw)}" ${wide}>${page('PLADE_KANT')}</g>`;
 }
 function boardArtHTML(bw) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
@@ -8301,6 +8336,7 @@ function boardArtHTML(bw) {
   bannerCtx.font = `900 100px ${font}`;
   const size = Math.min(210, 92000 / bannerCtx.measureText(name).width); // titlen må fylde 92 mm
   // Titlen ligger foran nissens hue. De to clipPath fjerner titlens røde dråbe oven på huen og den flig af kvasten, der stikker ud ved s'et
+  if (theme()) return `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}<g style="${artGray(bw)}">${artImage('SPILLEPLADE', 1992, 356, 731, 804)}${artImage('PLADE_HJERTE', 2424, 1102, 352, 352)}</g>${titleHTML('M1740 420Q2250 310 2760 420', 2250, 260, bw)}</svg>`;
   const elf = artImage('SPILLEPLADE', 2080, 395, 629, 692);
   return `<svg class="board-art" viewBox="0 0 2970 2095">
     ${boardPaperHTML(bw)}
@@ -8437,7 +8473,7 @@ function buildCalendarSheetHTML(bw) {
   return `<div class="a4-landscape-sheet">
     <div class="cal-frame${framed ? ' has-art' : ''}">${framed ? paperArtHTML(bw) : ''}
       <div class="cal-header">
-        ${curl('left')}${framed && themeTitle() ? themeTitle() : framed && title ? `<svg class="cal-title" viewBox="0 0 1100 381" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}${curl('right')}${framed ? '' : `
+        ${curl('left')}${framed && theme() ? themeTitle(bw) : framed && title ? `<svg class="cal-title" viewBox="0 0 1100 381" style="${artGray(bw)}">${artImage(title, 0, 0, 1100, 381)}</svg>` : `<h2>${name}</h2>`}${curl('right')}${framed ? '' : `
         <span class="cal-sub-badge">${calendarNote()}</span>`}
       </div>
       <div class="cal-grid">${tiles}</div>
@@ -8494,9 +8530,9 @@ function reportPages(bw, all) {
 
   // [del, antal, mål, tryk, forslag til materiale]
   const parts = [
-    [L("Spillekort"), d.playing, d.cardSize, fronts(d.playingFronts, L("guldstjerne på grøn")), cardStock],
-    d.orders && [L("Bestillinger"), d.orders, d.cardSize, fronts(d.orders, L("krone på blå")), cardStock],
-    d.recipeTotal && [L("Opskriftskort"), d.recipeTotal, d.cardSize, fronts(d.recipeFronts, L("hjerte på rød")), cardStock],
+    [L("Spillekort"), d.playing, d.cardSize, fronts(d.playingFronts, L(theme() ? "temaets motiv" : "guldstjerne på grøn")), cardStock],
+    d.orders && [L("Bestillinger"), d.orders, d.cardSize, fronts(d.orders, L(theme() ? "temaets motiv på blå" : "krone på blå")), cardStock],
+    d.recipeTotal && [L("Opskriftskort"), d.recipeTotal, d.cardSize, fronts(d.recipeFronts, L(theme() ? "temaets motiv på rød" : "hjerte på rød")), cardStock],
     [L("Spilleplade"), MAX_PLAYERS, d.boardSize, all ? `${both}: ${names}` : front, board + (isMini() ? `. ${L("Foldes på midten")}` : '')],
     [L("Adventskalender"), 1, d.a4, front, board],
     usesSheet() && [L("Scoreboard"), 1, d.a4, front, board],
@@ -8511,7 +8547,7 @@ function reportPages(bw, all) {
 
   // Billedernes opløsning i trykt størrelse. Baggrunden er 2336 pixel på 297 mm, og kortbagsiden 568 pixel på 24,6 mm
   const dpi = (px, mm) => Math.round(px / mm * 25.4 / 5) * 5, painted = boardArtReady() && hasArt('BAGSIDE');
-  const boardDpi = dpi(2336, 297 * d.k), backDpi = dpi(568, 24.6 * d.k), motifDpi = dpi(600, 25 * d.k);
+  const boardDpi = dpi(2336, 297 * d.k), backDpi = dpi(theme() ? 852 : 568, 24.6 * d.k), motifDpi = dpi(theme() ? 400 : 600, 25 * d.k);
 
   const blocks = [
     `<h1>${name}</h1><p>${L("Oplæg til tilbud på produktion af et brætspil")}</p>
@@ -8625,7 +8661,7 @@ function buildFeedbackSheetHTML(bw) {
   const results = [startDay() < 12 && [L("❤ den 12. december")], [L("❤ til sidst")], ordersOn() && [L("Klarede sin bestilling"), box("Ja") + box("Nej")],
     [L("Ramt af drillekort (sæt streger)")], !isSimple() && state.smokeRule && [L("Røg i køkkenet (sæt streger)")]].filter(Boolean);
   const opinions = ["Det var sjovt", "Reglerne var lette at forstå", "Jeg troede længe, at jeg kunne vinde", "Det var sjovt, når vi drillede hinanden", "Spillet varede for længe", "Jeg vil gerne spille igen"];
-  return `<div class="a4-portrait-sheet"><div class="rules-sheet-inner rules-long feedback-sheet ${prefs.art === 'new' ? 'rules-art' : ''}">
+  return `<div class="a4-portrait-sheet"><div class="rules-sheet-inner rules-long feedback-sheet ${newArt() ? 'rules-art' : ''}">
     <div class="r-head first"><h1>${boardName()} – ${L("Feedbackark")}</h1><span>${L("1 ark pr. spil")}</span></div>
     <p class="fs-note"><strong>${L("Til den, der holder øje:")}</strong> ${L("Giv gruppen spillet og regelbogen, og hjælp ikke. Lad dem selv finde svaret i reglerne. Skriv ned, hvad der sker, også når det går godt. Skriv ikke navne, kun alder.")}</p>
     <section><h2>${L("Før spillet")}</h2>
@@ -8648,7 +8684,7 @@ const printOpen = () => document.getElementById('tab-print').classList.contains(
 const flushPrint = () => { if (printStale) renderPrintPreview(true); };
 window.addEventListener('beforeprint', flushPrint);
 function renderPrintPreview(now) {
-  printStale = !now && !printOpen() && (prefs.art !== 'new' || mobileMQ.matches);
+  printStale = !now && !printOpen() && (!newArt() || mobileMQ.matches);
   if (printStale) return;
   // Det samlede print tager udgangspunkt i Juleknas
   if (!printSample && getPrintOrient() !== 'report' && document.getElementById('pr-all').checked) { const all = allEditions(); withEdition('optimized', () => renderPrintSheets(all)); }
@@ -8794,7 +8830,7 @@ function drawPrintSheets(all) {
 }
 
 const PRINT_NAMES = { portrait: 'kort og regler', landscape: 'plader og kalender', report: 'rapport til producent', a3: 'plader A3', feedback: 'feedbackark', rules: 'regler A5' };
-const countPrint = () => count('Print: ' + (printSample ? 'prøveark' : PRINT_NAMES[getPrintOrient()] || 'andet'));
+const countPrint = () => { count('Tema printet: ' + themeStat()); count('Print: ' + (printSample ? 'prøveark' : PRINT_NAMES[getPrintOrient()] || 'andet')); };
 function triggerDirectPrint() {
   countPrint();
   let opened = false;
@@ -8819,7 +8855,7 @@ function openCleanPrintWindow() {
     return;
   }
   countPrint();
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : orient === 'feedback' ? L("Feedbackark") : `A4 (${orient})`}</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}" data-theme="${theme() ? themeId : ''}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : orient === 'feedback' ? L("Feedbackark") : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
@@ -9921,7 +9957,9 @@ const logoSrc = () => `assets/${theme() ? theme().dir + '/' : ''}logo.webp`;
 function renderPrefs() {
   document.getElementById('pref-auto').checked = prefs.auto;
   document.getElementById('pref-turn').checked = prefs.turn;
-  document.getElementById('pref-art').value = prefs.art;
+  document.getElementById('print-theme').innerHTML = ['', ...Object.keys(THEMES)].map(id => `<option value="${id}" ${id === themeId ? 'selected' : ''}>${themeName(id).replace(/\u00ad/g, '')}</option>`).join('');
+  document.getElementById('pref-art').value = themeId ? 'new' : prefs.art; // et tema har kun ét sæt tegninger
+  document.getElementById('pref-art').disabled = !!themeId;
   document.getElementById('pref-size').value = prefs.size;
   document.getElementById('pref-scale').value = prefs.scale;
   document.getElementById('pref-rules').value = prefs.rules;
@@ -11252,21 +11290,40 @@ function themeName(id) {
   b.dataset.name = b.dataset.name || b.textContent;
   return !id ? plain(() => L("Juleknas")) : lang === 'da' ? b.dataset.name : THEME_WORDS[id][lang].N.split('|')[0];
 }
-function welcomeThemesHTML() {
+function welcomeThemesHTML(pick = 'pickWelcomeTheme') {
   const buttons = [...document.querySelectorAll('[data-pref="theme"]')].map(b => {
     const id = b.dataset.val;
-    return `<button type="button" data-theme-pick="${id}" aria-pressed="${id === themeId}" onclick="pickWelcomeTheme('${id}')"><img src="assets/${id ? THEMES[id].dir + '/' : ''}logo.webp" alt="" width="40" height="40">${themeName(id)}</button>`;
+    return `<button type="button" data-theme-pick="${id}" aria-pressed="${id === themeId}" onclick="${pick}('${id}')"><img src="assets/${id ? THEMES[id].dir + '/' : ''}logo.webp" alt="" width="40" height="40">${themeName(id)}</button>`;
   });
   return `<div class="welcome-themes" role="group" aria-labelledby="welcome-themes-title">
       <h4 id="welcome-themes-title">${plain(() => L("Vælg et tema"))}</h4>
       <p>${plain(() => L("Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer."))}</p>
       <div>${buttons.join('')}</div>
-      <small>${plain(() => L("Temaerne gælder på skærmen. Print er altid Juleknas. Du kan skifte når som helst under ⚙️ i Spil."))}</small>
+      <small>${plain(() => L("Temaet gælder både på skærmen og i print. Du kan altid skifte med knappen Tema øverst på siden, også midt i et spil."))}</small>
     </div>`;
+}
+// Temaet skiftes af brugeren. Valget tælles i statistikken med temaets danske navn
+const themeStat = () => document.querySelector(`[data-pref="theme"][data-val="${themeId}"]`).dataset.name;
+function pickTheme(id) {
+  const changed = id !== themeId;
+  setPref('theme', id);
+  if (changed) count('Tema valgt: ' + themeStat());
+}
+// Knappen Tema øverst på siden. Et tryk på et tema skifter med det samme, og spillet fortsætter
+function openThemes() {
+  const el = document.getElementById('themes');
+  el.innerHTML = welcomeThemesHTML('pickThemeAndClose') + `<button type="button" class="btn" onclick="document.getElementById('themes').close()">${plain(() => L("Luk"))}</button>`;
+  el.showModal();
+  el.querySelector('[aria-pressed="true"]').focus();
+}
+function pickThemeAndClose(id) {
+  document.getElementById('themes').close();
+  pickTheme(id);
+  document.querySelector('.theme-btn').focus();
 }
 function pickWelcomeTheme(id) {
   const top = document.getElementById('welcome').scrollTop;
-  setPref('theme', id);
+  pickTheme(id);
   openWelcome();
   document.getElementById('welcome').scrollTop = top;
   document.querySelector(`#welcome [data-theme-pick="${id}"]`).focus({ preventScroll: true });
@@ -11277,8 +11334,8 @@ function openWelcome() {
     <div class="welcome-langs" role="group" aria-label="Language">${LANGS.map(([id, flag, name]) =>
       `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
     <h3 id="welcome-title" tabindex="-1" autofocus><img src="${logoSrc()}" alt="" width="58" height="58">${L("Velkommen til Juleknas!")}</h3>
-    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
     ${welcomeThemesHTML()}
+    <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
     <p class="first-time">${L("<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
     <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>
     <h4>${L("Det kan du her på siden")}</h4>
@@ -11366,12 +11423,13 @@ function countStart() {
   count('Spil startet: ' + G.counted);
   own.forEach(([k]) => count('Tilpasset: ' + k));
   count(`Spillere: ${G.players.length}, heraf ${humans} ${humans > 1 ? 'mennesker' : 'menneske'}`);
+  count('Tema spillet: ' + themeStat()); // vises dag for dag i GoatCounter
   count('Udseende: ' + (tableLook() ? 'det printede spil' : 'skærmspil'));
 }
 function openStats() {
   const el = document.getElementById('stats');
   el.innerHTML = `<h3 id="stats-title" tabindex="-1" autofocus>${L("Statistik")}</h3>
-    <p>${L("Siden tæller anonymt, hvor meget den bliver brugt: besøg og sprog, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.")}</p>
+    <p>${L("Siden tæller anonymt, hvor meget den bliver brugt: besøg, sprog og tema, spil der startes og spilles færdige, udgave, slags ændringer i reglerne, antal spillere, onlinespil, print, test og øvelsen.")}</p>
     <p>${L("Navne, rumkoder og dine egne tal bliver ikke sendt, og der bruges ingen cookies. Tallene samles hos <strong>GoatCounter</strong>, som ikke gemmer din IP-adresse.")}</p>
     ${noTrack ? `<p><strong>${L("Din browser beder om ikke at blive sporet, så du tælles ikke med.")}</strong></p>`
       : `<label class="chk-label"><input type="checkbox" role="switch" class="switch" ${statsOff() ? '' : 'checked'} onchange="setStats(this.checked)"><strong>${L("Tæl mig med")}</strong></label>`}
@@ -11489,7 +11547,7 @@ function openRules(key) {
   el.innerHTML = `<div class="rules-top"><h3 id="rules-title" tabindex="-1" autofocus>${L("Regler")}</h3>
       <span class="seg">${Object.keys(EDITIONS).map(k => `<button type="button" aria-pressed="${k === key}" onclick="openRules('${k}')">${L(EDITIONS[k].short)}</button>`).join('')}</span>
       <button type="button" class="btn" aria-label="${L("Luk")}" onclick="document.getElementById('rules-dlg').close()">✕</button></div>
-    <div class="rules-read ${prefs.art === 'new' ? 'rules-art' : ''}">${body}</div>`;
+    <div class="rules-read ${newArt() ? 'rules-art' : ''}">${body}</div>`;
   if (!el.open) el.showModal();
   el.scrollTop = 0;
 }
