@@ -1107,6 +1107,32 @@
   .intro-art { float: right; width: 25mm; height: 25mm; margin: -1mm -1mm -1mm 3mm; } .rules-intro { display: flow-root; }
   .swap-step { display: grid; grid-template-columns: 1fr 78mm; gap: 0 4mm; align-items: center; } .swap-step svg { display: block; width: 100%; height: auto; }
   .rules-read .swap-step { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  /* Feedbackark */
+  .feedback-sheet.rules-sheet-inner { font-size: 9pt; line-height: 1.3; }
+  .feedback-sheet > section { margin-top: 2.1mm; }
+  .feedback-sheet h2 { margin: 0 0 1mm !important; }
+  .feedback-sheet p { margin: 0 0 1mm; }
+  .feedback-sheet .fs-note { margin: 2.1mm 0 0; padding: 1.8mm 3mm; border-radius: 1.5mm; background: #f8f1e3; }
+  .fs-row { display: flex; align-items: flex-end; gap: 5mm; }
+  .fs-row + .fs-row { margin-top: 2.2mm; }
+  .fs-row > span { white-space: nowrap; }
+  .fs-line { flex: 1 1 auto; display: flex; align-items: flex-end; gap: 1.5mm; }
+  .fs-line::after { content: ''; flex: 1; min-width: 14mm; border-bottom: 0.25mm solid #777; }
+  .fs-box { margin-right: 3mm; white-space: nowrap; }
+  td .fs-box:last-child { margin-right: 0; }
+  .fs-box i { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.2mm; border: 0.3mm solid #333; vertical-align: -0.4mm; }
+  .feedback-sheet table { width: 100%; border-collapse: collapse; }
+  .feedback-sheet .fs-four { table-layout: fixed; }
+  .feedback-sheet .fs-four th:first-child { width: 58mm; }
+  .feedback-sheet td, .feedback-sheet th { padding: 0.8mm 1.5mm; border: 0.25mm solid #999; text-align: left; font-size: 8.6pt; }
+  .feedback-sheet .fs-four td .fs-box { margin-right: 2mm; }
+  .feedback-sheet th { background: #e6efe8; }
+  .fs-write td { height: 7.4mm; }
+  .fs-scale { display: flex; justify-content: space-between; }
+  .fs-scale b { font-weight: 400; }
+  .feedback-sheet .fs-open { min-height: 12mm; margin-bottom: 1.2mm; border-bottom: 0.25mm solid #777; }
+  .feedback-sheet .fs-foot { margin: 2mm 0 0; color: #666; font-size: 7.5pt; text-align: center; }
+  .bw-mode .feedback-sheet th, .bw-mode .feedback-sheet .fs-note { background: #fff; }
   /* Regler med ny grafik: overskrifter i kortenes skrift, papir og kant fra spillepladen */
   .rules-art { --c-frame: #23533a; }
   .rules-art.rules-sheet-inner { position: relative; }
@@ -2353,6 +2379,10 @@
                 <input type="radio" name="print-orient" value="landscape" onchange="onPrintFilterChange()">
                 <span><strong><span class="no-mini">Spilleplader og kalender</span><span class="only-mini">Kalender</span></strong><small>Liggende A4</small></span>
               </label>
+              <label class="choice">
+                <input type="radio" name="print-orient" value="feedback" onchange="onPrintFilterChange()">
+                <span><strong>Feedbackark</strong><small>Stående A4</small></span>
+              </label>
               <label hidden><input type="radio" name="print-orient" value="report"></label>
             </div>
           </div>
@@ -2374,6 +2404,9 @@
                 <label class="chk-label" id="lbl-inc-recipes" data-ed=""><input type="checkbox" id="pr-inc-recipes" onchange="renderPrintPreview()"> Opskriftskort</label>
                 <label class="chk-label"><input type="checkbox" id="pr-backs" onchange="renderPrintPreview()"> Bagside på kortene</label>
                 <span class="opt-hint backs-tip">Slå dobbeltsidet print til i udskriftsvinduet, og vend på den lange kant. Print først ét kortark som prøve.</span>
+              </div>
+              <div id="feedback-filters" class="print-options-grid" style="display:none;">
+                <span class="opt-hint">Til at teste spillet med andre. Print 1 ark pr. spil, og lad en, der ikke spiller med, udfylde det. Arket passer til den udgave, du har valgt.</span>
               </div>
               <div id="report-filters" style="display:none;">
                 <div class="field-grid">
@@ -2691,7 +2724,7 @@ const I18N_ROWS = [
   ["Det printede spil fylder nu hele skærmen på iPad og computer: Din egen plade er altid helt synlig, og intet dækker noget andet. Når du skal vælge hos en modstander, bliver pladerne større.", "Det utskrivna spelet fyller nu hela skärmen på iPad och dator: Din egen spelplan syns alltid helt, och inget täcker något annat. När du ska välja hos en motståndare blir spelplanerna större.", "Det utskrevne spillet fyller nå hele skjermen på iPad og datamaskin: Ditt eget brett er alltid helt synlig, og ingenting dekker noe annet. Når du skal velge hos en motstander, blir brettene større.", "Tulostettu peli täyttää nyt koko näytön iPadilla ja tietokoneella: oma lautasi näkyy aina kokonaan, eikä mikään peitä muuta. Kun valitset vastustajalta, laudat suurenevat.", "The printed game now fills the whole screen on iPad and computer: your own board is always fully visible, and nothing covers anything else. When you choose from an opponent, the boards get bigger."],
   ["Kanten på kortene er rettet i menuer og beskeder, når spillet ligner det printede.", "Kanten på korten är rättad i menyer och meddelanden när spelet ser ut som det utskrivna.", "Kanten på kortene er rettet i menyer og meldinger når spillet ligner det utskrevne.", "Korttien reunat on korjattu valikoissa ja viesteissä, kun peli näyttää tulostetulta.", "The card borders are fixed in menus and messages when the game looks like the printed one."],
   // Beskeder om tur og angreb
-  ["Scoreboard og åbne point er nu standard i begge udgaver, så I kan følge med i, hvem der fører. Vil I hellere tælle med opskriftskort, kan I vælge det under Kort og print.", "Poängtavla och öppna poäng är nu standard i båda utgåvorna, så att ni kan se vem som leder. Vill ni hellre räkna med receptkort kan ni välja det under Kort och utskrift.", "Poengtavle og åpne poeng er nå standard i begge utgavene, så dere kan følge med på hvem som leder. Vil dere heller telle med oppskriftskort, kan dere velge det under Kort og utskrift.", "Pistetaulu ja avoimet pisteet ovat nyt oletuksena molemmissa versioissa, joten näette, kuka johtaa. Jos haluatte laskea pisteet reseptikorteilla, voitte valita sen korttien ja tulostuksen kohdalta.", "The score board and open points are now standard in both editions, so you can see who is in the lead. If you would rather use recipe cards, choose them under Cards & print."],
+  ["Scoreboard og åbne point er nu standard i begge udgaver, så I kan følge med i, hvem der fører. Vil I hellere tælle med opskriftskort, kan I vælge det under Kort og print.", "Poängtavla och öppna poäng är nu standard i båda utgåvorna, så att ni kan se vem som leder. Vill ni hellre räkna med receptkort kan ni välja det under Kort & utskrift.", "Poengtavle og åpne poeng er nå standard i begge utgavene, så dere kan følge med på hvem som leder. Vil dere heller telle med oppskriftskort, kan dere velge det under Kort & utskrift.", "Pistetaulu ja avoimet pisteet ovat nyt oletuksena molemmissa versioissa, joten näette, kuka johtaa. Jos haluatte laskea pisteet reseptikorteilla, voitte valita sen korttien ja tulostuksen kohdalta.", "The score board and open points are now standard in both editions, so you can see who is in the lead. If you would rather use recipe cards, choose them under Cards & print."],
   ["Computeren går ikke længere oftest efter dem, der begynder. Nu har alle pladser næsten lige store chancer for at vinde.", "Datorn siktar inte längre oftast på dem som börjar. Nu har alla platser nästan lika stor chans att vinna.", "Datamaskinen går ikke lenger oftest etter dem som begynner. Nå har alle plasser nesten like store sjanser til å vinne.", "Tietokone ei enää hyökkää useimmin aloittajien kimppuun. Nyt kaikilla paikoilla on lähes yhtä suuri mahdollisuus voittaa.", "The computer no longer goes mostly after the players who start. Now every seat has nearly the same chance of winning."],
   ["Korte beskeder bliver stående, til du trykker OK.", "Korta meddelanden ligger kvar tills du trycker på OK.", "Korte beskjeder blir stående til du trykker OK.", "Lyhyet ilmoitukset pysyvät näkyvissä, kunnes painat OK.", "Short messages stay until you tap OK."],
   ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
@@ -3535,12 +3568,52 @@ const I18N_ROWS = [
   ["{0} mio.", "{0} milj.", "{0} mill.", "{0} milj.", "{0} million"],
   ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."],
   ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."],
-  ["Siden åbner hurtigere og henter færre billeder.", "Sidan öppnas snabbare och hämtar färre bilder.", "Siden åpnes raskere og henter færre bilder.", "Sivu avautuu nopeammin ja lataa vähemmän kuvia.", "The page opens faster and downloads fewer images."]
+  ["Siden åbner hurtigere og henter færre billeder.", "Sidan öppnas snabbare och hämtar färre bilder.", "Siden åpnes raskere og henter færre bilder.", "Sivu avautuu nopeammin ja lataa vähemmän kuvia.", "The page opens faster and downloads fewer images."],
+  // Feedbackark
+  ["Feedbackark", "Feedbackblad", "Tilbakemeldingsark", "Palautelomake", "Feedback sheet"],
+  ["Til at teste spillet med andre. Print 1 ark pr. spil, og lad en, der ikke spiller med, udfylde det. Arket passer til den udgave, du har valgt.", "För att testa spelet med andra. Skriv ut 1 blad per spel och låt någon som inte spelar fylla i det. Bladet passar den utgåva du har valt.", "For å teste spillet med andre. Skriv ut 1 ark per spill, og la en som ikke spiller, fylle det ut. Arket passer til utgaven du har valgt.", "Pelin testaamiseen muiden kanssa. Tulosta 1 lomake peliä kohti, ja anna jonkun, joka ei pelaa, täyttää se. Lomake sopii valitsemaasi versioon.", "For testing the game with others. Print 1 sheet per game and let someone who isn't playing fill it in. The sheet fits the edition you have chosen."],
+  ["1 ark pr. spil", "1 blad per spel", "1 ark per spill", "1 lomake / peli", "1 sheet per game"],
+  ["Til den, der holder øje:", "Till den som observerar:", "Til den som følger med:", "Tarkkailijalle:", "For the observer:"],
+  ["Giv gruppen spillet og regelbogen, og hjælp ikke. Lad dem selv finde svaret i reglerne. Skriv ned, hvad der sker, også når det går godt. Skriv ikke navne, kun alder.", "Ge gruppen spelet och regelboken, och hjälp inte till. Låt dem själva hitta svaret i reglerna. Skriv ner vad som händer, även när det går bra. Skriv inga namn, bara ålder.", "Gi gruppen spillet og regelboken, og ikke hjelp. La dem finne svaret i reglene selv. Skriv ned hva som skjer, også når det går bra. Ikke skriv navn, bare alder.", "Anna ryhmälle peli ja sääntökirja, äläkä auta. Anna heidän etsiä vastaus säännöistä itse. Kirjoita muistiin, mitä tapahtuu, myös kun kaikki sujuu hyvin. Älä kirjoita nimiä, vain iät.", "Give the group the game and the rulebook, and don't help. Let them find the answer in the rules themselves. Write down what happens, also when it goes well. Don't write names, only ages."],
+  ["Før spillet", "Före spelet", "Før spillet", "Ennen peliä", "Before the game"],
+  ["Har spillet det før:", "Har spelat det förut:", "Har spilt det før:", "Pelannut aiemmin:", "Played it before:"],
+  ["Ingen", "Ingen", "Ingen", "Ei kukaan", "None"],
+  ["Nogle", "Några", "Noen", "Jotkut", "Some"],
+  ["Alle", "Alla", "Alle", "Kaikki", "All"],
+  ["Alder:", "Ålder:", "Alder:", "Ikä:", "Age:"],
+  ["(begynder)", "(börjar)", "(begynner)", "(aloittaa)", "(starts)"],
+  ["Tid", "Tid", "Tid", "Aika", "Time"],
+  ["Begyndte at læse kl.", "Började läsa kl.", "Begynte å lese kl.", "Lukeminen alkoi klo", "Started reading at"],
+  ["Første tur kl.", "Första turen kl.", "Første tur kl.", "Ensimmäinen vuoro klo", "First turn at"],
+  ["Slut kl.", "Slut kl.", "Slutt kl.", "Loppui klo", "Finished at"],
+  ["Undervejs", "Under spelet", "Underveis", "Pelin aikana", "During the game"],
+  ["Hvad gik de i stå ved, eller hvad var de uenige om?", "Var körde de fast, eller vad var de oense om?", "Hvor stoppet det opp, eller hva var de uenige om?", "Mihin he juuttuivat, tai mistä he olivat eri mieltä?", "Where did they get stuck, or what did they disagree about?"],
+  ["Fandt de svaret?", "Hittade de svaret?", "Fant de svaret?", "Löytyikö vastaus?", "Found the answer?"],
+  ["Resultat", "Resultat", "Resultat", "Tulos", "Result"],
+  ["❤ den 12. december", "❤ den 12 december", "❤ den 12. desember", "❤ 12. joulukuuta", "❤ on 12 December"],
+  ["❤ til sidst", "❤ till slut", "❤ til slutt", "❤ lopussa", "❤ at the end"],
+  ["Klarede sin bestilling", "Klarade sin beställning", "Klarte bestillingen sin", "Täytti tilauksensa", "Completed their order"],
+  ["Ramt af drillekort (sæt streger)", "Drabbad av busekort (dra streck)", "Rammet av rampekort (sett streker)", "Jekkukortin kohteena (viivoina)", "Hit by mischief cards (tally)"],
+  ["Røg i køkkenet (sæt streger)", "Rök i köket (dra streck)", "Røyk på kjøkkenet (sett streker)", "Savua keittiössä (viivoina)", "Smoke in the kitchen (tally)"],
+  ["Spørg hver spiller bagefter", "Fråga varje spelare efteråt", "Spør hver spiller etterpå", "Kysy jokaiselta pelaajalta pelin jälkeen", "Ask each player afterwards"],
+  ["Sæt ring om et tal. 1 = slet ikke, 5 = i høj grad.", "Ringa in en siffra. 1 = inte alls, 5 = i hög grad.", "Sett ring rundt et tall. 1 = slett ikke, 5 = i høy grad.", "Ympyröi numero. 1 = ei lainkaan, 5 = erittäin paljon.", "Circle a number. 1 = not at all, 5 = very much."],
+  ["Det var sjovt", "Det var roligt", "Det var gøy", "Se oli hauskaa", "It was fun"],
+  ["Reglerne var lette at forstå", "Reglerna var lätta att förstå", "Reglene var lette å forstå", "Säännöt oli helppo ymmärtää", "The rules were easy to understand"],
+  ["Jeg troede længe, at jeg kunne vinde", "Jag trodde länge att jag kunde vinna", "Jeg trodde lenge at jeg kunne vinne", "Uskoin pitkään, että voin voittaa", "For a long time I thought I could win"],
+  ["Det var sjovt, når vi drillede hinanden", "Det var roligt när vi busade med varandra", "Det var gøy når vi ertet hverandre", "Oli hauskaa, kun teimme jekkuja toisillemme", "It was fun when we teased each other"],
+  ["Spillet varede for længe", "Spelet tog för lång tid", "Spillet varte for lenge", "Peli kesti liian kauan", "The game took too long"],
+  ["Jeg vil gerne spille igen", "Jag vill gärna spela igen", "Jeg vil gjerne spille igjen", "Haluan pelata uudelleen", "I would like to play again"],
+  ["Med jeres egne ord", "Med egna ord", "Med egne ord", "Omin sanoin", "In your own words"],
+  ["Hvad var det bedste?", "Vad var det bästa?", "Hva var det beste?", "Mikä oli parasta?", "What was the best part?"],
+  ["Hvornår var det kedeligt eller irriterende?", "När var det tråkigt eller irriterande?", "Når var det kjedelig eller irriterende?", "Milloin oli tylsää tai ärsyttävää?", "When was it boring or annoying?"],
+  ["Hvad ville I ændre, hvis I kun måtte ændre én ting?", "Vad skulle ni ändra om ni bara fick ändra en sak?", "Hva ville dere endret hvis dere bare kunne endre én ting?", "Mitä muuttaisitte, jos voisitte muuttaa vain yhden asian?", "What would you change if you could only change one thing?"],
+  ["Skal du teste spillet med andre? Print et feedbackark under Kort og print.", "Ska du testa spelet med andra? Skriv ut ett feedbackblad under Kort & utskrift.", "Skal du teste spillet med andre? Skriv ut et tilbakemeldingsark under Kort & utskrift.", "Testaatko peliä muiden kanssa? Tulosta palautelomake kohdasta Tulosta.", "Testing the game with others? Print a feedback sheet under Cards & print."]
 ];
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
-  { v: "2.42.2", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
+  { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
+  { v: "2.43.0", items: ["Skal du teste spillet med andre? Print et feedbackark under Kort og print."] },
   { v: "2.42.1", items: ["Siden åbner hurtigere og henter færre billeder."] },
   { v: "2.42.0", items: ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap."] },
   { v: "2.41.3", items: [] }, // kortene på hånden er centreret
@@ -4919,10 +4992,11 @@ function onPrintFilterChange() {
   document.getElementById('portrait-filters').style.display  = orient === 'portrait' ? 'flex' : 'none';
   document.getElementById('landscape-filters').style.display = ['landscape', 'a3'].includes(orient) ? 'flex' : 'none';
   document.getElementById('rules-filters').style.display = orient === 'rules' ? 'flex' : 'none';
+  document.getElementById('feedback-filters').style.display = orient === 'feedback' ? 'flex' : 'none';
   document.getElementById('report-filters').style.display = orient === 'report' ? 'block' : 'none';
   document.getElementById('landscape-filters').classList.toggle('a3', orient === 'a3');
   document.getElementById('dynamic-page-css').textContent =
-    `@page { size: ${orient === 'a3' ? 'A3 landscape' : orient === 'report' ? 'A4 portrait' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
+    `@page { size: ${orient === 'a3' ? 'A3 landscape' : ['report', 'feedback'].includes(orient) ? 'A4 portrait' : orient !== 'rules' ? 'A4 ' + orient : prefs.rules === 'a5' ? 'A5 portrait' : 'A4 landscape'}; margin: 0; }`;
   renderPrintPreview();
 }
 
@@ -5865,6 +5939,30 @@ function sampleSheets(bw, sheets, captions) {
   const calendars = both ? boards.map(k => withEdition(k, () => buildCalendarSheetHTML(bw))) : [buildCalendarSheetHTML(bw)];
   sheets.push(...[...boards.map(k => withEdition(k, () => buildPlayerBoardSheetHTML(1, bw))), ...calendars].map(html => `<div class="turn-page">${html}</div>`));
 }
+// Feedbackark til test med andre: ét ark pr. spil, som en, der ikke spiller med, udfylder
+function buildFeedbackSheetHTML(bw) {
+  const box = t => `<span class="fs-box"><i></i>${L(t)}</span>`, line = t => `<span class="fs-line">${t}</span>`;
+  const player = n => L("Spiller {0}", n), four = html => `<td>${html}</td>`.repeat(4);
+  const heads = `<th>${[1, 2, 3, 4].map(player).join('</th><th>')}</th>`, scale = '<b>1</b><b>2</b><b>3</b><b>4</b><b>5</b>';
+  const results = [startDay() < 12 && [L("❤ den 12. december")], [L("❤ til sidst")], ordersOn() && [L("Klarede sin bestilling"), box("Ja") + box("Nej")],
+    [L("Ramt af drillekort (sæt streger)")], !isSimple() && state.smokeRule && [L("Røg i køkkenet (sæt streger)")]].filter(Boolean);
+  const opinions = ["Det var sjovt", "Reglerne var lette at forstå", "Jeg troede længe, at jeg kunne vinde", "Det var sjovt, når vi drillede hinanden", "Spillet varede for længe", "Jeg vil gerne spille igen"];
+  return `<div class="a4-portrait-sheet"><div class="rules-sheet-inner rules-long feedback-sheet ${prefs.art === 'new' ? 'rules-art' : ''}">
+    <div class="r-head first"><h1>${boardName()} – ${L("Feedbackark")}</h1><span>${L("1 ark pr. spil")}</span></div>
+    <p class="fs-note"><strong>${L("Til den, der holder øje:")}</strong> ${L("Giv gruppen spillet og regelbogen, og hjælp ikke. Lad dem selv finde svaret i reglerne. Skriv ned, hvad der sker, også når det går godt. Skriv ikke navne, kun alder.")}</p>
+    <section><h2>${L("Før spillet")}</h2>
+      <div class="fs-row">${line(L("Dato"))}<span>${L("Har spillet det før:")} ${box("Ingen")}${box("Nogle")}${box("Alle")}</span></div>
+      <div class="fs-row">${line(`${L("Alder:")} ${L("Spiller {0}", 1)} ${L("(begynder)")}`)}${line(2)}${line(3)}${line(4)}</div></section>
+    <section><h2>${L("Tid")}</h2><div class="fs-row">${line(L("Begyndte at læse kl."))}${line(L("Første tur kl."))}${line(L("Slut kl."))}</div></section>
+    <section><h2>${L("Undervejs")}</h2><table><tr><th style="width:19mm">${L("Kalender")}</th><th>${L("Hvad gik de i stå ved, eller hvad var de uenige om?")}</th><th style="width:36mm">${L("Fandt de svaret?")}</th></tr>
+      ${`<tr class="fs-write"><td></td><td></td><td>${box("Ja")}${box("Nej")}</td></tr>`.repeat(4)}</table></section>
+    <section><h2>${L("Resultat")}</h2><table class="fs-four"><tr><th></th>${heads}</tr>${results.map(([t, html = '']) => `<tr><td>${t}</td>${four(html)}</tr>`).join('')}</table></section>
+    <section><h2>${L("Spørg hver spiller bagefter")}</h2><p>${L("Sæt ring om et tal. 1 = slet ikke, 5 = i høj grad.")}</p>
+      <table class="fs-four"><tr><th></th>${heads}</tr>${opinions.map(t => `<tr><td>${L(t)}</td>${four(`<span class="fs-scale">${scale}</span>`)}</tr>`).join('')}</table></section>
+    <section><h2>${L("Med jeres egne ord")}</h2>${["Hvad var det bedste?", "Hvornår var det kedeligt eller irriterende?", "Hvad ville I ændre, hvis I kun måtte ændre én ting?"].map(t => `<p class="fs-open">${L(t)}</p>`).join('')}</section>
+    <p class="fs-foot">© 2026 Thorbjørn Gude Weber · ${L("Version {0}", VERSION)}</p>
+  </div></div>`;
+}
 // Printet består af tusindvis af elementer. Det bygges først, når det skal ses eller printes.
 // Med ny grafik på computer bygges det med det samme, så billederne er hentet, hvis man printer direkte fra spillet
 let printStale = false;
@@ -5895,6 +5993,10 @@ function drawPrintSheets(all) {
 
   if (printSample) sampleSheets(bw, sheets, captions);
   else if (orient === 'report') buildReportSheets(bw, sheets, captions);
+  else if (orient === 'feedback') (all ? ["optimized", "generous_base"] : [currentPreset()]).forEach(k => {
+    captions.push(L("Feedbackark") + ' · ' + L(EDITIONS[k].short));
+    sheets.push(withEdition(k, () => buildFeedbackSheetHTML(bw)));
+  });
   else if (orient === 'rules') {
     const pages = buildRulesSheetsHTML(bw, all, true), cover = prefs.cover ? [buildRulesCoverHTML(bw, all, true)] : [];
     if (prefs.rules === 'booklet') {
@@ -6013,7 +6115,7 @@ function drawPrintSheets(all) {
   fitPreview();
 }
 
-const PRINT_NAMES = { portrait: 'kort og regler', landscape: 'plader og kalender', report: 'rapport til producent', a3: 'plader A3', rules: 'regler A5' };
+const PRINT_NAMES = { portrait: 'kort og regler', landscape: 'plader og kalender', report: 'rapport til producent', a3: 'plader A3', feedback: 'feedbackark', rules: 'regler A5' };
 const countPrint = () => count('Print: ' + (printSample ? 'prøveark' : PRINT_NAMES[getPrintOrient()] || 'andet'));
 function triggerDirectPrint() {
   countPrint();
@@ -6039,7 +6141,7 @@ function openCleanPrintWindow() {
     return;
   }
   countPrint();
-  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : `A4 (${orient})`}</title>${styles}
+  win.document.write(`<!DOCTYPE html><html lang="${document.documentElement.lang}" data-lang="${lang}"><head><meta charset="UTF-8"><title>${L("Juleknas")} ${orient === 'report' ? `– ${L("Rapport til producent")}` : orient === 'a3' ? 'A3' : orient === 'rules' ? 'A5' : orient === 'feedback' ? L("Feedbackark") : `A4 (${orient})`}</title>${styles}
     <style>
       body { background:#e5dfd3; margin:0; padding:0; }
       .top-bar { background:#1e4631; color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; }
