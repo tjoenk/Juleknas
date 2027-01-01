@@ -1368,7 +1368,6 @@
   .order-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .order-status small { color: var(--muted); }
   .order-picks { display: flex; justify-content: center; flex: 1 1 260px; gap: 8px; min-width: 0; }
-  .modal-card:has(.order-picks) #modal-title { text-align: center; }
   .peek-title { margin: 16px 0 6px; text-align: center; font-weight: 700; }
   .hand-peeks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
   .hand-peek { --k: .5; position: relative; }
@@ -1552,6 +1551,7 @@
   :is(.t-fit, .app-fit, .app-header) #play-status-badges { flex: 1 1 0; min-width: 0; align-items: center; white-space: nowrap; overflow: hidden; }
   .app-header .game-top-bar { position: relative; flex: 1 1 0; flex-wrap: nowrap; min-width: 0; margin: 0 0 0 14px; padding: 0; border: 0; background: none; color: #fff; }
   .app-header .game-top-bar #play-status-badges strong, .app-header .game-top-bar summary { color: #ffe8b3 !important; }
+  @media (max-width: 1260px) { .app-header #play-status-badges .adv { display: none; } } /* der er ikke plads, og kalenderen viser det */
   .app-header .game-top-bar .net-warn { color: #ffc9b8; overflow: hidden; text-overflow: ellipsis; }
   .app-header #play-status-badges > span:nth-child(2), .app-header #play-status-badges > span:nth-child(3) { display: none; } /* står ved bunkerne */
   .fit-page > .container { padding-top: 10px; padding-bottom: 10px; }
@@ -1656,7 +1656,7 @@
   .app-fit #human-board-area { grid-area: me; display: flex; flex-direction: column; padding: 9px 12px; overflow: hidden; }
   .app-fit #human-board-area > :first-child { flex: none; margin-bottom: 5px !important; white-space: nowrap; }
   .app-fit .order-status { flex: none; margin-bottom: 6px; }
-  .app-fit .ui-cookie-row { flex: 1 1 0; flex-wrap: nowrap; min-height: 0; max-height: 124px; box-sizing: border-box; padding: 4px 8px; margin-bottom: 6px; }
+  .app-fit .ui-cookie-row { flex: 1 1 0; flex-wrap: nowrap; min-height: 0; max-height: 170px; box-sizing: border-box; padding: 4px 8px; margin-bottom: 6px; }
   .app-fit .ui-cookie-row:last-child { margin-bottom: 0; }
   .app-fit .row-name { flex: 0 0 var(--name-w); width: auto; min-width: 0; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
   .app-fit .ui-slot { flex: 0 0 var(--slot-w); box-sizing: border-box; min-width: 0; max-height: 100%; padding: 3px 2px; overflow: hidden; }
@@ -1734,7 +1734,9 @@
   .info-dlg { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
   .info-dlg::backdrop { background: rgba(0,0,0,.5); }
   #message { --c: var(--gold); }
-  :is(#card-help, #message) .help-head { display: flex; align-items: center; gap: 14px; }
+  #message, #whats-new { width: fit-content; min-width: min(92vw, 300px); max-width: min(92vw, 420px); }
+  #message, #card-help, #whats-new h3 { text-align: center; }
+  :is(#card-help, #message) .help-head { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   :is(#card-help, #message) .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
   .info-dlg h3 { margin: 0; font-size: 18px; line-height: 1.2; }
   #card-help .help-cat { font-size: 12.5px; color: var(--muted); }
@@ -1965,11 +1967,16 @@
   .modal-card {
     background: #fff;
     border-radius: 10px;
+    box-sizing: border-box;
+    width: fit-content; /* boksen er ikke større end sit indhold */
+    min-width: min(100%, 300px);
     max-width: 520px;
-    width: 100%;
-    padding: 18px;
+    padding: 18px 22px;
+    text-align: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   }
+  #modal-notes ul, .result-row, #card-help p { text-align: left; }
+  #modal-actions > .btn { min-width: 110px; min-height: 40px; font-size: 14px; }
 
   /* =====================================================================
      PRINT MEDIA RULES - ONLY PRINT THE GENERATED A4 SHEETS AT 100% SCALE
@@ -2269,7 +2276,7 @@
     .order-pick.real { --k: .8; }
     /* Valg vises som panel fra bunden */
     .modal-backdrop { align-items: flex-end; padding: 0; }
-    .modal-card { max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
+    .modal-card { width: 100%; max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
     #modal-actions { flex-direction: column; flex-wrap: nowrap !important; }
     #modal-actions .btn { width: 100%; min-height: 48px; font-size: 14.5px; }
   }
@@ -2759,7 +2766,7 @@
     <div id="modal-notes" role="status"></div>
     <h3 id="modal-title" style="margin-top:0; color:var(--green);">Vælg mål</h3>
     <div id="modal-body" style="margin:12px 0;"></div>
-    <div id="modal-actions" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;"></div>
+    <div id="modal-actions" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
   </div>
 </div>
 
@@ -3696,7 +3703,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
-  { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil."] },
+  { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil."] }, // dialogboksene er centreret og ikke større end deres indhold
   { v: "2.43.2", items: [] }, // menuen Nyt spil og visning går ikke længere ud over skærmens venstre kant på iPad
   { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
   { v: "2.43.0", items: ["Skal du teste spillet med andre? Print et feedbackark under Kort og print."] },
@@ -8620,7 +8627,7 @@ function showResults() {
   }));
 
   const rows = ranked.map((r, idx) =>
-    `<div style="padding:8px; border-bottom:1px solid #eee;">
+    `<div class="result-row" style="padding:8px; border-bottom:1px solid #eee;">
       <strong>#${ranked.findIndex(x => sameRank(x, r)) + 1} ${r.name}: ${r.hearts} ❤</strong> ${L("({0} kager)", r.cookies)}<br>
       <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>${r.order ? `<br><span style="font-size:12px; font-weight:700;">📜 ${r.order}</span>` : ''}
     </div>`
@@ -9227,10 +9234,10 @@ function fitApp(on) {
   tab.style.setProperty('--opps', n); tab.style.setProperty('--aim-row', rows);
   const order = aim ? 0 : tab.querySelector('.order-status'), rowH = (meH - 22 - 28 - (order ? order.offsetHeight + 6 : 0) - 18) / 4;
   const name = Math.max(92, Math.min(130, meW * .17)), act = Math.max(84, Math.min(190, meW * .21));
-  const stack = Math.min(124, rowH) >= (text && !aim ? 70 : 86) || (aim && prefs.board === 'text' && rowH >= 50);
+  const stack = Math.min(170, rowH) >= (text && !aim ? 70 : 86) || (aim && prefs.board === 'text' && rowH >= 50);
   tab.classList.toggle('app-stack', stack);
-  const slot = Math.min(104, (meW - 28 - 18 - (stack ? 32 : name + act + 42)) / 6), label = text && !aim ? 15 : 0;
-  css('--name-w', name); css('--slot-w', slot); css('--slot-i', Math.max(16, Math.min(slot - 8, Math.min(124, rowH) - (stack ? 48 : 20) - label, 76)));
+  const slot = Math.min(130, (meW - 28 - 18 - (stack ? 32 : name + act + 42)) / 6), label = text && !aim ? 15 : 0;
+  css('--name-w', name); css('--slot-w', slot); css('--slot-i', Math.max(16, Math.min(slot - 8, Math.min(170, rowH) - (stack ? 48 : 20) - label, 110)));
   // Modstandernes små felter: så store, som der er plads til ved siden af det længste kagenavn og en hængelås
   const oW = aim ? cellW : tall ? (W - gap * (n - 1)) / n : opp, oH = aim ? cellH : (H - gap * (n - 1)) / n, between = aim ? 5 : 2;
   const names = [...tab.querySelectorAll('.opp-panel .mini-name')].slice(0, COOKIE_DEFS.length);
@@ -9424,7 +9431,7 @@ function renderGameUI() {
   document.getElementById('tab-play').classList.toggle('table-on', table);
   const advBonus = adventBonus();
   document.getElementById('play-status-badges').innerHTML = `
-    <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
+    <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? `<span class="adv">${L("(Advent +{0} kort)", advBonus)}</span>` : ''}</span>
     <span title="${L("Trækbunke: {0}", G.deck.length)}">🃏 <span class="lg">${L("Trækbunke: {0}", G.deck.length)}</span><span class="sm">${G.deck.length}</span></span>
     <span>♻️ ${L("Afkast: {0}", G.discard.length)}</span>
     ${netStatusHTML()}
