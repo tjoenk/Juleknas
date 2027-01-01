@@ -71,9 +71,9 @@ const staff = () => {
   return tube(2 * q, 3 * q) + rod + tube(q, 2 * q) + tube(3 * q, N) + tube(0, q) + ear + P('M92 93Q100 87 108 93L106 106H94Z', TUBE, 3.8) + cup;
 };
 const GAZE = '#f2c24f', TRAAD = '#b9821f';
-// Stykke af udrullet, gylden gaze: bølger let og har lige klippede ender. Ligger vandret om 0,0
+// Stykke af udrullet, gylden gaze: næsten lige, med lige klippede ender. Ligger vandret om 0,0
 const goldStrip = (() => {
-  const wave = x => 3.2 * Math.sin(x / 15), xs = Array.from({ length: 51 }, (_, i) => -100 + i * 4), H = 19;
+  const wave = x => 1.1 * Math.cos(x / 16), xs = Array.from({ length: 51 }, (_, i) => -100 + i * 4), H = 19;
   const edge = (q, a = xs) => a.map(x => `${x} ${(wave(x) + q).toFixed(1)}`);
   const band = (a, q, c, o) => S(`M${edge(-q, a).join('L')}L${edge(q, a).reverse().join('L')}Z`, c, o);
   const line = (q, c, s) => `<path d="M${edge(q).join('L')}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
@@ -108,8 +108,8 @@ const ART = {
   'doeren-er-lukket': () => R(30, 8, 140, 186, WHITE, 5, 6) + R(42, 20, 116, 174, '#8fc3cf', 4, 3) + R(62, 32, 76, 44, GLASS, 4, 5) + S('M70 72L92 36H104L82 72Z', WHITE, .8) + dot(146, 142, 6, STEEL, 3) + dot(100, 128, 40, RED, 5) + R(70, 117, 60, 22, WHITE, 3.6, 3),
   risengroed: () => P('M70 62H118V80C134 88 140 98 140 112V180C140 188 136 192 128 192H60C52 192 48 188 48 180V112C48 98 54 88 70 80Z', WHITE, 4.8) + S('M122 92C132 98 134 106 134 114V178C134 184 130 187 124 187H116V92Z', '#d5e0e6') + R(64, 40, 60, 24, WHITE, 4.4, 5) + L('M76 46V58M88 46V58M100 46V58M112 46V58', 3, '#b9c7cf') + plus(94, 136, 33, RED, 4) + G('translate(164 130) rotate(20)', L('M0 60V4', 11) + L('M0 60V4', 5, STEEL) + E(0, -12, 16, 22, STEEL, 4) + E(0, -12, 10, 15, PINK, 2.6)) + arrow('M176 66C160 8 78 -2 40 30', 'M28 10L18 50L58 42Z', RED),
   pakkeleg: () => [[36, SKIN, 'kort', '#d9a23a', BLUE], [100, BROWNSKIN, 'krol', '#3a241a', GREEN], [164, TAN, 'rotter', '#3a241c', BLUE]].map(([a, s, h, c, t]) => P(`M${a - 32} 140C${a - 32} 108 ${a - 18} 100 ${a} 100C${a + 18} 100 ${a + 32} 108 ${a + 32} 140Z`, t, 3.8) + P(`M${a - 9} 101L${a} 116L${a + 9} 101Z`, s, 2.8) + plus(a + 15, 126, 7, WHITE, 2) + G(`translate(${a} 66) scale(.88)`, face(s, h, c))).join('') + arrow('M182 172H46', 'M54 148L10 172L54 196Z', RED),
-  // Guldplaster: to stykker gylden forbinding i kryds bag en medalje med staven og et stetoskop, og en guldkrone over
-  hofleverandoer: () => [1, -1].map(a => `<g transform="translate(100 118) scale(${a} 1) rotate(45)">${goldStrip}</g>`).join('') + dot(100, 122, 47, GOLD, 4.8) + dot(100, 122, 37, PAPER, 3.4) + staff() + crown(100, 29, .68),
+  // Guldplaster: seks stykker gylden forbinding som redningsfolkenes stjerne, foran dem staven og et stetoskop, og en guldkrone over
+  hofleverandoer: () => [90, 30, 150].map(a => `<g transform="translate(100 117) rotate(${a}) scale(.9 1.08)">${goldStrip}</g>`).join('') + staff() + crown(100, 29, .68),
 
   'nissen-stjaeler': () => L('M0 74h16M-2 100h12M0 126h16', 6, '#b9b0b4') + magpie(0, 0, 1),
   // Tilbagefald: patienten ligger i sengen igen, og pilen går baglæns
