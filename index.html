@@ -1434,14 +1434,12 @@
   .ui-slot.ui-oven .slot-art, .mini-ing.mini-oven svg { opacity: 1; }
   .ui-slot.ui-oven.hint-slot, .ui-slot.ui-oven.tgt { border-color: rgb(var(--pick)); background: var(--pick-bg); }
   .ui-oven.locked svg, .mini-ing.mini-oven.locked svg { opacity: .35; }
-  .oven-left { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #fff4d2; border-radius: 13px; background: #b3282b; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
-  .oven-left small { position: absolute; left: 62%; bottom: 72%; padding: 1px 3px; border-radius: 5px; background: #e3a93c; color: #2b1510; font-size: 9px; white-space: nowrap; }
-  .oven-left.lock { min-width: 0; border: 0; background: none; box-shadow: none; font-size: 20px; }
-  .mini-oven .oven-left { min-width: 15px; height: 15px; border-width: 1px; font-size: 10px; }
-  .mini-oven .oven-left small { display: none; }
+  .mini-hof { color: #c92a2a; font-size: 10.5px; }
+  .oven-left { position: absolute; right: 2px; bottom: 2px; display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #fff4d2; border-radius: 13px; background: #b3282b; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .oven-left.lock { right: auto; bottom: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: 0; border: 0; background: none; box-shadow: none; font-size: 20px; }
+  .mini-oven .oven-left { right: -3px; bottom: -3px; min-width: 15px; height: 15px; border-width: 1px; font-size: 10px; }
   .mini-oven .oven-left.lock { font-size: 12px; }
-  @media screen and (max-width: 700px) { .oven-left small { display: none; } .ui-oven .oven-left { min-width: 22px; height: 22px; font-size: 12px; } }
-  .app-aim .oven-left small, .app-fit:not(.app-stack) .oven-left small { display: none; } /* står også med tekst i rækken */
+  @media screen and (max-width: 700px) { .ui-oven .oven-left { min-width: 22px; height: 22px; font-size: 12px; } }
   .app-aim .ui-oven .oven-left { min-width: 19px; height: 19px; border-width: 1px; font-size: 11px; }
   .app-aim .ui-oven .oven-left.lock { font-size: 14px; }
   /* Kortvalg med ikoner */
@@ -1678,6 +1676,8 @@
   .app-fit .ui-slot { flex: 0 0 var(--slot-w); box-sizing: border-box; min-width: 0; max-height: 100%; padding: 3px 2px; overflow: hidden; }
   .app-fit:not(.app-stack) .ui-oven { align-self: center; }
   .app-fit .ui-slot .slot-art { height: var(--slot-i); }
+  .app-fit .ui-oven .slot-art { height: var(--oven-i); }
+  .app-fit .ui-oven .slot-art svg { width: var(--oven-i) !important; height: var(--oven-i) !important; }
   .app-fit .ui-slot .slot-art svg { width: var(--slot-i); height: var(--slot-i); max-width: 100%; }
   .app-fit .ui-slot .slot-text { margin-top: 1px; font-size: 10px; line-height: 1.1; }
   .app-fit .ui-cookie-row > .row-name ~ :last-child:not(.ui-slot) { flex: 1 1 0; min-width: 0; line-height: 1.2; text-align: right; }
@@ -3722,6 +3722,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.44.1", items: [] }, // ovnens bagetid og lås står kun på ovnen i skærmspillet, ikke også som tekst
   { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil.", "Ovnene er nu tegnet i skærmspillet. Tryk på ovnen, når rækken er fyldt."] }, // dialogboksene er centreret og ikke større end deres indhold, og kortene på hånden fylder højden ud
   { v: "2.43.2", items: [] }, // menuen Nyt spil og visning går ikke længere ud over skærmens venstre kant på iPad
   { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
@@ -9123,7 +9124,7 @@ function emptySlotHTML(req, cls, onclick, label) {
 function ovenArtHTML(o, cid) {
   const n = o.oven[cid];
   return getCardSVG(`OVN_${Math.min(G.clocks[cid], 6)}`, false)
-    + (n > 0 ? `<span class="oven-left">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : o.lock[cid] ? '<span class="oven-left lock">🔒</span>' : '');
+    + (n > 0 ? `<span class="oven-left">${n}</span>` : o.lock[cid] ? '<span class="oven-left lock">🔒</span>' : '');
 }
 const ovenLabel = (o, cid) => o.oven[cid] > 0 ? L("🔥 I ovnen: {0} ur", o.oven[cid]) : o.lock[cid] ? L("Ovnen er låst") : ovenText(cid);
 function ovenSlotHTML(o, cid) {
@@ -9281,6 +9282,7 @@ function fitApp(on) {
   const cells = prefs.board === 'text' ? 6 : 7; // den længste opskrift og dens ovn
   const slot = Math.min(130, (meW - 28 - 18 - (stack ? 0 : name + act + 10)) / cells - 6), label = text && !aim ? 15 : 0;
   css('--name-w', name); css('--slot-w', slot); css('--slot-i', Math.max(16, Math.min(slot - 8, Math.min(170, rowH) - (stack ? 48 : 20) - label, 110)));
+  css('--oven-i', Math.max(16, Math.min(slot - 8, Math.min(170, rowH) - (stack ? 46 : 20), 118))); // ovnen har ingen tekst under sig
   // Modstandernes små felter: så store, som der er plads til ved siden af det længste kagenavn og en hængelås
   const oW = aim ? cellW : tall ? (W - gap * (n - 1)) / n : opp, oH = aim ? cellH : (H - gap * (n - 1)) / n, between = aim ? 5 : 2;
   const names = [...tab.querySelectorAll('.opp-panel .mini-name')].slice(0, COOKIE_DEFS.length);
@@ -9517,12 +9519,12 @@ function renderGameUI() {
     const rows = COOKIE_DEFS.map(ck => {
       const baking = o.oven[ck.id] > 0;
       const lock = o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
-      const oven = `<strong>🔥 ${L("Ovn: {0} ur", o.oven[ck.id])}${o.hof[ck.id] ? ' ★2x' : ''}</strong>`;
+      const double = baking && o.hof[ck.id] ? '<strong class="mini-hof">★2x</strong>' : ''; // bagetiden står på ovnen
       const mini = `<span class="mini-ing mini-oven has ${o.lock[ck.id] && !baking ? 'locked' : ''}" style="--c:#6e4726" ${o.lock[ck.id] && !baking ? 'data-card="SPRÆNGT_SIKRING"' : ''} role="img" aria-label="${ovenLabel(o, ck.id)}" title="${ovenLabel(o, ck.id)}">${ovenArtHTML(o, ck.id)}</span>`;
       const name = `<span class="mini-name">${ck.name} <span class="mini-hearts">${G.hearts[ck.id]}❤</span></span>`;
-      if (!active) return `<div class="mini-row-pill">${name}<span class="mini-ings">${baking ? oven : lock + minis(o, ck)}${mini}</span></div>`;
+      if (!active) return `<div class="mini-row-pill">${name}<span class="mini-ings">${double}${lock}${minis(o, ck)}${mini}</span></div>`;
       const hit = targetAction('row', o, ck.id);
-      const inner = `${name}${baking ? oven : lock}<span class="mini-ings">${baking ? '' : minis(o, ck, true)}${mini}</span>
+      const inner = `${name}<span class="mini-ings">${double}${lock}${minis(o, ck, true)}${mini}</span>
         ${hit && T.showMine ? `<span class="mine-line">${L("Dine:")} <span class="mini-ings">${minis(h, ck)}</span></span>` : ''}`;
       return hit
         ? `<button type="button" class="mini-row-pill big tgt" onclick="hitTarget('row', ${o.id}, '${ck.id}')">${inner}</button>`
@@ -9561,8 +9563,11 @@ function renderGameUI() {
         : emptySlotHTML(req);
     }).join('');
 
-    let rightBtn = '';
-    if (T && targetAction('row', h, ck.id)) {
+    let rightBtn = '<span></span>';
+    const drawn = prefs.board !== 'text', hof = h.hof[ck.id] && h.oven[ck.id] > 0; // ovnen er tegnet og viser selv bagetid og lås
+    if (drawn && (T ? !h.stuck[ck.id] || h.oven[ck.id] > 0 || h.lock[ck.id] : h.oven[ck.id] > 0)) {
+      if (hof) rightBtn = `<span style="font-weight:800; color:var(--accent); margin-left:auto;">${L("(★ Hof 2x)")}</span>`;
+    } else if (T && targetAction('row', h, ck.id)) {
       rightBtn = `<button type="button" class="btn btn-sm oven-tgt tgt" style="margin-left:auto;" onclick="hitTarget('row', ${mySeat}, '${ck.id}')">${L("🔥 I ovnen: {0} ur – vælg", h.oven[ck.id])}</button>`;
     } else if (h.oven[ck.id] > 0) {
       rightBtn = `<span style="font-weight:800; color:var(--accent); margin-left:auto;">${L("🔥 I ovnen: {0} ur", h.oven[ck.id])}${h.hof[ck.id] ? ' ' + L("(★ Hof 2x)") : ''}</span>`;
@@ -9578,7 +9583,7 @@ function renderGameUI() {
         <button class="btn btn-green btn-sm" onclick="humanStartRowOven('${ck.id}', false)">${G.clocks[ck.id] === 0 ? L("🍪 Bag færdig nu") : L("🔥 Sæt i ovn ({0} ur)", G.clocks[ck.id])}</button>
         ${canHof ? `<button class="btn btn-primary btn-sm" data-card="HOFLEVERANDØR" onclick="humanStartRowOven('${ck.id}', true)">${L("👑 + Hofleverandør")}</button>` : ''}
       </span>`;
-    } else {
+    } else if (!drawn) {
       rightBtn = `<span style="margin-left:auto; font-size:12px; color:var(--muted);">${ovenText(ck.id)}</span>`;
     }
 
