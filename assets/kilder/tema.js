@@ -72,6 +72,7 @@ const star = (x, y, r, col = '#f6cb45', s = 3) => P(Array.from({ length: 10 }, (
 const spark = (x, y, r, col = '#fff3b8') => P(`M${x} ${y - r}L${x + r * .24} ${y - r * .24}L${x + r} ${y}L${x + r * .24} ${y + r * .24}L${x} ${y + r}L${x - r * .24} ${y + r * .24}L${x - r} ${y}L${x - r * .24} ${y - r * .24}Z`, col, 2.4);
 const cloud = (x, y, k = 1, col = WHITE) => G(`translate(${x} ${y}) scale(${k})`, P('M-26 12C-42 10 -40 -10 -24 -10C-22 -26 2 -28 8 -16C22 -24 38 -8 28 4C28 14 16 14 10 12Z', col, 3.4 * w(k)));
 const HAIR = {
+  ingen: () => '',
   kort: c => P('M-32 -2C-40 -46 40 -46 32 -2C26 -16 16 -22 4 -20C-6 -26 -24 -18 -32 -2Z', c, 3.4),
   rotter: c => dot(-36, -14, 13, c, 3.4) + dot(36, -14, 13, c, 3.4) + P('M-32 -2C-40 -46 40 -46 32 -2C24 -20 8 -24 0 -30C-8 -24 -24 -20 -32 -2Z', c, 3.4),
   krol: c => [[-30, -10], [-26, -26], [-11, -36], [7, -37], [23, -28], [31, -12]].map(([a, b]) => dot(a, b, 13, c, 3.2)).join('') + S('M-28 -8C-24 -30 24 -30 28 -8C14 -22 -14 -22 -28 -8Z', c),
@@ -144,4 +145,21 @@ async function render({ dir, art, view = {}, load, day, back, scene, emblem, fra
   await browser.close();
 }
 
-module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, lock, w, dot, txt, star, spark, cloud, HAIR, glad, face, crown, render };
+// Ramme om spillepladen (2970 × 2095): fliser i to farver med hver sin liste af motiver og fire hoveder i hjørnerne.
+// Et motiv får flisens midte og nummer. Hjørnerne sidder lidt inde, så hovederne ikke bliver skåret af på skærmen
+function ramme({ a, b, motivA, motivB, hoveder, kant = b }) {
+  const [x, y, fw, h] = [56, 56, 2858, 1983], t = 138, m = t / 2 + 22;
+  const tiles = (x0, y0, len, side, o) => { const n = Math.round(len / 168); return Array.from({ length: n }, (_, i) => { const l = len / n, px = side ? x0 : x0 + i * l, py = side ? y0 + i * l : y0, tw = side ? t : l, th = side ? l : t, odd = (i + o) % 2, list = odd ? motivA : motivB;
+    return `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="10" fill="${shade(odd ? a : b, rnd() * .13)}" stroke="${INK}" stroke-width="5"/>` + S(`M${px + 12} ${py + 11}H${px + tw - 12}V${py + 19}H${px + 12}Z`, WHITE, .28) + list[(i >> 1) % list.length](px + tw / 2, py + th / 2, i); }).join(''); };
+  return tiles(x, y, fw, false, 0) + tiles(x, y + h - t, fw, false, 1) + tiles(x, y + t, h - 2 * t, true, 1) + tiles(x + fw - t, y + t, h - 2 * t, true, 0)
+    + `<rect x="${x + t}" y="${y + t}" width="${fw - 2 * t}" height="${h - 2 * t}" fill="none" stroke="${INK}" stroke-width="6"/><rect x="${x + t + 14}" y="${y + t + 14}" width="${fw - 2 * t - 28}" height="${h - 2 * t - 28}" fill="none" stroke="${kant}" stroke-width="5"/>`
+    + [[x + m, y + m], [x + fw - m, y + m], [x + m, y + h - m], [x + fw - m, y + h - m]].map(([cx, cy], i) => dot(cx, cy, 76, CREAM, 6) + G(`translate(${cx} ${cy + 2})`, hoveder[i]())).join('');
+}
+// Kortbagside (284 × 470): svagt mønster, kant og en medalje i midten, hvor midt() tegnes i en cirkel med centrum (142, 235) og radius 85
+const bagside = ({ bund, kant, monster, himmel, midt }) => `<rect width="284" height="470" fill="${bund}"/>` + Array.from({ length: 40 }, (_, i) => `<g opacity=".3">${monster((i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0), Math.floor(i / 5) * 64 + 24, i)}</g>`).join('') + `<rect x="9" y="9" width="266" height="452" rx="16" fill="none" stroke="${kant}" stroke-width="5"/>` + E(142, 235, 96, 96, GOLD, 4) + E(142, 235, 87, 87, himmel, 3) + clip('M142 150A85 85 0 1 1 141.9 150Z', midt());
+// Felt til en række: farvet bund med afrundede hjørner (200 × 200)
+const panel = (bg, d) => R(8, 8, 184, 184, bg, 4.6, 10) + clip('M18 10H182A8 8 0 0 1 190 18V182A8 8 0 0 1 182 190H18A8 8 0 0 1 10 182V18A8 8 0 0 1 18 10Z', d) + R(8, 8, 184, 184, 'none', 4.6, 10);
+// Vimpler på tværs af et felt på 200
+const vimpler = (y, farver) => L(`M-4 ${y}Q100 ${y + 38} 204 ${y}`, 3) + [[22, 10], [55, 20], [88, 24], [121, 23], [154, 18], [184, 8]].map(([a, b], i) => P(`M${a - 11} ${y + b}H${a + 11}L${a} ${y + b + 21}Z`, farver[i % farver.length], 2.6)).join('');
+
+module.exports = { INK, RED, TILE, GREEN, GOLD, CREAM, WOOD, DARKWOOD, SKIN, GREY, BLUE, COPPER, WHITE, LIME, rnd, mix, shade, P, L, S, R, E, G, clip, box, wall, roof, rect, win, door, chimney, granite, grass, tree, brick, trowel, bucket, snow, arrow, hand, lock, w, dot, txt, star, spark, cloud, HAIR, glad, face, crown, ramme, bagside, panel, vimpler, render };
