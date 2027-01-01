@@ -2929,6 +2929,7 @@ const I18N_ROWS = [
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["Beskeden om, at det er din tur, har ikke længere knappen Se bordet først.", "Meddelandet om att det är din tur har inte längre knappen Se bordet först.", "Beskjeden om at det er din tur, har ikke lenger knappen Se på bordet først.", "Vuorosi alkamisesta kertovassa ilmoituksessa ei ole enää Katso ensin pöytää -painiketta.", "The message that it's your turn no longer has the Look at the table first button."],
   ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme.", "Spelet heter nu Knas på alla språk. Julknas finns kvar som jultemat, och regler, teman och dina inställningar är desamma.", "Spillet heter nå Knas på alle språk. Juleknas er fortsatt med som juletemaet, og regler, temaer og innstillingene dine er de samme.", "Pelin nimi on nyt Knas kaikilla kielillä. Meni pipariksi on edelleen mukana jouluteemana, ja säännöt, teemat ja asetuksesi ovat ennallaan.", "The game is now called Knas in every language. Christmas Crunch is still here as the Christmas theme, and the rules, themes and your settings are the same."],
   ["Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første.", "Byt tema med knappen Tema högst upp på sidan. I välkomstrutan väljer du tema först av allt.", "Bytt tema med knappen Tema øverst på siden. I velkomsten velger du tema først av alt.", "Vaihda teemaa sivun yläreunan Teema-painikkeella. Tervetuloikkunassa valitset teeman ensimmäiseksi.", "Change the theme with the Theme button at the top of the page. In the welcome window, the theme is the first thing you choose."],
   ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil.", "Temana finns nu på alla fem språken: danska, svenska, norska, finska och engelska. Välj dem i välkomstrutan eller under ⚙️ i Spela.", "Temaene finnes nå på alle fem språk: dansk, svensk, norsk, finsk og engelsk. Velg dem i velkomsten eller under ⚙️ i Spill.", "Teemat ovat nyt saatavilla kaikilla viidellä kielellä: tanskaksi, ruotsiksi, norjaksi, suomeksi ja englanniksi. Valitse teema tervetuloikkunasta tai ⚙️-valikosta.", "The themes are now available in all five languages: Danish, Swedish, Norwegian, Finnish and English. Choose them in the welcome or under ⚙️ in Play."],
@@ -2961,7 +2962,6 @@ const I18N_ROWS = [
   ["Korte beskeder bliver stående, til du trykker OK.", "Korta meddelanden ligger kvar tills du trycker på OK.", "Korte beskjeder blir stående til du trykker OK.", "Lyhyet ilmoitukset pysyvät näkyvissä, kunnes painat OK.", "Short messages stay until you tap OK."],
   ["Det er din tur!", "Det är din tur!", "Det er din tur!", "On sinun vuorosi!", "It's your turn!"],
   ["Vælg først din hemmelige bestilling.", "Välj först din hemliga beställning.", "Velg først den hemmelige bestillingen din.", "Valitse ensin salainen tilauksesi.", "First choose your secret order."],
-  ["Se bordet først", "Se bordet först", "Se på bordet først", "Katso ensin pöytää", "Look at the table first"],
   ["Vis en besked, når det er min tur", "Visa ett meddelande när det är min tur", "Vis en beskjed når det er min tur", "Näytä ilmoitus, kun on minun vuoroni", "Show a message when it's my turn"],
   ["Du er blevet angrebet!", "Du har blivit angripen!", "Du er blitt angrepet!", "Sinua vastaan hyökättiin!", "You've been attacked!"],
   ["Du er blevet angrebet {0} gange!", "Du har blivit angripen {0} gånger!", "Du er blitt angrepet {0} ganger!", "Sinua vastaan hyökättiin {0} kertaa!", "You've been attacked {0} times!"],
@@ -3849,6 +3849,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.58.1", items: ["Beskeden om, at det er din tur, har ikke længere knappen Se bordet først."] },
   { v: "2.58.0", items: ["Spillet hedder nu Knas på alle sprog. Juleknas er stadig med som juletemaet, og regler, temaer og dine indstillinger er de samme."] },
   { v: "2.57.0", items: ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Skift tema med knappen Tema øverst på siden. I velkomsten vælger du tema som det første."] },
   { v: "2.56.0", items: ["Temaerne findes nu på alle fem sprog: dansk, svensk, norsk, finsk og engelsk. Vælg dem i velkomsten eller under ⚙️ i Spil."] },
@@ -11730,7 +11731,7 @@ function updateBox() {
   } else if (turn) {
     G.turnSeen = key;
     const go = fn => () => { closeModal(); switchTab('play'); fn(); };
-    openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}</p>`, [{ label: "Se bordet først", fn: closeModal },
+    openModal(L("Det er din tur!"), `<p>📅 ${L("{0}. dec", G.day)}</p>`, [
         ...(!G.ovenChecked && hasActiveOvens(p) ? [{ label: "Tjek ovnen (-1 bagetid)", primary: true, fn: humanCheckOven }] : []),
         { label: G.opening ? "▶ Start din tur" : ["Træk {0} kort", cardsToDraw()], primary: true, fn: go(humanDrawCards) }]);
     box = 'turn';
