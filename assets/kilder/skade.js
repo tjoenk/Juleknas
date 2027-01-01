@@ -76,8 +76,20 @@ const staff = (x, y, k) => {
   return G(`translate(${x} ${y}) scale(${k})`, dot(pts[0][0], pts[0][1], 2, GREEN, 3) + runs.filter(r => !r[2]).map(r => part(r[0], r[1], shade(GREEN, .06))).join('') + rod + runs.filter(r => r[2]).map(r => part(r[0], r[1], GREEN)).join('') + part(N - 1, pts.length - 1, GREEN) + head);
 };
 const GAZE = '#f2c24f', TRAAD = '#b9821f';
-// Rulle af gylden gaze, set skråt fra enden. Ligger vandret med enden mod højre
-const goldRoll = G('', P('M0 -23H84V23H0Z', GAZE, 4.6) + S('M0 -19H80V-12H0Z', '#fff0b8', .9) + S('M0 12H80V21H0Z', '#d79c2e', .7) + Array.from({ length: 9 }, (_, i) => L(`M${6 + i * 9} -21Q${10 + i * 9} 0 ${6 + i * 9} 21`, 1.5, TRAAD)).join('') + L('M0 -5H78M0 5H78', 1.3, TRAAD) + E(84, 0, 11, 23, '#ffe08a', 4.6) + `<path d="M84 -15C91 -13 92 12 84 14C78 12 78 -9 84 -9C88 -7 88 7 84 7C81 5 82 -2 84 -2" fill="none" stroke="${TRAAD}" stroke-width="2.6" stroke-linecap="round"/>`);
+// Stykke af udrullet, gylden gaze: bølger let og har lige klippede ender. Ligger vandret om 0,0
+const goldStrip = (() => {
+  const wave = x => 3.2 * Math.sin(x / 15), xs = Array.from({ length: 55 }, (_, i) => -108 + i * 4), H = 19;
+  const edge = (q, a = xs) => a.map(x => `${x} ${(wave(x) + q).toFixed(1)}`);
+  const band = (a, q, c, o) => S(`M${edge(-q, a).join('L')}L${edge(q, a).reverse().join('L')}Z`, c, o);
+  const line = (q, c, s) => `<path d="M${edge(q).join('L')}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
+  return P(`M${edge(-H).join('L')}L${edge(H).reverse().join('L')}Z`, GAZE, 4.6)
+    + [-92, 0, 92].map(x => band([x - 6, x - 2, x + 2, x + 6], H - 2.5, '#d79c2e', .5)).join('') + [-70, 70].map(x => band([x - 8, x - 4, x, x + 4, x + 8], H - 2.5, '#fff3c4', .85)).join('')
+    + [-9.5, 0, 9.5].map(q => line(q, TRAAD, 1.2)).join('') + xs.filter((_, i) => i % 2).map(x => L(`M${x} ${(wave(x) - H + 2.5).toFixed(1)}V${(wave(x) + H - 2.5).toFixed(1)}`, 1.1, TRAAD)).join('');
+})();
+// Lægernes pandespejl i guld: pandebånd, led og et rundt, blankt spejl med kighul
+const headMirror = (x, y, k) => G(`translate(${x} ${y}) scale(${k})`, P('M-62 28C-52 2 -26 -8 0 -8C26 -8 52 2 62 28L50 36C42 18 22 8 0 8C-22 8 -42 18 -50 36Z', '#3d6f96', 4.4) + L('M-54 27C-44 8 -22 0 0 0C22 0 44 8 54 27', 2, '#a9d3ea') + [-46, 46].map(a => dot(a, 16, 4.5, GOLD, 2.4)).join('')
+  + dot(0, 0, 31, GOLD, 4.6) + dot(0, 0, 24, '#ffe9a6', 3) + S('M-19 6C-22 -10 -10 -21 4 -20C-6 -14 -12 -6 -12 8Z', WHITE, .9) + S('M18 -4C20 8 10 19 -2 19C8 14 13 6 13 -5Z', '#e0a83a', .8) + dot(0, 0, 6.5, '#3b2a22', 3));
+
 const ART = {
   mel: () => P('M118 168C150 176 176 170 192 184L186 148C170 142 150 146 126 138Z', GAUZE, 4.2) + L('M140 150L138 168M158 148L158 170M174 148L176 174', 2, '#cdbb94') + P('M34 78V130C34 182 142 182 142 130V78Z', GAUZE, 4.6) + L('M37 100C52 134 126 134 140 98M36 122C52 154 126 154 140 120', 2.4, '#cdbb94') + E(88, 76, 54, 31, WHITE, 4.6) + `<ellipse cx="88" cy="76" rx="39" ry="21" fill="none" stroke="#cdbb94" stroke-width="2.6"/>` + E(88, 76, 20, 11, '#cdbb94', 3.6) + plasterOn(150, 46, 1.7, -32),
   sukker: () => R(26, 40, 54, 148, BLUE, 4.6, 24) + S('M36 62C36 54 42 50 48 50V176C40 176 36 172 36 166Z', WHITE, .45) + R(40, 20, 26, 22, STEEL, 4, 4) + plus(53, 112, 17, WHITE, 3.4) + L('M66 30C104 2 176 10 168 62', 15) + L('M66 30C104 2 176 10 168 62', 7, '#8fb9c9') + P('M104 132C96 96 116 62 148 60C182 62 196 96 188 132C182 154 168 162 146 162C124 162 110 154 104 132Z', MINT, 4.6) + P('M118 130C114 106 126 84 147 82C168 84 178 106 174 130C168 142 124 142 118 130Z', GLASS, 3.6) + S('M126 120C126 104 132 94 142 90C136 102 134 110 134 122Z', WHITE, .8) + L('M104 126L90 140M188 126L198 138', 7),
@@ -100,8 +112,8 @@ const ART = {
   'doeren-er-lukket': () => R(30, 8, 140, 186, WHITE, 5, 6) + R(42, 20, 116, 174, '#8fc3cf', 4, 3) + R(62, 32, 76, 44, GLASS, 4, 5) + S('M70 72L92 36H104L82 72Z', WHITE, .8) + dot(146, 142, 6, STEEL, 3) + dot(100, 128, 40, RED, 5) + R(70, 117, 60, 22, WHITE, 3.6, 3),
   risengroed: () => P('M70 62H118V80C134 88 140 98 140 112V180C140 188 136 192 128 192H60C52 192 48 188 48 180V112C48 98 54 88 70 80Z', WHITE, 4.8) + S('M122 92C132 98 134 106 134 114V178C134 184 130 187 124 187H116V92Z', '#d5e0e6') + R(64, 40, 60, 24, WHITE, 4.4, 5) + L('M76 46V58M88 46V58M100 46V58M112 46V58', 3, '#b9c7cf') + plus(94, 136, 33, RED, 4) + G('translate(164 130) rotate(20)', L('M0 60V4', 11) + L('M0 60V4', 5, STEEL) + E(0, -12, 16, 22, STEEL, 4) + E(0, -12, 10, 15, PINK, 2.6)) + arrow('M176 66C160 8 78 -2 40 30', 'M28 10L18 50L58 42Z', RED),
   pakkeleg: () => [[36, SKIN, 'kort', '#d9a23a', BLUE], [100, BROWNSKIN, 'krol', '#3a241a', GREEN], [164, TAN, 'rotter', '#3a241c', BLUE]].map(([a, s, h, c, t]) => P(`M${a - 32} 140C${a - 32} 108 ${a - 18} 100 ${a} 100C${a + 18} 100 ${a + 32} 108 ${a + 32} 140Z`, t, 3.8) + P(`M${a - 9} 101L${a} 116L${a + 9} 101Z`, s, 2.8) + plus(a + 15, 126, 7, WHITE, 2) + G(`translate(${a} 66) scale(.88)`, face(s, h, c))).join('') + arrow('M182 172H46', 'M54 148L10 172L54 196Z', RED),
-  // Guldplaster: fire ruller gylden gaze i kryds bag en medalje med lægernes stav og slange
-  hofleverandoer: () =>  [-45, 45, 135, 225].map(a => `<g transform="translate(100 104) rotate(${a}) translate(22 0)">${goldRoll}</g>`).join('') + dot(100, 104, 53, GOLD, 4.8) + dot(100, 104, 42, PAPER, 3.4) + staff(100, 106, .98),
+  // Guldplaster: to stykker gylden forbinding i kryds bag en medalje med lægernes stav og slange, og et pandespejl over
+  hofleverandoer: () => [1, -1].map(a => `<g transform="translate(100 118) scale(${a} 1) rotate(45)">${goldStrip}</g>`).join('') + dot(100, 122, 47, GOLD, 4.8) + dot(100, 122, 37, PAPER, 3.4) + staff(100, 128, .78) + headMirror(100, 27, .92),
 
   'nissen-stjaeler': () => L('M0 74h16M-2 100h12M0 126h16', 6, '#b9b0b4') + magpie(0, 0, 1),
   // Tilbagefald: patienten ligger i sengen igen, og pilen går baglæns
@@ -136,4 +148,4 @@ const logo = () => `<rect width="200" height="200" fill="#f0a9a4"/>` + G('transl
 
 // Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
 const day = { bg: '#7d2030', glow: '#c05a60', flags: [YELLOW, '#8fd0ea', WHITE], left: () => ART.brunkager(), right: () => clown(100, 112, 1.5) };
-render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-6 -4 212 212' } });
+render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-9 -8 218 218' } });
