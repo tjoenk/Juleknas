@@ -1368,7 +1368,6 @@
   .order-status { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 13px; }
   .order-status small { color: var(--muted); }
   .order-picks { display: flex; justify-content: center; flex: 1 1 260px; gap: 8px; min-width: 0; }
-  .modal-card:has(.order-picks) #modal-title { text-align: center; }
   .peek-title { margin: 16px 0 6px; text-align: center; font-weight: 700; }
   .hand-peeks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
   .hand-peek { --k: .5; position: relative; }
@@ -1429,6 +1428,22 @@
   .ui-slot.hint-slot .slot-art { opacity: .65; }
   .ui-slot.clickable-slot .slot-art { opacity: 1; }
   .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; }
+  /* Ovnen sidst i rækken, som på den printede plade */
+  .ui-slot.ui-oven, .mini-ing.mini-oven { position: relative; border: 1.5px solid #6e4726; background: #fbf6ec; }
+  .ui-slot.ui-oven { align-self: stretch; display: flex; align-items: center; justify-content: center; }
+  .ui-slot.ui-oven .slot-art, .mini-ing.mini-oven svg { opacity: 1; }
+  .ui-slot.ui-oven.hint-slot, .ui-slot.ui-oven.tgt { border-color: rgb(var(--pick)); background: var(--pick-bg); }
+  .ui-oven.locked svg, .mini-ing.mini-oven.locked svg { opacity: .35; }
+  .oven-left { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #fff4d2; border-radius: 13px; background: #b3282b; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .oven-left small { position: absolute; left: 62%; bottom: 72%; padding: 1px 3px; border-radius: 5px; background: #e3a93c; color: #2b1510; font-size: 9px; white-space: nowrap; }
+  .oven-left.lock { min-width: 0; border: 0; background: none; box-shadow: none; font-size: 20px; }
+  .mini-oven .oven-left { min-width: 15px; height: 15px; border-width: 1px; font-size: 10px; }
+  .mini-oven .oven-left small { display: none; }
+  .mini-oven .oven-left.lock { font-size: 12px; }
+  @media screen and (max-width: 700px) { .oven-left small { display: none; } .ui-oven .oven-left { min-width: 22px; height: 22px; font-size: 12px; } }
+  .app-aim .oven-left small, .app-fit:not(.app-stack) .oven-left small { display: none; } /* står også med tekst i rækken */
+  .app-aim .ui-oven .oven-left { min-width: 19px; height: 19px; border-width: 1px; font-size: 11px; }
+  .app-aim .ui-oven .oven-left.lock { font-size: 14px; }
   /* Kortvalg med ikoner */
   .card-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .card-pick { position: relative; flex: none; width: 64px; height: 64px; padding: 4px; border: 2px solid var(--c, #444); border-radius: 8px; background: #fdfaf3; color: var(--ink); cursor: pointer; }
@@ -1544,14 +1559,15 @@
   .t-fit #table-center .t-sheet + .t-sheet { margin-top: 8px; }
   .t-fit .t-piles { flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11px; }
   .t-fit .t-piles .t-card { --k: .54; }
-  .t-fit .smoke-banner { position: fixed; top: 7px; left: 10px; z-index: 200; box-sizing: border-box; width: max(400px, calc(100vw - 780px)); height: 56px; gap: 10px; margin: 0; padding: 4px 10px; font-size: 13px; line-height: 1.2; } /* ligger over navnet i toppen, så bordet ikke flytter sig */
+  :is(.t-fit, .app-fit) .smoke-banner { position: fixed; top: 7px; left: 10px; z-index: 200; box-sizing: border-box; width: max(400px, calc(100vw - 780px)); height: 56px; gap: 10px; margin: 0; padding: 4px 10px; font-size: 13px; line-height: 1.2; } /* ligger over navnet i toppen, så bordet ikke flytter sig */
   .fit-tall .smoke-banner { width: max(330px, calc(100vw - 580px)); }
-  .t-fit .game-top-bar { position: relative; flex-wrap: nowrap; padding: 3px 12px; margin-bottom: 8px; }
-  .t-fit #game-setup, .app-header #game-setup { flex: none; order: 1; }
-  .t-fit #game-setup[open] .setup-body, .app-header #game-setup[open] .setup-body { position: absolute; top: calc(100% + 6px); right: 0; z-index: 120; width: min(620px, 94vw); max-height: 76vh; overflow-y: auto; padding: 6px 16px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); color: var(--ink); }
-  .t-fit #play-status-badges, .app-header #play-status-badges { flex: 1 1 0; min-width: 0; align-items: center; white-space: nowrap; overflow: hidden; }
+  :is(.t-fit, .app-fit) .game-top-bar { position: relative; flex-wrap: nowrap; padding: 3px 12px; margin-bottom: 8px; }
+  :is(.t-fit, .app-fit, .app-header) #game-setup, :is(.t-fit, .app-fit, .app-header) #game-setup[open] { flex: none; order: 1; } /* knappen bliver stående, når menuen åbnes */
+  :is(.t-fit, .app-fit, .app-header) #game-setup[open] .setup-body { position: absolute; top: calc(100% + 6px); right: min(0px, 100% - min(620px, 94vw)); z-index: 120; width: min(620px, 94vw); max-height: 76vh; overflow-y: auto; padding: 6px 16px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); color: var(--ink); }
+  :is(.t-fit, .app-fit, .app-header) #play-status-badges { flex: 1 1 0; min-width: 0; align-items: center; white-space: nowrap; overflow: hidden; }
   .app-header .game-top-bar { position: relative; flex: 1 1 0; flex-wrap: nowrap; min-width: 0; margin: 0 0 0 14px; padding: 0; border: 0; background: none; color: #fff; }
   .app-header .game-top-bar #play-status-badges strong, .app-header .game-top-bar summary { color: #ffe8b3 !important; }
+  @media (max-width: 1260px) { .app-header #play-status-badges .adv { display: none; } } /* der er ikke plads, og kalenderen viser det */
   .app-header .game-top-bar .net-warn { color: #ffc9b8; overflow: hidden; text-overflow: ellipsis; }
   .app-header #play-status-badges > span:nth-child(2), .app-header #play-status-badges > span:nth-child(3) { display: none; } /* står ved bunkerne */
   .fit-page > .container { padding-top: 10px; padding-bottom: 10px; }
@@ -1628,6 +1644,91 @@
   .fit-aim.fit-tall .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) auto / minmax(0, 1fr) minmax(0, 1fr); }
   .fit-aim.fit-tall #game-dock { grid-area: calc(var(--aim-row) + 1) / 1; }
   .fit-aim.fit-tall #turn-box { grid-area: calc(var(--aim-row) + 1) / 2; }
+  /* Skærmspillet på én skærm med samme placering som det printede. fitApp() vælger app-wide (liggende) eller app-tall (højkant) og sætter målene */
+  .app-fit .game-layout { display: grid; gap: 10px; height: var(--fit-h); align-items: stretch; }
+  .app-fit .game-layout > div:first-child { display: contents; }
+  .app-fit .game-layout > div > * { min-width: 0; min-height: 0; margin: 0 !important; box-sizing: border-box; }
+  .app-wide .game-layout { grid-template: "opp me side" minmax(0, 1fr) "opp hand side" var(--dock-h) / var(--opp-col) minmax(0, 1fr) var(--side-w); }
+  .app-wide .game-layout > div:last-child { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; }
+  .app-wide .game-layout > div:last-child > * { flex: none; order: 1 !important; }
+  .app-wide .game-layout > div:last-child > #game-log-box { flex: 1 1 0; min-height: 60px; max-height: none; }
+  .app-tall .game-layout { grid-template: "track track" auto "opp opp" auto "me me" minmax(0, 1fr) "hand turn" var(--dock-h) / minmax(0, 1fr) 280px; }
+  .app-tall .game-layout > div:last-child { display: contents; }
+  .app-tall #score-track { grid-area: track; }
+  .app-tall #turn-box { grid-area: turn; overflow-y: auto; }
+  .app-tall #game-log-box { display: none; }
+  .app-fit #opponents-area { grid-area: opp; gap: 10px; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
+  .app-tall #opponents-area { grid-template-columns: repeat(var(--opps), minmax(0, 1fr)); grid-auto-rows: auto; }
+  .app-fit .opp-panel { display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; min-height: 0; padding: 7px 9px; overflow: hidden; }
+  .app-fit .opp-panel > :first-child { flex: none; gap: 6px; font-size: 13.5px; white-space: nowrap; }
+  .app-fit .opp-panel > :first-child > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .app-fit .mini-row-pill { flex: 1 1 0; box-sizing: border-box; min-height: 0; max-height: 62px; margin-top: 3px; padding: 1px 5px; gap: 4px; }
+  .app-tall .mini-row-pill { flex: none; height: calc(var(--mi) + 6px); }
+  .app-opp2 .mini-row-pill { flex-wrap: wrap; align-content: center; gap: 1px 4px; height: calc(var(--mi) + 24px); }
+  .app-opp2 .mini-row-pill > .mini-ings { flex: 1 0 100%; }
+  .app-fit .mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .app-fit .mini-ings { flex: none; }
+  .app-fit .mini-ing { box-sizing: border-box; width: var(--mi); height: var(--mi); }
+  .app-fit #human-board-area { grid-area: me; display: flex; flex-direction: column; padding: 9px 12px; overflow: hidden; }
+  .app-fit #human-board-area > :first-child { flex: none; margin-bottom: 5px !important; white-space: nowrap; }
+  .app-fit .order-status { flex: none; margin-bottom: 6px; }
+  .app-fit .ui-cookie-row { flex: 1 1 0; flex-wrap: nowrap; min-height: 0; max-height: 170px; box-sizing: border-box; padding: 4px 8px; margin-bottom: 6px; }
+  .app-fit .ui-cookie-row:last-child { margin-bottom: 0; }
+  .app-fit .row-name { flex: 0 0 var(--name-w); width: auto; min-width: 0; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .app-fit .ui-slot { flex: 0 0 var(--slot-w); box-sizing: border-box; min-width: 0; max-height: 100%; padding: 3px 2px; overflow: hidden; }
+  .app-fit:not(.app-stack) .ui-oven { align-self: center; }
+  .app-fit .ui-slot .slot-art { height: var(--slot-i); }
+  .app-fit .ui-slot .slot-art svg { width: var(--slot-i); height: var(--slot-i); max-width: 100%; }
+  .app-fit .ui-slot .slot-text { margin-top: 1px; font-size: 10px; line-height: 1.1; }
+  .app-fit .ui-cookie-row > .row-name ~ :last-child:not(.ui-slot) { flex: 1 1 0; min-width: 0; line-height: 1.2; text-align: right; }
+  .app-fit .ui-cookie-row > span:last-child { flex-direction: column; align-items: flex-end; }
+  .app-fit .ui-cookie-row .btn { max-width: 100%; padding: 4px 6px; font-size: 12px; line-height: 1.15; white-space: normal; text-align: center; }
+  .app-fit .ui-cookie-row > .row-name ~ .btn:last-child { flex: 0 1 auto; text-align: center; }
+  /* Højere rækker: navn og ovn står over felterne, som så kan være bredere */
+  .app-stack .ui-cookie-row { flex-wrap: wrap; align-content: center; gap: 3px 6px; }
+  .app-stack .row-name { order: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-stack .row-name br { display: none; }
+  .app-stack .row-name span { margin-left: 5px; font-size: 11px !important; }
+  .app-stack .ui-cookie-row > .row-name ~ :last-child:not(.ui-slot) { order: 1; white-space: nowrap; }
+  .app-stack .ui-cookie-row > span:last-child { flex-direction: row; justify-content: flex-end; }
+  .app-stack .ui-cookie-row .btn { white-space: nowrap; }
+  .app-stack .ui-cookie-row::after { content: ""; order: 2; flex: 0 0 100%; height: 0; margin-top: -3px; }
+  .app-stack .ui-slot { order: 3; }
+  .app-aim .ui-slot.icon .slot-text { display: none; }
+  .app-aim .ui-slot:not(.icon) .slot-text, .app-fit:not(.app-stack) .ui-slot .slot-text { font-size: 9px; letter-spacing: -.2px; }
+  .app-aim .row-name { font-size: 12.5px; }
+  .app-aim .mini-row-pill.big .oven-left { min-width: 22px; height: 22px; font-size: 13px; }
+  .app-aim.app-stack .ui-cookie-row > .row-name ~ :last-child:not(.ui-slot) { overflow: hidden; text-overflow: ellipsis; font-size: 12px !important; }
+  .app-aim.app-stack .row-name { flex-shrink: 0; }
+  .app-fit #game-dock { grid-area: hand; padding: 8px 12px; overflow: hidden; }
+  .app-fit #hand-area > strong, .app-fit .hand-hint { white-space: nowrap; }
+  .app-fit .hand-cards { flex-wrap: nowrap; gap: 0; margin-top: 2px; padding: 7px 5px; }
+  .app-fit .hand-card-btn { flex: none; width: calc(78px * var(--hz)); height: calc(92px * var(--hz)); }
+  .app-fit .hand-card-btn + .hand-card-btn { margin-left: var(--fan); }
+  .app-fit .hand-art svg { width: calc(46px * var(--hz)); height: calc(46px * var(--hz)); }
+  .app-fit .hand-name { font-size: calc(11.5px * var(--hz)); }
+  .app-fit .fan .hand-count { right: auto; left: -5px; }
+  .app-fit #turn-box { padding: 10px 12px; }
+  .app-fit #turn-box h2 { margin-bottom: 8px; }
+  .app-tall #turn-box h2 { display: none; }
+  .app-top #table-center { display: block; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+  .app-piles { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; font-weight: 700; }
+  .app-tall #last-events { display: block; height: 40px; margin-bottom: 8px; padding: 3px 12px; overflow: hidden; border-radius: 8px; background: #fff; color: var(--muted); font-size: 12px; line-height: 17px; }
+  .app-tall #last-events div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .app-tall #last-events div:first-child { color: var(--ink); font-weight: 700; }
+  /* Når du skal vælge hos modstanderne, bliver alle plader lige store */
+  .app-aim #opponents-area { display: contents; }
+  .app-aim.app-wide .game-layout { grid-template: repeat(var(--aim-row), minmax(0, 1fr)) / minmax(0, 1fr) minmax(0, 1fr) var(--side-w); }
+  .app-aim.app-wide .game-layout > div:last-child { grid-area: 1 / 3 / -1; }
+  .app-aim.app-tall .game-layout { grid-template: auto repeat(var(--aim-row), minmax(0, 1fr)) var(--dock-h) / minmax(0, 1fr) minmax(0, 1fr); }
+  .app-aim.app-tall #score-track { grid-area: 1 / 1 / auto / span 2; }
+  .app-aim.app-tall #turn-box { grid-area: calc(var(--aim-row) + 2) / 1 / auto / span 2; }
+  .app-aim #human-board-area { grid-area: auto; }
+  .app-aim #game-dock, .app-aim .order-status, .app-aim .mine-line, .app-aim #human-board-area .lg { display: none; }
+  .app-aim #human-board-area .sm { display: inline; }
+  .app-aim .mini-row-pill.big { height: auto; flex: 1 1 0; flex-wrap: nowrap; max-height: 84px; min-height: 0; padding: 2px 6px; }
+  .app-aim .mini-row-pill.big > .mini-ings { flex: none; gap: 5px; }
+  .app-aim .mini-row-pill.big > .mini-ings .mini-ing { flex: none; width: var(--mi); max-width: none; height: var(--mi); }
   /* Onlinerum */
   #room { --c: var(--green); width: min(94vw, 480px); max-height: 94vh; }
   #room p { margin: 10px 0; font-size: 14.5px; line-height: 1.45; }
@@ -1651,7 +1752,9 @@
   .info-dlg { width: min(92vw, 420px); max-height: 85vh; overflow-y: auto; padding: 18px; border: 0; border-top: 6px solid var(--c, #444); border-radius: 12px; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
   .info-dlg::backdrop { background: rgba(0,0,0,.5); }
   #message { --c: var(--gold); }
-  :is(#card-help, #message) .help-head { display: flex; align-items: center; gap: 14px; }
+  #message, #whats-new { width: fit-content; min-width: min(92vw, 300px); max-width: min(92vw, 420px); }
+  #message, #card-help, #whats-new h3 { text-align: center; }
+  :is(#card-help, #message) .help-head { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   :is(#card-help, #message) .help-head svg { display: block; flex: none; width: 72px; height: 72px; }
   .info-dlg h3 { margin: 0; font-size: 18px; line-height: 1.2; }
   #card-help .help-cat { font-size: 12.5px; color: var(--muted); }
@@ -1882,11 +1985,16 @@
   .modal-card {
     background: #fff;
     border-radius: 10px;
+    box-sizing: border-box;
+    width: fit-content; /* boksen er ikke større end sit indhold */
+    min-width: min(100%, 300px);
     max-width: 520px;
-    width: 100%;
-    padding: 18px;
+    padding: 18px 22px;
+    text-align: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   }
+  #modal-notes ul, .result-row, #card-help p { text-align: left; }
+  #modal-actions > .btn { min-width: 110px; min-height: 40px; font-size: 14px; }
 
   /* =====================================================================
      PRINT MEDIA RULES - ONLY PRINT THE GENERATED A4 SHEETS AT 100% SCALE
@@ -2186,7 +2294,7 @@
     .order-pick.real { --k: .8; }
     /* Valg vises som panel fra bunden */
     .modal-backdrop { align-items: flex-end; padding: 0; }
-    .modal-card { max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
+    .modal-card { width: 100%; max-width: none; max-height: 82vh; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
     #modal-actions { flex-direction: column; flex-wrap: nowrap !important; }
     #modal-actions .btn { width: 100%; min-height: 48px; font-size: 14.5px; }
   }
@@ -2676,7 +2784,7 @@
     <div id="modal-notes" role="status"></div>
     <h3 id="modal-title" style="margin-top:0; color:var(--green);">Vælg mål</h3>
     <div id="modal-body" style="margin:12px 0;"></div>
-    <div id="modal-actions" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;"></div>
+    <div id="modal-actions" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
   </div>
 </div>
 
@@ -3569,6 +3677,8 @@ const I18N_ROWS = [
   ["Når spillet ligner det printede, er de felter, du kan lægge på, nu grønne. Kun kort, der er lagt, har farver.", "När spelet ser ut som det utskrivna är rutorna du kan lägga på nu gröna. Bara kort som är lagda har färg.", "Når spillet ligner det utskrevne, er feltene du kan legge på, nå grønne. Bare kort som er lagt, har farger.", "Kun peli näyttää tulostetulta, ruudut, joihin voit pelata kortin, ovat nyt vihreitä. Vain pelatuilla korteilla on värit.", "When the game looks like the printed one, the spaces you can play on are now green. Only cards that have been played are in colour."],
   ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."],
   ["Siden åbner hurtigere og henter færre billeder.", "Sidan öppnas snabbare och hämtar färre bilder.", "Siden åpnes raskere og henter færre bilder.", "Sivu avautuu nopeammin ja lataa vähemmän kuvia.", "The page opens faster and downloads fewer images."],
+  ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil.", "Skärmspelet får nu plats på en skärm på iPad och dator med samma placering som det utskrivna spelet.", "Skjermspillet får nå plass på én skjerm på iPad og datamaskin med samme plassering som det utskrevne spillet.", "Näyttöpeli mahtuu nyt yhdelle näytölle iPadilla ja tietokoneella, ja asettelu on sama kuin tulostetussa pelissä.", "The screen game now fits on one screen on iPad and computer, with the same layout as the printed game."],
+  ["Ovnene er nu tegnet i skærmspillet. Tryk på ovnen, når rækken er fyldt.", "Ugnarna är nu ritade i skärmspelet. Tryck på ugnen när raden är full.", "Ovnene er nå tegnet i skjermspillet. Trykk på ovnen når raden er full.", "Uunit on nyt piirretty näyttöpeliin. Napauta uunia, kun rivi on täynnä.", "The ovens are now drawn in the screen game. Tap the oven when the row is full."],
   // Feedbackark
   ["Feedbackark", "Feedbackblad", "Tilbakemeldingsark", "Palautelomake", "Feedback sheet"],
   ["Til at teste spillet med andre. Print 1 ark pr. spil, og lad en, der ikke spiller med, udfylde det. Arket passer til den udgave, du har valgt.", "För att testa spelet med andra. Skriv ut 1 blad per spel och låt någon som inte spelar fylla i det. Bladet passar den utgåva du har valt.", "For å teste spillet med andre. Skriv ut 1 ark per spill, og la en som ikke spiller, fylle det ut. Arket passer til utgaven du har valgt.", "Pelin testaamiseen muiden kanssa. Tulosta 1 lomake peliä kohti, ja anna jonkun, joka ei pelaa, täyttää se. Lomake sopii valitsemaasi versioon.", "For testing the game with others. Print 1 sheet per game and let someone who isn't playing fill it in. The sheet fits the edition you have chosen."],
@@ -3612,6 +3722,8 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil.", "Ovnene er nu tegnet i skærmspillet. Tryk på ovnen, når rækken er fyldt."] }, // dialogboksene er centreret og ikke større end deres indhold, og kortene på hånden fylder højden ud
+  { v: "2.43.2", items: [] }, // menuen Nyt spil og visning går ikke længere ud over skærmens venstre kant på iPad
   { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
   { v: "2.43.0", items: ["Skal du teste spillet med andre? Print et feedbackark under Kort og print."] },
   { v: "2.42.1", items: ["Siden åbner hurtigere og henter færre billeder."] },
@@ -8534,7 +8646,7 @@ function showResults() {
   }));
 
   const rows = ranked.map((r, idx) =>
-    `<div style="padding:8px; border-bottom:1px solid #eee;">
+    `<div class="result-row" style="padding:8px; border-bottom:1px solid #eee;">
       <strong>#${ranked.findIndex(x => sameRank(x, r)) + 1} ${r.name}: ${r.hearts} ❤</strong> ${L("({0} kager)", r.cookies)}<br>
       <span style="font-size:12px; color:#666;">${G.sheet ? L("Bagt: {0}", r.list) : L("I kagedåsen: {0}", r.list)}</span>${r.order ? `<br><span style="font-size:12px; font-weight:700;">📜 ${r.order}</span>` : ''}
     </div>`
@@ -9007,6 +9119,22 @@ function filledSlotHTML(val, cls, onclick) {
 function emptySlotHTML(req, cls, onclick, label) {
   return slotHTML(req, cls, '', onclick, label || L("Mangler {0}", { c: req }));
 }
+// Ovnen i skærmspillet: ure som på pladen, og ovenpå den bagetid, der er tilbage, eller en hængelås
+function ovenArtHTML(o, cid) {
+  const n = o.oven[cid];
+  return getCardSVG(`OVN_${Math.min(G.clocks[cid], 6)}`, false)
+    + (n > 0 ? `<span class="oven-left">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : o.lock[cid] ? '<span class="oven-left lock">🔒</span>' : '');
+}
+const ovenLabel = (o, cid) => o.oven[cid] > 0 ? L("🔥 I ovnen: {0} ur", o.oven[cid]) : o.lock[cid] ? L("Ovnen er låst") : ovenText(cid);
+function ovenSlotHTML(o, cid) {
+  if (prefs.board === 'text') return '';
+  const T = G.target, free = !T && canActNow(), lock = o.lock[cid] && !o.oven[cid];
+  const [fn, label] = T && targetAction('row', o, cid) ? [`hitTarget('row', ${o.id}, '${cid}')`, ovenLabel(o, cid)]
+    : free && lock && unlockPairs(o).length ? [`humanUnlockOven('${cid}')`, L("🔒 Låst – Lås op (2 ens)")]
+    : free && !lock && !o.oven[cid] && !o.stuck[cid] && o.rows[cid].every(v => v !== null) ? [`humanStartRowOven('${cid}', false)`, ovenButtonText(cid)] : ['', ovenLabel(o, cid)];
+  const tag = fn ? 'button' : 'div';
+  return `<${tag} class="ui-slot icon ui-oven ${lock ? 'locked' : ''} ${fn ? T ? 'tgt' : 'hint-slot' : ''}" ${lock ? 'data-card="SPRÆNGT_SIKRING"' : ''} ${fn ? `type="button" onclick="${fn}"` : 'role="img"'} aria-label="${label}" title="${label}"><span class="slot-art">${ovenArtHTML(o, cid)}</span></${tag}>`;
+}
 function ovenText(cid) { return G.clocks[cid] === 0 ? L("Færdig straks") : L("Ovn ({0} ur)", G.clocks[cid]); }
 const logEntry = l => mySeat in l.mine ? l.mine[mySeat] : l.all; // det, spilleren her på skærmen må se
 const visibleLogs = () => G.logs.filter(logEntry).slice(0, 80);
@@ -9103,7 +9231,75 @@ function morph(el, html) {
 // Hele bordet på én skærm (iPad og computer): regn ud, hvor stor din plade kan være, så intet dækker noget andet
 const SHEET = 297 / 209.5;
 let fitMode = '';
+// Hvor meget plads er der til kortene i vinduet med din hånd? null, når hånden er skjult
+function handRoom(tab) {
+  const dock = document.getElementById('game-dock'), cards = tab.querySelector('.hand-cards');
+  if (!dock.offsetHeight) return null;
+  const top = cards.getBoundingClientRect().top - dock.getBoundingClientRect().top;
+  return { cards, count: Math.max(1, cards.querySelectorAll('.hand-card-btn').length), free: cards.clientWidth - 12, high: dock.clientHeight - top - 15 };
+}
+// Skærmspillet med samme placering som det printede. Højderne afhænger kun af skærmen, så intet flytter sig undervejs
+const FIT_CLASSES = ['aligned', 'tight', 'no-hand', 'no-piles', 'no-log', 'sheets-row', 'mid-wide'];
+function fitApp(on) {
+  const tab = document.getElementById('tab-play'), bar = document.querySelector('.game-top-bar'), header = document.querySelector('.app-header');
+  const layout = tab.querySelector('.game-layout'), track = document.getElementById('score-track'), vw = window.innerWidth, vh = window.innerHeight;
+  const tall = vw < Math.max(vh * 1.1, 960), aim = on && !!G.target && !G.target.own;
+  const show = mode => {
+    fitMode = mode && 'app';
+    const top = mode === 'wide' && vw >= 1120, has = { 'app-fit': mode, 'app-wide': mode === 'wide', 'app-tall': mode === 'tall', 'app-top': top, 'app-aim': mode && aim };
+    if (!mode) tab.classList.remove('app-opp2', 'app-stack');
+    Object.keys(has).forEach(c => tab.classList.toggle(c, !!has[c]));
+    document.body.classList.toggle('fit-page', !!mode);
+    if (top && bar.parentElement !== header) header.querySelector('.nav-tabs').before(bar);
+    if (!top && bar.parentElement !== tab) tab.prepend(bar);
+    // Pointbanen står til højre som det printede scoreboard, ellers øverst
+    if (mode === 'wide' && track.parentElement !== layout.lastElementChild) document.getElementById('turn-box').after(track);
+    if (mode !== 'wide' && track.parentElement !== layout.firstElementChild) layout.firstElementChild.prepend(track);
+  };
+  if (!on) { if (tab.classList.contains('app-fit')) show(''); return; }
+  tab.classList.remove('t-fit', 'fit-wide', 'fit-side', 'fit-tall', 'fit-aim', ...FIT_CLASSES); // rester fra det printede spil
+  show(tall ? 'tall' : 'wide');
+  const css = (k, v) => tab.style.setProperty(k, Math.floor(v) + 'px'), n = G.players.length - 1, gap = 10;
+  const W = layout.clientWidth, H = vh - (layout.getBoundingClientRect().top + window.scrollY) - 10;
+  const opp = Math.max(262, Math.min(370, W * .26)), side = Math.max(230, Math.min(330, W * .22)), cap = Math.max(.8, Math.min(1.3, H / 640));
+  const dockH = Math.ceil(92 * cap + 56), rows = Math.ceil((n + 1) / 2), top = tall && !track.hidden ? 62 + gap : 0;
+  const text = prefs.board !== 'icons';
+  // I højkant står modstandernes ingredienser under kagens navn, når der er højde til det
+  const two = tall && !aim && H > 880, oppTall = Math.min(two ? 34 : 24, ((W - gap * (n - 1)) / n - (two ? 50 : 140)) / 7 - 2);
+  const oppH = tall ? 4 * (oppTall + (two ? 27 : 9)) + 40 : 0;
+  tab.classList.toggle('app-opp2', two);
+  // Din plade: bredde og højde, og derfra felternes mål
+  const cellH = (H - top - (tall ? dockH + gap : 0) - gap * (rows - 1)) / rows, cellW = tall ? (W - gap) / 2 : (W - side - 2 * gap) / 2;
+  const meH = aim ? cellH : H - dockH - gap - (tall ? top + oppH + gap : 0), meW = aim ? cellW : tall ? W : W - opp - side - 2 * gap;
+  if (meH < 225 || meW < 330) { show(''); return; }
+  css('--fit-h', H); css('--dock-h', dockH); css('--opp-col', opp); css('--side-w', side);
+  tab.style.setProperty('--opps', n); tab.style.setProperty('--aim-row', rows);
+  const order = aim ? 0 : tab.querySelector('.order-status'), rowH = (meH - 22 - 28 - (order ? order.offsetHeight + 6 : 0) - 18) / 4;
+  const name = Math.max(92, Math.min(130, meW * .17)), act = Math.max(84, Math.min(190, meW * .21));
+  const stack = Math.min(170, rowH) >= (text && !aim ? 70 : 86) || (aim && rowH >= 50);
+  tab.classList.toggle('app-stack', stack);
+  const cells = prefs.board === 'text' ? 6 : 7; // den længste opskrift og dens ovn
+  const slot = Math.min(130, (meW - 28 - 18 - (stack ? 0 : name + act + 10)) / cells - 6), label = text && !aim ? 15 : 0;
+  css('--name-w', name); css('--slot-w', slot); css('--slot-i', Math.max(16, Math.min(slot - 8, Math.min(170, rowH) - (stack ? 48 : 20) - label, 110)));
+  // Modstandernes små felter: så store, som der er plads til ved siden af det længste kagenavn og en hængelås
+  const oW = aim ? cellW : tall ? (W - gap * (n - 1)) / n : opp, oH = aim ? cellH : (H - gap * (n - 1)) / n, between = aim ? 5 : 2;
+  const names = [...tab.querySelectorAll('.opp-panel .mini-name')].slice(0, COOKIE_DEFS.length);
+  const wide = Math.min(...names.map((el, i) => (oW - 36 - el.scrollWidth - 22) / (COOKIE_DEFS[i].reqs.length + 1) - between));
+  const mi = tall && !aim ? oppTall : Math.min(wide, (oH - 48) / 4 - 8, aim ? 62 : 44);
+  css('--mi', Math.max(14, mi));
+  // Kortene på hånden fylder hele højden. Er der mange, overlapper de først lidt og bliver så mindre
+  const hand = handRoom(tab);
+  if (!hand) return;
+  const { cards, count, free, high } = hand;
+  const hz = Math.max(.6, Math.min(1.7, high / 92, free / (78 * (1 + (count - 1) * .82)))), w = 78 * hz, fan = count > 1 ? Math.min(8, (free - w * count) / (count - 1)) : 0;
+  tab.style.setProperty('--hz', hz.toFixed(3));
+  tab.style.setProperty('--fan', fan.toFixed(1) + 'px');
+  cards.classList.toggle('fan', fan < 0);
+}
 function fitLayout() {
+  const play = !!G && document.getElementById('tab-play').classList.contains('active') && !mobileMQ.matches;
+  fitApp(play && !tableLook());
+  if (play && !tableLook()) return;
   const tab = document.getElementById('tab-play'), bar = document.querySelector('.game-top-bar'), header = document.querySelector('.app-header');
   const vw = window.innerWidth, vh = window.innerHeight, on = !!G && tableLook() && tab.classList.contains('active') && !mobileMQ.matches;
   const css = (k, v) => tab.style.setProperty(k, typeof v === 'number' && k !== '--opps' && k !== '--hand-k' ? Math.floor(v) + 'px' : v);
@@ -9198,9 +9394,17 @@ function fitLayout() {
     css('--line', H - oppH - dockH - 2 * gap);
     tab.classList.add('aligned');
   }
-  // Mange kort på hånden overlapper som en vifte
-  const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = cards.clientWidth - 12, w = CARD_W * k + 6;
-  const fan = count > 1 ? Math.min(10, (free - w * count) / (count - 1)) : 0;
+  // Kortene på hånden fylder hele højden. Er der mange, overlapper de først som en vifte og bliver så mindre
+  const hand = handRoom(tab);
+  if (!hand) return;
+  const { cards, count, free, high: room } = hand;
+  if (fitMode !== 'side') k = Math.max(tall ? k * .8 : Math.min(k, room / CARD_H), Math.min(1.4, room / CARD_H, free / (CARD_W * (1 + (count - 1) * .72))));
+  else if (tab.classList.contains('aligned')) { // kortene står i flere rækker til højre
+    const fits = x => Math.ceil(count / Math.max(1, Math.floor((free + 8) / (CARD_W * x + 8)))) * (CARD_H * x + 8) - 8 <= room && CARD_W * x <= free;
+    for (let x = 1.2; x > k; x -= .02) if (fits(x)) { k = x; break; }
+  }
+  tab.style.setProperty('--hand-k', k.toFixed(3));
+  const w = CARD_W * k, fan = count > 1 ? Math.min(10, (free - w * count) / (count - 1)) : 0;
   tab.style.setProperty('--fan', fan.toFixed(1) + 'px');
   cards.classList.toggle('fan', fan < 0 && fitMode !== 'side');
 }
@@ -9280,7 +9484,7 @@ function renderGameUI() {
   document.getElementById('tab-play').classList.toggle('table-on', table);
   const advBonus = adventBonus();
   document.getElementById('play-status-badges').innerHTML = `
-    <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? L("(Advent +{0} kort)", advBonus) : ''}</span>
+    <span>📅 <span class="lg">${L("Dag:")}</span> <strong style="color:var(--accent);">${L("{0}. dec", G.day)}</strong> ${advBonus ? `<span class="adv">${L("(Advent +{0} kort)", advBonus)}</span>` : ''}</span>
     <span title="${L("Trækbunke: {0}", G.deck.length)}">🃏 <span class="lg">${L("Trækbunke: {0}", G.deck.length)}</span><span class="sm">${G.deck.length}</span></span>
     <span>♻️ ${L("Afkast: {0}", G.discard.length)}</span>
     ${netStatusHTML()}
@@ -9312,12 +9516,13 @@ function renderGameUI() {
     if (table) return oppPanel(o, active, tableBoardHTML(o, active));
     const rows = COOKIE_DEFS.map(ck => {
       const baking = o.oven[ck.id] > 0;
-      const lock = o.lock[ck.id] ? '<span title="' + L("Ovnen er låst") + '">🔒</span>' : o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
+      const lock = o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
       const oven = `<strong>🔥 ${L("Ovn: {0} ur", o.oven[ck.id])}${o.hof[ck.id] ? ' ★2x' : ''}</strong>`;
+      const mini = `<span class="mini-ing mini-oven has ${o.lock[ck.id] && !baking ? 'locked' : ''}" style="--c:#6e4726" ${o.lock[ck.id] && !baking ? 'data-card="SPRÆNGT_SIKRING"' : ''} role="img" aria-label="${ovenLabel(o, ck.id)}" title="${ovenLabel(o, ck.id)}">${ovenArtHTML(o, ck.id)}</span>`;
       const name = `<span class="mini-name">${ck.name} <span class="mini-hearts">${G.hearts[ck.id]}❤</span></span>`;
-      if (!active) return `<div class="mini-row-pill">${name}${baking ? oven : `<span class="mini-ings">${lock}${minis(o, ck)}</span>`}</div>`;
+      if (!active) return `<div class="mini-row-pill">${name}<span class="mini-ings">${baking ? oven : lock + minis(o, ck)}${mini}</span></div>`;
       const hit = targetAction('row', o, ck.id);
-      const inner = `${name}${baking ? oven : lock}${baking ? '' : `<span class="mini-ings">${minis(o, ck, true)}</span>`}
+      const inner = `${name}${baking ? oven : lock}<span class="mini-ings">${baking ? '' : minis(o, ck, true)}${mini}</span>
         ${hit && T.showMine ? `<span class="mine-line">${L("Dine:")} <span class="mini-ings">${minis(h, ck)}</span></span>` : ''}`;
       return hit
         ? `<button type="button" class="mini-row-pill big tgt" onclick="hitTarget('row', ${o.id}, '${ck.id}')">${inner}</button>`
@@ -9377,7 +9582,7 @@ function renderGameUI() {
       rightBtn = `<span style="margin-left:auto; font-size:12px; color:var(--muted);">${ovenText(ck.id)}</span>`;
     }
 
-    return boardRowHTML(ck, slots, rightBtn, h.stuck[ck.id]);
+    return boardRowHTML(ck, slots + ovenSlotHTML(h, ck.id), rightBtn, h.stuck[ck.id]);
   }).join('');
 
   const firstCard = mandatoryCard(h); // Pakkeleg låser resten af hånden
@@ -9470,7 +9675,10 @@ function renderGameUI() {
     renderTableCenter();
     fillFaces(document.getElementById('tab-play'));
     fitTable();
-  } else fitLayout();
+  } else {
+    document.getElementById('table-center').innerHTML = `<div class="app-piles"><span>🃏 ${L("Trækbunke: {0}", G.deck.length)}</span><span>♻️ ${L("Afkast: {0}", G.discard.length)}</span></div>`;
+    fitLayout();
+  }
   updateBox();
   pushSoon();
 }
