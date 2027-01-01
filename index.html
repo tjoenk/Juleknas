@@ -97,6 +97,11 @@
   [data-theme="rod"] :is(body, button, input, select, textarea) { font-family: Hotrodikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   [data-theme="rod"] .app-header { background: linear-gradient(135deg, #3d474f 0%, #171c20 100%); }
   [data-theme="rod"] .lang-bar { background: #171c20; }
+  @font-face { font-family: Opfinderikoner; src: url(assets/opf/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3A9, U+1F475, U+1F525, U+1F963, U+1F96B, U+1FA9E; }
+  [data-theme="opf"] { --accent: #a04f22; --accent-dark: #73340f; }
+  [data-theme="opf"] :is(body, button, input, select, textarea) { font-family: Opfinderikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  [data-theme="opf"] .app-header { background: linear-gradient(135deg, #5c3f60 0%, #2b1d30 100%); }
+  [data-theme="opf"] .lang-bar { background: #2b1d30; }
   .app-header #play-status-badges .adv { color: var(--ink); }
   html:not([data-lang="da"]) .theme-pref { display: none !important; }
   .theme-note { display: block; grid-column: 1 / -1; flex-basis: 100%; margin-top: 4px; color: var(--muted); }
@@ -2785,6 +2790,7 @@
               <button type="button" data-pref="theme" data-val="choko" onclick="setPref('theme', 'choko')"><span translate="no">Chokoladeriet</span></button>
               <button type="button" data-pref="theme" data-val="west" onclick="setPref('theme', 'west')"><span translate="no">Diligencen</span></button>
               <button type="button" data-pref="theme" data-val="rod" onclick="setPref('theme', 'rod')"><span translate="no">Hotrod</span></button>
+              <button type="button" data-pref="theme" data-val="opf" onclick="setPref('theme', 'opf')"><span translate="no">Opfinder</span></button>
             </span>
             <small class="theme-note" hidden>Samme regler, nye navne og tegninger. Gælder kun på skærmen. Print er stadig Juleknas.</small>
           </div>
@@ -2899,6 +2905,7 @@ const I18N_ROWS = [
   ["Nyt tema: Chokoladeriet. Lav flødeboller, marcipanbrød, fyldte chokolader og påskeæg, og lad dem størkne i køleskabet. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Chokoladeriet (chokladbutiken). Gör choklad och låt den stelna i kylskåpet. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Chokoladeriet (sjokoladebutikken). Lag sjokolade og la den stivne i kjøleskapet. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Chokoladeriet (suklaakauppa). Tee suklaata ja anna sen jähmettyä jääkaapissa. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Chokoladeriet (the chocolate shop). Make chocolates and let them set in the fridge. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Diligencen. Fragt post, penge, juveler og guld over prærien. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Diligencen. Frakta post, pengar, juveler och guld över prärien. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Diligencen. Frakt post, penger, juveler og gull over prærien. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Diligencen (postivaunut). Kuljeta postia, rahaa, jalokiviä ja kultaa preerian yli. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Diligencen (the stagecoach). Carry mail, money, jewels and gold across the prairie. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Hotrod. Saml dele hos skrothandleren, og byg gamle biler om til hotrods inden det store biltræf. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Hotrod. Samla delar hos skrothandlaren och bygg om gamla bilar till hotrods. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Hotrod. Samle deler hos skraphandleren og bygg gamle biler om til hotrods. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Hotrod. Kerää osia romukauppiaalta ja rakenna vanhoista autoista hotrodeja. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Hotrod. Collect parts at the scrapyard and turn old cars into hot rods. Choose it under ⚙️ in Play, in Danish only."],
+  ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Opfinder (uppfinnare). Samla kugghjul och kopparrör och bygg fantasifulla maskiner. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Opfinder (oppfinner). Samle tannhjul og kobberrør og bygg fantasifulle maskiner. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Opfinder (keksijä). Kerää hammasrattaita ja kupariputkia ja rakenna mielikuvituksellisia koneita. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Opfinder (the inventor). Collect cogs and copper pipes and build fanciful machines. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Køkkenhaven. Dyrk radiser, kartofler, tomater og græskar, og hold dræbersneglen ude. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Køkkenhaven (köksträdgården). Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Køkkenhaven (kjøkkenhagen). Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Køkkenhaven (kasvimaa). Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Køkkenhaven (the kitchen garden). Choose it under ⚙️ in Play, in Danish only."],
   ["Prøv temaet Murermester: samme spil, men du bygger en landsby. Vælg det under ⚙️ i Spil. Det findes kun på dansk og kun på skærmen.", "Prova temat Murermester: samma spel, men du bygger en by. Det finns bara på danska och bara på skärmen.", "Prøv temaet Murermester: samme spill, men du bygger en landsby. Det finnes bare på dansk og bare på skjermen.", "Kokeile Murermester-teemaa: sama peli, mutta rakennat kylän. Se on vain tanskaksi ja vain näytöllä.", "Try the Murermester theme: the same game, but you build a village. It is only in Danish and only on screen."],
   ["Når spillet begynder, ser du først din hånd og dine bestillinger, når du starter din tur. Så kan du vælge den bestilling, der passer til kortene.", "När spelet börjar ser du din hand och dina beställningar först när du börjar din tur. Då kan du välja den beställning som passar korten.", "Når spillet begynner, ser du hånden og bestillingene dine først når du starter turen din. Da kan du velge bestillingen som passer til kortene.", "Pelin alussa näet kätesi ja tilauksesi vasta, kun aloitat vuorosi. Silloin voit valita kortteihisi sopivan tilauksen.", "When the game begins, you see your hand and your orders only when you start your turn. Then you can choose the order that suits your cards."],
@@ -3813,6 +3820,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.55.0", items: ["Nyt tema: Opfinder. Saml tandhjul, kobberrør og lynflasker, og byg fantasifulde maskiner til den store opvisning for kongen. Vælg det under ⚙️ i Spil, kun på dansk."] },
   { v: "2.54.0", items: ["Nyt tema: Hotrod. Saml dele hos skrothandleren, og byg gamle biler om til hotrods inden det store biltræf. Vælg det under ⚙️ i Spil, kun på dansk."] },
   { v: "2.53.0", items: ["Nyt tema: Diligencen. Fragt post, penge, juveler og guld over prærien. Vælg det under ⚙️ i Spil, kun på dansk."] },
   { v: "2.52.0", items: ["Nyt tema: Chokoladeriet. Lav flødeboller, marcipanbrød, fyldte chokolader og påskeæg, og lad dem størkne i køleskabet. Vælg det under ⚙️ i Spil, kun på dansk."] },
@@ -5190,6 +5198,144 @@ const ROD_WORDS = [
   ["Forvekslede plader", "Forbyttede kasser"], ["Klistrede sider", "Oliespild"], ["klistret", "have oliespild"], ["Finskbrød", "Pickupper"],
   ["🍪", "🚗"], ["🎄", "🏁"], ["🎅", "🏁"]
 ];
+const OPF_TEXT = {
+  ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
+  "Juleknas – kortspil til print og computer": "Opfinder – et tema til Juleknas",
+  // Dele og biler
+  "MEL": "TANDHJUL", "SUKKER": "KOBBERRØR", "SMØR": "DAMPKEDEL", "MANDLER": "FJEDRE", "KRYDDERI": "PROPEL", "ÆG": "LYNFLASKE",
+  "Mel": "Tandhjul", "Sukker": "Kobberrør", "Smør": "Damp­kedel", "Mandler": "Fjedre", "Krydderi": "Propel", "Æg": "Lynflaske",
+  "Pebernødder": "Mekaniske fugle", "Finskbrød": "Dampvogne", "Vaniljekranse": "Tidsmaskiner", "Brunkager": "Luftskibe",
+  "Ingredienser": "Dele", "Ingrediens": "Del",
+  // Kort
+  "BEDSTE": "PROFESSOR", "BEDSTES HJÆLP": "PROFESSOREN", "Bedstes hjælp": "Profes- soren",
+  "VARMLUFT": "GENIAL IDÉ", "Varmluft": "Genial idé", "TURBO-BAGNING": "FULD DAMP", "Turbo": "Fuld damp",
+  "DØREN ER LUKKET!": "MEKANISK VAGTHUND", "Døren er lukket": "Meka­nisk hund", "RISENGRØD PÅ LOFTET": "SPEJLMASKINE", "Risengrød": "Spejl- maskine",
+  "PAKKELEG": "RØRPOST", "Pakkeleg": "Rørpost", "KGL. HOFLEVERANDØR": "KONGELIGT PATENT", "Kgl. Hoflev.": "Patent",
+  "NISSEN STJÆLER": "SPIONEN STJÆLER", "Nissen stjæler": "Spionen stjæler", "NISSEN ÅBNER OVNEN": "FORKERT MÅL", "Nissen åbner": "Forkert mål",
+  "ROD I OPSKRIFTEN": "ROD I TEGNINGERNE", "Rod i opskr.": "Rod i tegninger", "LOMMETYV-NISSEN": "MEKANISK ABE", "Lommetyv": "Meka­nisk abe",
+  "BRÆNDT PÅ!": "EKSPLOSION!", "Brændt på": "Eksplo- sion", "SPRÆNGT SIKRING": "LYSET GÅR UD", "Sprængt sikring": "Lyset går ud",
+  "KLISTREDE SIDER": "BLÆKKLAT", "Klistrede sider": "Blækklat", "FORVEKSLEDE PLADER": "FORBYTTEDE TEGNINGER", "Forveksl. plader": "Forbyttede tegninger",
+  // Bestillinger
+  "Bedstes kagefad": "Akademiet", "Slottet": "Kongen", "Julefrokosten": "Teatret", "Borgmesteren": "Borgmesteren", "Nissens natmad": "Natteravnen",
+  "Kirkebasaren": "Observatoriet", "Luciaoptoget": "Ballonklubben", "Naboens kaffebord": "Grevinden", "Farfars favorit": "Urmagerlauget", "Skoleklassen": "Skoleklassen",
+  // Kalender
+  "JULEAFTEN": "OPVISNING", "ADVENT": "POSTDAG", "Adventskalender": "Logbog", "(Advent +{0} kort)": "(Postdag +{0} kort)",
+  "🎅 Det er 24. december! Alle får én sidste tur.": "🎩 Det er den store opvisning! Alle får én sidste tur.",
+  "Adventssøndage & Juleaften (24. dec.)": "Postdage & opvisning (dag 24)", "Adventsdag": "Postdag", "Adventsdage": "Postdage", "Adventsbonus (+kort):": "Postdag (+kort):",
+  "Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.": "Ballonen kommer med nye dele: Alle trækker ekstra kort i den runde, hvor brikken står på en postdag.",
+  "Juleaften: sådan slutter spillet": "Opvisningen: sådan slutter spillet", "Juleaften": "Biltræf",
+  "🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!": "🏆 OPVISNINGEN ER SLUT! Vinder: {0} med {1} ❤ ({2} maskiner)!",
+  "🎄 Pointene afsløres – Juleaften!": "🎩 Pointene afsløres til opvisningen!", "🎄 Kagedåserne åbnes – Juleaften!": "🎩 Kufferterne åbnes til opvisningen!",
+  // Garage og byggetid
+  "Ovnen": "Arbejdsbænken", "Ovnen er låst": "Lyset er gået ud", "Din ovn låses": "Lyset går ud ved din arbejdsbænk", "Ovn: {0} ur": "{0} byggedage", "Ovn ({0} ur)": "Arbejdsbænk ({0} byggedage)", "Færdig straks": "Færdig straks",
+  "🔥 I ovnen: {0} ur": "🔥 På arbejdsbænken: {0} byggedage", "🔥 I ovnen: {0} ur – vælg": "🔥 På arbejdsbænken: {0} byggedage – vælg", "🔥 Sæt i ovn ({0} ur)": "🔥 Byg maskinen ({0} byggedage)", "🍪 Bag færdig nu": "⚙️ Byg færdig nu",
+  "🔒 Låst": "🔒 Lyset er ude", "🔒 Låst – Lås op (2 ens)": "🔒 Lyset er ude – tænd igen (2 ens)", "👑 + Hofleverandør": "👑 + Patent",
+  "Lås en tom ovn. Låses op med 2 ens ingredienskort.": "Sluk lyset ved en tom arbejdsbænk. Tændes igen med 2 ens dele.",
+  "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Sluk lyset ved en andens tomme arbejdsbænk. Rækken kan stadig fyldes, men maskinen kan ikke bygges. Ejeren tænder lyset igen i sin egen tur med 2 ens dele fra hånd eller plade. Kortet ligger på arbejdsbænken, til der er betalt, og kasseres så.",
+  "Tryk på den kage, hvis ovn skal låses.": "Tryk på den maskine, hvor lyset skal gå ud.", "Ingen ledige tomme ovne hos modstanderne.": "Ingen ledige, tomme arbejdsbænke hos modstanderne.",
+  "Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned.": "Opdager ingen det, sker der intet, ud over at byggedagene ikke blev talt ned.",
+  "Brug ovnen": "Brug arbejdsbænken", "Tryk på en kage i din ovn.": "Tryk på en maskine på din arbejdsbænk.", "Tryk på den kage i din ovn, der skal bages hurtigere.": "Tryk på den maskine på din arbejdsbænk, der skal bygges hurtigere.",
+  "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du bygge. Rækkens kort bliver kasseret, så pladsen er fri igen.",
+  // Oliespild
+  "Opskriften klistrer": "Der er spildt blæk", "🍯 Klistret": "🍯 Blækklat", "🍯 Klistret – få fri (1 ingrediens)": "🍯 Blækklat – tør af (1 del)", "Opskriften er klistret sammen": "Der er spildt blæk på tegningen",
+  "Du kan få opskriften fri, når du har trukket kort i din tur.": "Du kan tørre blækket op, når du har trukket kort i din tur.", "Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.": "Du skal have 1 af disse på hånden eller pladen for at tørre blækket op: {0}.",
+  "klistre siderne sammen i din opskrift på <strong>{3}</strong>": "spilde blæk på din tegning til <strong>{3}</strong>", "Du klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "Du spildte blæk på {1}s tegning til <strong>{3}</strong>.",
+  "<strong>{0}</strong> klistrede din opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> spildte blæk på din tegning til <strong>{3}</strong>.", "<strong>{0}</strong> klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> spildte blæk på {1}s tegning til <strong>{3}</strong>.",
+  "Tryk på den opskrift, der skal klistres sammen.": "Tryk på den tegning, der skal have blæk på.", "Ingen modstandere har en opskrift, der kan klistres sammen.": "Ingen modstandere har en tegning, du kan spilde blæk på.", "den opskrift, der skal klistres sammen": "den tegning, der skal have blæk på",
+  "En opskrift kan ikke være låst og klistret på samme tid.": "En tegning kan ikke mangle lys og have en blækklat på samme tid.",
+  // Røg i garagen
+  "Røg i køkkenet!": "Overtryk!", "Røg i køkkenet hos en modstander!": "Overtryk hos en modstander!", "🔥 Råb \"RØG I KØKKENET!\"": "🔥 Råb \"OVERTRYK!\"",
+  "💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!": "💨 {0} rakte ud efter trækbunken uden at tjekke sin arbejdsbænk!",
+  "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 OVERTRYK! {0} glemte at tjekke arbejdsbænken, og {1} sprang i luften!",
+  "🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!": "🔥 {0} råbte OVERTRYK! {1} sprang i luften hos {2}!",
+  "🔥 RØG I KØKKENET! Du glemte at tjekke ovnen før korttræk – dine {0} brændte på!": "🔥 OVERTRYK! Du glemte at tjekke arbejdsbænken før korttræk – dine {0} sprang i luften!",
+  "🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!": "🔥 DU RÅBTE OVERTRYK! {0}s {1} sprang i luften!",
+  "🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!": "🔥 Overtryk hos {0}! Byggedagene på {1} blev liggende!",
+  "Få drillekort og ingen røg i køkkenet.": "Få drillekort og intet overtryk.", "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og farligt overtryk.",
+  // Hændelser
+  "Kagen brænder på": "Maskinen springer i luften", "den kage, der skal brænde på": "den maskine, der skal springe i luften",
+  "🍪 Du bagte {0} færdig: +{1} ❤": "⚙️ Du byggede {0} færdig: +{1} ❤", "🍪 {2} bagte {0} færdig: +{1} ❤": "⚙️ {2} byggede {0} færdig: +{1} ❤",
+  "🍪 Du bagte {0} færdig og lagde {1} opskriftskort i din kagedåse!": "⚙️ Du byggede {0} færdig og lagde {1} maskinkort i din kuffert!", "🍪 {2} bagte {0} færdig og lagde {1} opskriftskort i sin kagedåse!": "⚙️ {2} byggede {0} færdig og lagde {1} maskinkort i sin kuffert!",
+  "lægge 1 ekstra bagetid på dine <strong>{3}</strong>": "måle forkert på dine <strong>{3}</strong>", "Du lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "Du målte forkert på {1}s <strong>{3}</strong>: +1 byggedag.", "<strong>{0}</strong> lagde 1 ekstra bagetid på dine <strong>{3}</strong>.": "<strong>{0}</strong> målte forkert på dine <strong>{3}</strong>: +1 byggedag.", "<strong>{0}</strong> lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "<strong>{0}</strong> målte forkert på {1}s <strong>{3}</strong>: +1 byggedag.",
+  "brænde dine <strong>{3}</strong> i ovnen": "få dine <strong>{3}</strong> til at springe i luften",
+  "Du brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "Du fik {1}s <strong>{3}</strong> til at springe i luften.", "<strong>{0}</strong> brændte dine <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> fik dine <strong>{3}</strong> til at springe i luften.", "<strong>{0}</strong> brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> fik {1}s <strong>{3}</strong> til at springe i luften.",
+  "Risengrød på loftet!": "Spejlmaskine!", "🥣 {0} spillede Risengrød på loftet mod {1}!": "🪞 {0} spejlede {1} tilbage!", "🥣 {0} stoppede {1} med Risengrød.": "🪞 {0} stoppede {1} med Spejlmaskine.",
+  "Hvornår bruges Døren og Risengrød?": "Hvornår bruges Mekanisk vagthund og Spejlmaskine?", "Kun mod Brændt på, Forvekslede plader og Sprængt sikring": "Kun mod Eksplosion, Forbyttede tegninger og Lyset går ud",
+  "👵 Du lagde Bedstes hjælp på {0}.": "👵 Professoren hjælper dig med dine {0}.", "👵 {0} brugte Bedstes hjælp på {1}.": "👵 Professoren hjælper {0} med {1}.",
+  "Luk døren": "Slip hunden løs",
+  // Kortenes tekster
+  "+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!": "+1 byggedag. Færdig før dag 24: Maskinen tæller dobbelt!", "+1 bagetid. Færdig før 24. dec.: Tag 2 opskriftskort!": "+1 byggedag. Færdig før dag 24: Tag 2 maskinkort!",
+  "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du sætter en maskine på arbejdsbænken, højst 1 pr. maskine. Giver 1 ekstra byggedag, men maskinen tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
+  "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Patent', når en række på din plade er fuld!",
+  // Velkomst og regler
+  "Velkommen til Juleknas!": "Velkommen til Opfinder!", "Du er inviteret til Juleknas!": "Du er inviteret til Opfinder!",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Spionen lurer, og han har set dine tandhjul. Opfinder er et kortspil for 2–4 spillere, hvor I samler dele, bygger fantasifulde maskiner og driller hinanden frem til den store opvisning for kongen. Den med flest ❤ vinder.",
+  "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Urmager. Det har færre slags kort og intet overtryk, så du lærer hurtigt at bygge. Bagefter er du klar til det fulde Opfinder.",
+  "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml dele, og byg fantasifulde maskiner. Hver maskine giver ❤, og den med flest ❤ til opvisningen vinder. Men pas på: Spionen lurer.",
+  "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml dele, byg fantasifulde maskiner, og dril de andre frem til den store opvisning. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
+  "Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.": "Byg så mange fantasifulde maskiner, du kan. Hver færdig maskine giver ❤. Flest ❤ til opvisningen vinder.",
+  "Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.": "Saml dele, byg fantasifulde maskiner, og få dem færdige inden den store opvisning for kongen. Spionen stjæler fra din plade, og nogen har målt forkert. Slip vagthunden løs, få Professoren til at hjælpe, og håb på en genial idé. Og pas på, hvad du får med Rørpost. Til opvisningen vinder den med flest ❤.",
+  "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.": "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Til opvisningen viser alle deres bestilling. Har du bygget alle maskinerne på den, får du dens ❤. Ellers sker der ikke noget.",
+  "Du får 2 bestillinger, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.": "Du får 2 bestillinger, før spillet starter, og beholder 1. Bygger du alle maskinerne på den, før opvisningen er slut, får du dens ❤.",
+  "Den, der sidst har bagt småkager, begynder. Turen går til venstre.": "Den, der sidst har opfundet noget, begynder. Turen går til venstre.",
+  "Nissen er sulten. Og han har set dine småkager.": "Spionen lurer. Og han har set dine tandhjul.", "Nogen ved dette bord har tænkt sig at brænde dine kager på.": "Nogen ved dette bord har tænkt sig at sprænge dit luftskib i luften.",
+  "Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.": "Der dufter af damp og varmt messing, stearinlysene er tændt, og alle smiler lidt for venligt. Dampkedlen forsvinder, så snart du vender ryggen til. Lyset går ud uden forklaring. Nogen giver spionen skylden. Nogen har blæk på fingrene.",
+  "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og inde fra værkstedet lyder en ganske svag tikken.",
+  // Øvelsen
+  "Bag kagen": "Byg maskinen", "Bag dine første kager": "Byg dine første maskiner", "Bag": "Byg",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Mekaniske fugle kræver tandhjul, kobberrør og propel. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Lynflasken passer ikke i Mekaniske fugle, så den bliver på hånden. Vælg et andet kort.",
+  "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og maskinen kan bygges. Lynflasken passer ikke her, så den gemmer du på hånden.",
+  "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Mekaniske fugle har ingen byggedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
+  "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Dampvogne har 1 byggedag og skal stå på arbejdsbænken til din næste tur. Du har alle dele, så gå i gang.",
+  "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at maskinen mangler 1 byggedag. Imens kan du ikke lægge nye kort på rækken.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine maskiner på arbejdsbænken. Nu er der 0 tilbage, og Dampvogne giver 3 ❤.",
+  "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Opfinder). På postdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
+  "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en dampkedel, og Bo har en. Spil Spionen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på dampkedlen på Bos plade.",
+  "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Dampkedlen er din! Den passer på din plade, så den bliver lagt med det samme.",
+  "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din dampkedel. Slip vagthunden løs!",
+  "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Spionen listede tomhændet hjem, og du beholder din dampkedel. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til opvisningen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første maskiner gav 5 ❤!",
+  // Eksemplet i reglerne
+  "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 byggedag tilbage. Alma fjerner den. Maskinen er færdig og giver {1} ❤, og rækken er fri igen.",
+  "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Kobberrør passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
+  "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager en dampkedel fra Bo. Den passer hos Alma og skal lægges.",
+  "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senere vil Freja stjæle Almas dampkedel. Alma spiller {0}, så spionen bliver stoppet. Begge kort kasseres.",
+  "Hofbager": "Hofopfinder", "Hurtige småkager": "Hurtige maskiner", "Årets bager": "Årets opfinder",
+  "Den låses op med 2 ens ingredienser.": "Lyset tændes igen med 2 ens dele.",
+  "Du kan låse ovnen op, når du har trukket kort i din tur.": "Du kan tænde lyset igen, når du har trukket kort i din tur.",
+  "Du skal have 2 ens ingredienskort (på hånden og/eller spillepladen) for at låse ovnen op.": "Du skal have 2 ens dele (på hånden og/eller spillepladen) for at tænde lyset igen.",
+  "🔓 Du låste ovnen til {0} op med 2 × {1}.": "🔓 Du tændte lyset ved {0} med 2 × {1}.",
+  "🔓 {0} låste sin ovn til {1} op.": "🔓 {0} tændte lyset ved sine {1}.",
+  "Vælg 1 <strong>{0}</strong> mere til at låse ovnen til {1} op.": "Vælg 1 <strong>{0}</strong> mere til at tænde lyset ved {1}.",
+  "Vælg 2 ens ingredienser, der skal låse ovnen til {1} op.": "Vælg 2 ens dele til at tænde lyset ved {1}.",
+  "låse din ovn til <strong>{3}</strong>": "slukke lyset ved dine <strong>{3}</strong>",
+  "Du låste {1}s ovn til <strong>{3}</strong>.": "Du slukkede lyset ved {1}s <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste din ovn til <strong>{3}</strong>.": "<strong>{0}</strong> slukkede lyset ved dine <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste {1}s ovn til <strong>{3}</strong>.": "<strong>{0}</strong> slukkede lyset ved {1}s <strong>{3}</strong>.",
+  "den kage, hvis ovn skal låses": "den maskine, hvor lyset skal gå ud"
+};
+const OPF_WORDS = [
+  ["noget Pakkeleg", "nogen Rørpost"],
+  ["låst ovn", "mørk arbejdsbænk"], ["låste ovne", "mørke arbejdsbænke"], ["ovnen ikke låst", "der er lys ved arbejdsbænken"], ["ovnen ikke er låst", "der er lys ved arbejdsbænken"], ["Røg i køkkenet", "Overtryk"],
+  ["Ved 0 bagetid", "Ved 0 byggedage"],
+  ["i ovnen den 24.", "på arbejdsbænken på dag 24"], ...UGE_WORDS.map(([from, to]) => [from, dayText(to)]),
+  ["på adventsdage", "på postdage"], ["på adventssøndage", "på postdage"], ["adventssøndage", "postdage"], ["adventsdage", "postdage"], ["fra adventsbonus", "fra posten"], ["adventsbonus", "fra posten"], ["adventskort", "postkort"],
+  ["til juleaften", "til opvisningen"], ["inden juleaften", "inden opvisningen"], ["juleaften", "til opvisningen"], ["inden jul", "inden opvisningen"],
+  ["den fulde Juleknas", "det fulde Opfinder"], ["Juleknas", "Opfinder"], ["Småknas", "Urmager"], ["julekager", "maskiner"], ["Hurtige småkager", "Hurtige maskiner"], ["småkager", "maskiner"], ["Låse bliver", "Mørke arbejdsbænke bliver"],
+  ["Æsken og", "Spillets æske og"], ["kagedåserne", "kufferterne"], ["kagedåsen", "kufferten"], ["kagedåse", "kuffert"], ["dåsen", "kufferten"], ["dåse", "kuffert"], ["opskriftskortene", "maskinkortene"], ["opskriftskort", "maskinkort"],
+  ["og læg 1 bagetid på ovnen pr. ur", "og læg byggedagene på arbejdsbænken"], ["sæt i ovnen", "byg"], ["i ovnen", "på arbejdsbænken"], ["ovnen", "arbejdsbænken"], ["ovne", "arbejdsbænke"], ["ovn", "arbejdsbænk"],
+  ["sidste bagetid", "sidste byggedag"], ["bagetiderne", "byggedagene"], ["bagetider", "byggedage"], ["bagetiden", "byggetiden"], ["værdi og bagetid", "værdi og byggetid"], ["bagetid (ure)", "byggetid (dage)"], ["brikker til bagetid", "brikker til byggedage"], ["lægger bagetid", "lægger byggedage"], ["bagetid", "byggedag"], ["urene", "byggedagene"], ["ure", "byggedage"], ["1 ur", "1 byggedag"], ["pr. ur", "pr. byggedag"], ["ur", "byggedage"],
+  ["kagerne", "maskinerne"], ["kagernes", "maskinernes"], ["kager", "maskiner"], ["kagens", "maskinens"], ["kagen", "maskinen"], ["kage", "maskine"], ["kagesorter", "maskiner"],
+  ["brænder kagen på", "brænder maskinen sammen"], ["brænder på", "springer i luften"], ["brændt inde", "strandet"], ["Røg i køkkenet", "Overtryk"],
+  ["bages", "bygges"], ["bagte", "byggede"], ["bagt", "bygget"], ["bager", "bygger"], ["bage", "bygge"], ["og bag.", "og byg."],
+  ["opskrifterne", "tegningerne"], ["opskrifter", "tegninger"], ["opskriften", "tegningen"], ["opskrift", "tegning"],
+  ["ingredienserne", "delene"], ["ingredienser", "dele"], ["ingredienskort", "dele"], ["ingrediens", "del"],
+  ["Bedstes hjælp", "Professoren"], ["Bedste hjælp", "Professoren"], ["have Bedste", "have Professoren"], ["har Bedste", "har Professoren"], ["med Bedste", "med Professoren"], ["arbejdsbænk/Bedste", "arbejdsbænk/Professoren"],
+  ["en ny Risengrød", "en ny Spejlmaskine"], ["Risengrød", "Spejlmaskine"], ["et Pakkeleg", "Rørpost"], ["Pakkeleg", "Rørpost"], ["Turbo-bagning", "Turbo"], ["Varmluft", "Genial idé"], ["Døren er lukket", "Mekanisk vagthund"], ["Kgl. Hofleverandør", "Patent"], ["Nissen stjæler", "Spionen stjæler"], ["Lommetyv-nissen", "Mekanisk abe"], ["Rod i tegningen", "Rod i tegningerne"], ["nissen", "spionen"],
+  ["Forvekslede plader", "Forbyttede tegninger"], ["Klistrede sider", "Blækklat"], ["klistret", "have en blækklat"], ["Finskbrød", "Dampvogne"],
+  ["🍪", "⚙️"], ["🎄", "🎩"], ["🎅", "🎩"]
+];
 const THEME_ART = new Set(["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "ÆG", "MORMOR", "VARMLUFT", "TURBO", "DØREN_LUKKET", "RISENGRØD", "PAKKELEG", "HOFLEVERANDØR", "NISSEN_STJÆLER", "NISSEN_OVN", "ROD_OPSKRIFT", "LOMMETYV", "BRÆNDT_PÅ", "SPRÆNGT_SIKRING", "KLISTRET", "FORVEKSLEDE", "PEBERNØDDER", "FINSKBRØD", "VANILJEKRANSE", "BRUNKAGER", "OVN", "OVN_0", "UR", "ADVENTSLYS", "BAGSIDE", "SPILLEPLADE"]);
 const themeWords = list => list.map(([from, to]) => {
   const edge = /^[a-zæøå]/i.test(from) ? '(?<![a-zæøå])' : '', end = /[a-zæøå]$/i.test(from) ? '(?![a-zæøå])' : '';
@@ -5240,6 +5386,11 @@ const THEMES = {
     dir: 'rod', names: { Juleknas: 'hotrod', 'Småknas': 'skrotpladsen' }, text: ROD_TEXT, words: themeWords(ROD_WORDS), art: THEME_ART,
     one: [[/(?<![\d.,])1 biler/g, "1 bil"], [/(?<![\d.,])1 byggedage/g, "1 byggedag"], [/(?<![\d.,])1 dele(?= |\.|,|$)/g, "1 del"]],
     colors: { MEL: "#a8352a", SUKKER: "#3b3944", SMØR: "#cf6a17", MANDLER: "#5f7480", KRYDDERI: "#3d7f9a", ÆG: "#7a4a9c" }
+  },
+  opf: {
+    dir: 'opf', names: { Juleknas: 'opfinder', 'Småknas': 'urmager' }, text: OPF_TEXT, words: themeWords(OPF_WORDS), art: THEME_ART,
+    one: [[/(?<![\d.,])1 maskiner/g, "1 maskine"], [/(?<![\d.,])1 byggedage/g, "1 byggedag"], [/(?<![\d.,])1 dele(?= |\.|,|$)/g, "1 del"]],
+    colors: { MEL: "#a87a1e", SUKKER: "#a8552a", SMØR: "#7a3f2a", MANDLER: "#5d6c78", KRYDDERI: "#2f7a76", ÆG: "#2f7fb0" }
   }
 };
 let printing = false; // print følger kun valget Tegninger og har aldrig et tema
