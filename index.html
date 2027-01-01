@@ -2377,6 +2377,13 @@
     .table-on .opp-panel.aimed, .table-on .opp-panel:only-child { grid-column: 1 / -1; }
     .table-on .hand-card-btn { --k: .48; }
     .table-on .hand-cards { gap: 7px; }
+    /* Hånden i én række: kortene ligger lidt ind over hinanden, når de ellers ikke kan være der. --n: antal kort */
+    .hand-cards.one-row { --w: 51px; --gap: 5px; flex-wrap: nowrap; gap: 0; }
+    .table-on .hand-cards.one-row { --w: calc(30mm * .48); --gap: 7px; }
+    .one-row .hand-card-btn { flex: none; }
+    .one-row .hand-card-btn.selected { position: relative; z-index: 2; }
+    .one-row .hand-card-btn + .hand-card-btn { margin-left: min(var(--gap), (100% - 2px - var(--n) * var(--w)) / (var(--n) - 1)); }
+    .one-row .hand-count { right: auto; left: -4px; } /* det næste kort dækker højre side */
     .table-on #turn-controls-area { flex-wrap: wrap; gap: 6px; }
     .table-on .t-act { flex: 1 1 30% !important; padding: 6px 8px; font-size: 13px; }
     #turn-controls-area .card-pick.real { --k: .42; width: auto; height: auto; }
@@ -2936,6 +2943,7 @@ const I18N_ROWS = [
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["På telefonen ligger kortene på hånden nu i én række med lidt overlap, så der er mere plads til spillepladen.", "På telefonen ligger korten på handen nu i en rad med lite överlapp, så att spelplanen får mer plats.", "På telefonen ligger kortene på hånden nå i én rad med litt overlapp, så det blir mer plass til spillebrettet.", "Puhelimella käsikortit ovat nyt yhdessä rivissä hieman limittäin, joten pelilaudalle jää enemmän tilaa.", "On phones, the cards in your hand now sit in one row with a slight overlap, leaving more room for the board."],
   ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print.", "Varje spelare har sin egen grundfärg på spelplanen: röd, blå, gul eller grön. Färgerna är desamma i alla teman och gäller även i utskriften.", "Hver spiller har sin egen grunnfarge på spillebrettet: rød, blå, gul eller grønn. Fargene er de samme i alle temaer og gjelder også i utskriften.", "Jokaisella pelaajalla on pelilaudassaan oma pohjaväri: punainen, sininen, keltainen tai vihreä. Värit ovat samat kaikissa teemoissa ja myös tulosteissa.", "Each player now has their own base colour on the board: red, blue, yellow or green. The colours are the same in every theme and in print."],
   ["rød", "röd", "rød", "punainen", "red"],
   ["blå", "blå", "blå", "sininen", "blue"],
@@ -3865,6 +3873,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.59.1", items: ["På telefonen ligger kortene på hånden nu i én række med lidt overlap, så der er mere plads til spillepladen."] },
   { v: "2.59.0", items: ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print."] },
   { v: "2.58.3", items: ["Felt 24 på kalenderen har nu sin egen tegning og farve i hvert tema.", "Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen."] },
   { v: "2.58.2", items: ["Urene i ovnen er blevet større og tydeligere i alle temaer. Det gælder både på skærmen og i print."] },
@@ -12317,7 +12326,7 @@ function renderGameUI() {
   const handScroll = oldHand ? oldHand.scrollTop : 0;
   document.getElementById('hand-area').innerHTML = `
     <strong>${L("Din hånd ({0} kort)", h.hand.length)}</strong>${anyMust ? `<span class="hand-hint">${firstCard ? L("Rød kant: spilles først") : L("Rød kant: skal lægges på pladen")}</span>` : ''}
-    <div class="hand-cards">${(faceDown ? backsHTML : handHTML) || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
+    <div class="hand-cards ${faceDown || kinds.length <= 9 ? 'one-row' : ''}" style="--n:${Math.max(2, faceDown ? h.hand.length : kinds.length)}">${(faceDown ? backsHTML : handHTML) || `<span style="color:var(--muted);">${L("Ingen kort på hånden.")}</span>`}</div>
   `;
   if (handScroll) document.querySelector('#hand-area .hand-cards').scrollTop = handScroll;
   document.getElementById('last-events').innerHTML = visibleLogs().slice(0, 2).map(l => `<div>${stripTags(logText(l))}</div>`).join('');
