@@ -1428,6 +1428,22 @@
   .ui-slot.hint-slot .slot-art { opacity: .65; }
   .ui-slot.clickable-slot .slot-art { opacity: 1; }
   .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; }
+  /* Ovnen sidst i rækken, som på den printede plade */
+  .ui-slot.ui-oven, .mini-ing.mini-oven { position: relative; border: 1.5px solid #6e4726; background: #fbf6ec; }
+  .ui-slot.ui-oven { align-self: stretch; display: flex; align-items: center; justify-content: center; }
+  .ui-slot.ui-oven .slot-art, .mini-ing.mini-oven svg { opacity: 1; }
+  .ui-slot.ui-oven.hint-slot, .ui-slot.ui-oven.tgt { border-color: rgb(var(--pick)); background: var(--pick-bg); }
+  .ui-oven.locked svg, .mini-ing.mini-oven.locked svg { opacity: .35; }
+  .oven-left { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #fff4d2; border-radius: 13px; background: #b3282b; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .oven-left small { position: absolute; left: 62%; bottom: 72%; padding: 1px 3px; border-radius: 5px; background: #e3a93c; color: #2b1510; font-size: 9px; white-space: nowrap; }
+  .oven-left.lock { min-width: 0; border: 0; background: none; box-shadow: none; font-size: 20px; }
+  .mini-oven .oven-left { min-width: 15px; height: 15px; border-width: 1px; font-size: 10px; }
+  .mini-oven .oven-left small { display: none; }
+  .mini-oven .oven-left.lock { font-size: 12px; }
+  @media screen and (max-width: 700px) { .oven-left small { display: none; } .ui-oven .oven-left { min-width: 22px; height: 22px; font-size: 12px; } }
+  .app-aim .oven-left small, .app-fit:not(.app-stack) .oven-left small { display: none; } /* står også med tekst i rækken */
+  .app-aim .ui-oven .oven-left { min-width: 19px; height: 19px; border-width: 1px; font-size: 11px; }
+  .app-aim .ui-oven .oven-left.lock { font-size: 14px; }
   /* Kortvalg med ikoner */
   .card-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .card-pick { position: relative; flex: none; width: 64px; height: 64px; padding: 4px; border: 2px solid var(--c, #444); border-radius: 8px; background: #fdfaf3; color: var(--ink); cursor: pointer; }
@@ -1660,6 +1676,7 @@
   .app-fit .ui-cookie-row:last-child { margin-bottom: 0; }
   .app-fit .row-name { flex: 0 0 var(--name-w); width: auto; min-width: 0; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
   .app-fit .ui-slot { flex: 0 0 var(--slot-w); box-sizing: border-box; min-width: 0; max-height: 100%; padding: 3px 2px; overflow: hidden; }
+  .app-fit:not(.app-stack) .ui-oven { align-self: center; }
   .app-fit .ui-slot .slot-art { height: var(--slot-i); }
   .app-fit .ui-slot .slot-art svg { width: var(--slot-i); height: var(--slot-i); max-width: 100%; }
   .app-fit .ui-slot .slot-text { margin-top: 1px; font-size: 10px; line-height: 1.1; }
@@ -1680,6 +1697,7 @@
   .app-aim .ui-slot.icon .slot-text { display: none; }
   .app-aim .ui-slot:not(.icon) .slot-text, .app-fit:not(.app-stack) .ui-slot .slot-text { font-size: 9px; letter-spacing: -.2px; }
   .app-aim .row-name { font-size: 12.5px; }
+  .app-aim .mini-row-pill.big .oven-left { min-width: 22px; height: 22px; font-size: 13px; }
   .app-aim.app-stack .ui-cookie-row > .row-name ~ :last-child:not(.ui-slot) { overflow: hidden; text-overflow: ellipsis; font-size: 12px !important; }
   .app-aim.app-stack .row-name { flex-shrink: 0; }
   .app-fit #game-dock { grid-area: hand; padding: 8px 12px; overflow: hidden; }
@@ -3660,6 +3678,7 @@ const I18N_ROWS = [
   ["Spillet bruger mindre hukommelse på telefonen. Bliver siden genindlæst, fortsætter dit spil mod computeren, hvor du slap.", "Spelet använder mindre minne på telefonen. Om sidan laddas om fortsätter ditt spel mot datorn där du slutade.", "Spillet bruker mindre minne på telefonen. Hvis siden lastes inn på nytt, fortsetter spillet ditt mot datamaskinen der du slapp.", "Peli käyttää vähemmän puhelimen muistia. Jos sivu latautuu uudelleen, pelisi tietokonetta vastaan jatkuu siitä, mihin jäit.", "The game uses less memory on your phone. If the page reloads, your game against the computer continues where you left off."],
   ["Siden åbner hurtigere og henter færre billeder.", "Sidan öppnas snabbare och hämtar färre bilder.", "Siden åpnes raskere og henter færre bilder.", "Sivu avautuu nopeammin ja lataa vähemmän kuvia.", "The page opens faster and downloads fewer images."],
   ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil.", "Skärmspelet får nu plats på en skärm på iPad och dator med samma placering som det utskrivna spelet.", "Skjermspillet får nå plass på én skjerm på iPad og datamaskin med samme plassering som det utskrevne spillet.", "Näyttöpeli mahtuu nyt yhdelle näytölle iPadilla ja tietokoneella, ja asettelu on sama kuin tulostetussa pelissä.", "The screen game now fits on one screen on iPad and computer, with the same layout as the printed game."],
+  ["Ovnene er nu tegnet i skærmspillet. Tryk på ovnen, når rækken er fyldt.", "Ugnarna är nu ritade i skärmspelet. Tryck på ugnen när raden är full.", "Ovnene er nå tegnet i skjermspillet. Trykk på ovnen når raden er full.", "Uunit on nyt piirretty näyttöpeliin. Napauta uunia, kun rivi on täynnä.", "The ovens are now drawn in the screen game. Tap the oven when the row is full."],
   // Feedbackark
   ["Feedbackark", "Feedbackblad", "Tilbakemeldingsark", "Palautelomake", "Feedback sheet"],
   ["Til at teste spillet med andre. Print 1 ark pr. spil, og lad en, der ikke spiller med, udfylde det. Arket passer til den udgave, du har valgt.", "För att testa spelet med andra. Skriv ut 1 blad per spel och låt någon som inte spelar fylla i det. Bladet passar den utgåva du har valt.", "For å teste spillet med andre. Skriv ut 1 ark per spill, og la en som ikke spiller, fylle det ut. Arket passer til utgaven du har valgt.", "Pelin testaamiseen muiden kanssa. Tulosta 1 lomake peliä kohti, ja anna jonkun, joka ei pelaa, täyttää se. Lomake sopii valitsemaasi versioon.", "For testing the game with others. Print 1 sheet per game and let someone who isn't playing fill it in. The sheet fits the edition you have chosen."],
@@ -3703,7 +3722,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
-  { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil."] }, // dialogboksene er centreret og ikke større end deres indhold
+  { v: "2.44.0", items: ["Skærmspillet fylder nu én skærm på iPad og computer med samme placering som det printede spil.", "Ovnene er nu tegnet i skærmspillet. Tryk på ovnen, når rækken er fyldt."] }, // dialogboksene er centreret og ikke større end deres indhold, og kortene på hånden fylder højden ud
   { v: "2.43.2", items: [] }, // menuen Nyt spil og visning går ikke længere ud over skærmens venstre kant på iPad
   { v: "2.43.1", items: [] }, // hånden bliver ikke længere skåret af, når du har valgt et kort hos en modstander
   { v: "2.43.0", items: ["Skal du teste spillet med andre? Print et feedbackark under Kort og print."] },
@@ -9100,6 +9119,22 @@ function filledSlotHTML(val, cls, onclick) {
 function emptySlotHTML(req, cls, onclick, label) {
   return slotHTML(req, cls, '', onclick, label || L("Mangler {0}", { c: req }));
 }
+// Ovnen i skærmspillet: ure som på pladen, og ovenpå den bagetid, der er tilbage, eller en hængelås
+function ovenArtHTML(o, cid) {
+  const n = o.oven[cid];
+  return getCardSVG(`OVN_${Math.min(G.clocks[cid], 6)}`, false)
+    + (n > 0 ? `<span class="oven-left">${n}${o.hof[cid] ? '<small>★2x</small>' : ''}</span>` : o.lock[cid] ? '<span class="oven-left lock">🔒</span>' : '');
+}
+const ovenLabel = (o, cid) => o.oven[cid] > 0 ? L("🔥 I ovnen: {0} ur", o.oven[cid]) : o.lock[cid] ? L("Ovnen er låst") : ovenText(cid);
+function ovenSlotHTML(o, cid) {
+  if (prefs.board === 'text') return '';
+  const T = G.target, free = !T && canActNow(), lock = o.lock[cid] && !o.oven[cid];
+  const [fn, label] = T && targetAction('row', o, cid) ? [`hitTarget('row', ${o.id}, '${cid}')`, ovenLabel(o, cid)]
+    : free && lock && unlockPairs(o).length ? [`humanUnlockOven('${cid}')`, L("🔒 Låst – Lås op (2 ens)")]
+    : free && !lock && !o.oven[cid] && !o.stuck[cid] && o.rows[cid].every(v => v !== null) ? [`humanStartRowOven('${cid}', false)`, ovenButtonText(cid)] : ['', ovenLabel(o, cid)];
+  const tag = fn ? 'button' : 'div';
+  return `<${tag} class="ui-slot icon ui-oven ${lock ? 'locked' : ''} ${fn ? T ? 'tgt' : 'hint-slot' : ''}" ${lock ? 'data-card="SPRÆNGT_SIKRING"' : ''} ${fn ? `type="button" onclick="${fn}"` : 'role="img"'} aria-label="${label}" title="${label}"><span class="slot-art">${ovenArtHTML(o, cid)}</span></${tag}>`;
+}
 function ovenText(cid) { return G.clocks[cid] === 0 ? L("Færdig straks") : L("Ovn ({0} ur)", G.clocks[cid]); }
 const logEntry = l => mySeat in l.mine ? l.mine[mySeat] : l.all; // det, spilleren her på skærmen må se
 const visibleLogs = () => G.logs.filter(logEntry).slice(0, 80);
@@ -9196,6 +9231,13 @@ function morph(el, html) {
 // Hele bordet på én skærm (iPad og computer): regn ud, hvor stor din plade kan være, så intet dækker noget andet
 const SHEET = 297 / 209.5;
 let fitMode = '';
+// Hvor meget plads er der til kortene i vinduet med din hånd? null, når hånden er skjult
+function handRoom(tab) {
+  const dock = document.getElementById('game-dock'), cards = tab.querySelector('.hand-cards');
+  if (!dock.offsetHeight) return null;
+  const top = cards.getBoundingClientRect().top - dock.getBoundingClientRect().top;
+  return { cards, count: Math.max(1, cards.querySelectorAll('.hand-card-btn').length), free: cards.clientWidth - 12, high: dock.clientHeight - top - 15 };
+}
 // Skærmspillet med samme placering som det printede. Højderne afhænger kun af skærmen, så intet flytter sig undervejs
 const FIT_CLASSES = ['aligned', 'tight', 'no-hand', 'no-piles', 'no-log', 'sheets-row', 'mid-wide'];
 function fitApp(on) {
@@ -9219,11 +9261,11 @@ function fitApp(on) {
   show(tall ? 'tall' : 'wide');
   const css = (k, v) => tab.style.setProperty(k, Math.floor(v) + 'px'), n = G.players.length - 1, gap = 10;
   const W = layout.clientWidth, H = vh - (layout.getBoundingClientRect().top + window.scrollY) - 10;
-  const opp = Math.max(250, Math.min(360, W * .24)), side = Math.max(230, Math.min(330, W * .22)), cap = Math.max(.8, Math.min(1.3, H / 640));
+  const opp = Math.max(262, Math.min(370, W * .26)), side = Math.max(230, Math.min(330, W * .22)), cap = Math.max(.8, Math.min(1.3, H / 640));
   const dockH = Math.ceil(92 * cap + 56), rows = Math.ceil((n + 1) / 2), top = tall && !track.hidden ? 62 + gap : 0;
   const text = prefs.board !== 'icons';
   // I højkant står modstandernes ingredienser under kagens navn, når der er højde til det
-  const two = tall && !aim && H > 880, oppTall = Math.min(two ? 34 : 24, ((W - gap * (n - 1)) / n - (two ? 50 : 140)) / 6 - 2);
+  const two = tall && !aim && H > 880, oppTall = Math.min(two ? 34 : 24, ((W - gap * (n - 1)) / n - (two ? 50 : 140)) / 7 - 2);
   const oppH = tall ? 4 * (oppTall + (two ? 27 : 9)) + 40 : 0;
   tab.classList.toggle('app-opp2', two);
   // Din plade: bredde og højde, og derfra felternes mål
@@ -9234,19 +9276,22 @@ function fitApp(on) {
   tab.style.setProperty('--opps', n); tab.style.setProperty('--aim-row', rows);
   const order = aim ? 0 : tab.querySelector('.order-status'), rowH = (meH - 22 - 28 - (order ? order.offsetHeight + 6 : 0) - 18) / 4;
   const name = Math.max(92, Math.min(130, meW * .17)), act = Math.max(84, Math.min(190, meW * .21));
-  const stack = Math.min(170, rowH) >= (text && !aim ? 70 : 86) || (aim && prefs.board === 'text' && rowH >= 50);
+  const stack = Math.min(170, rowH) >= (text && !aim ? 70 : 86) || (aim && rowH >= 50);
   tab.classList.toggle('app-stack', stack);
-  const slot = Math.min(130, (meW - 28 - 18 - (stack ? 32 : name + act + 42)) / 6), label = text && !aim ? 15 : 0;
+  const cells = prefs.board === 'text' ? 6 : 7; // den længste opskrift og dens ovn
+  const slot = Math.min(130, (meW - 28 - 18 - (stack ? 0 : name + act + 10)) / cells - 6), label = text && !aim ? 15 : 0;
   css('--name-w', name); css('--slot-w', slot); css('--slot-i', Math.max(16, Math.min(slot - 8, Math.min(170, rowH) - (stack ? 48 : 20) - label, 110)));
   // Modstandernes små felter: så store, som der er plads til ved siden af det længste kagenavn og en hængelås
   const oW = aim ? cellW : tall ? (W - gap * (n - 1)) / n : opp, oH = aim ? cellH : (H - gap * (n - 1)) / n, between = aim ? 5 : 2;
   const names = [...tab.querySelectorAll('.opp-panel .mini-name')].slice(0, COOKIE_DEFS.length);
-  const wide = Math.min(...names.map((el, i) => (oW - 36 - el.scrollWidth - 22) / COOKIE_DEFS[i].reqs.length - between));
+  const wide = Math.min(...names.map((el, i) => (oW - 36 - el.scrollWidth - 22) / (COOKIE_DEFS[i].reqs.length + 1) - between));
   const mi = tall && !aim ? oppTall : Math.min(wide, (oH - 48) / 4 - 8, aim ? 62 : 44);
   css('--mi', Math.max(14, mi));
-  // Kortene på hånden: først mindre, derefter overlapper de som en vifte
-  const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = (tall ? W - 280 - gap : W - opp - side - 2 * gap) - 38;
-  const hz = Math.min(cap, Math.max(.7, free / (count * 84 || 1))), w = 78 * hz, fan = count > 1 ? Math.min(8, (free - w * count) / (count - 1)) : 0;
+  // Kortene på hånden fylder hele højden. Er der mange, overlapper de først lidt og bliver så mindre
+  const hand = handRoom(tab);
+  if (!hand) return;
+  const { cards, count, free, high } = hand;
+  const hz = Math.max(.6, Math.min(1.7, high / 92, free / (78 * (1 + (count - 1) * .82)))), w = 78 * hz, fan = count > 1 ? Math.min(8, (free - w * count) / (count - 1)) : 0;
   tab.style.setProperty('--hz', hz.toFixed(3));
   tab.style.setProperty('--fan', fan.toFixed(1) + 'px');
   cards.classList.toggle('fan', fan < 0);
@@ -9349,9 +9394,17 @@ function fitLayout() {
     css('--line', H - oppH - dockH - 2 * gap);
     tab.classList.add('aligned');
   }
-  // Mange kort på hånden overlapper som en vifte
-  const cards = tab.querySelector('.hand-cards'), count = cards.querySelectorAll('.hand-card-btn').length, free = cards.clientWidth - 12, w = CARD_W * k + 6;
-  const fan = count > 1 ? Math.min(10, (free - w * count) / (count - 1)) : 0;
+  // Kortene på hånden fylder hele højden. Er der mange, overlapper de først som en vifte og bliver så mindre
+  const hand = handRoom(tab);
+  if (!hand) return;
+  const { cards, count, free, high: room } = hand;
+  if (fitMode !== 'side') k = Math.max(tall ? k * .8 : Math.min(k, room / CARD_H), Math.min(1.4, room / CARD_H, free / (CARD_W * (1 + (count - 1) * .72))));
+  else if (tab.classList.contains('aligned')) { // kortene står i flere rækker til højre
+    const fits = x => Math.ceil(count / Math.max(1, Math.floor((free + 8) / (CARD_W * x + 8)))) * (CARD_H * x + 8) - 8 <= room && CARD_W * x <= free;
+    for (let x = 1.2; x > k; x -= .02) if (fits(x)) { k = x; break; }
+  }
+  tab.style.setProperty('--hand-k', k.toFixed(3));
+  const w = CARD_W * k, fan = count > 1 ? Math.min(10, (free - w * count) / (count - 1)) : 0;
   tab.style.setProperty('--fan', fan.toFixed(1) + 'px');
   cards.classList.toggle('fan', fan < 0 && fitMode !== 'side');
 }
@@ -9463,12 +9516,13 @@ function renderGameUI() {
     if (table) return oppPanel(o, active, tableBoardHTML(o, active));
     const rows = COOKIE_DEFS.map(ck => {
       const baking = o.oven[ck.id] > 0;
-      const lock = o.lock[ck.id] ? '<span title="' + L("Ovnen er låst") + '">🔒</span>' : o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
+      const lock = o.stuck[ck.id] ? '<span title="' + L("Opskriften er klistret sammen") + '">🍯</span>' : '';
       const oven = `<strong>🔥 ${L("Ovn: {0} ur", o.oven[ck.id])}${o.hof[ck.id] ? ' ★2x' : ''}</strong>`;
+      const mini = `<span class="mini-ing mini-oven has ${o.lock[ck.id] && !baking ? 'locked' : ''}" style="--c:#6e4726" ${o.lock[ck.id] && !baking ? 'data-card="SPRÆNGT_SIKRING"' : ''} role="img" aria-label="${ovenLabel(o, ck.id)}" title="${ovenLabel(o, ck.id)}">${ovenArtHTML(o, ck.id)}</span>`;
       const name = `<span class="mini-name">${ck.name} <span class="mini-hearts">${G.hearts[ck.id]}❤</span></span>`;
-      if (!active) return `<div class="mini-row-pill">${name}${baking ? oven : `<span class="mini-ings">${lock}${minis(o, ck)}</span>`}</div>`;
+      if (!active) return `<div class="mini-row-pill">${name}<span class="mini-ings">${baking ? oven : lock + minis(o, ck)}${mini}</span></div>`;
       const hit = targetAction('row', o, ck.id);
-      const inner = `${name}${baking ? oven : lock}${baking ? '' : `<span class="mini-ings">${minis(o, ck, true)}</span>`}
+      const inner = `${name}${baking ? oven : lock}<span class="mini-ings">${baking ? '' : minis(o, ck, true)}${mini}</span>
         ${hit && T.showMine ? `<span class="mine-line">${L("Dine:")} <span class="mini-ings">${minis(h, ck)}</span></span>` : ''}`;
       return hit
         ? `<button type="button" class="mini-row-pill big tgt" onclick="hitTarget('row', ${o.id}, '${ck.id}')">${inner}</button>`
@@ -9528,7 +9582,7 @@ function renderGameUI() {
       rightBtn = `<span style="margin-left:auto; font-size:12px; color:var(--muted);">${ovenText(ck.id)}</span>`;
     }
 
-    return boardRowHTML(ck, slots, rightBtn, h.stuck[ck.id]);
+    return boardRowHTML(ck, slots + ovenSlotHTML(h, ck.id), rightBtn, h.stuck[ck.id]);
   }).join('');
 
   const firstCard = mandatoryCard(h); // Pakkeleg låser resten af hånden
