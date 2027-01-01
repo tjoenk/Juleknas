@@ -272,7 +272,7 @@ const ORD = [
   ["urene", "{Ud}"],
   ["ure", "{U}"],
   ["1 ur", "1 {u}"],
-  ["pr. ur", "pr. {W}"],
+  ["pr. ur", "pr. {W}"], ["24 dage", "24 {Wf}"], ["1 dag frem", "1 {W} frem"],
   ["ur", "{U}"],
   ["færdige kager", "færdige {B}"],
   ["færdig kage", "færdig {b}"],
@@ -350,8 +350,8 @@ const EGNE = [
 const ENTAL = {
   sv: [["från {1}s {3}","från {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["från dina {3}","från {3} hos dig"],["– dina {0}","– {0}"],["dina <strong>{3}</strong>","<strong>{3}</strong> hos dig"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["saknar bara","saknar bara en"],["så de är klara direkt. De ger","så den är klar direkt. Den ger"],["så de är klara direkt och ger","så den är klar direkt och ger"],["blir klara i din","blir klar i din"]],
   no: [["fra {1}s {3}","fra {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["blir ferdige i din","blir ferdig i din"],["mangler bare","mangler bare en"],["så de er ferdige med en gang. De gir","så den er ferdig med en gang. Den gir"],["så de er ferdige med en gang og gir","så den er ferdig med en gang og gir"]],
-  fi: [["joten ne ovat heti valmiita. Ne antavat","joten se on heti valmis. Se antaa"],["joten ne ovat heti valmiita ja antavat","joten se on heti valmis ja antaa"],["joten ne valmistuvat","joten se valmistuu"]],
-  en: [["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"]]
+  fi: [["joten ne ovat heti valmiita. Ne antavat","joten se on heti valmis. Se antaa"],["joten ne ovat heti valmiita ja antavat","joten se on heti valmis ja antaa"],["joten ne valmistuvat","joten se valmistuu"],["{fin} antavat","{fin} antaa"]],
+  en: [["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"],["{fin} have","{fin} has"],["{fin} give you","{fin} gives you"]]
 };
 // Rettelser på de andre sprog i alle nye temaer. {g}, {parcel} og {pick} er temaets lille udgave og to af kortene
 const ALLE = {
@@ -365,6 +365,6 @@ const TABT = {
   sv: ([datid, nutid], [inf, did]) => [["förstördes hos {2} och slängdes", `${datid} hos {2}`], ["{0}s {1} förstördes och slängdes", `{1} ${datid} hos {0}`], ["förstördes", datid], ["förstörs", nutid], ["förstöra ", `${inf} `], ["förstörde ", `${did} `]],
   no: ([datid, nutid], [inf, did]) => [["ble ødelagt hos {2} og kastet", `${datid} hos {2}`], ["{0}s {1} ble ødelagt og kastet", `{1} ${datid} hos {0}`], ["ble ødelagt", datid], ["blir ødelagt", nutid], ["ødelegge ", `${inf} `], ["ødela ", `${did} `]],
   fi: ([datid, nutid], [inf]) => [["Pilalle meni", datid[0].toUpperCase() + datid.slice(1)], ["pilalle meni", datid], ["se menee pilalle", `se ${nutid}`], ["sinulta menee pilalle", `sinulta ${inf}`]],
-  en: ([datid, nutid, ental], [inf, did]) => [["were ruined for {2} and discarded", `${datid} for {2}`], ["were ruined and discarded", datid], ["were ruined", datid], ["then it is ruined", `then it ${ental}`], ["are ruined", nutid], ["ruin your", `${inf} your`], ["ruined your", `${did} your`], ["You ruined", `You ${did}`], ["{0}</strong> ruined", `{0}</strong> ${did}`]]
+  en: ([datid, nutid, ental], [inf, did]) => [["were ruined for {2} and discarded", `${datid} for {2}`], ["were ruined and discarded", datid], ["were ruined", datid], ["then it is ruined and discarded", `then it ${ental} and is discarded`], ["then it is ruined", `then it ${ental}`], ["are ruined", nutid], ["ruin your", `${inf} your`], ["ruined your", `${did} your`], ["You ruined", `You ${did}`], ["{0}</strong> ruined", `{0}</strong> ${did}`]]
 };
 module.exports = { TABT, ALLE, ET, TEKST, ORD, EGNE, ENTAL };

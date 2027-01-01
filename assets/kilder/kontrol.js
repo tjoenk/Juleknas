@@ -105,8 +105,11 @@ async function skaerm(b) {
     await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); scrollBy(0, 600); });
     await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(ud, `${navn}-${g}-ned.png`) });
-    const bred = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    if (bred > 1) meld('skærm ' + navn, `siden er ${bred} px for bred`);
+    // Mod slutningen har alle mange færdige rækker, og de må ikke gøre siden bredere
+    for (const n of [0, 7, 20]) {
+      const bred = await p.evaluate(n => { const ids = COOKIE_DEFS.map(c => c.id); G.players.forEach(x => { x.open = Array.from({ length: n }, (_, i) => ids[i % 4]); }); renderGameUI(); return document.documentElement.scrollWidth - screen.width; }, n);
+      if (bred > 1) meld('skærm ' + navn, `siden er ${bred} px for bred med ${n} færdige rækker`);
+    }
     await p.close();
   }));
   console.log('skærm: 9 billeder gemt');
