@@ -82,4 +82,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#7d3c28"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 24}) scale(.3)`, i % 2 ? P('M-30 44C-52 10 -50 -44 0 -46C50 -44 52 10 30 44L12 38C26 8 28 -20 0 -22C-28 -20 -26 8 -12 38Z', '#95502f', 4) : P('M0 -46L13 -14L46 -14L20 8L30 42L0 22L-30 42L-20 8L-46 -14L-13 -14Z', '#8d4830', 4))).join('') + `<circle cx="142" cy="235" r="82" fill="#4a2115" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + shoe(142, 238, 1.1, GOLD);
 const logo = () => `<rect width="200" height="200" fill="#f7c98a"/>` + sunset(146, 56, 30) + mesa(44, 142, .7) + S('M0 138H200V200H0Z', SAND) + L('M0 138H200', 4) + coach(98, 182, 1.16);
 
-render({ dir: 'west', art: ART, load, scene, emblem, frame, back, logo, view: { 'klistrede-sider': '-20 4 216 216', mel: '-12 -4 210 210', krydderi: '2 0 204 204', 'turbo-bagning': '-10 -18 222 222' } });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#7d3c28', glow: '#ab5f3a', flags: [GOLD, TEAL, CREAM], left: () => emblem(), right: () => ART.mel() };
+render({ dir: 'west', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'klistrede-sider': '-20 4 216 216', mel: '-12 -4 210 210', krydderi: '2 0 204 204', 'turbo-bagning': '-10 -18 222 222' } });

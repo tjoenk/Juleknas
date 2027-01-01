@@ -64,7 +64,7 @@ const hand = (x, y, rot = 0, k = 1) => G(`translate(${x} ${y}) rotate(${rot}) sc
 const lock = (x, y, k = 1) => G(`translate(${x} ${y}) scale(${k})`, L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 8) + L('M-8 -2V-9A8 8 0 0 1 8 -9V-2', 4, WHITE) + R(-14, -3, 28, 20, GOLD, 3, 4) + E(0, 6, 3, 3, INK, 0));
 
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
-async function render({ dir, art, view = {}, load, back, scene, emblem, frame, logo }) {
+async function render({ dir, art, view = {}, load, day, back, scene, emblem, frame, logo }) {
   const out = path.join(root, 'assets', dir);
   const only = process.argv[2] || ''; // tegn kun de billeder, hvis navn begynder sådan: print (de store udgaver) eller plade (pladen på skærmen)
   fs.mkdirSync(path.join(out, 'print'), { recursive: true });
@@ -81,6 +81,12 @@ async function render({ dir, art, view = {}, load, back, scene, emblem, frame, l
     else shot(name, 400, 400, view[name] || '-6 -6 212 212', draw());
   }
   shot('adventslys', 130, 360, '-2 -2 104 288', load());
+  // Felt 24 i kalenderen, 383 × 338. Tallet (x 107-275, y 97-247) og teksten (under y 262) skrives af siden selv
+  const flag = (i, n) => { const a = i / n, x = 383 * a, y = 16 + 30 * 4 * a * (1 - a), w = 383 / n; return P(`M${x + 2} ${y}L${x + w - 2} ${16 + 30 * 4 * (a + 1 / n) * (1 - a - 1 / n)}L${x + w / 2} ${y + 34}Z`, day.flags[i % 3], 2.6); };
+  const spark = (x, y, r) => S(`M${x} ${y - r}Q${x} ${y} ${x + r * .7} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r * .7} ${y}Q${x} ${y} ${x} ${y - r}Z`, '#f3cf7a');
+  const dayBg = `<radialGradient id="dg"><stop offset="0" stop-color="${day.glow}"/><stop offset="1" stop-color="${day.bg}"/></radialGradient><rect x="-10" y="-10" width="403" height="358" fill="${day.bg}"/><ellipse cx="191" cy="172" rx="200" ry="150" fill="url(#dg)"/>`;
+  shot('dag24', 766, 676, '0 0 383 338', L('M-4 14Q191 76 387 14', 3) + Array.from({ length: 11 }, (_, i) => flag(i, 11)).join('') + [[118, 92, 9], [268, 88, 11], [30, 96, 10], [352, 100, 9], [191, 256, 8], [100, 262, 7], [286, 262, 8]].map(a => spark(...a)).join('')
+    + G('translate(6 132) scale(.48)', day.left()) + G('translate(284 132) scale(.47)', day.right()), { k: 1.6, bg: dayBg });
   shot('kort-bagside', 426, 705, '0 0 284 470', back());
   // Papiret har Juleknas' ramme malet på. Det forstørres, så kun det rene papir indenfor ses. Samme mål som i index.html
   const paper = G('translate(1485 1047.5) scale(1.15 1.235) translate(-1485 -1047.5)', `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`);

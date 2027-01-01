@@ -101,8 +101,10 @@ function frame() {
     + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="6"/><rect x="${x + t}" y="${y + t}" width="${w - 2 * t}" height="${h - 2 * t}" fill="none" stroke="${INK}" stroke-width="6"/><rect x="${x + t + 14}" y="${y + t + 14}" width="${w - 2 * t - 28}" height="${h - 2 * t - 28}" fill="none" stroke="#c68b2c" stroke-width="4"/>`;
 }
 
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#2c4b50', glow: '#4b7a80', flags: [WHITE, RED, GOLD], left: () => ART.finskbroed(), right: () => ART.vaniljekranse() };
 render({
-  dir: 'murer', art: ART, load, scene, emblem, frame,
+  dir: 'murer', art: ART, load, day, scene, emblem, frame,
   view: { brunkager: '-16 -14 232 232', 'spraengt-sikring': '-34 -18 250 250' },
   back: () => `<rect width="284" height="470" fill="#7d2b1c"/>` + rect(-4, -4, 292, 478, 40, 18, '#8c3423', 0) + `<circle cx="142" cy="235" r="82" fill="#5d1d12" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + trowel(116, 290, 1.25, 26),
   logo: () => R(4, 4, 192, 192, '#8c3423', 0, 40) + rect(4, 4, 192, 192, 48, 24, '#a8442d', 0) + trowel(64, 168, 1.62, 32)

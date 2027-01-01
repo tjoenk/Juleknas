@@ -85,4 +85,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#8c3423"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 24}) rotate(${i * 47 % 360})`, P('M-18 -14Q0 -24 18 -14L0 20Z', '#a3452f', 2) + S('M-6 -8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M0 2a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', '#7a2a1c'))).join('') + `<circle cx="142" cy="235" r="82" fill="#5d1f15" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + slice(142, 238, .94);
 const logo = () => `<rect width="200" height="200" fill="${GREEN}"/>` + S('M0 0H200V60H0Z', SAUCE) + S('M0 58H200V70H0Z', WHITE) + slice(100, 112, 1.3, 14);
 
-render({ dir: 'pizza', art: ART, load, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-4 -24 240 240', 'nissen-aabner-ovnen': '-28 -10 240 240', hofleverandoer: '-2 2 206 206', risengroed: '-6 -4 212 212' } });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#23502f', glow: '#3f7d4c', flags: ['#c8402a', WHITE, '#3f9a55'], left: () => ART.brunkager(), right: () => emblem() };
+render({ dir: 'pizza', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-4 -24 240 240', 'nissen-aabner-ovnen': '-28 -10 240 240', hofleverandoer: '-2 2 206 206', risengroed: '-6 -4 212 212' } });

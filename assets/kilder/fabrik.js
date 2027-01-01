@@ -80,4 +80,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#35505f"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 20})`, gear(0, 0, 24, '#426173', 9))).join('') + `<circle cx="142" cy="235" r="82" fill="#223742" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + gear(142, 235, 50, ORANGE, 11);
 const logo = () => `<rect width="200" height="200" fill="#3d5d6f"/>` + S('M0 150H200V200H0Z', '#26221f') + S('M0 200L50 150H78L28 200ZM56 200L106 150H134L84 200ZM112 200L162 150H190L140 200Z', YELLOW) + L('M0 150H200', 4) + gear(100, 92, 66, ORANGE, 11) + `<circle cx="100" cy="92" r="22" fill="${CREAM}" stroke="${INK}" stroke-width="4"/>`;
 
-render({ dir: 'fabrik', art: ART, load, scene, emblem, frame, back, logo });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#2f4857', glow: '#4a6f84', flags: [ORANGE, YELLOW, TEAL], left: () => ART.vaniljekranse(), right: () => ART.pebernoedder() };
+render({ dir: 'fabrik', art: ART, load, day, scene, emblem, frame, back, logo });

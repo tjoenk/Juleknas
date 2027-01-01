@@ -85,6 +85,7 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#33552f"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 30}) rotate(${i * 47 % 360}) scale(.72)`, P('M0 20C-16 10 -18 -14 0 -32C18 -14 16 10 0 20Z', '#40693a', 2) + L('M0 18V-22', 2, '#2a4727'))).join('') + `<circle cx="142" cy="235" r="82" fill="#25401f" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + carrot(142, 242, 24, 1.1);
 const logo = () => `<rect width="200" height="200" fill="#4d7a3a"/>` + S('M0 130C50 110 150 110 200 130V200H0Z', SOIL) + dots(50, 0, 128, 200, 70, soilCols, 3) + carrot(100, 112, 22, 1.55);
 
-render({ dir: 'have', art: ART, load,
-  view: { mel: '-6 4 212 212', pebernoedder: '-16 -8 232 232', brunkager: '-16 -4 232 232', 'doeren-er-lukket': '-12 -4 224 224' },
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#2f4f2b', glow: '#4d7a3a', flags: [ORANGE, TOMATO, '#f2c84b'], left: () => ART.brunkager(), right: () => ART.vaniljekranse() };
+render({ dir: 'have', art: ART, load, day,   view: { mel: '-6 4 212 212', pebernoedder: '-16 -8 232 232', brunkager: '-16 -4 232 232', 'doeren-er-lukket': '-12 -4 224 224' },
   scene, emblem, frame, back, logo });

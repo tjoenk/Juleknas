@@ -90,4 +90,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#4d3550"/>` + Array.from({ length: 40 }, (_, i) => { const px = (i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0), py = Math.floor(i / 5) * 64 + 24; return `<g opacity=".3">${gear(px, py, i % 2 ? 19 : 14, i % 2 ? '#8a5f8c' : '#775079', 9)}</g>`; }).join('') + `<circle cx="142" cy="235" r="82" fill="#2b1d30" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${BRASS}" stroke-width="4"/>` + ship(142, 292, .7);
 const logo = () => `<rect width="200" height="200" fill="#8fc6cf"/>` + cloud(38, 46, .9) + cloud(168, 168, .9) + cloud(30, 160, .6) + ship(100, 178, 1.02);
 
-render({ dir: 'opf', art: ART, load, scene, emblem, frame, back, logo, view: { smoer: '-4 -4 208 208', sukker: '-2 4 200 200', pakkeleg: '-4 0 208 208', 'braendt-paa': '-3 -5 206 206' } });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#4d3550', glow: '#7a5880', flags: [BRASS, COPPER, '#3d9a95'], left: () => ART.brunkager(), right: () => ART.pebernoedder() };
+render({ dir: 'opf', art: ART, load, day, scene, emblem, frame, back, logo, view: { smoer: '-4 -4 208 208', sukker: '-2 4 200 200', pakkeleg: '-4 0 208 208', 'braendt-paa': '-3 -5 206 206' } });

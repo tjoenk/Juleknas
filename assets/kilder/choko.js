@@ -82,4 +82,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#7d3148"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 24}) scale(.4)`, P('M0 34C-44 6 -42 -32 -20 -34C-8 -34 -2 -26 0 -20C2 -26 8 -34 20 -34C42 -32 44 6 0 34Z', i % 2 ? '#96425c' : '#8b3a52', 3))).join('') + `<circle cx="142" cy="235" r="82" fill="#4d1a2b" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${GOLD}" stroke-width="4"/>` + puff(142, 282, .9);
 const logo = () => `<rect width="200" height="200" fill="#f4b6c6"/>` + S('M0 160H200V200H0Z', '#8e3b52') + puff(100, 180, 1.42);
 
-render({ dir: 'choko', art: ART, load, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-6 -4 208 208' } });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#7d3148', glow: '#ab5069', flags: ['#f4b6c6', CHOC, '#ffe08a'], left: () => ART.brunkager(), right: () => ART.pebernoedder() };
+render({ dir: 'choko', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-6 -4 208 208' } });

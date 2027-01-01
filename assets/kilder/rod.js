@@ -104,4 +104,6 @@ function frame() {
 const back = () => `<rect width="284" height="470" fill="#2f363c"/>` + Array.from({ length: 40 }, (_, i) => G(`translate(${(i % 5) * 64 + (Math.floor(i / 5) % 2 ? 32 : 0)} ${Math.floor(i / 5) * 64 + 24}) scale(.34)`, i % 2 ? P('M-8 -34V34C-22 40 -24 58 -14 68L-8 54H8L14 68C24 58 22 40 8 34V-34C22 -40 24 -58 14 -68L8 -54H-8L-14 -68C-24 -58 -22 -40 -8 -34Z', '#46505a', 4) : P('M40 0L20 35H-20L-40 0L-20 -35H20Z', '#414a52', 4))).join('') + `<circle cx="142" cy="235" r="82" fill="#1b2025" stroke="${INK}" stroke-width="4"/><circle cx="142" cy="235" r="73" fill="none" stroke="${ORANGE}" stroke-width="4"/>` + car(142, 262, .74, 'roadster');
 const logo = () => `<rect width="200" height="200" fill="#f6b04c"/>` + S('M0 150H200V200H0Z', '#5b5f66') + L('M0 150H200', 4) + P('M100 150L-10 30V90ZM100 150L30 -10H90ZM100 150L130 -10H190ZM100 150L210 40V100Z', '#f9cf7c', 0) + car(100, 174, 1.02, 'roadster', { rear: 30 });
 
-render({ dir: 'rod', art: ART, load, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-6 -4 208 208', smoer: '-2 -2 204 204' } });
+// Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
+const day = { bg: '#2f363c', glow: '#55606a', flags: [WHITE, INK, ORANGE], left: () => ART.brunkager(), right: () => ART.vaniljekranse() };
+render({ dir: 'rod', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'nissen-stjaeler': '-6 -4 208 208', smoer: '-2 -2 204 204' } });
