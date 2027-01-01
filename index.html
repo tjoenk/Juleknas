@@ -1925,6 +1925,9 @@
   .tut-card.empty { border: 2px dashed #b9ac98; background: none; color: var(--muted); }
   .tut-card.empty img { opacity: .28; filter: grayscale(1); }
   button.tut-card { cursor: pointer; }
+  button.tut-card.empty { border: 2px solid rgb(var(--pick)); background: var(--pick-bg); color: var(--ink); } /* et felt, der kan lægges på */
+  button.tut-card.empty img { opacity: .8; filter: none; }
+  .tut-card.picked { outline: 3px solid var(--gold); outline-offset: 1px; }
   .tut-go { box-shadow: 0 0 0 3px rgba(var(--pick), .75); animation: tut-pulse 1.4s ease-in-out infinite; }
   .tut-new { animation: tut-in .35s ease-out; }
   .tut-big { width: 150px; height: 150px; object-fit: contain; }
@@ -2961,6 +2964,7 @@ const I18N_ROWS = [
   ["Nyt tema: Chokoladeriet. Lav flødeboller, marcipanbrød, fyldte chokolader og påskeæg, og lad dem størkne i køleskabet. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Chokoladeriet (chokladbutiken). Gör choklad och låt den stelna i kylskåpet. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Chokoladeriet (sjokoladebutikken). Lag sjokolade og la den stivne i kjøleskapet. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Chokoladeriet (suklaakauppa). Tee suklaata ja anna sen jähmettyä jääkaapissa. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Chokoladeriet (the chocolate shop). Make chocolates and let them set in the fridge. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Diligencen. Fragt post, penge, juveler og guld over prærien. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Diligencen. Frakta post, pengar, juveler och guld över prärien. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Diligencen. Frakt post, penger, juveler og gull over prærien. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Diligencen (postivaunut). Kuljeta postia, rahaa, jalokiviä ja kultaa preerian yli. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Diligencen (the stagecoach). Carry mail, money, jewels and gold across the prairie. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Hotrod. Saml dele hos skrothandleren, og byg gamle biler om til hotrods inden det store biltræf. Vælg det under ⚙️ i Spil.", "Nytt tema: Hotrod. Samla delar hos skrothandlaren och bygg om gamla bilar till hotrods. Välj det under ⚙️ i Spela.", "Nytt tema: Hotrod. Samle deler hos skraphandleren og bygg gamle biler om til hotrods. Velg det under ⚙️ i Spill.", "Uusi teema: Hotrod. Kerää osia romukauppiaalta ja rakenna vanhoista autoista hotrodeja. Valitse se ⚙️-valikosta.", "New theme: Hotrod. Collect parts at the scrapyard and turn old cars into hot rods. Choose it under ⚙️ in Play."],
+  ["I øvelsens trin 2 trykker du nu på de grønne felter for at lægge kort, ligesom i spillet.", "I övningens steg 2 trycker du nu på de gröna rutorna för att lägga kort, precis som i spelet.", "I trinn 2 av øvelsen trykker du nå på de grønne feltene for å legge kort, akkurat som i spillet.", "Harjoituksen vaiheessa 2 kortit asetetaan nyt napauttamalla vihreitä ruutuja, aivan kuten pelissä.", "In step 2 of the tutorial you now tap the green spaces to place cards, just like in the game."],
   ["Nyt tema: Epidemi. Udvikl vacciner mod alt fra influenza til kopper, og udryd sygdommene, før virussen muterer. Vælg det med knappen Tema.", "Nytt tema: Epidemi. Utveckla vacciner mot allt från influensa till smittkoppor och utrota sjukdomarna innan viruset muterar. Välj det med knappen Tema.", "Nytt tema: Epidemi. Utvikle vaksiner mot alt fra influensa til kopper, og utrydd sykdommene før viruset muterer. Velg det med knappen Tema.", "Uusi teema: Epidemi (epidemia). Kehitä rokotteita influenssasta isorokkoon ja hävitä taudit, ennen kuin virus muuntuu. Valitse se Teema-painikkeella.", "New theme: Epidemi (epidemic). Develop vaccines against everything from flu to smallpox, and wipe out the diseases before the virus mutates. Choose it with the Theme button."],
   ["Nyt tema: Ridderborg. Saml heste, guld og sværd, og træn riddere, prinsesser, enhjørninger og drager til den store turnering, mens trolden driller. Vælg det med knappen Tema.", "Nytt tema: Ridderborg (riddarborg). Samla hästar, guld och svärd och träna riddare, prinsessor, enhörningar och drakar till den stora torneringen medan trollet retas. Välj det med knappen Tema.", "Nytt tema: Ridderborg. Samle hester, gull og sverd, og tren riddere, prinsesser, enhjørninger og drager til den store turneringen mens trollet erter. Velg det med knappen Tema.", "Uusi teema: Ridderborg (ritarilinna). Kerää hevosia, kultaa ja miekkoja ja kouluta ritareita, prinsessoja, yksisarvisia ja lohikäärmeitä suureen turnaukseen, kun peikko kiusoittelee. Valitse se Teema-painikkeella.", "New theme: Ridderborg (knight's castle). Collect horses, gold and swords, and train knights, princesses, unicorns and dragons for the grand tournament while the troll teases you. Choose it with the Theme button."],
   ["Nyt tema: Møgunger. Saml tæpper, puder og papkasser til sjove lege i børnehaven og SFO’en, mens møgungerne driller. Vælg det med knappen Tema.", "Nytt tema: Møgunger (busungar). Samla filtar, kuddar och kartonger till roliga lekar på förskolan och fritids medan busungarna retas. Välj det med knappen Tema.", "Nytt tema: Møgunger (rampunger). Samle tepper, puter og pappesker til morsomme leker i barnehagen og på SFO mens rampungene erter. Velg det med knappen Tema.", "Uusi teema: Møgunger (riiviöt). Kerää vilttejä, tyynyjä ja pahvilaatikoita hauskoihin leikkeihin päiväkodissa, kun riiviöt kiusoittelevat. Valitse se Teema-painikkeella.", "New theme: Møgunger (rascals). Collect blankets, pillows and cardboard boxes for fun adventures at nursery and after-school club while the rascals tease you. Choose it with the Theme button."],
@@ -3054,7 +3058,7 @@ const I18N_ROWS = [
   ["Din næste tur", "Din nästa tur", "Din neste tur", "Seuraava vuorosi", "Your next turn"],
   ["Bag dine første kager", "Baka dina första kakor", "Bak dine første kaker", "Leivo ensimmäiset pikkuleipäsi", "Bake your first cookies"],
   ["Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.", "Samla ingredienser och baka julkakor. Varje kaka ger ❤, och den med flest ❤ på julafton vinner. Men se upp: tomten är hungrig.", "Samle ingredienser, og bak julekaker. Hver kake gir ❤, og den med flest ❤ på julaften vinner. Men pass på: Nissen er sulten.", "Kerää aineksia ja leivo joululeivonnaisia. Jokaisesta saa ❤, ja jouluaattona eniten ❤ kerännyt voittaa. Mutta varo: tontulla on nälkä.", "Collect ingredients and bake Christmas cookies. Each kind is worth ❤, and the player with the most ❤ on Christmas Eve wins. But watch out: the elf is hungry."],
-  ["Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.", "Pepparnötter kräver mjöl, socker och kryddor. Tryck på korten i din hand för att lägga dem på spelplanen.", "Peppernøtter krever mel, sukker og krydder. Trykk på kortene i hånden din for å legge dem på brettet.", "Piparpähkinöihin tarvitaan jauhoja, sokeria ja mausteita. Aseta kortit laudalle napauttamalla niitä kädessäsi.", "Peppernuts need flour, sugar and spice. Tap the cards in your hand to place them on the board."],
+  ["Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.", "Pepparnötter kräver mjöl, socker och kryddor. Tryck på de gröna rutorna för att lägga dina kort.", "Peppernøtter krever mel, sukker og krydder. Trykk på de grønne feltene for å legge kortene dine.", "Piparpähkinöihin tarvitaan jauhoja, sokeria ja mausteita. Aseta korttisi napauttamalla vihreitä ruutuja.", "Peppernuts need flour, sugar and spice. Tap the green spaces to place your cards."],
   ["Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.", "Ägget passar inte i Pepparnötter, så det stannar på handen. Välj ett annat kort.", "Egget passer ikke i Peppernøtter, så det blir på hånden. Velg et annet kort.", "Muna ei sovi Piparpähkinöihin, joten se jää käteen. Valitse toinen kortti.", "The egg does not go in Peppernuts, so it stays in your hand. Choose another card."],
   ["Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.", "Raden är full och kakan kan bakas. Ägget passar inte här, så det sparar du på handen.", "Raden er full, og kaken kan bakes. Egget passer ikke her, så det sparer du på hånden.", "Rivi on täynnä ja kakku voidaan leipoa. Muna ei sovi tähän, joten säästät sen kädessäsi.", "The row is full, and the cookies can be baked. The egg does not fit here, so you keep it in your hand."],
   ["Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.", "När en rad är full får du baka. Radens kort slängs, så att platsen blir ledig igen.", "Når en rad er full, kan du bake. Kortene i raden kastes, så plassen er ledig igjen.", "Kun rivi on täynnä, saat leipoa. Rivin kortit hylätään, joten paikka vapautuu taas.", "When a row is full, you may bake. The cards in the row are discarded, so the space is free again."],
@@ -3907,6 +3911,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.65.1", items: ["I øvelsens trin 2 trykker du nu på de grønne felter for at lægge kort, ligesom i spillet."] },
   { v: "2.65.0", items: ["Nyt tema: Epidemi. Udvikl vacciner mod alt fra influenza til kopper, og udryd sygdommene, før virussen muterer. Vælg det med knappen Tema."] },
   { v: "2.64.0", items: ["Nyt tema: Ridderborg. Saml heste, guld og sværd, og træn riddere, prinsesser, enhjørninger og drager til den store turnering, mens trolden driller. Vælg det med knappen Tema."] },
   { v: "2.63.0", items: ["Nyt tema: Møgunger. Saml tæpper, puder og papkasser til sjove lege i børnehaven og SFO’en, mens møgungerne driller. Vælg det med knappen Tema."] },
@@ -4224,7 +4229,7 @@ const MURER_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude på pladsen knager det ganske svagt i en mur.",
   // Øvelsen
   "Bag kagen": "Byg huset", "Bag dine første kager": "Byg dine første huse", "Bag": "Byg",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "En brønd kræver mursten, kalk og granit. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "En brønd kræver mursten, kalk og granit. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Kobberkarret passer ikke til brønden, så det bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og brønden kan bygges. Kobberkarret passer ikke her, så det gemmer du på hånden.",
   "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du bygge. Rækkens kort bliver kasseret, så pladsen er fri igen.",
@@ -4354,7 +4359,7 @@ const HAVE_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og nede bag drivhuset er der nogen, der gnasker ganske svagt.",
   // Øvelsen
   "Bag kagen": "Høst dem", "Bag dine første kager": "Dyrk dine første grøntsager", "Bag": "Høst",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Radiser kræver jord, vand og frø. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Radiser kræver jord, vand og frø. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Radiser behøver ikke drivhus, så det bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og radiserne kan høstes. Drivhuset passer ikke her, så det gemmer du på hånden.",
   "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du plante eller høste. Rækkens kort bliver kasseret, så pladsen er fri igen.",
@@ -4485,7 +4490,7 @@ const FABRIK_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude på lageret ringer der ganske svagt en utålmodig kunde.",
   // Øvelsen
   "Bag kagen": "Levér varen", "Bag dine første kager": "Lav dine første varer", "Bag": "Levér",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Værktøjskasser kræver stål, skruer og maling. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Værktøjskasser kræver stål, skruer og maling. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Der skal ingen mikrochip i en værktøjskasse, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og varen kan leveres. Mikrochippen passer ikke her, så den gemmer du på hånden.",
   "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du sende varen. Rækkens kort bliver kasseret, så pladsen er fri igen.",
@@ -4613,7 +4618,7 @@ const HEKS_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og nede fra krypten bobler det ganske svagt.",
   // Øvelsen
   "Bag kagen": "Bryg den", "Bag dine første kager": "Kog dine første miksturer", "Bag": "Bryg",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Vortemiksturer kræver flagermus, øglehaler og stjernestøv. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Vortemiksturer kræver flagermus, øglehaler og stjernestøv. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Drageægget passer ikke i Vortemiksturer, så det bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og miksturen kan brygges. Drageægget passer ikke her, så det gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Vortemiksturer har ingen bobler, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -4718,7 +4723,7 @@ const PIZZA_TEXT = {
   "Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.": "Der dufter af oregano, lamperne er tændt, og alle smiler lidt for venligt. Mozzarellaen forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver mågen skylden. Nogen har dej på fingrene.",
   // Øvelsen
   "Bag dine første kager": "Bag dine første pizzaer",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Marinara kræver dej, tomatsauce og oregano. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Marinara kræver dej, tomatsauce og oregano. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Trøflen passer ikke på Marinara, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og pizzaen kan bages. Trøflen passer ikke her, så den gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Marinara har ingen ure, så den er færdig med det samme. Den giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -4852,7 +4857,7 @@ const SKIB_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude fra havet høres et ganske svagt plask.",
   // Øvelsen
   "Bag kagen": "Sejl afsted", "Bag dine første kager": "Send dine første skibe", "Bag": "Sejl",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Samsø skal have korn, tømmer og olie. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Samsø skal have korn, tømmer og olie. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Guldbarrerne skal ikke til Samsø, så de bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og skibet kan sejle. Guldbarrerne passer ikke her, så dem gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Samsø ligger så tæt på, at skibet er i havn med det samme. Rejsen giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -4976,7 +4981,7 @@ const CHOKO_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude fra køkkenet lyder det ganske svagt af dryp.",
   // Øvelsen
   "Bag kagen": "Lav dem", "Bag dine første kager": "Lav dine første godter", "Bag": "Støb",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Flødeboller kræver chokolade, marcipan og kokos. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Flødeboller kræver chokolade, marcipan og kokos. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Hindbærrene passer ikke i Flødeboller, så de bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og du kan lave dem færdige. Hindbærrene passer ikke her, så dem gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Flødeboller har ingen snefnug, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5114,7 +5119,7 @@ const WEST_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude fra prærien lyder ganske svage hovslag.",
   // Øvelsen
   "Bag kagen": "Kør afsted", "Bag dine første kager": "Send dine første diligencer", "Bag": "Kør",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Postsække kræver heste, proviant og reb. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Postsække kræver heste, proviant og reb. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Pengeskabet skal ikke med Postsække, så det bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og diligencen kan køre. Pengeskabet passer ikke her, så det gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Postsække skal 0 mil, så de er fremme med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5241,7 +5246,7 @@ const ROD_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og inde fra garagen lugter det ganske svagt af brændt gummi.",
   // Øvelsen
   "Bag kagen": "Byg bilen", "Bag dine første kager": "Byg dine første hotrods", "Bag": "Byg",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Rat rods kræver motor, dæk og krom. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Rat rods kræver motor, dæk og krom. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Kompressoren passer ikke i Rat rods, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og bilen kan bygges. Kompressoren passer ikke her, så den gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Rat rods har ingen byggedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5363,7 +5368,7 @@ const OPF_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og inde fra værkstedet lyder en ganske svag tikken.",
   // Øvelsen
   "Bag kagen": "Byg maskinen", "Bag dine første kager": "Byg dine første maskiner", "Bag": "Byg",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Mekaniske fugle kræver tandhjul, kobberrør og propel. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Mekaniske fugle kræver tandhjul, kobberrør og propel. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Lynflasken passer ikke i Mekaniske fugle, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og maskinen kan bygges. Lynflasken passer ikke her, så den gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Mekaniske fugle har ingen byggedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5499,7 +5504,7 @@ const LEG_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og inde fra puderummet er der pludselig helt stille.",
   // Øvelsen
   "Bag kagen": "Start legen", "Bag dine første kager": "Leg dine første lege", "Bag": "Leg",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Superhelte kræver et tæppe, puder og en udklædning. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Superhelte kræver et tæppe, puder og en udklædning. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Lommelygten passer ikke i Superhelte, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og legen kan begynde. Lommelygten passer ikke her, så den gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Superhelte har ingen legedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5635,7 +5640,7 @@ const BORG_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude fra borggården lugter det ganske svagt af svovl.",
   // Øvelsen
   "Bag kagen": "Træn helten", "Bag dine første kager": "Træn dine første helte", "Bag": "Træn",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Riddere kræver en hest, guld og et sværd. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Riddere kræver en hest, guld og et sværd. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Stjernestøvet passer ikke til Riddere, så det bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og helten kan trænes. Stjernestøvet passer ikke her, så det gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Riddere har ingen øvedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5773,7 +5778,7 @@ const VAC_TEXT = {
   "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude på gangen lyder et ganske svagt host.",
   // Øvelsen
   "Bag kagen": "Udvikl vaccinen", "Bag dine første kager": "Udvikl dine første vacciner", "Bag": "Udvikl",
-  "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Influenza­vacciner kræver en prøve, sprøjter og frivillige. Tryk på kortene i din hånd for at lægge dem på pladen.",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Influenza­vacciner kræver en prøve, sprøjter og frivillige. Tryk på de grønne felter for at lægge dine kort.",
   "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Sukkerknalden bruges kun til Polio­vacciner, så den bliver på hånden. Vælg et andet kort.",
   "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, og vaccinen kan udvikles. Sukkerknalden passer ikke her, så den gemmer du på hånden.",
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Influenza­vacciner har ingen udviklingsår, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
@@ -5855,7 +5860,7 @@ const THEME_ROWS = {
     "Bag kagen": "{go} nu",
     "Bag dine første kager": "Dina första {B}",
     "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^doog}. Varje {b} ger ❤, och den med flest ❤ {fp} vinner. Men se upp för {w}!",
-    "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "{^peb} kräver {mel}, {suk} och {kry}. Tryck på korten i din hand för att lägga dem på spelplanen.",
+    "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "{^peb} kräver {mel}, {suk} och {kry}. Tryck på de gröna rutorna för att lägga dina kort.",
     "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "{^aeg} passar inte i {peb}, så kortet stannar på handen. Välj ett annat kort.",
     "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Raden är full. {^aeg} passar inte här, så det kortet sparar du på handen.",
     "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "När en rad är full får du {v}. Radens kort slängs, så att platsen blir ledig igen.",
@@ -6029,7 +6034,7 @@ const THEME_ROWS = {
     "Bag kagen": "{go} nå",
     "Bag dine første kager": "Dine første {B}",
     "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^doog}. Hver {b} gir ❤, og den med flest ❤ {fp} vinner. Men pass på {w}!",
-    "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "{^peb} krever {mel}, {suk} og {kry}. Trykk på kortene i hånden din for å legge dem på brettet.",
+    "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "{^peb} krever {mel}, {suk} og {kry}. Trykk på de grønne feltene for å legge kortene dine.",
     "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "{^aeg} passer ikke i {peb}, så kortet blir på hånden. Velg et annet kort.",
     "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Raden er full. {^aeg} passer ikke her, så det kortet sparer du på hånden.",
     "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en rad er full, kan du {v}. Kortene i raden kastes, så plassen er ledig igjen.",
@@ -6225,7 +6230,7 @@ const THEME_ROWS = {
     "Bag kagen": "{go} nyt",
     "Bag dine første kager": "Ensimmäiset {B}",
     "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^doog}. Jokaisesta valmiista saa ❤, ja {fp} eniten ❤ kerännyt voittaa. Mutta varo: {w}!",
-    "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "Tarvitset kortit {mel}, {suk} ja {kry}. Aseta kortit laudalle napauttamalla niitä kädessäsi.",
+    "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Tarvitset kortit {mel}, {suk} ja {kry}. Aseta korttisi napauttamalla vihreitä ruutuja.",
     "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Kortti {aeg} ei sovi tälle riville, joten se jää käteen. Valitse toinen kortti.",
     "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rivi on täynnä. Kortti {aeg} ei sovi tähän, joten säästät sen kädessäsi.",
     "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Kun rivi on täynnä, saat aloittaa. Rivin kortit hylätään, joten paikka vapautuu taas.",
@@ -6563,7 +6568,7 @@ const THEME_ROWS = {
     "Bag kagen": "{go} now",
     "Bag dine første kager": "Your first {B}",
     "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "{^doog}. Each {b} gives ❤, and the player with the most ❤ {fp} wins. But watch out for {w}!",
-    "Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.": "{^peb} need {mel}, {suk} and {kry}. Tap the cards in your hand to place them on the board.",
+    "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "{^peb} need {mel}, {suk} and {kry}. Tap the green spaces to place your cards.",
     "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "{^aeg} does not go in {peb}, so the card stays in your hand. Choose another card.",
     "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "The row is full. {^aeg} does not fit here, so you keep that card in your hand.",
     "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "When a row is full, you may {v}. The cards in the row are discarded, so the space is free again.",
@@ -12008,7 +12013,7 @@ function openHomeGuide() {
 }
 
 /* ---- Lær spillet: en øvelse i otte trin. Den har sine egne kort og rører ikke spillet, der er i gang ---- */
-let tut = null; // step: trin, n: hvor langt man er i trinnet, laid: kort lagt i trin 2, hint: ægget er prøvet, from: hvor øvelsen blev åbnet
+let tut = null; // step: trin, n: hvor langt man er i trinnet, laid: kort lagt i trin 2, pick: kort valgt på hånden i trin 2, hint: ægget er prøvet, from: hvor øvelsen blev åbnet
 const tutImg = (id, cls = '') => `<img class="${cls}" src="${artURL(id)}" alt="">`;
 // go: teksten til onclick. Kortet er en knap og får en grøn kant
 function tutCard(id, { go, cls = '', empty, plain } = {}) {
@@ -12024,9 +12029,9 @@ const PEB = ['MEL', 'SUKKER', 'KRYDDERI'], FINSK = ['MEL', 'SUKKER', 'SMØR', 'M
 const TUT_STEPS = [
   { title: "Bag dine første kager", text: ["Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten."],
     stage: () => `<div class="tut-row tut-mid">${tutImg('NISSEN_STJÆLER', 'tut-big')}</div><div class="tut-row tut-mid">${tutCake('PEBERNØDDER')}${tutCake('FINSKBRØD')}</div>` },
-  { title: "Læg ingredienser", text: ["Pebernødder kræver mel, sukker og krydderi. Tryk på kortene i din hånd for at lægge dem på pladen.", "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden."],
-    stage: () => tutPart(`${COOKIE_BY_ID.PEBERNØDDER.name} ${heartsText(DEFAULT_HEARTS.PEBERNØDDER)}`, PEB.map(id => tutCard(id, tut.laid.includes(id) ? { cls: id === tut.laid.at(-1) ? 'tut-new' : '' } : { empty: true })).join(''))
-      + tutPart(L("Din hånd"), ['SUKKER', 'ÆG', 'MEL', 'KRYDDERI'].filter(id => !tut.laid.includes(id)).map(id => tutCard(id, tut.n ? {} : { go: `tutLay('${id}')` })).join('')) },
+  { title: "Læg ingredienser", text: ["Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.", "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden."],
+    stage: () => tutPart(`${COOKIE_BY_ID.PEBERNØDDER.name} ${heartsText(DEFAULT_HEARTS.PEBERNØDDER)}`, PEB.map(id => tutCard(id, tut.laid.includes(id) ? { cls: id === tut.laid.at(-1) ? 'tut-new' : '' } : { empty: true, go: !tut.pick || tut.pick === id ? `tutLay('${id}')` : '' })).join(''))
+      + tutPart(L("Din hånd"), ['SUKKER', 'ÆG', 'MEL', 'KRYDDERI'].filter(id => !tut.laid.includes(id)).map(id => tutCard(id, tut.n ? {} : { go: `tutPick('${id}')`, plain: true, cls: tut.pick === id ? 'picked' : '' })).join('')) },
   { title: "Bag kagen", text: ["Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.", "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet."],
     stage: n => n ? tutTin(tutCake('PEBERNØDDER', 'tut-new')) : tutPart(COOKIE_BY_ID.PEBERNØDDER.name, PEB.map(id => tutCard(id)).join('')) + tutBtn(L("Bag kagen")) },
   { title: "Brug ovnen", text: ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤."],
@@ -12057,15 +12062,22 @@ function openTutorial(from = '') {
 }
 function tutGo(step) {
   if (step === TUT_STEPS.length - 1 && !tut.done) { tut.done = true; count('Øvelse: gennemført'); }
-  Object.assign(tut, { step, n: 0, laid: [], hint: false });
+  Object.assign(tut, { step, n: 0, laid: [], pick: false, hint: false });
   renderTutorial();
   document.getElementById('tutorial').scrollTop = 0;
   document.getElementById('tut-title').focus({ preventScroll: true });
 }
 function tutDo() { tut.n++; renderTutorial(true); }
-function tutLay(id) {
+// Ligesom i spillet: Tryk direkte på et grønt felt, eller vælg først et kort på hånden, så kun dets felt er grønt
+function tutPick(id) {
   tut.hint = id === 'ÆG';
-  if (!tut.hint) tut.laid.push(id);
+  tut.pick = !tut.hint && tut.pick !== id && id;
+  renderTutorial();
+  document.querySelector(`#tut-stage [onclick="tutPick('${id}')"]`).focus({ preventScroll: true });
+}
+function tutLay(id) {
+  tut.laid.push(id);
+  tut.hint = tut.pick = false;
   if (tut.laid.length === PEB.length) tut.n = 1;
   renderTutorial(true);
 }
