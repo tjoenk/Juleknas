@@ -78,7 +78,7 @@ const staff = (x, y, k) => {
 const GAZE = '#f2c24f', TRAAD = '#b9821f';
 // Stykke af udrullet, gylden gaze: bølger let og har lige klippede ender. Ligger vandret om 0,0
 const goldStrip = (() => {
-  const wave = x => 3.2 * Math.sin(x / 15), xs = Array.from({ length: 55 }, (_, i) => -108 + i * 4), H = 19;
+  const wave = x => 3.2 * Math.sin(x / 15), xs = Array.from({ length: 51 }, (_, i) => -100 + i * 4), H = 19;
   const edge = (q, a = xs) => a.map(x => `${x} ${(wave(x) + q).toFixed(1)}`);
   const band = (a, q, c, o) => S(`M${edge(-q, a).join('L')}L${edge(q, a).reverse().join('L')}Z`, c, o);
   const line = (q, c, s) => `<path d="M${edge(q).join('L')}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
@@ -148,4 +148,4 @@ const logo = () => `<rect width="200" height="200" fill="#f0a9a4"/>` + G('transl
 
 // Felt 24 i kalenderen: bund, lys bag tallet, vimpler og motiverne på hver side af tallet
 const day = { bg: '#7d2030', glow: '#c05a60', flags: [YELLOW, '#8fd0ea', WHITE], left: () => ART.brunkager(), right: () => clown(100, 112, 1.5) };
-render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-9 -8 218 218' } });
+render({ dir: 'skade', art: ART, load, day, scene, emblem, frame, back, logo, view: { 'braendt-paa': '-16 -32 232 232', hofleverandoer: '-18 -9 236 236' } });
