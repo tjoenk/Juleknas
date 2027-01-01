@@ -12,10 +12,10 @@ const html = `<!DOCTYPE html><meta charset="UTF-8"><style>
   p { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font-family: Juletitel; font-weight: 700; }
 </style>
 ${img('logo-bred.webp', 'left:215px;top:18px;width:740px')}
-<p style="top:352px;font-size:46px;color:#9e2a2b">Tretten temaer, samme spil.</p>
+<p style="top:352px;font-size:46px;color:#9e2a2b">Femten temaer, samme spil.</p>
 <p style="top:410px;font-size:34px;color:#23533a">Saml, byg, og dril hinanden.</p>
 <p style="top:458px;font-size:28px;color:#231f1c">Kortspil for 2–4 spillere</p>
-${['', 'murer', 'have', 'fabrik', 'heks', 'pizza', 'skib', 'choko', 'west', 'rod', 'opf', 'leg', 'borg'].map((t, i) => img(`${t && t + '/'}logo.webp`, `left:${40 + i * 87}px;bottom:34px;width:76px;border-radius:14px`)).join('')}`;
+${['', 'murer', 'have', 'fabrik', 'heks', 'pizza', 'skib', 'choko', 'west', 'rod', 'opf', 'leg', 'borg', 'vac', 'skade'].map((t, i) => img(`${t && t + '/'}logo.webp`, `left:${36 + i * 76}px;bottom:34px;width:66px;border-radius:14px`)).join('')}`;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
