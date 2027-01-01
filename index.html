@@ -2115,7 +2115,15 @@
   #modal-notes ul { max-height: 42vh; margin: 0 0 14px; padding: 0; overflow-y: auto; list-style: none; }
   #modal-notes li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line, #e2d8c6); font-size: 14px; line-height: 1.4; }
   #modal-notes li > span { flex: 0 0 44px; height: 44px; }
-  #modal-notes svg { width: 100%; height: 100%; }
+  #modal-notes li > span svg { width: 100%; height: 100%; }
+  #modal-notes .swap-note { display: block; border: 0; text-align: center; }
+  #modal-notes .swap-note > strong { font-size: 17px; }
+  .swap-cards { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 14px 0; }
+  #modal-notes .swap-cards .hand-peek:not(:has(.t-card)) > svg { width: 44px; height: 44px; }
+  .swap-cards .hand-peek:last-child { --k: .9; }
+  #modal-notes .swap-cards .hand-peek:last-child:not(:has(.t-card)) { width: 112px; font-size: 16px; }
+  #modal-notes .swap-cards .hand-peek:last-child:not(:has(.t-card)) > svg { width: 84px; height: 84px; }
+  .swap-cards b { font-size: 24px; color: var(--accent); }
   .modal-card {
     background: #fff;
     border-radius: 10px;
@@ -3822,6 +3830,8 @@ const I18N_ROWS = [
   ["Ny regel i Juleknas: Kassér 2 ens ingredienser fra hånden, og træk 1 nyt kort. Højst 1 gang pr. tur.", "Ny regel i Julknas: Släng 2 likadana ingredienser från handen och dra 1 nytt kort. Högst 1 gång per tur.", "Ny regel i Juleknas: Kast 2 like ingredienser fra hånden, og trekk 1 nytt kort. Høyst 1 gang per tur.", "Uusi sääntö Meni pipariksi -versiossa: Hylkää kädestäsi 2 samanlaista ainesta ja nosta 1 uusi kortti. Enintään kerran vuorossa.", "New rule in Christmas Crunch: Discard 2 matching ingredients from your hand and draw 1 new card. Once per turn at most."],
   ["♻️ {0} kasserede 2 × {1} og trak 1 kort.", "♻️ {0} slängde 2 × {1} och drog 1 kort.", "♻️ {0} kastet 2 × {1} og trakk 1 kort.", "♻️ {0} hylkäsi 2 × {1} ja nosti 1 kortin.", "♻️ {0} discarded 2 × {1} and drew 1 card."],
   ["♻️ Du kasserede 2 × {0} og trak {1}.", "♻️ Du slängde 2 × {0} och drog {1}.", "♻️ Du kastet 2 × {0} og trakk {1}.", "♻️ Hylkäsit 2 × {0} ja nostit kortin {1}.", "♻️ You discarded 2 × {0} and drew {1}."],
+  ["Du får <strong>{0}</strong> i bytte.", "Du får <strong>{0}</strong> i utbyte.", "Du får <strong>{0}</strong> i bytte.", "Saat vaihdossa: <strong>{0}</strong>.", "You get <strong>{0}</strong> in exchange."],
+  ["Når du bytter 2 ens, viser boksen nu det nye kort, før du trykker OK.", "När du byter 2 likadana visar rutan nu det nya kortet innan du trycker på OK.", "Når du bytter 2 like, viser boksen nå det nye kortet før du trykker OK.", "Kun vaihdat 2 samanlaista, ikkuna näyttää nyt uuden kortin ennen kuin painat OK.", "When you swap 2 matching cards, the box now shows the new card before you press OK."],
   ["♻️ Byt 2 ens", "♻️ Byt 2 likadana", "♻️ Bytt 2 like", "♻️ Vaihda 2 samanlaista", "♻️ Swap 2 matching cards"],
   ["Vælg 2 ens ingredienser, du vil kassere. Så trækker du 1 nyt kort.", "Välj 2 likadana ingredienser att slänga. Sedan drar du 1 nytt kort.", "Velg 2 like ingredienser du vil kaste. Så trekker du 1 nytt kort.", "Valitse 2 samanlaista ainesta hylättäväksi. Sitten nostat 1 uuden kortin.", "Choose 2 matching ingredients to discard. Then you draw 1 new card."],
   ["♻️ Kassér 2 ens, træk 1", "♻️ Släng 2 likadana, dra 1", "♻️ Kast 2 like, trekk 1", "♻️ Hylkää 2 samaa, nosta 1", "♻️ Discard 2 matching, draw 1"],
@@ -3940,6 +3950,7 @@ const I18N_ROWS = [
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
 // >>> tema viking: version. Lavet af assets/kilder/tema_ind.js
+  { v: "2.69.1", items: ["Når du bytter 2 ens, viser boksen nu det nye kort, før du trykker OK."] },
   { v: "2.69.0", items: ["Nyt tema: Vikingetogt. Sejl på fisketur, og tag helt til Vinland, før jarlen holder gilde. Pas på Loke og Midgårdsormen. Vælg det med knappen Tema."] },
 // <<< tema viking: version
   { v: "2.68.0", items: ["Nyt tema: Fortidsfund. Grav fortidsdyr ud, fra en lille ammonit til en kæmpe T. rex, og gør dem klar, før museet åbner. Vælg det med knappen Tema."] },
@@ -11695,10 +11706,10 @@ function ask(p, q, done) {
   if (p.id === mySeat) showAsk(); else renderGameUI();
 }
 // Besked til en spiller om noget, der er sket. Spillet venter ikke. Beskederne samles i boksen, til spilleren lukker den.
-// Et angreb har ingen title: så står kortets navn
-function note(p, card, text, title) {
+// Et angreb har ingen title: så står kortets navn. gave er kortet, der blev byttet væk 2 af. Så vises byttet med store kort
+function note(p, card, text, title, gave) {
   if (p.isAI) return;
-  p.notes = [...(p.notes || []), { id: ++G.askId, card, text, title }];
+  p.notes = [...(p.notes || []), { id: ++G.askId, card, text, title, gave }];
   pushSoon();
   if (p.id === mySeat) updateBox();
 }
@@ -12522,6 +12533,7 @@ function swapPair(p, c) {
   const got = drawFromG();
   p.hand.push(got);
   logBoth(p, ["♻️ Du kasserede 2 × {0} og trak {1}.", { c }, { c: got }], ["♻️ {0} kasserede 2 × {1} og trak 1 kort.", { p }, { c }]);
+  note(p, got, [["Du får <strong>{0}</strong> i bytte.", { c: got }]], "♻️ Byt 2 ens", c);
 }
 function humanSwapPair() {
   if (!G || G.turnIdx !== mySeat || G.phase !== "ACTION" || !canSwapNow() || mandatoryCard(me())) return;
@@ -13191,11 +13203,13 @@ function closeModal() {
 let box = ''; // 'turn', 'notes', 'other' (spørgsmål, resultat m.m.) eller '' = lukket
 let boxSig = '';
 const newNotes = () => !G || G.phase === "GAME_OVER" ? [] : (me().notes || []).filter(n => n.id > (G.noteSeen || 0));
+const swapFaceHTML = id => `<span class="hand-peek" data-card="${id}" style="--c:${CARD_BY_ID[id].color}" role="img" aria-label="${CARD_BY_ID[id].title}">${tableLook() ? tableCard(id) : `${getCardSVG(id, false)}<span class="hand-name">${SHORT_NAME[id]}</span>`}</span>`;
+const swapNoteHTML = n => `<li class="swap-note"><strong>${L(n.title)}</strong><div class="swap-cards">${swapFaceHTML(n.gave).repeat(2)}<b aria-hidden="true">→</b>${swapFaceHTML(n.card)}</div><div>${n.text.map(t => L(t)).join(' ')}</div></li>`;
 function renderNotes() {
   const el = document.getElementById('modal-notes'), list = newNotes(), hits = list.filter(n => !n.title).length;
   if (list.length) G.noteShown = list.at(-1).id;
   el.innerHTML = !list.length ? '' : `${hits ? `<h3>${hits > 1 ? L("Du er blevet angrebet {0} gange!", hits) : L("Du er blevet angrebet!")}</h3>` : ''}
-    <ul>${list.map(n => `<li><span data-card="${n.card}">${getCardSVG(n.card, false)}</span><div><strong>${n.title ? L(n.title) : CARD_BY_ID[n.card].title}</strong><br>${n.text.map(t => L(t)).join(' ')}</div></li>`).join('')}</ul>`;
+    <ul>${list.map(n => n.gave ? swapNoteHTML(n) : `<li><span data-card="${n.card}">${getCardSVG(n.card, false)}</span><div><strong>${n.title ? L(n.title) : CARD_BY_ID[n.card].title}</strong><br>${n.text.map(t => L(t)).join(' ')}</div></li>`).join('')}</ul>`;
   if (list.length) el.lastElementChild.scrollTop = 1e5; // den nyeste
 }
 // Turen meldes én gang med de samme knapper som feltet "Din tur". Den første spiller har lige selv startet spillet og får den ikke i første runde
