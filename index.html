@@ -1813,6 +1813,15 @@
   #welcome h4 { margin: 14px 0 0; font-size: 14px; }
   #welcome ul { margin-top: 4px; padding-left: 20px; }
   #welcome .first-time { padding: 9px 12px; border-left: 4px solid var(--green); background: var(--pick-bg); }
+  .welcome-themes { margin: 12px 0; }
+  #welcome .welcome-themes p { margin: 4px 0 8px; }
+  .welcome-themes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .welcome-themes button { min-width: 0; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 2px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .welcome-themes button[aria-pressed="true"] { border-color: var(--green); background: var(--pick-bg); }
+  .welcome-themes button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .welcome-themes img { border-radius: 8px; }
+  .welcome-themes small { display: block; margin-top: 6px; color: var(--muted); }
+  @media (max-width: 480px) { .welcome-themes > div { grid-template-columns: repeat(3, 1fr); } }
   .welcome-langs { display: flex; gap: 4px; margin: 0 0 12px; }
   .welcome-langs button { flex: 1; height: 34px; border: 2px solid transparent; border-radius: 7px; background: var(--cream); font-size: 19px; line-height: 1; cursor: pointer; }
   .welcome-langs button[aria-pressed="true"] { border-color: var(--gold); background: #ffe7b0; }
@@ -2865,6 +2874,7 @@ const I18N_ROWS = [
   ["Nyt tema: Fabrik. Producér værktøjskasser, løbehjul, robotter og ladcykler, og få dem ud til kunden. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Fabrik. Tillverka varor och skicka dem till kunden. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Fabrik. Produser varer og send dem til kunden. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Fabrik (tehdas). Valmista tavaroita ja lähetä ne asiakkaalle. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Fabrik (the factory). Make goods and ship them to the customer. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Heksegryden. Kog miksturer og eliksirer frem til halloween, men pas på, det ikke koger over. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Heksegryden (häxkitteln). Koka trolldrycker fram till halloween. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Heksegryden (heksegryta). Kok trylledrikker frem til halloween. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Heksegryden (noidanpata). Keitä taikajuomia halloweeniin asti. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Heksegryden (the witch's cauldron). Brew potions until Halloween. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Pizzeria. Bag fire slags pizza frem til byfesten, og hold øje med mågen. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Pizzeria. Baka fyra sorters pizza och håll koll på måsen. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Pizzeria. Bak fire slags pizza, og hold øye med måken. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Pizzeria. Paista neljää erilaista pizzaa ja varo lokkia. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Pizzeria. Bake four kinds of pizza and watch out for the seagull. Choose it under ⚙️ in Play, in Danish only."],
+  ["Velkomsten på dansk fortæller nu om temaerne, og du kan vælge et med det samme. Mekanikken er den samme i dem alle.", "Den danska välkomsten berättar nu om spelets teman. Mekaniken är densamma i alla.", "Den danske velkomsten forteller nå om temaene. Mekanikken er den samme i alle.", "Tanskankielinen tervetuloteksti kertoo nyt teemoista. Pelimekaniikka on kaikissa sama.", "The Danish welcome now presents the themes. The mechanics are the same in all of them."],
   ["Nyt tema: Skibsreder. Last skibene, og send dem til Samsø, London, New York og Shanghai. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Skibsreder (skeppsredare). Lasta fartygen och skicka dem ut i världen. Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Skibsreder. Last skipene og send dem ut i verden. Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Skibsreder (laivanvarustaja). Lastaa laivat ja lähetä ne maailmalle. Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Skibsreder (the shipowner). Load your ships and send them around the world. Choose it under ⚙️ in Play, in Danish only."],
   ["Nyt tema: Køkkenhaven. Dyrk radiser, kartofler, tomater og græskar, og hold dræbersneglen ude. Vælg det under ⚙️ i Spil, kun på dansk.", "Nytt tema: Køkkenhaven (köksträdgården). Välj det under ⚙️ i Spela, bara på danska.", "Nytt tema: Køkkenhaven (kjøkkenhagen). Velg det under ⚙️ i Spill, bare på dansk.", "Uusi teema: Køkkenhaven (kasvimaa). Valitse se ⚙️-valikosta, vain tanskaksi.", "New theme: Køkkenhaven (the kitchen garden). Choose it under ⚙️ in Play, in Danish only."],
   ["Prøv temaet Murermester: samme spil, men du bygger en landsby. Vælg det under ⚙️ i Spil. Det findes kun på dansk og kun på skærmen.", "Prova temat Murermester: samma spel, men du bygger en by. Det finns bara på danska och bara på skärmen.", "Prøv temaet Murermester: samme spill, men du bygger en landsby. Det finnes bare på dansk og bare på skjermen.", "Kokeile Murermester-teemaa: sama peli, mutta rakennat kylän. Se on vain tanskaksi ja vain näytöllä.", "Try the Murermester theme: the same game, but you build a village. It is only in Danish and only on screen."],
@@ -3780,6 +3790,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.51.0", items: ["Velkomsten på dansk fortæller nu om temaerne, og du kan vælge et med det samme. Mekanikken er den samme i dem alle."] },
   { v: "2.50.0", items: ["Nyt tema: Skibsreder. Last skibene, og send dem til Samsø, London, New York og Shanghai. Vælg det under ⚙️ i Spil, kun på dansk."] },
   { v: "2.49.0", items: ["Nyt tema: Pizzeria. Bag fire slags pizza frem til byfesten, og hold øje med mågen. Vælg det under ⚙️ i Spil, kun på dansk."] },
   { v: "2.48.0", items: ["Nyt tema: Heksegryden. Kog miksturer og eliksirer frem til halloween, men pas på, det ikke koger over. Vælg det under ⚙️ i Spil, kun på dansk."] },
@@ -9596,6 +9607,26 @@ function pickWelcome(key) {
   openWelcome();
   document.querySelector(`#welcome [data-edition="${key}"]`).focus({ preventScroll: true });
 }
+// Temaerne findes kun på dansk. Knapperne hentes fra valget under ⚙️, så nye temaer kommer med af sig selv
+function welcomeThemesHTML() {
+  const buttons = [...document.querySelectorAll('[data-pref="theme"]')].map(b => {
+    const id = b.dataset.val;
+    return `<button type="button" data-theme-pick="${id}" aria-pressed="${id === themeId}" onclick="pickWelcomeTheme('${id}')"><img src="assets/${id ? THEMES[id].dir + '/' : ''}logo.webp" alt="" width="40" height="40">${b.textContent}</button>`;
+  });
+  return `<div class="welcome-themes" role="group" aria-labelledby="welcome-themes-title">
+      <h4 id="welcome-themes-title">Vælg et tema</h4>
+      <p>Spil om julekager, huse, pizzaer eller noget helt fjerde. Temaet skifter kun navne og tegninger. Mekanikken bag er den samme, så regler, kortantal og point er ens i alle temaer.</p>
+      <div>${buttons.join('')}</div>
+      <small>Temaerne gælder på skærmen. Print er altid Juleknas. Du kan skifte når som helst under ⚙️ i Spil.</small>
+    </div>`;
+}
+function pickWelcomeTheme(id) {
+  const top = document.getElementById('welcome').scrollTop;
+  setPref('theme', id);
+  openWelcome();
+  document.getElementById('welcome').scrollTop = top;
+  document.querySelector(`#welcome [data-theme-pick="${id}"]`).focus({ preventScroll: true });
+}
 function openWelcome() {
   const el = document.getElementById('welcome');
   el.innerHTML = `
@@ -9603,6 +9634,7 @@ function openWelcome() {
       `<button type="button" lang="${id}" aria-pressed="${id === lang}" aria-label="${name}" title="${name}" onclick="setLang('${id}'); openWelcome()">${flag}</button>`).join('')}</div>
     <h3 id="welcome-title" tabindex="-1" autofocus><img src="${logoSrc()}" alt="" width="58" height="58">${L("Velkommen til Juleknas!")}</h3>
     <p>${L("Nissen er sulten, og han har set dine småkager. Juleknas er et kortspil for 2–4 spillere, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.")} ${L("Spil mod computeren, print det og spil ved bordet, eller spil online med familie og venner.")}</p>
+    ${lang === 'da' ? welcomeThemesHTML() : ''}
     <p class="first-time">${L("<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.")}</p>
     <div class="editions-welcome">${editionCardsHTML(welcomeEd, 'pickWelcome', key => key === 'generous_base' ? "Anbefalet første gang" : '')}</div>
     <h4>${L("Det kan du her på siden")}</h4>
