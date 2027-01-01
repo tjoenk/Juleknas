@@ -32,8 +32,8 @@ function dansk(t) {
   });
   const tekst = Object.fromEntries(Object.entries({ ...TEKST, ...t.da.tekst }).map(([k, v]) => [k, fyld(v, true)]));
   EGNE.filter(k => !tekst[k]).forEach(k => fejl.push('da.tekst mangler: ' + k));
-  const tid = { uge: x => x, dag: 'dayText', time: 'hourText' }[ord.W];
-  if (!tid) fejl.push('da.W skal begynde med uge, dag eller time');
+  const tid = { uge: x => x, dag: 'dayText', time: 'hourText', minut: 'minuteText' }[ord.W];
+  if (!tid) fejl.push('da.W skal begynde med uge, dag, time eller minut');
   const et1 = (mange, en) => mange === en ? '' : `[/(?<![\\d.,])1 ${mange}/g, ${q('1 ' + en)}]`;
   return {
     uge: typeof tid === 'string' ? tid : '', tekst, ord: [...(t.da.ord || []), ...ORD, ...(koen.b === 'et' ? ET : []), ...(koen.oa === 'et' ? [['en {oa}', 'et {oa}'], ['den {oa}', 'det {oa}']] : [])].map(([a, b]) => [fyld(a), fyld(b)]),
@@ -48,8 +48,8 @@ const stor = s => s[0].toUpperCase() + s.slice(1);
 
 // Rettelser på de færdige sætninger på et af de andre sprog: temaets egne først og så de fælles
 function bloede(t, g) {
-  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], mix: c[9], pick: c[10] };
-  return [...egne, ...[...ALLE[g], ...(t.ental ? ENTAL[g] : [])].filter(([a]) => !egne.some(([b]) => b === a)).map(([a, b]) => [a, b.replace(/\{(g|parcel|mix|pick)\}/g, (m, k) => ord[k].replace(/\u00ad/g, ''))])];
+  const egne = t[g].soft || [], c = t[g].C.split('|'), ord = { g: t[g].N.split('|')[1], parcel: c[5], mix: c[9], pick: c[10], fin: t[g].K.split('|')[1] }, fyld = s => s.replace(/\{(g|parcel|mix|pick|fin)\}/g, (m, k) => ord[k].replace(/\u00ad/g, ''));
+  return [...egne, ...[...ALLE[g], ...(t.ental ? ENTAL[g] : [])].filter(([a]) => !egne.some(([b]) => b === a)).map(([a, b]) => [a.replace('{fin}', () => ord.fin), fyld(b)])];
 }
 
 function saetInd(t, filer) {
