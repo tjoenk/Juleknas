@@ -63,7 +63,7 @@ const hand = (x, y, rot = 0, k = 1) => G(`translate(${x} ${y}) rotate(${rot}) sc
 const title = (t, size, arc, col = '#c9702f', light = '#f3c05a') => { const id = 't' + (++uid); return `<path id="${id}" d="${arc}" fill="none"/><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="${col}" stroke="${INK}" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"><textPath href="#${id}" startOffset="50%">${t}</textPath></text><text font-family="Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" fill="none" stroke="${light}" stroke-width="${size * .016}"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`; };
 
 // Tegn et tema. art: motiver på 200 × 200 (ovn og ovn-aaben 200 × 296). view: eget udsnit til et motiv
-async function render({ dir, names, art, view = {}, load, back, scene, emblem, frame, logo, col, light }) {
+async function render({ dir, size, names, art, view = {}, load, back, scene, emblem, frame, logo, col, light }) {
   const out = path.join(root, 'assets', dir);
   fs.mkdirSync(out, { recursive: true });
   const jobs = [];
@@ -80,11 +80,11 @@ async function render({ dir, names, art, view = {}, load, back, scene, emblem, f
   }
   shot('adventslys', 130, 360, '-2 -2 104 288', load());
   shot('kort-bagside', 426, 705, '0 0 284 470', back());
-  for (const t of names) shot(`titel-${fileName(t)}-flad`, 550, 190, '0 0 1100 381', title(t, t.length > 8 ? 226 : 270, 'M10 265H1090', col, light), { k: 3, f: 4 });
+  for (const t of names) shot(`titel-${fileName(t)}-flad`, 550, 190, '0 0 1100 381', title(t, size ? size : t.length > 8 ? 226 : 270, 'M10 265H1090', col, light), { k: 3, f: 4 });
   const paper = `<image href="${uri('spilleplade-papir.webp')}" width="2970" height="2095" preserveAspectRatio="none"/>`, fr = frame();
   const H = Math.round(1400 * 209.5 / 297);
   for (const t of [...names, ''])
-    shot('plade-' + (t ? fileName(t) : 'bund'), 1400, H, '0 0 2970 2095', fr + (t ? title(t, t.length > 8 ? 205 : t.length > 6 ? 260 : 225, 'M1740 420Q2250 310 2760 420', col, light) + G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem()) : ''), { k: 7, f: 6, bg: paper });
+    shot('plade-' + (t ? fileName(t) : 'bund'), 1400, H, '0 0 2970 2095', fr + (t ? title(t, size ? size : t.length > 8 ? 205 : t.length > 6 ? 260 : 225, 'M1740 420Q2250 310 2760 420', col, light) + G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem()) : ''), { k: 7, f: 6, bg: paper });
   shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
   shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
   // Alt er tegnet som SVG. Gem det som png, fire ad gangen
