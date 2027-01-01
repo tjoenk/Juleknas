@@ -358,7 +358,7 @@ const ALLE = {
   sv: [["Att bara baka små", "Att bara satsa på små"], ["lägga, baka eller", "lägga, använda en rad eller"], ["adventskort", "extrakort"]],
   no: [["Å bare bake små", "Å bare satse på små"], ["legge, bake eller", "legge, bruke en rad eller"], ["adventskort", "ekstrakort"]],
   fi: [["Sait ainesosan, jekkukortin", "Sait tavallisen kortin, jekkukortin"], ["Paketti­leikki", "{parcel}"], ["Pakettileikki", "{parcel}"], ["Isot leivonnaiset", "Isot rivit"], ["Leivonnaisten arvoiksi", "Rivien arvoiksi"], ["vaihdettiin ainesosiin", "vaihdettiin tavallisiin kortteihin"], ["Taskuvarastonttu", "{pick}"], ["Pikku piparin", "{g}-pelin"], ["Reseptit sekaisin", "{mix}"], ["Pikku piparissa", "{g}-pelissä"], ["adventtikortit, uuni, jekkukortit", "lisäkortit, jekkukortit"], ["eniten leivonnaisia", "eniten valmiita rivejä"]],
-  en: [["Baking only small", "Going only for small"], ["with Advent cards", "with extra cards"], ["place, bake or", "place, use a row or"]]
+  en: [["Baking only small", "Going only for small"], ["with Advent cards", "with extra cards"], ["place, {b} or", "place, use a row or"]]
 };
 // Når noget går tabt på de andre sprog. røg: datid og nutid for det, der sker, når man glemmer uret. ramt: navneform og datid for kortet "Brændt på"
 const TABT = {
