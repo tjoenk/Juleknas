@@ -12,14 +12,15 @@ const root = path.join(__dirname, '../..'), W = 1400, H = Math.round(W * 209.5 /
   await page.goto('file://' + path.join(root, 'index.html'));
   for (const [file, edition] of [['juleknas', 'optimized'], ['smaaknas', 'generous_base'], ['bund', '']]) {
     await page.evaluate(([edition, W, H]) => {
-      const svg = edition ? withEdition(edition, () => boardArtHTML(false)) : `<svg viewBox="0 0 2970 2095">${boardPaperHTML(false)}</svg>`;
+      const svg = edition ? withEdition(edition, () => boardArtHTML(false, 'bar')) : `<svg viewBox="0 0 2970 2095">${boardPaperHTML(false)}</svg>`;
       document.querySelectorAll('dialog[open]').forEach(d => d.close());
-      document.body.innerHTML = `<div id="ud" style="position:fixed; inset:0; background:#fff;">${svg}</div>`;
+      document.documentElement.style.background = document.body.style.background = 'transparent';
+      document.body.innerHTML = `<div id="ud" style="position:fixed; inset:0; background:${edition ? 'transparent' : '#fff'};">${svg}</div>`;
       Object.assign(document.querySelector('#ud svg').style, { position: 'static', display: 'block', width: W + 'px', height: H + 'px' });
     }, [edition, W, H]);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
-    await page.screenshot({ path: path.join(root, 'assets/skaerm', `plade-${file}.png`) });
+    await page.screenshot({ path: path.join(root, 'assets/skaerm', `plade-${file}.png`), omitBackground: true });
   }
   await browser.close();
 })();

@@ -1090,7 +1090,13 @@
   .track-line span { position: absolute; top: 6px; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); }
   .track-tokens { position: absolute; left: 20px; right: 20px; top: 4px; height: 36px; }
   .token { position: absolute; transform: translateX(-50%); width: 25px; height: 25px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; transition: left .7s ease; }
-  .token-0 { background: #b3282b; } .token-1 { background: #23533a; } .token-2 { background: #2c5f8a; } .token-3 { background: #7a4a86; }
+  /* Spillernes grundfarver. De samme i alle temaer, og de samme som PLAYER_COLORS. --seat-l er den lyse udgave til paneler */
+  .seat-0, .token-0 { --seat: #b8282c; --seat-l: #fbe9e6; } .seat-1, .token-1 { --seat: #2463a6; --seat-l: #e6eff9; } .seat-2, .token-2 { --seat: #f0b323; --seat-l: #fff4d3; } .seat-3, .token-3 { --seat: #4c9f4f; --seat-l: #e7f4e5; }
+  .token-0, .token-1, .token-2, .token-3 { background: var(--seat); }
+  .token.token-2, .t-mark.token-2 { color: #33220a; }
+  .opp-panel[class*="seat-"], .player-board-ui[class*="seat-"], .table-on .opp-panel[class*="seat-"], .table-on .player-board-ui[class*="seat-"] { background: var(--seat-l); }
+  .opp-panel[class*="seat-"]:not(.active-turn, .tgt), .player-board-ui[class*="seat-"] { border-color: var(--seat); }
+  .opp-panel[class*="seat-"], .player-board-ui[class*="seat-"] { border-top: 7px solid var(--seat); }
   @media (prefers-reduced-motion: reduce) { .token { transition: none; } }
   .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; margin: 2mm 0 3mm; }
   .score-grid.cut { gap: 0; }
@@ -2930,6 +2936,12 @@ const I18N_ROWS = [
   ["Tema (prøveversion):", "Tema (testversion):", "Tema (prøveversjon):", "Teema (koeversio):", "Theme (trial version):"],
   ["Samme regler, nye navne og tegninger. Gælder både på skærmen og i print.", "Samma regler, nya namn och teckningar. Gäller både på skärmen och i utskriften.", "Samme regler, nye navn og tegninger. Gjelder både på skjermen og i utskriften.", "Samat säännöt, uudet nimet ja piirrokset. Koskee sekä näyttöä että tulosteita.", "Same rules, new names and drawings. Applies both on screen and in print."],
   ["Temaerne gælder nu også i print: kort, spilleplader, kalender, scoreboard, regelbog og bagsider. Vælg temaet under Kort og print.", "Temana gäller nu även i utskriften: kort, spelplaner, kalender, poängtavla, regelbok och baksidor. Välj temat under Kort & utskrift.", "Temaene gjelder nå også i utskriften: kort, spillebrett, kalender, poengtavle, regelbok og baksider. Velg temaet under Kort & utskrift.", "Teemat koskevat nyt myös tulosteita: kortteja, pelilautoja, kalenteria, pistetaulua, sääntökirjaa ja kääntöpuolia. Valitse teema Tulosta-sivulla.", "Themes now work in print too: cards, boards, calendar, score board, rulebook and card backs. Choose the theme under Cards & print."],
+  ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print.", "Varje spelare har sin egen grundfärg på spelplanen: röd, blå, gul eller grön. Färgerna är desamma i alla teman och gäller även i utskriften.", "Hver spiller har sin egen grunnfarge på spillebrettet: rød, blå, gul eller grønn. Fargene er de samme i alle temaer og gjelder også i utskriften.", "Jokaisella pelaajalla on pelilaudassaan oma pohjaväri: punainen, sininen, keltainen tai vihreä. Värit ovat samat kaikissa teemoissa ja myös tulosteissa.", "Each player now has their own base colour on the board: red, blue, yellow or green. The colours are the same in every theme and in print."],
+  ["rød", "röd", "rød", "punainen", "red"],
+  ["blå", "blå", "blå", "sininen", "blue"],
+  ["gul", "gul", "gul", "keltainen", "yellow"],
+  ["grøn", "grön", "grønn", "vihreä", "green"],
+  ["1 i hver farve: {0}", "1 i varje färg: {0}", "1 i hver farge: {0}", "1 kutakin väriä: {0}", "1 in each colour: {0}"],
   ["Felt 24 på kalenderen har nu sin egen tegning og farve i hvert tema.", "Ruta 24 i kalendern har nu en egen teckning och färg i varje tema.", "Rute 24 i kalenderen har nå sin egen tegning og farge i hvert tema.", "Kalenterin ruudulla 24 on nyt oma piirros ja väri jokaisessa teemassa.", "Space 24 on the calendar now has its own drawing and colour in each theme."],
   ["Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen.", "Korten ligger inte längre över ramen på temanas spelplaner på skärmen.", "Kortene ligger ikke lenger over rammen på temaenes spillebrett på skjermen.", "Kortit eivät enää peitä teemojen pelilautojen kehystä näytöllä.", "Cards no longer overlap the frame on the themed boards on screen."],
   ["Urene i ovnen er blevet større og tydeligere i alle temaer. Det gælder både på skærmen og i print.", "Klockorna i ugnen är nu större och tydligare i alla teman. Det gäller både på skärmen och i utskriften.", "Klokkene i ovnen er blitt større og tydeligere i alle temaer. Det gjelder både på skjermen og i utskriften.", "Uunin kellot ovat nyt suurempia ja selkeämpiä kaikissa teemoissa, sekä näytöllä että tulosteissa.", "The clocks in the oven are now bigger and clearer in every theme, both on screen and in print."],
@@ -3853,6 +3865,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.59.0", items: ["Hver spiller har sin egen grundfarve på spillepladen: rød, blå, gul eller grøn. Farverne er de samme i alle temaer og gælder også i print."] },
   { v: "2.58.3", items: ["Felt 24 på kalenderen har nu sin egen tegning og farve i hvert tema.", "Kortene ligger ikke længere ind over rammen på temaernes spilleplader på skærmen."] },
   { v: "2.58.2", items: ["Urene i ovnen er blevet større og tydeligere i alle temaer. Det gælder både på skærmen og i print."] },
   { v: "2.58.1", items: ["Beskeden om, at det er din tur, har ikke længere knappen Se bordet først."] },
@@ -7702,10 +7715,11 @@ function onPrintFilterChange() {
 const boardName = () => L(isSimple() ? "Småknas" : "Juleknas");
 // Temaets egen titel til kalender og scoreboard
 // Temaets titel skrives af siden selv, så den følger sproget. arc er den bue, titlen ligger på
-function titleHTML(arc, wide, max, bw, title = boardName()) {
+// halo: lys kant uden om titlen, så den kan læses på alle fire grundfarver
+function titleHTML(arc, wide, max, bw, title = boardName(), halo = false) {
   const name = title.replace(/\u00ad/g, ''), id = `title-arc-${++bannerNo}`, [fill, light] = bw ? ['#ffffff', '#ffffff'] : theme().title, size = Math.min(max, wide / name.length);
   const text = more => `<text font-family="Juleknas, Juletitel" font-weight="700" text-anchor="middle" font-size="${size}" ${more}><textPath href="#${id}" startOffset="50%">${name}</textPath></text>`;
-  return `<path id="${id}" d="${arc}" fill="none"/>${text(`fill="${fill}" stroke="#2b1a12" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"`)}${text(`fill="none" stroke="${light}" stroke-width="${size * .016}"`)}`;
+  return `<path id="${id}" d="${arc}" fill="none"/>${halo && !bw ? text(`fill="none" stroke="#fff8e6" stroke-width="${size * .2}" stroke-linejoin="round"`) : ''}${text(`fill="${fill}" stroke="#2b1a12" stroke-width="${size * .09}" stroke-linejoin="round" paint-order="stroke"`)}${text(`fill="none" stroke="${light}" stroke-width="${size * .016}"`)}`;
 }
 const themeTitle = (bw, name = boardName()) => theme() && `<svg class="cal-title" viewBox="0 0 1100 381" role="img" aria-label="${name.replace(/\u00ad/g, '')}">${titleHTML('M10 265H1090', 2450, 270, bw, name)}</svg>`;
 // Linjen øverst på kalenderen. I Juleknas står Småknas med, for kalenderen er fælles
@@ -8316,31 +8330,37 @@ function buildScoreBoardHTML(all, bw) {
 const boardArtReady = () => ['SPILLEPLADE', 'PLADE_HJERTE', 'PLADE_KANT', 'PLADE_PAPIR', 'TITEL_JULEKNAS', 'TITEL_SMÅKNAS'].every(hasArt);
 // Papir og kant ud til sidens kant. Sort/hvid er uden papir. Bruges også af kalenderen
 // På skærmen er hele bunden ét billede som CSS-baggrund. De mange lag i det printede ark er for tunge til telefoner
-const flatBoard = file => `<div class="board-art" style="background:url('${new URL(`assets/${theme() ? theme().dir : 'skaerm'}/plade-${file}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href}') 0 0 / 100% 100%;"></div>`;
+const flatBoard = (file, color = '') => `<div class="board-art" style="background:${color} url('${new URL(`assets/${theme() ? theme().dir : 'skaerm'}/plade-${file}.webp?v=${CHANGELOG[0].v}`, document.baseURI).href}') 0 0 / 100% 100%;"></div>`;
 const paperArtHTML = bw => onScreen ? flatBoard('bund') : `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}</svg>`;
-function boardPaperHTML(bw) {
+// Spillernes grundfarver på pladerne: rød, blå, gul og grøn. De samme i alle temaer, og de samme som .token-0 til .token-3
+const PLAYER_COLORS = ['#b8282c', '#2463a6', '#f0b323', '#4c9f4f'];
+const PLAYER_COLOR_NAMES = () => [L("rød"), L("blå"), L("gul"), L("grøn")];
+const PAPER_OVER_COLOR = 0.4; // så meget dækker papiret over spillerens farve
+// seat: spillerens nummer fra 0. Uden nummer (kalender og scoreboard) er papiret, som det er. 'bar' er til skaerm.js: papir uden farve under
+function boardPaperHTML(bw, seat) {
   const page = id => artImage(id, 0, 0, 2970, 2095).replace('<image ', '<image preserveAspectRatio="none" ');
   // Temaernes ramme er bredere end Juleknas'. Den trækkes lidt ud mod kanten, så der er plads til indholdet
   const wide = theme() ? 'transform="translate(1485 1047.5) scale(1.026 1.04) translate(-1485 -1047.5)"' : '';
   // Papiret har Juleknas' ramme malet på. I temaerne forstørres det, så kun det rene papir indenfor ses
   const paper = theme() ? `<g transform="translate(1485 1047.5) scale(1.15 1.235) translate(-1485 -1047.5)">${page('PLADE_PAPIR')}</g>` : page('PLADE_PAPIR');
-  return `${bw ? '' : paper}<g style="${artGray(bw)}" ${wide}>${page('PLADE_KANT')}</g>`;
+  const own = seat === undefined ? paper : `${seat === 'bar' ? '' : `<rect width="2970" height="2095" fill="${PLAYER_COLORS[seat]}"/>`}<g opacity="${PAPER_OVER_COLOR}">${paper}</g>`;
+  return `${bw ? '' : own}<g style="${artGray(bw)}" ${wide}>${page('PLADE_KANT')}</g>`;
 }
-function boardArtHTML(bw) {
+function boardArtHTML(bw, seat) {
   const name = boardName(), font = "Georgia, 'Times New Roman', serif", arc = `board-arc-${++bannerNo}`;
   const painted = { Juleknas: 'TITEL_JULEKNAS', 'Småknas': 'TITEL_SMÅKNAS' }[name]; // malede titler. Andre navne skrives samme sted
-  if (onScreen && theme()) return flatBoard('scene').replace('</div>', `<svg viewBox="0 0 2970 2095" width="100%" height="100%" aria-hidden="true">${titleHTML('M1740 420Q2250 310 2760 420', 2250, 260)}</svg></div>`);
-  if (onScreen && painted) return flatBoard(painted === 'TITEL_JULEKNAS' ? 'juleknas' : 'smaaknas');
+  if (onScreen && theme()) return flatBoard('scene', PLAYER_COLORS[seat]).replace('</div>', `<svg viewBox="0 0 2970 2095" width="100%" height="100%" aria-hidden="true">${titleHTML('M1740 420Q2250 310 2760 420', 2250, 260, false, boardName(), true)}</svg></div>`);
+  if (onScreen && painted) return flatBoard(painted === 'TITEL_JULEKNAS' ? 'juleknas' : 'smaaknas', PLAYER_COLORS[seat]);
   bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
   bannerCtx.font = `900 100px ${font}`;
   const size = Math.min(210, 92000 / bannerCtx.measureText(name).width); // titlen må fylde 92 mm
   // Titlen ligger foran nissens hue. De to clipPath fjerner titlens røde dråbe oven på huen og den flig af kvasten, der stikker ud ved s'et
-  if (theme()) return `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw)}<g style="${artGray(bw)}">${artImage('SPILLEPLADE', 1992, 356, 731, 804)}${artImage('PLADE_HJERTE', 2424, 1102, 352, 352)}</g>${titleHTML('M1740 420Q2250 310 2760 420', 2250, 260, bw)}</svg>`;
+  if (theme()) return `<svg class="board-art" viewBox="0 0 2970 2095">${boardPaperHTML(bw, seat)}<g style="${artGray(bw)}">${artImage('SPILLEPLADE', 1992, 356, 731, 804)}${artImage('PLADE_HJERTE', 2424, 1102, 352, 352)}</g>${titleHTML('M1740 420Q2250 310 2760 420', 2250, 260, bw, boardName(), true)}</svg>`;
   const elf = artImage('SPILLEPLADE', 2080, 395, 629, 692);
   return `<svg class="board-art" viewBox="0 0 2970 2095">
-    ${boardPaperHTML(bw)}
+    ${boardPaperHTML(bw, seat)}
     <g style="${artGray(bw)}">${painted ? `<clipPath id="${arc}-hue"><path d="M2050 380H2655V411H2800V1120H2050Z"/></clipPath><g clip-path="url(#${arc}-hue)">${elf}</g>` : elf}${artImage('PLADE_HJERTE', 2388, 1125, 390, 321)}${painted ? `<clipPath id="${arc}"><path clip-rule="evenodd" d="M1700 100H2900V700H1700ZM2520 486V502H2529V521H2589V486Z"/></clipPath><g clip-path="url(#${arc})">${artImage(painted, 1767, 192, 1016, 352)}</g>` : ''}</g>
-    ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/><text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
+    ${painted ? '' : `<path id="${arc}" d="M1775 ${(425 + size / 5).toFixed()}Q2275 ${(325 + size / 5).toFixed()} 2775 ${(425 + size / 5).toFixed()}" fill="none"/>${bw ? '' : `<text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" fill="none" stroke="#fff8e6" stroke-width="26" stroke-linejoin="round"><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}<text text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size.toFixed(1)}" ${bw ? 'fill="#111111"' : 'fill="#cf9630" stroke="#2a1a0c" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'}><textPath href="#${arc}" startOffset="50%">${name}</textPath></text>`}
   </svg>`;
 }
 
@@ -8376,7 +8396,7 @@ function buildPlayerBoardSheetHTML(playerNum, bw) {
   }).join('');
 
   const page = html => isMini() ? `<div class="a3-landscape-sheet"><div class="board-a3 mini-cards">${html}</div></div>` : `<div class="a4-landscape-sheet">${html}</div>`;
-  if (boardArtReady()) return page(`<div class="board-frame has-art">${boardArtHTML(bw)}${rowsHTML}</div>`);
+  if (boardArtReady()) return page(`<div class="board-frame has-art">${boardArtHTML(bw, playerNum - 1)}${rowsHTML}</div>`);
 
   const heroColor = bw ? '#111111' : '#9e2a2b';
   const pineColor = bw ? '#222222' : '#23533a';
@@ -8528,12 +8548,13 @@ function reportPages(bw, all) {
   const cardStock = L("Spillekortkarton, ca. 300 g/m², sort kerne, afrundede hjørner"), board = L("Pap, 1,5–2 mm, mat laminering"), both = L("4/4 (farve på begge sider)"), front = L("4/0 (farve på forsiden)");
   const fronts = (n, back) => `${both}. ${L("{0} forskellige forsider, {1} fælles bagside", n, 1)}: ${back}`;
 
+  const colors = bw ? '' : `. ${L("1 i hver farve: {0}", PLAYER_COLOR_NAMES().join(', '))}`; // spillepladernes grundfarver
   // [del, antal, mål, tryk, forslag til materiale]
   const parts = [
     [L("Spillekort"), d.playing, d.cardSize, fronts(d.playingFronts, L(theme() ? "temaets motiv" : "guldstjerne på grøn")), cardStock],
     d.orders && [L("Bestillinger"), d.orders, d.cardSize, fronts(d.orders, L(theme() ? "temaets motiv på blå" : "krone på blå")), cardStock],
     d.recipeTotal && [L("Opskriftskort"), d.recipeTotal, d.cardSize, fronts(d.recipeFronts, L(theme() ? "temaets motiv på rød" : "hjerte på rød")), cardStock],
-    [L("Spilleplade"), MAX_PLAYERS, d.boardSize, all ? `${both}: ${names}` : front, board + (isMini() ? `. ${L("Foldes på midten")}` : '')],
+    [L("Spilleplade"), MAX_PLAYERS, d.boardSize, all ? `${both}: ${names}${colors}` : front + colors, board + (isMini() ? `. ${L("Foldes på midten")}` : '')],
     [L("Adventskalender"), 1, d.a4, front, board],
     usesSheet() && [L("Scoreboard"), 1, d.a4, front, board],
     d.slips && [L("Hemmelige sedler"), L("1 blok"), L("ca. {0}", d.size(Math.round(83 * d.s), Math.round(46 * d.s))), L("1/0 (sort)"), L("Papir, 80 g/m². 1 seddel pr. spiller pr. spil")],
@@ -8792,7 +8813,7 @@ function drawPrintSheets(all) {
       for (let b = 1; b <= boardCount; b++) {
         // Samlet print: Juleknas på forsiden og Småknas på bagsiden
         (all ? ["optimized", "generous_base"] : [currentPreset()]).forEach(k => {
-          captions.push(pageText(sizeText(L("Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)", b, boardCount))) + ' · ' + L(EDITIONS[k].short));
+          captions.push(pageText(sizeText(L("Spilleplade {0} af {1} (Liggende A4 · Felter 3,0 × 4,5 cm)", b, boardCount))) + (bw ? '' : ' · ' + PLAYER_COLOR_NAMES()[b - 1]) + ' · ' + L(EDITIONS[k].short));
           sheets.push(withEdition(k, () => buildPlayerBoardSheetHTML(b, bw)));
         });
       }
@@ -12120,7 +12141,7 @@ function tableBoardHTML(o, live) {
     const tag = rowHit ? 'button' : 'div';
     return `<${tag} ${rowHit ? `type="button" onclick="hitTarget('row', ${o.id}, '${cid}')" aria-label="${ck.name}"` : ''} class="t-row ${rowHit ? 'tgt' : ''}">${recipe}${slots}${oven}</${tag}>`;
   }).join('');
-  return `<div class="t-sheet"><div class="t-in t-board"><div class="board-frame has-art">${face('plade', () => boardArtHTML(false))}${rows}</div></div></div>`;
+  return `<div class="t-sheet"><div class="t-in t-board"><div class="board-frame has-art">${face('plade' + o.id, () => boardArtHTML(false, o.id))}${rows}</div></div></div>`;
 }
 const canActNow = () => G.turnIdx === mySeat && G.phase === 'ACTION' && !othersAsked().length && !mustPickOrder(me()) && !mandatoryCard(me());
 const ovenButtonText = cid => G.clocks[cid] === 0 ? L("🍪 Bag færdig nu") : L("🔥 Sæt i ovn ({0} ur)", G.clocks[cid]);
@@ -12198,7 +12219,7 @@ function renderGameUI() {
   function oppPanel(o, active, rows) {
     const whole = active && targetAction('panel', o);
     const tag = whole ? 'button' : 'div';
-    return `<${tag} ${whole ? `type="button" onclick="hitTarget('panel', ${o.id})"` : ''} class="opp-panel ${G.turnIdx === o.id ? 'active-turn' : ''} ${active ? 'aimed' : aimOpp ? 'off' : ''} ${whole ? 'tgt' : ''}">
+    return `<${tag} ${whole ? `type="button" onclick="hitTarget('panel', ${o.id})"` : ''} class="opp-panel seat-${o.id} ${G.turnIdx === o.id ? 'active-turn' : ''} ${active ? 'aimed' : aimOpp ? 'off' : ''} ${whole ? 'tgt' : ''}">
       <div style="display:flex; justify-content:space-between; font-weight:700;">
         <span>${o.name}</span>${townHTML(o)}
         <span>${scoreBadge(o)} · ✋ ${o.hand.length}</span>
@@ -12282,6 +12303,7 @@ function renderGameUI() {
   const faceDown = G.opening && (G.turnIdx < mySeat || (G.turnIdx === mySeat && G.phase !== 'ACTION'));
   const backsHTML = h.hand.map(() => `<span class="hand-card-btn back">${table ? `<span class="t-card">${face('bagside', () => cardBackHTML(false, 'card'))}</span>` : '<span class="hand-art">🃏</span>'}</span>`).join('');
 
+  document.getElementById('human-board-area').className = `player-board-ui seat-${mySeat}`;
   const boardHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:15px; color:var(--green);">${L("Din Spilleplade")}</strong>${townHTML(h)}

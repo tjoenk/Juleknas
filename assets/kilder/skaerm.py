@@ -40,5 +40,6 @@ for name in ['mel', 'sukker', 'smoer', 'mandler', 'krydderi', 'aeg', 'pebernoedd
 
 # Spillepladens bund, som skaerm.js har tegnet
 for png in sorted((ASSETS / 'skaerm').glob('plade-*.png')):
-    save(Image.open(png).convert('RGB'), 'skaerm', png.stem)
+    # Spillernes plader er gennemsigtige, så grundfarven på siden ses gennem papiret
+    save(Image.open(png).convert('RGB' if png.stem == 'plade-bund' else 'RGBA'), 'skaerm', png.stem)
     png.unlink()

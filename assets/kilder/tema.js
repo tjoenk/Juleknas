@@ -95,7 +95,7 @@ async function render({ dir, art, view = {}, load, day, back, scene, emblem, fra
   const H = Math.round(1400 * 209.5 / 297);
   // Titlen skrives af siden selv, så den følger sproget (se titleHTML i index.html)
   for (const [name, more] of [['scene', G('translate(2030 400) scale(1.74)', scene()) + G('translate(2440 1118) scale(1.6)', emblem())], ['bund', '']])
-    shot('plade-' + name, 1400, H, '0 0 2970 2095', fr + more, { k: 7, f: 6, bg: paper });
+    shot('plade-' + name, 1400, H, '0 0 2970 2095', fr + more, { k: 7, f: 6, bg: name === 'scene' ? `<g opacity=".4">${paper}</g>` : paper }); // spillerens grundfarve ses gennem papiret (PAPER_OVER_COLOR i index.html)
   shot('spilleplade', 420, 462, '-22 -4 420 420', scene());
   shot('logo', 232, 232, '0 0 200 200', `<clipPath id="lg"><rect x="6" y="6" width="188" height="188" rx="42"/></clipPath><g clip-path="url(#lg)">${logo()}</g><rect x="6" y="6" width="188" height="188" rx="42" fill="none" stroke="${INK}" stroke-width="7"/>`);
   // Print: større udgaver af det, der fylder meget på papiret. Rammen er uden papir, så den også kan bruges i sort/hvid
