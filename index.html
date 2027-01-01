@@ -1405,6 +1405,7 @@
     margin-bottom: 12px;
   }
   .opp-panel {
+    min-width: 0; /* ellers skubber rækken af færdige kager pladen ud over skærmen */
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -3010,6 +3011,7 @@ const I18N_ROWS = [
 // >>> tema viking: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema frisor: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema cocktail: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["Rettet: På telefonen blev spillet for bredt, når en modstander havde mange færdige rækker. Nu fylder spillepladen hele bredden igen.", "Rättat: På telefonen blev spelet för brett när en motståndare hade många klara rader. Nu fyller spelplanen hela bredden igen.", "Rettet: På telefonen ble spillet for bredt når en motstander hadde mange ferdige rader. Nå fyller spillebrettet hele bredden igjen.", "Korjattu: Puhelimessa peli levisi liian leveäksi, kun vastustajalla oli monta valmista riviä. Nyt pelilauta täyttää taas koko leveyden.", "Fixed: On phones the game became too wide when an opponent had many finished rows. The board now fills the full width again."],
 // >>> tema madpakke: nyhed. Lavet af assets/kilder/tema_ind.js
   ["Nyt tema: Madpakker. Skolebussen kører om 24 minutter, og madkasserne er tomme. Pas på Mågen og den maste banan. Vælg det med knappen Tema.","Nytt tema: Matsäckar. Skolbussen går om 24 minuter och matlådorna är tomma. Se upp för Fiskmåsen och den mosade bananen. Välj det med knappen Tema.","Nytt tema: Matpakker. Skolebussen går om 24 minutter, og matboksene er tomme. Pass på Måka og den moste bananen. Velg det med knappen Tema.","Uusi teema: Eväät. Koulubussi lähtee 24 minuutin päästä, ja eväsrasiat ovat tyhjiä. Varo Lokkia ja muussattua banaania. Valitse se Teema-painikkeella.","New theme: Packed Lunches. The school bus leaves in 24 minutes, and the lunch boxes are empty. Watch out for the Seagull and the squashed banana. Choose it with the Theme button."],
 // <<< tema madpakke: nyhed
@@ -3979,6 +3981,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.72.1", items: ["Rettet: På telefonen blev spillet for bredt, når en modstander havde mange færdige rækker. Nu fylder spillepladen hele bredden igen."] },
 // >>> tema madpakke: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.72.0", items: ["Nyt tema: Madpakker. Skolebussen kører om 24 minutter, og madkasserne er tomme. Pas på Mågen og den maste banan. Vælg det med knappen Tema."] },
 // <<< tema madpakke: version
