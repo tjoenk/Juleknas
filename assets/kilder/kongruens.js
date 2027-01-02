@@ -59,8 +59,8 @@ function tjek(id) {
       const alt = txt(regler), rk = COOKIE_DEFS.map(c => hjerter(txt(boks(renderRecipeCardHTML(c, false)).querySelector('.p-card-hearts'))));
       ens('kort til rækkerne', rk, HJERTER);
       if (ed === 'optimized') for (const o of ORDER_CARDS) {
-        const e = boks(renderOrderCardHTML(o, false)); ens('bestilling ' + o.name, hjerter(txt(e.querySelector('.order-hearts')) + '❤'), o.hearts);
-        if (!alt.includes(rens(o.name))) sig('visning', sted('regler'), 'bestillingen mangler: ' + o.name);
+        const e = boks(renderOrderCardHTML(o, false)); ens('mission ' + o.name, hjerter(txt(e.querySelector('.order-hearts')) + '❤'), o.hearts);
+        if (!alt.includes(rens(o.name))) sig('visning', sted('regler'), 'missionen mangler: ' + o.name);
       }
       // Hvert kort i udgaven står i reglerne med sit navn, og teksten på kortet har de samme tal som i Juleknas
       CARD_DEFS.filter(c => (state.baseCounts[c.id] || 0) + (state.expCounts[c.id] || 0)).forEach(c => {

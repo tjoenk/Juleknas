@@ -43,7 +43,7 @@ module.exports = {
       ...Object.fromEntries(EGNE.map((k, i) => [k, egne[i]])),
       "Bagetid (ure)": "Slukketid (timer)",
       "Hvilken kage samles først?": "Hvilken brand slukkes først?",
-      "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og brande, der blusser op igen.",
+      "5 nye slags kort, hemmelige missioner og røg i køkkenet.": "5 nye slags kort, hemmelige missioner og brande, der blusser op igen.",
       "Få drillekort og ingen røg i køkkenet.": "Få drillekort og ingen brande, der blusser op igen.",
       "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Juniorbrandmand. Det har færre slags kort og ingen brande, der blusser op igen, så du lærer hurtigt at slukke. Bagefter er du klar til hele Brandmand.",
       "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Spær vejen til en andens tomme brandsted. Rækken kan stadig fyldes, men branden kan ikke slukkes. Ejeren rydder vejen i sin egen tur med 2 ens ting fra hånd eller plade. Kortet ligger på brandstedet, til der er betalt, og kasseres så."

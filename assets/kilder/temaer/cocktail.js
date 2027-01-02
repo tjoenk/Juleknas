@@ -42,7 +42,7 @@ module.exports = {
     tekst: {
       ...Object.fromEntries(EGNE.map((k, i) => [k, egne[i]])),
       "Få drillekort og ingen røg i køkkenet.": "Få drillekort og intet, der bruser over.",
-      "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og shakere, der bruser over.",
+      "5 nye slags kort, hemmelige missioner og røg i køkkenet.": "5 nye slags kort, hemmelige missioner og shakere, der bruser over.",
       "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Minibar. Det har færre slags kort og intet, der bruser over, så du lærer hurtigt at blande drinks. Bagefter er du klar til hele Cocktailparty.",
       "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Sæt låget fast på en andens tomme shaker. Rækken kan stadig fyldes, men drinken kan ikke rystes. Ejeren får låget af i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på shakeren, til der er betalt, og kasseres så."
     }

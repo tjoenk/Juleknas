@@ -103,7 +103,7 @@ ${SPROG.map(g => `  ${g}: ${q(bloede(t, g))}`).join(',\n')}
 };`);
   put('ovn', efterKonst('OVEN_SPACE', '\n', 'ovn'), `OVEN_SPACE.${id} = ${q(t.ovn)};`);
   put('navn', efterKonst('THEME_NAMES', '\n', 'navn'), `THEME_NAMES.${id} = ${q(t.navn)};`);
-  put('nyhed', () => s.indexOf('  ["Nyt tema: '), '  ' + q(t.nyt) + ',');
+  put('nyhed', () => s.search(/^\/\/ >>> tema \w+: nyhed|^  \["Nyt tema: /m), '  ' + q(t.nyt) + ',');
   put('version', () => linjeEfter(s.indexOf('const CHANGELOG = [')), `  { v: ${q(t.version)}, items: [${q(t.nyt[0])}] },`);
   const n = temaer(s).length;
   s = s.replace(/\b\d+ temaer(?=: julekager)/g, n + ' temaer').replace(/(Knas: )[A-ZÆØÅ]\w+(?= temaer, samme spil)/, '$1' + stor(DA[n]));

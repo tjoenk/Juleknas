@@ -175,11 +175,11 @@ async function print(b) {
         if (a && t && a.getBoundingClientRect().width && !kort.has(navn(a))) kort.set(navn(a), { a: r(a), t: r(t), d: d && r(d), f: r(k.querySelector('.p-card-art')), b: navn(t) });
       });
       const over = [...s.querySelectorAll('*')].filter(e => typeof e.className === 'string' && !e.children.length && e.textContent.trim() && e.clientWidth && e.scrollWidth > e.clientWidth + 2).map(e => `.${e.className}: ${e.textContent.trim().slice(0, 50)}`);
-      // Navnene på bestillingerne skal holde sig inden for kortets ramme
+      // Navnene på missionerne skal holde sig inden for kortets ramme
       s.querySelectorAll('.order-art b, .order-art span').forEach(e => {
         const t = document.createRange(); t.selectNodeContents(e);
         const x = t.getBoundingClientRect(), f = e.closest('.p-card-frame').getBoundingClientRect(), luft = f.width * .035;
-        if (x.width && (x.left < f.left + luft || x.right > f.right - luft)) over.push('bestilling: ' + e.textContent.trim());
+        if (x.width && (x.left < f.left + luft || x.right > f.right - luft)) over.push('mission: ' + e.textContent.trim());
       });
       return { kort: [...kort], over: [...new Set(over)] };
     }, [g, id]);
