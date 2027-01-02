@@ -12,17 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="Knas">
 <title>Knas – kortspil til print og computer</title>
 <!-- Linkvisning på fx Facebook. Billedet tegnes af assets/kilder/deling.js. Ingen og:url, for så kan links til et onlinerum miste rummet -->
-<meta name="description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 27 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta name="description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 28 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knas">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Knas – kortspil til print og computer">
-<meta property="og:description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 27 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
-<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg?v=18">
+<meta property="og:description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 28 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg?v=19">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Knas: Syvogtyve temaer, samme spil. Saml, byg, og dril hinanden.">
+<meta property="og:image:alt" content="Knas: Otteogtyve temaer, samme spil. Saml, byg, og dril hinanden.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   // Rapporten til producenter har sin egen adresse, producent/, som sender videre til ?producent. Siden linker ikke til den
@@ -205,6 +205,13 @@
   [data-theme="brand"] .app-header { background: linear-gradient(135deg, #b23a2e 0%, #6e1d18 100%); }
   [data-theme="brand"] .lang-bar { background: #6e1d18; }
 /* <<< tema brand: farver */
+/* >>> tema sand: farver. Lavet af assets/kilder/tema_ind.js */
+  @font-face { font-family: Sandikoner; src: url(assets/sand/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F30A, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F389, U+1F475, U+1F525, U+1F963, U+1F96B; }
+  [data-theme="sand"] { --accent: #1f7f9c; --accent-dark: #14566b; --green: #1b7d8f; --green-dark: #0f5260; --sel-bg: #dff3f4; }
+  [data-theme="sand"] :is(body, button, input, select, textarea) { font-family: Sandikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  [data-theme="sand"] .app-header { background: linear-gradient(135deg, #1f8aa6 0%, #115268 100%); }
+  [data-theme="sand"] .lang-bar { background: #115268; }
+/* <<< tema sand: farver */
   .app-header #play-status-badges .adv { color: var(--ink); }
   .art-note { grid-column: 1 / -1; color: var(--muted); }
   .town { flex: 1; min-width: 0; height: 24px; margin: 0 8px; display: flex; justify-content: flex-end; overflow: hidden; }
@@ -2577,7 +2584,7 @@
             <button class="btn btn-sm" onclick="resetRecipes()">Nulstil</button>
           </h2>
           <div class="heart-grid" id="heart-grid"></div>
-          <p class="heart-note">Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
+          <p class="heart-note">Standard er 2, 4, 6 og 9 ❤ og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.</p>
         </div>
 
         <div class="card-box" data-fold="score">
@@ -3053,6 +3060,8 @@ const I18N_ROWS = [
 // >>> tema frisor: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema cocktail: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema madpakke: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["Kagerne giver nu de samme ❤ i begge udgaver: 2, 4, 6 og 9. Før gav de 2, 3, 5 og 7 i Småknas, og derfor passede reglerne og øvelsen ikke med spillepladen i Juleknas.", "Kakorna ger nu samma ❤ i båda versionerna: 2, 4, 6 och 9. Förut gav de 2, 3, 5 och 7 i Småknas, och därför stämde reglerna och övningen inte med spelplanen i Julknas.", "Kakene gir nå de samme ❤ i begge utgavene: 2, 4, 6 og 9. Før ga de 2, 3, 5 og 7 i Småknas, og derfor stemte ikke reglene og øvelsen med spillebrettet i Juleknas.", "Leivonnaiset antavat nyt samat ❤ molemmissa versioissa: 2, 4, 6 ja 9. Ennen ne antoivat Pikku piparissa 2, 3, 5 ja 7, joten säännöt ja harjoitus eivät vastanneet pelilautaa.", "The cookies now give the same ❤ in both editions: 2, 4, 6 and 9. They used to give 2, 3, 5 and 7 in the small edition, so the rules and the tutorial did not match the board."],
+  ["Kortene har nu temaets egne navne på hånden på finsk og engelsk. Før stod der Kiertoilma, Pakettileikki og Pickpocket i alle temaer.", "Korten har nu temats egna namn på handen på finska och engelska. Förut stod det Kiertoilma, Pakettileikki och Pickpocket i alla teman.", "Kortene har nå temaets egne navn på hånden på finsk og engelsk. Før sto det Kiertoilma, Pakettileikki og Pickpocket i alle temaer.", "Korteilla on nyt kädessä teeman omat nimet suomeksi ja englanniksi. Ennen kaikissa teemoissa luki Kiertoilma, Pakettileikki ja Pickpocket.", "Cards in hand now use the theme's own names in Finnish and English. They used to say Kiertoilma, Pakettileikki and Pickpocket in every theme."],
   ["Spillepladen beholder sin opstilling, når du zoomer med to fingre på iPad.", "Spelplanen behåller sin uppställning när du zoomar med två fingrar på iPad.", "Spillebrettet beholder oppsettet når du zoomer med to fingre på iPad.", "Pelilauta säilyttää asettelunsa, kun zoomaat kahdella sormella iPadilla.", "The game board keeps its layout when you pinch to zoom on an iPad."],
 // >>> tema bryggeri: nyhed. Lavet af assets/kilder/tema_ind.js
   ["De felter, du kan lægge kort på, er nu grønne i alle visninger, også når spillet ligner et skærmspil.", "Rutorna du kan lägga kort på är nu gröna i alla visningar, även när spelet ser ut som ett skärmspel.", "Feltene du kan legge kort på, er nå grønne i alle visninger, også når spillet ser ut som et skjermspill.", "Ruudut, joihin voit asettaa kortin, ovat nyt vihreitä kaikissa näkymissä, myös kun peli näyttää näyttöpeliltä.", "The spaces where you can place cards are now green in all views, also when the game looks like a screen game."],
@@ -3061,6 +3070,9 @@ const I18N_ROWS = [
 // >>> tema snedker: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema politi: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema brand: nyhed. Lavet af assets/kilder/tema_ind.js
+// >>> tema sand: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["Nyt tema: Sandslotte. Byg alt fra en sandkage til et havfrueslot, før sandfestivalen begynder. Pas på Krabaten, og hold øje med tidevandet. Vælg det med knappen Tema.","Nytt tema: Sandslott. Bygg allt från en sandkaka till ett sjöjungfruslott innan sandfestivalen börjar. Se upp för Krabban och håll ett öga på tidvattnet. Välj det med knappen Tema.","Nytt tema: Sandslott. Bygg alt fra en sandkake til et havfrueslott før sandfestivalen begynner. Pass på Krabben, og hold øye med tidevannet. Velg det med knappen Tema.","Uusi teema: Hiekkalinnat. Rakenna kaikkea hiekkakakusta merenneidon linnaan ennen hiekkafestivaalia. Varo Rapua ja pidä silmällä vuorovettä. Valitse se Teema-painikkeella.","New theme: Sandcastles. Build everything from a sand pie to a mermaid palace before the sand festival. Watch out for the Crab, and keep an eye on the tide. Choose it with the Theme button."],
+// <<< tema sand: nyhed
   ["Nyt tema: Brandmand. Sluk alt fra en skraldespand til en skovbrand, før der er åbent hus på brandstationen. Pas på Gnisten, og hold øje med gløderne. Vælg det med knappen Tema.","Nytt tema: Brandkåren. Släck allt från en papperskorg till en skogsbrand innan brandstationen har öppet hus. Se upp för Gnistan och håll ett öga på glöden. Välj det med knappen Tema.","Nytt tema: Brannvesenet. Slukk alt fra en søppelbøtte til en skogbrann før brannstasjonen har åpent hus. Pass på Gnisten, og hold øye med glørne. Velg det med knappen Tema.","Uusi teema: Palokunta. Sammuta kaikki roskiksesta metsäpaloon ennen paloaseman avoimia ovia. Varo Kipinää ja pidä silmällä hiillosta. Valitse se Teema-painikkeella.","New theme: Firefighter. Put out everything from a bin fire to a forest fire before the open day at the fire station. Watch out for the Spark, and keep an eye on the embers. Choose it with the Theme button."],
 // <<< tema brand: nyhed
   ["Nyt tema: Politi. Fang alt fra en fartsynder til en bankrøver, før byfesten begynder. Pas på Mestertyven, og hold øje med fangeflugten. Vælg det med knappen Tema.","Nytt tema: Polisen. Grip allt från en fartsyndare till en bankrånare innan stadsfesten börjar. Se upp för Mästertjuven och håll ögonen på rymningen. Välj det med knappen Tema.","Nytt tema: Politiet. Fang alt fra en fartssynder til en bankraner før byfesten begynner. Pass på Mestertyven, og hold øye med fangeflukten. Velg det med knappen Tema.","Uusi teema: Poliisi. Nappaa kaikki ylinopeuskuskista pankkiryöstäjään ennen kaupunkijuhlaa. Varo Mestarivarasta ja vankipakoa. Valitse se Teema-painikkeella.","New theme: Police. Catch everyone from a speeder to a bank robber before the town party. Watch out for the Master Thief, and beware of the jailbreak. Choose it with the Theme button."],
@@ -3194,7 +3206,7 @@ const I18N_ROWS = [
   ["Brug ovnen", "Använd ugnen", "Bruk ovnen", "Käytä uunia", "Use the oven"],
   ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Finska pinnar har 1 klocka och ska vara i ugnen till din nästa tur. Raden är full, så sätt in dem.", "Finskbrød har 1 klokke og skal stekes i ovnen til din neste tur. Raden er full, så sett dem inn.", "Mantelipuikoissa on 1 kello, ja ne paistuvat uunissa seuraavaan vuoroosi asti. Rivi on täynnä, joten laita ne uuniin.", "Finnish Bread has 1 clock and bakes in the oven until your next turn. The row is full, so put it in."],
   ["Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Klockan visar att kakan behöver 1 tur till. Under tiden kan du inte lägga nya kort på raden.", "Klokken viser at kaken mangler 1 tur. I mellomtiden kan du ikke legge nye kort på raden.", "Kello näyttää, että kakku tarvitsee vielä 1 vuoron. Sillä välin et voi asettaa riville uusia kortteja.", "The clock shows that the cookies need 1 more turn. Until then you cannot place new cards on the row."],
-  ["Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.", "Varje tur börjar med att du tar bort 1 klocka från dina kakor i ugnen. Nu är det 0 kvar, och Finska pinnar ger 3 ❤.", "Hver tur begynner med at du fjerner 1 klokke fra kakene dine i ovnen. Nå er det 0 igjen, og Finskbrød gir 3 ❤.", "Jokainen vuoro alkaa siitä, että poistat 1 kellon uunissa olevista kakuistasi. Nyt jäljellä on 0, ja Mantelipuikot antavat 3 ❤.", "Every turn starts by removing 1 clock from your cookies in the oven. Now there are 0 left, and Finnish Bread gives you 3 ❤."],
+  ["Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.", "Varje tur börjar med att du tar bort 1 klocka från dina kakor i ugnen. Nu är det 0 kvar, och Finska pinnar ger 4 ❤.", "Hver tur begynner med at du fjerner 1 klokke fra kakene dine i ovnen. Nå er det 0 igjen, og Finskbrød gir 4 ❤.", "Jokainen vuoro alkaa siitä, että poistat 1 kellon uunissa olevista kakuistasi. Nyt jäljellä on 0, ja Mantelipuikot antavat 4 ❤.", "Every turn starts by removing 1 clock from your cookies in the oven. Now there are 0 left, and Finnish Bread gives you 4 ❤."],
   ["I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.", "Varje tur drar du 2 kort (3 i Julknas). På adventsdagar får alla extra kort. I dag är det 2 december, som ger 1 till. Tryck på kortleken.", "I hver tur trekker du 2 kort (3 i Juleknas). På adventsdager får alle ekstra kort. I dag er det 2. desember, som gir 1 til. Trykk på bunken.", "Nostat joka vuorolla 2 korttia (pelissä Meni pipariksi 3). Adventtipäivinä kaikki saavat lisäkortteja. Tänään on 2. joulukuuta, joten saat 1 lisää. Napauta pakkaa.", "You draw 2 cards each turn (3 in Christmas Crunch). On Advent days everyone gets extra cards. Today is 2 December, which gives 1 more. Tap the pile."],
   ["Du fik en ingrediens, et drillekort og et reaktionskort. Dem får du brug for nu.", "Du fick en ingrediens, ett busekort och ett reaktionskort. Dem behöver du nu.", "Du fikk en ingrediens, et rampekort og et reaksjonskort. Dem får du bruk for nå.", "Sait ainesosan, jekkukortin ja reaktiokortin. Niille tulee nyt käyttöä.", "You got an ingredient, a mischief card and a reaction card. You will need them now."],
   ["Dril de andre", "Busa med de andra", "Ert de andre", "Kiusaa muita", "Make mischief"],
@@ -3204,7 +3216,7 @@ const I18N_ROWS = [
   ["Forsvar dig", "Försvara dig", "Forsvar deg", "Puolustaudu", "Defend yourself"],
   ["Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!", "Nu är det Frejas tur, och hon vill stjäla ditt smör. Smäll igen dörren framför näsan på tomten!", "Nå er det Freja sin tur, og hun vil stjele smøret ditt. Smell igjen døren foran nesen på nissen!", "Nyt on Frejan vuoro, ja hän haluaa varastaa voisi. Paiskaa ovi kiinni tontun nenän edestä!", "Now it is Freja's turn, and she wants to steal your butter. Slam the door in the elf's face!"],
   ["Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.", "Tomten fick gå tomhänt hem, och du behåller ditt smör. Reaktionskort får du spela utanför din tur, när någon busar med dig.", "Nissen gikk tomhendt hjem, og du beholder smøret ditt. Reaksjonskort kan du spille utenfor din tur, når noen erter deg.", "Tonttu lähti tyhjin käsin, ja pidät voisi. Reaktiokortteja saat pelata myös muiden vuorolla, kun joku kiusaa sinua.", "The elf left empty-handed, and you keep your butter. You may play reaction cards outside your turn, when someone makes mischief on you."],
-  ["Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!", "Den 24 december får alla en sista tur. Sedan vinner den som har flest ❤. Dina första kakor gav 5 ❤!", "Den 24. desember får alle én siste tur. Så vinner den som har flest ❤. Dine første kaker ga 5 ❤!", "24. joulukuuta kaikki saavat vielä yhden vuoron. Sitten eniten ❤ kerännyt voittaa. Ensimmäiset pikkuleipäsi antoivat 5 ❤!", "On 24 December everyone gets one last turn. Then the player with the most ❤ wins. Your first cookies gave you 5 ❤!"],
+  ["Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!", "Den 24 december får alla en sista tur. Sedan vinner den som har flest ❤. Dina första kakor gav 6 ❤!", "Den 24. desember får alle én siste tur. Så vinner den som har flest ❤. Dine første kaker ga 6 ❤!", "24. joulukuuta kaikki saavat vielä yhden vuoron. Sitten eniten ❤ kerännyt voittaa. Ensimmäiset pikkuleipäsi antoivat 6 ❤!", "On 24 December everyone gets one last turn. Then the player with the most ❤ wins. Your first cookies gave you 6 ❤!"],
   ["<strong>Godt at vide:</strong> Hold et kort nede, eller højreklik på det, for at se, hvad det gør. Du finder altid øvelsen igen under <strong>Lær spillet</strong> nederst på siden.", "<strong>Bra att veta:</strong> Håll ner ett kort, eller högerklicka på det, för att se vad det gör. Du hittar alltid övningen igen under <strong>Lär dig spelet</strong> längst ner på sidan.", "<strong>Greit å vite:</strong> Hold inne et kort, eller høyreklikk på det, for å se hva det gjør. Du finner alltid øvelsen igjen under <strong>Lær spillet</strong> nederst på siden.", "<strong>Hyvä tietää:</strong> Näet, mitä kortti tekee, painamalla sitä pitkään tai napsauttamalla hiiren oikealla painikkeella. Harjoitus löytyy aina sivun alareunasta kohdasta <strong>Opettele peli</strong>.", "<strong>Good to know:</strong> Press and hold a card, or right-click it, to see what it does. You can always find this lesson again under <strong>Learn to play</strong> at the bottom of the page."],
   ["Ny øvelse: Lær spillet på otte korte trin, hvor du selv bager, stjæler og smækker døren i. Find den i velkomsten, under ⚙️ og nederst på siden.", "Ny övning: Lär dig spelet i åtta korta steg där du själv bakar, stjäl och smäller igen dörren. Du hittar den i välkomsten, under ⚙️ och längst ner på sidan.", "Ny øvelse: Lær spillet på åtte korte trinn der du selv baker, stjeler og smeller igjen døren. Du finner den i velkomsten, under ⚙️ og nederst på siden.", "Uusi harjoitus: opettele peli kahdeksassa lyhyessä vaiheessa, joissa leivot, varastat ja paiskaat oven kiinni itse. Löydät sen tervetulotoivotuksesta, ⚙️-valikosta ja sivun alareunasta.", "New lesson: learn to play in eight short steps where you bake, steal and slam the door yourself. Find it in the welcome, under ⚙️ and at the bottom of the page."],
   // Onlinespil
@@ -3690,7 +3702,7 @@ const I18N_ROWS = [
   ["Vælg udgave","Välj version","Velg utgave","Valitse versio","Choose version"],
   
   ["Kagernes værdi og bagetid","Kakornas värde och gräddningstid","Kakenes verdi og steketid","Leivonnaisten arvo ja paistoaika","Value and baking time"],["Nulstil","Återställ","Nullstill","Palauta","Reset"],
-  ["Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.", "Standard är 2, 4, 6 och 9 ❤ (Småknas: 2, 3, 5 och 7) och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.", "Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.", "Oletus on 2, 4, 6 ja 9 ❤ (Pikku pipari: 2, 3, 5 ja 7) sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.", "Default is 2, 4, 6 and 9 ❤ (Little Crunch: 2, 3, 5 and 7) and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
+  ["Standard er 2, 4, 6 og 9 ❤ og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.", "Standard är 2, 4, 6 och 9 ❤ och 0, 1, 2 och 2 klockor. Med 0 klockor är kakan klar i samma tur. Används på receptkort och spelplan, i Test och i nya spel. Ett spel som redan pågår behåller sina värden.", "Standard er 2, 4, 6 og 9 ❤ og 0, 1, 2 og 2 klokker. Med 0 klokker er kaken ferdig i samme tur. Brukes på oppskriftskort og spillebrett, i Test og i nye spill. Et spill som allerede er i gang, beholder verdiene sine.", "Oletus on 2, 4, 6 ja 9 ❤ sekä 0, 1, 2 ja 2 kelloa. Jos kelloja on 0, leivonnainen valmistuu samalla vuorolla. Arvoja käytetään reseptikorteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.", "Default is 2, 4, 6 and 9 ❤ and 0, 1, 2 and 2 clocks. With 0 clocks the bake is done in the same turn. Used on recipe cards and boards, in Test and in new games. A game in progress keeps its values."],
   ["Værdi (❤)","Värde (❤)","Verdi (❤)","Arvo (❤)","Value (❤)"],["Bagetid (ure)","Gräddningstid (klockor)","Steketid (klokker)","Paistoaika (kelloa)","Baking time (clocks)"],
   ["1 mindre","1 mindre","1 mindre","1 vähemmän","1 less"],["1 mere","1 mer","1 mer","1 enemmän","1 more"],
   
@@ -3951,7 +3963,7 @@ const I18N_ROWS = [
   ["Med 4 spillere i Juleknas har den sidste plads en lille fordel: 26 % mod 23 % til den første. Helt lige ville være 25 %.", "Med 4 spelare i Julknas har sista platsen en liten fördel: 26 % mot 23 % för den första. Helt lika vore 25 %.", "Med 4 spillere i Juleknas har den siste plassen en liten fordel: 26 % mot 23 % for den første. Helt likt ville vært 25 %.", "Neljän pelaajan Meni pipariksi -pelissä viimeisellä paikalla on pieni etu: 26 % ja ensimmäisellä 23 %. Täysin tasan olisi 25 %.", "With 4 players in Christmas Crunch the last seat has a small advantage: 26% against 23% for the first. Exactly even would be 25%."],
   ["Er der én bedste måde at spille på?", "Finns det ett bästa sätt att spela?", "Finnes det én beste måte å spille på?", "Onko yhtä parasta tapaa pelata?", "Is there one best way to play?"],
   ["Her mødes 4 forskellige strategier. Alle 15 mulige hold er prøvet med 2.000 partier hver i begge udgaver. Tallet viser, hvor ofte strategien vinder. 25 % er helt lige.", "Här möts 4 olika strategier. Alla 15 möjliga lag har prövats med 2 000 partier vardera i båda utgåvorna. Siffran visar hur ofta strategin vinner. 25 % är helt lika.", "Her møtes 4 forskjellige strategier. Alle 15 mulige lag er prøvd med 2000 partier hver i begge utgavene. Tallet viser hvor ofte strategien vinner. 25 % er helt likt.", "Tässä kohtaa 4 eri strategiaa. Kaikkia 15 mahdollista kokoonpanoa on kokeiltu 2 000 pelillä kummassakin versiossa. Luku kertoo, kuinka usein strategia voittaa. 25 % on täysin tasan.", "Here 4 different strategies meet. All 15 possible line-ups were tried in 2,000 games each in both editions. The figure shows how often the strategy wins. 25% is exactly even."],
-  ["De fire bedste ligger mellem 28 og 36 % i Juleknas og mellem 28 og 38 % i Småknas. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.", "De fyra bästa ligger mellan 28 och 36 % i Julknas och mellan 28 och 38 % i Småknas. Fredlig använder aldrig busekort och vinner mer sällan, så det lönar sig att busa. Snabba småkakor vinner nästan aldrig.", "De fire beste ligger mellom 28 og 36 % i Juleknas og mellom 28 og 38 % i Småknas. Fredelig bruker aldri rampekort og vinner sjeldnere, så det lønner seg å bruke dem. Raske småkaker vinner nesten aldri.", "Neljä parasta ovat 28 ja 36 prosentin välillä Meni pipariksi -pelissä ja 28 ja 38 prosentin välillä Pikku piparissa. Rauhallinen ei koskaan käytä jekkukortteja ja voittaa harvemmin, joten jekut kannattavat. Nopeat pikkuleivät ei voita juuri koskaan.", "The best four are between 28 and 36% in Christmas Crunch and between 28 and 38% in Little Crunch. Peaceful never uses mischief cards and wins less often, so mischief pays off. Quick cookies almost never wins."],
+  ["De fire bedste ligger mellem 28 og 36 % i Juleknas og mellem 27 og 39 % i Småknas. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.", "De fyra bästa ligger mellan 28 och 36 % i Julknas och mellan 27 och 39 % i Småknas. Fredlig använder aldrig busekort och vinner mer sällan, så det lönar sig att busa. Snabba småkakor vinner nästan aldrig.", "De fire beste ligger mellom 28 og 36 % i Juleknas og mellom 27 og 39 % i Småknas. Fredelig bruker aldri rampekort og vinner sjeldnere, så det lønner seg å bruke dem. Raske småkaker vinner nesten aldri.", "Neljä parasta ovat 28 ja 36 prosentin välillä Meni pipariksi -pelissä ja 27 ja 39 prosentin välillä Pikku piparissa. Rauhallinen ei koskaan käytä jekkukortteja ja voittaa harvemmin, joten jekut kannattavat. Nopeat pikkuleivät ei voita juuri koskaan.", "The best four are between 28 and 36% in Christmas Crunch and between 27 and 39% in Little Crunch. Peaceful never uses mischief cards and wins less often, so mischief pays off. Quick cookies almost never wins."],
   ["Hvad gør de enkelte regler?", "Vad gör de enskilda reglerna?", "Hva gjør de enkelte reglene?", "Mitä yksittäiset säännöt tekevät?", "What does each rule do?"],
   ["Her er én regel ændret ad gangen i Juleknas med 4 spillere og de samme 15 hold. Jo lavere tallet for den bedste strategi er, jo mere lige er spillet. Hver ændring er prøvet med 9.000 partier.", "Här har en regel i taget ändrats i Julknas med 4 spelare och samma 15 lag. Ju lägre siffran för den bästa strategin är, desto jämnare är spelet. Varje ändring har prövats med 9 000 partier.", "Her er én regel endret om gangen i Juleknas med 4 spillere og de samme 15 lagene. Jo lavere tallet for den beste strategien er, jo jevnere er spillet. Hver endring er prøvd med 9000 partier.", "Tässä on muutettu yhtä sääntöä kerrallaan neljän pelaajan Meni pipariksi -pelissä samoilla 15 kokoonpanolla. Mitä pienempi parhaan strategian luku on, sitä tasaisempi peli on. Jokaista muutosta on kokeiltu 9 000 pelillä.", "Here one rule at a time was changed in Christmas Crunch with 4 players and the same 15 line-ups. The lower the figure for the best strategy, the more even the game. Each change was tried in 9,000 games."],
   ["Bedste strategi vinder", "Bästa strategin vinner", "Beste strategi vinner", "Paras strategia voittaa", "Best strategy wins"],
@@ -4041,6 +4053,10 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+// >>> tema sand: version. Lavet af assets/kilder/tema_ind.js
+  { v: "2.80.0", items: ["Nyt tema: Sandslotte. Byg alt fra en sandkage til et havfrueslot, før sandfestivalen begynder. Pas på Krabaten, og hold øje med tidevandet. Vælg det med knappen Tema."] },
+// <<< tema sand: version
+  { v: "2.79.0", items: ["Kagerne giver nu de samme ❤ i begge udgaver: 2, 4, 6 og 9. Før gav de 2, 3, 5 og 7 i Småknas, og derfor passede reglerne og øvelsen ikke med spillepladen i Juleknas.", "Kortene har nu temaets egne navne på hånden på finsk og engelsk. Før stod der Kiertoilma, Pakettileikki og Pickpocket i alle temaer."] },
 // >>> tema brand: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.78.0", items: ["Nyt tema: Brandmand. Sluk alt fra en skraldespand til en skovbrand, før der er åbent hus på brandstationen. Pas på Gnisten, og hold øje med gløderne. Vælg det med knappen Tema."] },
 // <<< tema brand: version
@@ -4402,14 +4418,14 @@ const MURER_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "En brønd har ingen mørtelspande, så den er færdig med det samme. Den giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Et husmandssted har 1 mørtelspand og skal hærde i stilladset til din næste tur. Rækken er fuld, så byg det.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Spanden viser, at mørtlen skal hærde 1 tur. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 spand fra hver af dine bygninger i stillads. Nu er der 0 tilbage, og husmandsstedet giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 spand fra hver af dine bygninger i stillads. Nu er der 0 tilbage, og husmandsstedet giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Murermester). Når der er levering, får alle ekstra kort. Nu er det uge 2, som giver 1 mere. Tryk på bunken.",
   "Du fik en ingrediens, et drillekort og et reaktionskort. Dem får du brug for nu.": "Du fik et materiale, et fuskerkort og et reaktionskort. Dem får du brug for nu.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun tagsten, og Bo har nogle. Spil Fuskeren stjæler.", "Tryk på smørret på Bos plade.": "Tryk på tagstenene på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Tagstenene er dine! De passer på din plade, så de bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle dine tagsten. Lås porten for næsen af Fuskeren!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Fuskeren gik tomhændet hjem, og du beholder dine tagsten. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "I uge 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første bygninger gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "I uge 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første bygninger gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 spand tilbage. Alma fjerner den. Bygningen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Kalk passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -4445,7 +4461,7 @@ const HAVE_TEXT = {
   "Pebernødder": "Radiser", "Finskbrød": "Kartofler", "Vaniljekranse": "Tomater", "Brunkager": "Græskar",
   // Kort
   "BEDSTE": "GRØN", "BEDSTES HJÆLP": "GRØNNE FINGRE", "Bedstes hjælp": "Grønne fingre",
-  "VARMLUFT": "SOMMERVARME", "Varmluft": "Varme", "TURBO-BAGNING": "HESTEGØDNING", "Turbo": "Gødning",
+  "VARMLUFT": "SOMMERVARME", "Varmluft": "Sommer­varme", "TURBO-BAGNING": "HESTEGØDNING", "Turbo": "Gødning",
   "DØREN ER LUKKET!": "LÅGEN ER LUKKET!", "Døren er lukket": "Lågen er lukket", "RISENGRØD PÅ LOFTET": "ØLFÆLDEN", "Risengrød": "Ølfælden",
   "PAKKELEG": "STIKLINGEBYTTE", "KGL. HOFLEVERANDØR": "FØRSTEPRÆMIE", "Kgl. Hoflev.": "Førstepræmie",
   "NISSEN STJÆLER": "SNEGLEN STJÆLER", "Nissen stjæler": "Sneglen stjæler", "NISSEN ÅBNER OVNEN": "SNEGLEN GNAVER", "Nissen åbner": "Sneglen gnaver",
@@ -4532,13 +4548,13 @@ const HAVE_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Radiser har ingen spirer, så de høstes med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Kartofler har 1 spire og skal gro i bedet til din næste tur. Rækken er fuld, så plant dem.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Spiren viser, at kartoflerne skal gro 1 tur mere. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 spire fra hver af dine afgrøder i bedet. Nu er der 0 tilbage, og kartoflerne giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 spire fra hver af dine afgrøder i bedet. Nu er der 0 tilbage, og kartoflerne giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Køkkenhaven). Når det er regnvejr, får alle ekstra kort. Nu er det uge 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun kompost, og Bo har noget. Spil Sneglen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på komposten på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Komposten er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din kompost. Smæk lågen i for næsen af sneglen!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Sneglen måtte krybe tomhændet hjem, og du beholder din kompost. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "I uge 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første afgrøder gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "I uge 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første afgrøder gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 spire tilbage. Alma fjerner den. Afgrøden er høstet og giver {1} ❤, og rækken er fri igen.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager kompost fra Bo. Den passer hos Alma og skal lægges.",
@@ -4663,14 +4679,14 @@ const FABRIK_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Værktøjskasser har ingen leveringstid, så kunden får dem med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Løbehjul er 1 dag om at nå frem til kunden. Rækken er fuld, så send dem afsted med lastbilen.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Kalenderbladet viser, at lastbilen mangler 1 dag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 dag fra hver af dine varer på vej. Nu er der 0 tilbage, og løbehjulene giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 dag fra hver af dine varer på vej. Nu er der 0 tilbage, og løbehjulene giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Fabrik). Når der er overtid, får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du fik en ingrediens, et drillekort og et reaktionskort. Dem får du brug for nu.": "Du fik et materiale, et drillekort og et reaktionskort. Dem får du brug for nu.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun gummi, og Bo har noget. Spil Spionen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på gummiet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Gummiet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle dit gummi. Slå alarm, før Spionen slipper væk!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Spionen gik tomhændet hjem, og du beholder dit gummi. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "På dag 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første varer gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "På dag 24 får alle én sidste tur. Så vinder den, der har flest ❤. Dine første varer gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 dag tilbage. Alma fjerner den. Varen er leveret og giver {1} ❤, og rækken er fri igen.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager gummi fra Bo. Det passer hos Alma og skal lægges.",
@@ -4790,13 +4806,13 @@ const HEKS_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Vortemiksturer har ingen bobler, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Sovemiksturer har 1 boble og skal simre i gryden til din næste tur. Rækken er fuld, så kom dem i gryden.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Boblen viser, at miksturen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 boble fra hver af dine gryder. Nu er der 0 tilbage, og Sovemiksturer giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 boble fra hver af dine gryder. Nu er der 0 tilbage, og Sovemiksturer giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Heksegryden). Når det er fuldmåne, får alle ekstra kort. Nu er det nat 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun tudseslim, og Bo har noget. Spil Goblinen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på tudseslimet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Tudseslimet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle dit tudseslim. Smæk krypten i for næsen af goblinen!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Goblinen gik tomhændet hjem, og du beholder dit tudseslim. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til halloween får alle én sidste tur. Så vinder den, der har flest ❤. Dine første miksturer gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til halloween får alle én sidste tur. Så vinder den, der har flest ❤. Dine første miksturer gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 boble tilbage. Alma fjerner den. Miksturen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Øglehaler passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -4899,7 +4915,7 @@ const PIZZA_TEXT = {
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Mozzarellaen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din mozzarella. Luk køkkenet for næbbet af mågen!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Mågen fløj hjem uden noget, og du beholder din mozzarella. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til byfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første pizzaer gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til byfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første pizzaer gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 ur tilbage. Alma fjerner det. Pizzaen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Tomatsauce passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5029,13 +5045,13 @@ const SKIB_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Samsø ligger så tæt på, at skibet er i havn med det samme. Rejsen giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Der er 1 sejldag til London, så skibet er til søs, til det bliver din tur igen. Rækken er fuld, så send det afsted.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Kompasset viser, at skibet mangler 1 sejldag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 sejldag fra hvert af dine skibe. Nu er der 0 tilbage, og London giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 sejldag fra hvert af dine skibe. Nu er der 0 tilbage, og London giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Skibsreder). Når der er højvande, får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun kaffe, og Bo har noget. Spil Piraten stjæler.", "Tryk på smørret på Bos plade.": "Tryk på kaffen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kaffen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din kaffe. Kald kystvagten!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Piraten sejlede tomhændet hjem, og du beholder din kaffe. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til havnefesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første rejser gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til havnefesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første rejser gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "Der er 1 sejldag tilbage til {0}. Alma fjerner den. Skibet er i havn og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Tømmer passer to steder, så Alma vælger selv. Nu er rækken til {0} fuld.",
@@ -5158,7 +5174,7 @@ const CHOKO_TEXT = {
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Nougaten er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din nougat. Luk butikken for snuden af musen!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Musen pilede hjem uden noget, og du beholder din nougat. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Påskedag får alle én sidste tur. Så vinder den, der har flest ❤. Dine første godter gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Påskedag får alle én sidste tur. Så vinder den, der har flest ❤. Dine første godter gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 snefnug tilbage. Alma fjerner det. Godten er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Marcipan passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5291,13 +5307,13 @@ const WEST_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Postsække skal 0 mil, så de er fremme med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Pengesække skal 1 mil over prærien, så de er på vej til din næste tur. Rækken er fuld, så send dem afsted.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Milepælen viser, at diligencen mangler 1 mil. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 mil fra hver af dine diligencer. Nu er der 0 tilbage, og Pengesække giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 mil fra hver af dine diligencer. Nu er der 0 tilbage, og Pengesække giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Diligencen). På togdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun vand, og Bo har noget. Spil Banditten stjæler.", "Tryk på smørret på Bos plade.": "Tryk på vandet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Vandet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle dit vand. Råb hænderne op!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Banditten red tomhændet hjem, og du beholder dit vand. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til rodeoen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første leverancer gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til rodeoen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første leverancer gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 mil tilbage. Alma fjerner den. Diligencen er fremme og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Proviant passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5418,13 +5434,13 @@ const ROD_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Rat rods har ingen byggedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Pickupper har 1 byggedag og skal stå i garagen til din næste tur. Du har alle dele, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Svensknøglen viser, at bilen mangler 1 byggedag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine biler i garagen. Nu er der 0 tilbage, og Pickupper giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine biler i garagen. Nu er der 0 tilbage, og Pickupper giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Hotrod). På skrotdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun lak, og Bo har noget. Spil Rotten stjæler.", "Tryk på smørret på Bos plade.": "Tryk på lakken på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Lakken er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din lak. Smæk porten i for snuden af rotten!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Rotten pilede hjem uden noget, og du beholder din lak. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til biltræffet får alle én sidste tur. Så vinder den, der har flest ❤. Dine første biler gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til biltræffet får alle én sidste tur. Så vinder den, der har flest ❤. Dine første biler gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 byggedag tilbage. Alma fjerner den. Bilen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Dæk passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5540,13 +5556,13 @@ const OPF_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Mekaniske fugle har ingen byggedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Dampvogne har 1 byggedag og skal stå på arbejdsbænken til din næste tur. Du har alle dele, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at maskinen mangler 1 byggedag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine maskiner på arbejdsbænken. Nu er der 0 tilbage, og Dampvogne giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine maskiner på arbejdsbænken. Nu er der 0 tilbage, og Dampvogne giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Opfinder). På postdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en dampkedel, og Bo har en. Spil Spionen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på dampkedlen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Dampkedlen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din dampkedel. Slip vagthunden løs!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Spionen listede tomhændet hjem, og du beholder din dampkedel. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til opvisningen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første maskiner gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til opvisningen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første maskiner gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 byggedag tilbage. Alma fjerner den. Maskinen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Kobberrør passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5583,7 +5599,7 @@ const OPF_WORDS = [
   ["opskrifterne", "tegningerne"], ["opskrifter", "tegninger"], ["opskriften", "tegningen"], ["opskrift", "tegning"],
   ["ingredienserne", "delene"], ["ingredienser", "dele"], ["ingredienskort", "dele"], ["ingrediens", "del"],
   ["Bedstes hjælp", "Professoren"], ["Bedste hjælp", "Professoren"], ["have Bedste", "have Professoren"], ["har Bedste", "har Professoren"], ["med Bedste", "med Professoren"], ["arbejdsbænk/Bedste", "arbejdsbænk/Professoren"],
-  ["en ny Risengrød", "en ny Spejlmaskine"], ["Risengrød", "Spejlmaskine"], ["et Pakkeleg", "Rørpost"], ["Pakkeleg", "Rørpost"], ["Turbo-bagning", "Turbo"], ["Varmluft", "Genial idé"], ["Døren er lukket", "Mekanisk vagthund"], ["Kgl. Hofleverandør", "Patent"], ["Nissen stjæler", "Spionen stjæler"], ["Lommetyv-nissen", "Mekanisk abe"], ["Rod i tegningen", "Rod i tegningerne"], ["nissen", "spionen"],
+  ["en ny Risengrød", "en ny Spejlmaskine"], ["Risengrød", "Spejlmaskine"], ["et Pakkeleg", "Rørpost"], ["Pakkeleg", "Rørpost"], ["Turbo-bagning", "Fuld damp"], ["Varmluft", "Genial idé"], ["Døren er lukket", "Mekanisk vagthund"], ["Kgl. Hofleverandør", "Patent"], ["Nissen stjæler", "Spionen stjæler"], ["Lommetyv-nissen", "Mekanisk abe"], ["Rod i tegningen", "Rod i tegningerne"], ["nissen", "spionen"],
   ["Forvekslede plader", "Forbyttede tegninger"], ["Klistrede sider", "Blækklat"], ["klistret", "have en blækklat"], ["Finskbrød", "Dampvogne"],
   ["🍪", "⚙️"], ["🎄", "🎩"], ["🎅", "🎩"]
 ];
@@ -5676,13 +5692,13 @@ const LEG_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Superhelte har ingen legedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Pudehuler har 1 legedag og skal stå i legekrogen til din næste tur. Du har alle ting, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at legen mangler 1 legedag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 legedag fra dine lege i legekrogen. Nu er der 0 tilbage, og Pudehuler giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 legedag fra dine lege i legekrogen. Nu er der 0 tilbage, og Pudehuler giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Møgunger). På legetøjsdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en papkasse, og Bo har en. Spil Møgungen snupper.", "Tryk på smørret på Bos plade.": "Tryk på papkassen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Papkassen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil snuppe din papkasse. Råb helle!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Møgungen gik tomhændet hjem, og du beholder din papkasse. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til sommerfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første lege gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til sommerfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første lege gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 legedag tilbage. Alma fjerner den. Legen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Puder passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5812,13 +5828,13 @@ const BORG_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Riddere har ingen øvedage, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Prinsesser har 1 øvedag og skal træne i borggården til din næste tur. Du har alle skatte, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at helten mangler 1 øvedag. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 øvedag fra dine helte i borggården. Nu er der 0 tilbage, og Prinsesser giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 øvedag fra dine helte i borggården. Nu er der 0 tilbage, og Prinsesser giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Ridderborg). På markedsdage får alle ekstra kort. I dag er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en krone, og Bo har en. Spil Trolden stjæler.", "Tryk på smørret på Bos plade.": "Tryk på kronen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kronen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din krone. Hejs vindebroen, før trolden når ind!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Trolden gik tomhændet hjem, og du beholder din krone. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til turneringen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første helte gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til turneringen får alle én sidste tur. Så vinder den, der har flest ❤. Dine første helte gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 øvedag tilbage. Alma fjerner den. Helten er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Guld passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -5950,13 +5966,13 @@ const VAC_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Influenza­vacciner har ingen udviklingsår, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Mæslinge­vacciner har 1 udviklingsår og skal være i laboratoriet til din næste tur. Du har alle forsyninger, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at vaccinen mangler 1 udviklingsår. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 udviklingsår fra dine vacciner i laboratoriet. Nu er der 0 tilbage, og Mæslinge­vacciner giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 udviklingsår fra dine vacciner i laboratoriet. Nu er der 0 tilbage, og Mæslinge­vacciner giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Epidemi). I bevillingsår får alle ekstra kort. Nu er det år 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun et mikroskop, og Bo har et. Spil Virussen stjæler.", "Tryk på smørret på Bos plade.": "Tryk på mikroskopet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Mikroskopet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle dit mikroskop. Gå i karantæne, så virussen ikke kan komme ind!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Virussen gik tomhændet hjem, og du beholder dit mikroskop. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til sejrsfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første vacciner gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til sejrsfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første vacciner gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 udviklingsår tilbage. Alma fjerner det. Vaccinen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Sprøjter passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -6096,13 +6112,13 @@ const SKADE_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Flænger har ingen helingsuger, så patienten kan gå hjem med det samme. Det giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Forstuvninger har 1 helingsuge, så patienten skal blive på sygestuen til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at patienten mangler 1 helingsuge. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 helingsuge fra dine patienter på sygestuen. Nu er der 0 tilbage. Patienten er rask og giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 helingsuge fra dine patienter på sygestuen. Nu er der 0 tilbage. Patienten er rask og giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Skadestuen). Når der er levering, får alle ekstra kort. Nu er det uge 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en hospitalsseng, og Bo har en. Spil Skaden stjæler.", "Tryk på smørret på Bos plade.": "Tryk på hospitalssengen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Hospitalssengen er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din hospitalsseng. Forbyd adgang, så skaden ikke kan komme ind!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Skaden fløj tomhændet hjem, og du beholder din hospitalsseng. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Til raskfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første patienter gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Til raskfesten får alle én sidste tur. Så vinder den, der har flest ❤. Dine første patienter gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 helingsuge tilbage. Alma fjerner den. Patienten er rask og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Bedøvelse passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -6240,13 +6256,13 @@ const RENT_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Entréen har ingen tørretimer, så den er færdig med det samme. Den giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Stuen har 1 tørretime, så gulvet skal tørre til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at gulvet skal tørre 1 time endnu. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 tørretime fra dine opgaver til tørre. Nu er der 0 tilbage. Stuen er klar til gæster og giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 tørretime fra dine opgaver til tørre. Nu er der 0 tilbage. Stuen er klar til gæster og giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Chores!). Når der er indkøb, får alle ekstra kort. Nu er det time 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en støvklud, og Bo har en. Spil Nullermonsteret.", "Tryk på smørret på Bos plade.": "Tryk på støvkluden på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Støvkluden er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din støvklud. Råb Skoene af, så Nullermonsteret bliver stoppet ved døren!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Nullermonsteret trillede tomhændet ind under sofaen, og du beholder din støvklud. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når gæsterne ringer på, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første opgaver gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når gæsterne ringer på, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første opgaver gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 tørretime tilbage. Alma fjerner den. Opgaven er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Gulvvask passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -6383,13 +6399,13 @@ const ARK_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Ammonitten har ingen samledage, så den er færdig med det samme. Den giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Sabelkatten har 1 samledag, så knoglerne skal samles til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at knoglerne skal samles 1 dag endnu. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 samledag fra dine udgravninger på samlepladsen. Nu er der 0 tilbage. Sabelkatten er klar til museet og giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 samledag fra dine udgravninger på samlepladsen. Nu er der 0 tilbage. Sabelkatten er klar til museet og giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Fortidsfund). Når der er forsyninger, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun en hakke, og Bo har en. Spil Gravrøveren.", "Tryk på smørret på Bos plade.": "Tryk på hakken på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Hakken er din! Den passer på din plade, så den bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle din hakke. Spær af, så Gravrøveren ikke kan komme ind!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Gravrøveren listede tomhændet væk, og du beholder din hakke. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når museet åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første fund gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når museet åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første fund gav 6 ❤!",
   // Eksemplet i reglerne
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 samledag tilbage. Alma fjerner den. Udgravningen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Penslen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
@@ -6460,7 +6476,7 @@ const THEME_ROWS = {
     "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet är ditt! Det passar på din spelplan, så det läggs direkt.",
     "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu är det Frejas tur, och hon vill stjäla ditt nya kort. Stoppa henne med {door}!",
     "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Stölden stoppades, och du behåller kortet. Reaktionskort får du spela utanför din tur, när någon busar med dig.",
-    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "{^fp} får alla en sista tur. Sedan vinner den som har flest ❤. Dina första {B} gav 5 ❤!",
+    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "{^fp} får alla en sista tur. Sedan vinner den som har flest ❤. Dina första {B} gav 6 ❤!",
     "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do} och busa med de andra fram till {f}. Den med flest ❤ vinner. Skriv ditt namn och tryck på Gå med.",
     "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 {!S}! {0} glömde kolla {oo}, och {1} förstördes!",
     "🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!": "🔥 {0} ropade {!S}! {1} förstördes hos {2} och slängdes!",
@@ -6628,14 +6644,14 @@ const THEME_ROWS = {
     "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en rad er full, kan du {v}. Kortene i raden kastes, så plassen er ledig igjen.",
     "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "{^fin} har 1 {u} og blir ferdige i din neste tur. Raden er full, så sett i gang.",
     "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Brikken viser at det er 1 {u} igjen. I mellomtiden kan du ikke legge nye kort på raden.",
-    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynner med at du fjerner 1 {u} fra dine {B} {o}. Nå er det 0 igjen, og {fin} gir 3 ❤.",
+    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynner med at du fjerner 1 {u} fra dine {B} {o}. Nå er det 0 igjen, og {fin} gir 4 ❤.",
     "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trekker du 2 kort (3 i {G}). Noen ganger er det {a}, og da får alle ekstra kort. Nå får du 1 til. Trykk på bunken.",
     "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler bare {smo}, og det har Bo. Spill {steal}.",
     "Tryk på smørret på Bos plade.": "Trykk på {smo} på brettet til Bo.",
     "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er ditt! Det passer på brettet ditt, så det blir lagt med en gang.",
     "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nå er det Freja sin tur, og hun vil stjele det nye kortet ditt. Stopp henne med {door}!",
     "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Tyveriet ble stoppet, og du beholder kortet. Reaksjonskort kan du spille utenfor din tur, når noen erter deg.",
-    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "{^fp} får alle én siste tur. Så vinner den som har flest ❤. Dine første {B} ga 5 ❤!",
+    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "{^fp} får alle én siste tur. Så vinner den som har flest ❤. Dine første {B} ga 6 ❤!",
     "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do}, og ert de andre frem til {f}. Den med flest ❤ vinner. Skriv navnet ditt, og trykk på Bli med.",
     "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 {!S}! {0} glemte å sjekke {oo}, og {1} ble ødelagt!",
     "🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!": "🔥 {0} ropte {!S}! {1} ble ødelagt hos {2} og kastet!",
@@ -6826,14 +6842,14 @@ const THEME_ROWS = {
     "Brug ovnen": "Aloita",
     "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "{^fin}: odotusta 1 {u}, joten ne valmistuvat seuraavalla vuorollasi. Rivi on täynnä, joten aloita.",
     "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Merkki näyttää, että jäljellä on 1 {u}. Sillä välin et voi asettaa riville uusia kortteja.",
-    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Jokainen vuoro alkaa siitä, että jokaisesta keskeneräisestä poistetaan 1 {u}. Nyt jäljellä on 0, ja {fin} antavat 3 ❤.",
+    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Jokainen vuoro alkaa siitä, että jokaisesta keskeneräisestä poistetaan 1 {u}. Nyt jäljellä on 0, ja {fin} antavat 4 ❤.",
     "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "Nostat joka vuorolla 2 korttia (pelissä {G} 3). Joskus on {a}, ja silloin kaikki saavat lisäkortteja. Nyt saat 1 lisää. Napauta pakkaa.",
     "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Sinulta puuttuu vain {smo}, ja Bolla on se. Pelaa {steal}.",
     "Tryk på smørret på Bos plade.": "Napauta korttia {smo} Bon laudalla.",
     "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortti on sinun! Se sopii laudallesi, joten se asetetaan heti.",
     "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nyt on Frejan vuoro, ja hän haluaa varastaa uuden korttisi. Pysäytä hänet kortilla {door}!",
     "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Varkaus pysäytettiin, ja pidät korttisi. Reaktiokortteja saat pelata myös muiden vuorolla, kun joku kiusaa sinua.",
-    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "{^fp} kaikki saavat vielä yhden vuoron. Sitten eniten ❤ kerännyt voittaa. Ensimmäiset {B} antoivat 5 ❤!",
+    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "{^fp} kaikki saavat vielä yhden vuoron. Sitten eniten ❤ kerännyt voittaa. Ensimmäiset {B} antoivat 6 ❤!",
     "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do} ja kiusoittele muita, kunnes on {f}. Eniten ❤ kerännyt voittaa. Kirjoita nimesi ja paina Liity.",
     "🥣 {0} stoppede {1} med Risengrød.": "🥣 {0} pysäytti kortin {1}: {porr}.",
     "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 {!S}! {0} unohti tarkistaa: {oo}. Pilalle meni: {1}!",
@@ -6990,7 +7006,7 @@ const THEME_ROWS = {
     "Lås en tom ovn. Låses op med 2 ens ingredienskort.": "Lukitse tyhjä {oo}. Avataan 2 samanlaisella kortilla.",
     "Byt ingredienser på en række med samme række hos en anden.": "Vaihda rivin kortit toisen pelaajan saman rivin kanssa.",
     "Kagernes værdi og bagetid": "Arvo ja odotusaika",
-    "Standard er 2, 4, 6 og 9 ❤ (Småknas: 2, 3, 5 og 7) og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.": "Oletus on 2, 4, 6 ja 9 ❤ ({g}: 2, 3, 5 ja 7), ja odotusaika on 0, 1, 2 ja 2. Jos aika on 0, rivi valmistuu samalla vuorolla. Arvoja käytetään korteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.",
+    "Standard er 2, 4, 6 og 9 ❤ og 0, 1, 2 og 2 ure. Med 0 ure er kagen færdig i samme tur. Bruges på opskriftskort og spilleplade, i Test og i nye spil. Et spil, der allerede er i gang, beholder sine værdier.": "Oletus on 2, 4, 6 ja 9 ❤, ja odotusaika on 0, 1, 2 ja 2. Jos aika on 0, rivi valmistuu samalla vuorolla. Arvoja käytetään korteissa, pelilaudalla, Testissä ja uusissa peleissä. Käynnissä oleva peli säilyttää arvonsa.",
     "Bagetid (ure)": "Odotusaika",
     "Adventsbonus (+kort):": "{^a} (+korttia):",
     "2. dec": "{^W} 2",
@@ -7163,14 +7179,14 @@ const THEME_ROWS = {
     "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "{^peb} have no {U}, so they are done at once. They are worth 2 ❤, and your token moves 2 spaces on the score board.",
     "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "{^fin} have 1 {u} and will be done on your next turn. The row is full, so get started.",
     "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "The token shows that 1 {u} is left. Until then you cannot place new cards on the row.",
-    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Every turn starts by removing 1 {u} from your {B} {o}. Now there are 0 left, and {fin} give you 3 ❤.",
+    "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Every turn starts by removing 1 {u} from your {B} {o}. Now there are 0 left, and {fin} give you 4 ❤.",
     "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "You draw 2 cards each turn (3 in {G}). Now and then there is {a}, and everyone gets extra cards. This time you get 1 more. Tap the pile.",
     "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "You only need {smo}, and Bo has it. Play {steal}.",
     "Tryk på smørret på Bos plade.": "Tap {smo} on Bo's board.",
     "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "The card is yours! It fits on your board, so it is placed at once.",
     "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Now it is Freja's turn, and she wants to steal your new card. Stop her with {door}!",
     "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "The theft was stopped, and you keep your card. You may play reaction cards outside your turn, when someone makes mischief on you.",
-    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "{^fp} everyone gets one last turn. Then the player with the most ❤ wins. Your first {B} gave you 5 ❤!",
+    "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "{^fp} everyone gets one last turn. Then the player with the most ❤ wins. Your first {B} gave you 6 ❤!",
     "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "{^do}, and tease the others until {f}. Most ❤ wins. Enter your name and tap Join.",
     "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🔥 {!S}! {0} forgot to check {oo}, and {1} were ruined!",
     "⚠️ {0} glemte ovnen til {1} – de {2} bagetider bliver liggende!": "⚠️ {0} forgot {oo} for {1} – {2} {U} stay!",
@@ -7427,7 +7443,7 @@ const THEME_WORDS = {
   leg: {
     sv: { N: "Busungar|Förskolan", B: "lek|leken|lekar|lekarna", V: "leka|Lek", O: "i lekhörnan|lekhörnan|lekhörna", U: "lekdag|lekdagar", R: "en teckning|teckningen|teckningar|bildkort", I: "sak|saken|saker", T: "ryggsäck|ryggsäcken|ryggsäckarna", A: "leksaksdag|leksaksdagar", F: "sommarfesten|på sommarfesten", W: "dag", S: "Bråk", w: "busungen", C: "Peda­gogen|Solsken|Sockerchock|Stopp|Det kan du vara själv|Bytardag|Föräldra­fika|Busungen snor|Städdags|Röra i lådorna|Busig lillebror|Allt välte|Stängd lek­hörna|För­växlade teckningar|Tuggummi", M: "filt|kuddar|kartong|hopprep|utkläd­ning|fick­lampa", K: "Superhjältar|Kuddkojor|Rymdraketer|Piratskepp", Q: "Hela avdelningen|De stora barnen|Stjärnorna|Vågorna|Rymdklubben|Teatergruppen|Småbarnen|Astronauterna|Kojbyggarna|Superhjältarna", X: "Busungarna är i farten. Och de har sett dina kuddar.", D: "samla saker till roliga lekar", Y: "Den som senast byggde en koja börjar. Turen går åt vänster.", Z: "Någon vid det här bordet tänker välta ditt piratskepp.", L: "blöta gummistövlar och frukt", H: "tuggummi på fingrarna" },
     no: { N: "Rampunger|Barnehagen", B: "lek|leken|leker|lekene", V: "leke|Lek", O: "i lekekroken|lekekroken|lekekrok", U: "lekedag|lekedager", R: "en tegning|tegningen|tegninger|bildekort", I: "ting|tingen|ting", T: "ryggsekk|ryggsekken|ryggsekkene", A: "leketøysdag|leketøysdager", F: "sommerfesten|på sommerfesten", W: "dag", S: "Bråk", w: "rampungen", C: "Peda­gogen|Solskinn|Sukkersjokk|Stopp|Det kan du være selv|Byttedag|Foreldre­kaffe|Rampungen tar|Ryddetid|Rot i kassene|Frekk lillebror|Alt veltet|Stengt lekekrok|Forveks­lede tegninger|Tyggis", M: "teppe|puter|pappeske|hoppetau|utkled­ning|lomme­lykt", K: "Superhelter|Putehytter|Romraketter|Sjørøverskip", Q: "Hele avdelingen|De store barna|Stjernene|Bølgene|Romklubben|Teatergruppen|Småbarna|Astronautene|Hyttebyggerne|Superheltene", X: "Rampungene er på ferde. Og de har sett putene dine.", D: "samle ting til morsomme leker", Y: "Den som sist bygde en hytte, begynner. Turen går til venstre.", Z: "Noen ved dette bordet har tenkt å velte sjørøverskipet ditt.", L: "våte gummistøvler og leverpostei", H: "tyggis på fingrene" },
-    fi: { N: "Riiviöt|Päiväkoti", B: "leikki|leikit", V: "Leiki", O: "leikkinurkassa|leikkinurkka", U: "leikkipäivä|leikkipäivää", R: "kuvakortti|kuvakorttia", I: "tavara|tavarat", T: "reppu", A: "lelupäivä|Lelupäivät", F: "kesäjuhla|kesäjuhlassa", W: "päivä", S: "Hulinaa", w: "riiviö", C: "Ohjaaja|Aurin­gon­paiste|Sokeri­humala|Seis|Itse olet|Vaihto­päivä|Vanhem­pain­kahvit|Riiviö nappaa|Siivousaika|Sekaiset laatikot|Kujeileva pikkuveli|Kaikki kaatui|Suljettu leikki­nurkka|Vaihtu­neet piirus­tukset|Purukumi", M: "viltti|tyynyt|pahvi­laatikko|hyppy­naru|naamiais­asu|tasku­lamppu", K: "supersankarit|tyynymajat|avaruusraketit|merirosvolaivat", Q: "Koko ryhmä|Isot lapset|Tähdet|Aallot|Avaruuskerho|Teatteriryhmä|Pikkuiset|Astronautit|Majanrakentajat|Supersankarit", X: "Riiviöt ovat liikkeellä. Ja ne ovat nähneet tyynysi.", D: "kerää tavaroita hauskoihin leikkeihin", Y: "Aloittaja on se, joka on viimeksi rakentanut majan. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo kaataa merirosvolaivasi.", L: "märät kumisaappaat ja kaurapuuro", H: "purukumia sormissa" },
+    fi: { N: "Riiviöt|Päiväkoti", B: "leikki|leikit", V: "Leiki", O: "leikkinurkassa|leikkinurkka", U: "leikkipäivä|leikkipäivää", R: "kuvakortti|kuvakorttia", I: "tavara|tavarat", T: "reppu", A: "lelupäivä|Lelupäivät", F: "kesäjuhla|kesäjuhlassa", W: "päivä", S: "Hulinaa", w: "riiviö", C: "Ohjaaja|Aurin­gon­paiste|Sokeri­humala|Seis|Itse olet|Vaihto­päivä|Vanhem­pain­kahvit|Riiviö nappaa|Siivousaika|Sekaiset laatikot|Kujeileva pikkuveli|Kaikki kaatui|Suljettu leikki­nurkka|Vaihtu­neet piirus­tukset|Purukumi", M: "viltti|tyynyt|pahvi­laatikko|hyppy­naru|naamiais­asu|tasku­lamppu", K: "supersankarit|tyynymajat|avaruusraketit|merirosvolaivat", Q: "Koko ryhmä|Isot lapset|Tähdet|Aallot|Avaruuskerho|Teatteriryhmä|Pikkuiset|Astronautit|Majanrakentajat|Sankari­kerho", X: "Riiviöt ovat liikkeellä. Ja ne ovat nähneet tyynysi.", D: "kerää tavaroita hauskoihin leikkeihin", Y: "Aloittaja on se, joka on viimeksi rakentanut majan. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo kaataa merirosvolaivasi.", L: "märät kumisaappaat ja kaurapuuro", H: "purukumia sormissa" },
     en: { N: "Rascals|Nursery", B: "adventure|adventures", V: "play|Play", O: "in the play corner|the play corner|play corner", U: "play day|play days", R: "drawing|the drawing|drawings|picture card|picture cards", I: "item|items", T: "backpack|the backpack|backpacks", A: "a toy day|Toy days", F: "the summer party|at the summer party", W: "day", S: "Uproar", w: "the rascal", C: "The Teacher|Sunshine|Sugar Rush|Time Out|Right Back at You|Swap Day|Coffee with Parents|Rascal Snatches|Tidy-up Time|Jumbled Boxes|Cheeky Little Brother|Knocked Over|Play Corner Closed|Swapped Drawings|Chewing Gum", M: "blanket|pillows|cardboard box|skipping rope|costume|torch", K: "Superheroes|Pillow Dens|Space Rockets|Pirate Ships", Q: "The Whole Group|The Big Kids|The Star Room|The Wave Room|The Space Club|The Theatre Group|The Little Ones|The Astronauts|The Den Builders|The Superheroes", X: "The rascals are on the loose. And they have seen your pillows.", D: "collect things for fun adventures", Y: "Whoever built a den most recently starts. Play passes to the left.", Z: "Someone at this table is planning to knock over your pirate ship.", L: "wet wellies and fruit", H: "chewing gum on their fingers" }
   },
   borg: {
@@ -7714,7 +7730,7 @@ const VIKING_TEXT = {
   "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens togt til søs, hvis det har 3+ sejldage.",
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du starter et togt, højst 1 pr. togt. Giver 1 ekstra sejldag, men togtet tæller som 2, hvis det er færdigt før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Guldhornet', når en række på din plade er fuld!",
-  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 sejldage fra en af dine togter, men kasser 2 kort fra din plade.",
+  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 sejldage fra et af dine togter, men kasser 2 kort fra din plade.",
   "Opskrifter · {0}": "Togtkort · {0}",
   "Den mindste opskrift": "Det mindste togt",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Småtogt. Det har færre slags kort og ingen skibe, der driver, så du lærer hurtigt at tage på togt. Bagefter er du klar til hele Vikingetogt.",
@@ -7731,14 +7747,14 @@ const VIKING_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Fisketur har ingen sejldage og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Lindisfarne har 1 sejldag, så sejltiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 sejldag tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 sejldag fra dine togter til søs. Nu er der 0 tilbage, og Lindisfarne giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 sejldag fra dine togter til søs. Nu er der 0 tilbage, og Lindisfarne giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Vikingetogt). Når der er marked, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun skjoldet, og det kort har Bo. Spil Loke.",
   "Tryk på smørret på Bos plade.": "Tryk på skjoldet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle skjoldet fra dig. Stop Loke med Skjoldmur!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Loke går tomhændet hjem, og du beholder skjoldet. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når gildet begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første togter gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når gildet begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første togter gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 sejldag tilbage. Alma fjerner den. Togtet er færdigt og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Sejlet passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager skjoldet fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -8103,14 +8119,14 @@ const FRISOR_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Pandehår har ingen curlere og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Klip og føn har 1 curler, så krølletiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 curler tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 curler fra dine frisurer under tørrehætten. Nu er der 0 tilbage, og Klip og føn giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 curler fra dine frisurer under tørrehætten. Nu er der 0 tilbage, og Klip og føn giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Frisør). Når der er varelevering, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun føntørreren, og det kort har Bo. Spil Lusen.",
   "Tryk på smørret på Bos plade.": "Tryk på føntørreren på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle føntørreren fra dig. Stop Lusen med Optaget!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Lusen går tomhændet hjem, og du beholder føntørreren. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når gallaen begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første frisurer gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når gallaen begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første frisurer gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 curler tilbage. Alma fjerner den. Frisuren er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Shampooen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager føntørreren fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -8451,14 +8467,14 @@ const COCKTAIL_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Hindbærbrus har ingen ryst og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Citrusfizz har 1 ryst, så rystetiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 ryst tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 ryst fra dine drinks i shakeren. Nu er der 0 tilbage, og Citrusfizz giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 ryst fra dine drinks i shakeren. Nu er der 0 tilbage, og Citrusfizz giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Cocktailparty). Når der er happy hour, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun juicen, og det kort har Bo. Spil Barabekatten.",
   "Tryk på smørret på Bos plade.": "Tryk på juicen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle juicen fra dig. Stop Barabekatten med Privat fest!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Barabekatten går tomhændet hjem, og du beholder juicen. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når festen begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første drinks gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når festen begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første drinks gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 ryst tilbage. Alma fjerner det. Drinken er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Danskvanden passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager juicen fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -8799,14 +8815,14 @@ const MADPAKKE_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Ostemad har ingen minutter og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Skolemadpakke har 1 minut, så smøretiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 minut tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 minut fra dine madpakker på skærebrættet. Nu er der 0 tilbage, og skolemadpakken giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 minut fra dine madpakker på skærebrættet. Nu er der 0 tilbage, og skolemadpakken giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Madpakker). Når køleskabet er fyldt, får alle ekstra kort. Nu er det minut 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun leverpostejen, og det kort har Bo. Spil Mågen.",
   "Tryk på smørret på Bos plade.": "Tryk på leverpostejen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle leverpostejen fra dig. Stop Mågen med Låget er på!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Mågen går tomhændet hjem, og du beholder leverpostejen. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når bussen kører, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første madpakker gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når bussen kører, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første madpakker gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 minut tilbage. Alma fjerner det. Madpakken er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Rugbrødet passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager leverpostejen fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -9149,14 +9165,14 @@ const BRYGGERI_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Fadøl har ingen gæringsdage og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Pilsner har 1 gæringsdag, så gæringstiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 gæringsdag tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 gæringsdag fra dine øl i gæringstanken. Nu er der 0 tilbage, og pilsneren giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 gæringsdag fra dine øl i gæringstanken. Nu er der 0 tilbage, og pilsneren giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Bryggeri). Når der er maltlevering, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun kildevandet, og det kort har Bo. Spil Rotten.",
   "Tryk på smørret på Bos plade.": "Tryk på kildevandet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle kildevandet fra dig. Stop Rotten med Kælderen er låst!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Rotten går tomhændet hjem, og du beholder kildevandet. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når festivalen åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første øl gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når festivalen åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første øl gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 gæringsdag tilbage. Alma fjerner den. Øllen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Humlen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager kildevandet fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -9497,14 +9513,14 @@ const SPEJDER_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Hike har ingen overnatninger og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Weekendtur har 1 overnatning, så lejrtiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 overnatning tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 overnatning fra dine spejderture på lejrpladsen. Nu er der 0 tilbage, og weekendturen giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 overnatning fra dine spejderture på lejrpladsen. Nu er der 0 tilbage, og weekendturen giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Spejderturen). Når der er pakke hjemmefra, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun teltet, og det kort har Bo. Spil Ræven.",
   "Tryk på smørret på Bos plade.": "Tryk på teltet på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle teltet fra dig. Stop Ræven med Teltet er lynet!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Ræven går tomhændet hjem, og du beholder teltet. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når sommerlejren åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første spejderture gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når sommerlejren åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første spejderture gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 overnatning tilbage. Alma fjerner den. Spejderturen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Vandrestøvlerne passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager teltet fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -9845,14 +9861,14 @@ const RUM_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Tur til månen har ingen nedtællinger og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Koloni på Mars har 1 nedtælling, så ventetiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 nedtælling tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 nedtælling fra dine rumrejser på startrampen. Nu er der 0 tilbage, og kolonien på Mars giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 nedtælling fra dine rumrejser på startrampen. Nu er der 0 tilbage, og kolonien på Mars giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Rummet). Når der kommer forsyningsraket, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun astronauten, og det kort har Bo. Spil Rumvæsenet.",
   "Tryk på smørret på Bos plade.": "Tryk på astronauten på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle astronauten fra dig. Stop Rumvæsenet med Skjoldet er oppe!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Rumvæsenet går tomhændet hjem, og du beholder astronauten. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når rumfesten begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første rumrejser gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når rumfesten begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første rumrejser gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 nedtælling tilbage. Alma fjerner den. Rumrejsen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Brændstoffet passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager astronauten fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -10176,7 +10192,7 @@ const SNEDKER_TEXT = {
   "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens møbel på høvlebænken, hvis det har 3+ byggedage.",
   "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du starter et møbel, højst 1 pr. møbel. Giver 1 ekstra byggedag, men møblet tæller som 2, hvis det er færdigt før dag 24. Ellers kun som 1.",
   "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Guldhammeren', når en række på din plade er fuld!",
-  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 byggedage fra en af dine møbler, men kasser 2 kort fra din plade.",
+  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 byggedage fra et af dine møbler, men kasser 2 kort fra din plade.",
   "Opskrifter · {0}": "Møbelkort · {0}",
   "Den mindste opskrift": "Det mindste møbel",
   "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Lærling. Det har færre slags kort og ingen møbler, der vakler, så du lærer hurtigt at bygge. Bagefter er du klar til hele Snedker.",
@@ -10193,14 +10209,14 @@ const SNEDKER_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Skuffe har ingen byggedage og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Reol har 1 byggedag, så byggetiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 byggedag tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine møbler på høvlebænken. Nu er der 0 tilbage, og reolen giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 byggedag fra dine møbler på høvlebænken. Nu er der 0 tilbage, og reolen giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Snedker). Når der kommer trælast, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun høvlen, og det kort har Bo. Spil Træormen.",
   "Tryk på smørret på Bos plade.": "Tryk på høvlen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle høvlen fra dig. Stop Træormen med Høreværn på!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Træormen går tomhændet hjem, og du beholder høvlen. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når møbelmessen åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første møbler gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når møbelmessen åbner, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første møbler gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 byggedag tilbage. Alma fjerner den. Møblet er færdigt og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Saven passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager høvlen fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -10563,14 +10579,14 @@ const POLITI_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Fartsynder har ingen måneder og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Lommetyv har 1 måned, så straffen varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 måned tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 måned fra dine forbrydere i fængslet. Nu er der 0 tilbage, og lommetyven giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 måned fra dine forbrydere i fængslet. Nu er der 0 tilbage, og lommetyven giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Politi). Når der kommer forstærkning, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun håndjernene, og det kort har Bo. Spil Mestertyven.",
   "Tryk på smørret på Bos plade.": "Tryk på håndjernene på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle håndjernene fra dig. Stop Mestertyven med Stop, politi!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Mestertyven går tomhændet hjem, og du beholder håndjernene. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når byfesten begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første forbrydere gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når byfesten begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første forbrydere gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 måned tilbage. Alma fjerner den. Forbryderen er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Politibilen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager håndjernene fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -10915,14 +10931,14 @@ const BRAND_TEXT = {
   "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Skraldespand har ingen timer og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
   "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Bilbrand har 1 time, så slukketiden varer til din næste tur. Rækken er fuld, så gå i gang.",
   "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 time tilbage. Imens kan du ikke lægge nye kort på rækken.",
-  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤.": "Hver tur begynder med, at du fjerner 1 time fra dine brande på brandstedet. Nu er der 0 tilbage, og bilbranden giver 3 ❤.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 time fra dine brande på brandstedet. Nu er der 0 tilbage, og bilbranden giver 4 ❤.",
   "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Brandmand). Når tankvognen kommer, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun hjelmen, og det kort har Bo. Spil Gnisten.",
   "Tryk på smørret på Bos plade.": "Tryk på hjelmen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
   "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle hjelmen fra dig. Stop Gnisten med Brandspjældet er lukket!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Gnisten går tomhændet hjem, og du beholder hjelmen. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
-  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!": "Når åbent hus begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første brande gav 5 ❤!",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når åbent hus begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første brande gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 time tilbage. Alma fjerner den. Branden er færdig og giver {1} ❤, og rækken er fri igen.",
   "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Slangen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
   "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager hjelmen fra Bo. Kortet passer hos Alma og skal lægges.",
@@ -11080,6 +11096,378 @@ THEME_WORDS.brand = {
   en: { N: "Firefighter|Junior Crew", B: "fire|fires", V: "put it out|Put it out", O: "at the fire scene|the fire scene|fire scene", U: "hour|hours", R: "response plan|the response plan|response plans|fire card|fire cards", I: "item|items", T: "logbook|the logbook|logbooks", A: "a water tanker|Water tankers", F: "the open day|when the open day begins", W: "day", S: "It is still glowing", w: "the Spark", C: "The Fire Chief|Water Bomber|Foam Extinguisher|Fire Damper Closed|The Wind Turns|Bucket Chain|The Golden Helmet|The Spark|Strong Wind|Fire Engine Mess|Nosy Neighbour|Burnt to the Ground|Road Blocked|Swapped Addresses|Knot in the Hose", M: "fire engine|hose|helmet|oxygen mask|water|ladder", K: "Bin Fire|Car Fire|House Fire|Forest Fire", Q: "The Whole Town|The Forester|The Homeowners|The Campsite|The Motorway|The Mayor|The School|The Scouts|The Car Club|The Holiday Cottages", X: "The fire station holds an open day in 24 days. And something smells a little burnt.", D: "collect gear, put out fires", Y: "Whoever blew out a candle most recently starts. Play passes to the left.", Z: "Someone at this table is planning to let your fires burn out.", L: "wet sand", H: "soot on their fingers" }
 };
 // <<< tema brand: tekster
+// >>> tema sand: tekster. Lavet af assets/kilder/tema_ind.js
+const SAND_TEXT = {
+  ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
+  "Juleknas": "Sandslotte",
+  "Småknas": "Sandkassen",
+  "MEL": "SPAND",
+  "SUKKER": "SKOVL",
+  "SMØR": "VAND",
+  "MANDLER": "FLAG",
+  "KRYDDERI": "MUSLINGER",
+  "ÆG": "VINDEBRO",
+  "Mel": "Spand",
+  "Sukker": "Skovl",
+  "Smør": "Vand",
+  "Mandler": "Flag",
+  "Krydderi": "Mus­linger",
+  "Æg": "Vinde­bro",
+  "Pebernødder": "Sandkage",
+  "Finskbrød": "Sandtårn",
+  "Vaniljekranse": "Ridderborg",
+  "Brunkager": "Havfrueslot",
+  "Ingredienser": "Strandting",
+  "Ingrediens": "Strandting",
+  "BEDSTE": "SANDKUNSTNEREN",
+  "BEDSTES HJÆLP": "SANDKUNSTNEREN",
+  "Bedstes hjælp": "Sandkunstneren",
+  "VARMLUFT": "STRANDSOL",
+  "Varmluft": "Strandsol",
+  "TURBO-BAGNING": "HJÆLPENDE HÆNDER",
+  "Turbo": "Hjælpende hænder",
+  "DØREN ER LUKKET!": "VOLDGRAVEN HOLDER!",
+  "Døren er lukket": "Voldgraven holder",
+  "RISENGRØD PÅ LOFTET": "BOOMERANG",
+  "Risengrød": "Boomerang",
+  "PAKKELEG": "STRANDFUND",
+  "Pakkeleg": "Strandfund",
+  "KGL. HOFLEVERANDØR": "GULDSKOVLEN",
+  "Kgl. Hoflev.": "Guldskovlen",
+  "NISSEN STJÆLER": "KRABATEN",
+  "Nissen stjæler": "Krabaten",
+  "NISSEN ÅBNER OVNEN": "REGNBYGE",
+  "Nissen åbner": "Regnbyge",
+  "ROD I OPSKRIFTEN": "ROD I STRANDTASKEN",
+  "Rod i opskr.": "Rod i strandtasken",
+  "LOMMETYV-NISSEN": "TYVAGTIG MÅGE",
+  "Lommetyv": "Tyvagtig måge",
+  "BRÆNDT PÅ!": "KÆMPEBØLGE!",
+  "Brændt på": "Kæmpebølge",
+  "SPRÆNGT SIKRING": "OPTAGET BYGGEPLADS",
+  "Sprængt sikring": "Optaget byggeplads",
+  "KLISTREDE SIDER": "SMELTET IS",
+  "Klistrede sider": "Smeltet is",
+  "FORVEKSLEDE PLADER": "FORBYTTEDE SPANDE",
+  "Forveksl. plader": "Forbyttede spande",
+  "Valgfri ingrediens. Beskytter opskriften mod tyveri, rod og bytte.": "Valgfri ting. Beskytter rækken og dens kort mod tyveri, rod og bytte.",
+  "Valgfri ingrediens. Beskytter opskriften mod tyveri og bytte.": "Valgfri ting. Beskytter rækken og dens kort mod tyveri og bytte.",
+  "Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.": "Lægges på en tom plads og tæller som det, der mangler. Beskytter hele rækken: Ingen kan stjæle eller bytte dens kort. Bliver liggende, til rækken er brugt, og kan ikke bruges som betaling.",
+  "Bedstes kagefad": "Hele stranden",
+  "Slottet": "Ridderne",
+  "Julefrokosten": "Havfruerne",
+  "Borgmesteren": "Strand­kiosken",
+  "Nissens natmad": "Livredderen",
+  "Kirkebasaren": "Borgmesteren",
+  "Luciaoptoget": "Bade­gæsterne",
+  "Naboens kaffebord": "Spejderne",
+  "Farfars favorit": "Feriebørnene",
+  "Skoleklassen": "Fiskerne",
+  "JULEAFTEN": "SANDFESTIVALEN BEGYNDER!",
+  "ADVENT": "LAVVANDE",
+  "(Advent +{0} kort)": "(Lavvande +{0} kort)",
+  "🎅 Det er 24. december! Alle får én sidste tur.": "🎅 Sandfestivalen! Alle får én sidste tur.",
+  "Adventssøndage & Juleaften (24. dec.)": "Lavvande & sandfestivalen begynder (dag 24)",
+  "Adventsdag": "Lavvande",
+  "Adventsdage": "Lavvande",
+  "Adventsbonus (+kort):": "Lavvande (+kort):",
+  "Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.": "Lavvande: Alle trækker ekstra kort i den runde, hvor brikken står på et felt med lavvande.",
+  "Juleaften: sådan slutter spillet": "Sandfestivalen: sådan slutter spillet",
+  "Juleaften": "Sandfestivalen",
+  "🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!": "🏆 SPILLET ER SLUT! Vinder: {0} med {1} ❤ ({2} sandslotte)!",
+  "🎄 Pointene afsløres – Juleaften!": "🎄 Pointene afsløres: Sandfestivalen!",
+  "🎄 Kagedåserne åbnes – Juleaften!": "🎄 Fotobøgerne åbnes: Sandfestivalen!",
+  "Ovnen": "Byggepladsen",
+  "Ovnen er låst": "Byggepladsen er låst",
+  "Din ovn låses": "Din byggeplads låses",
+  "Ovn: {0} ur": "{0} timer",
+  "Ovn ({0} ur)": "Byggeplads ({0} timer)",
+  "Færdig straks": "Færdig straks",
+  "🔥 I ovnen: {0} ur": "🔥 På byggepladsen: {0} timer",
+  "🔥 I ovnen: {0} ur – vælg": "🔥 På byggepladsen: {0} timer – vælg",
+  "🔥 Sæt i ovn ({0} ur)": "🔥 Byg ({0} timer)",
+  "🍪 Bag færdig nu": "🍪 Byg slottet nu",
+  "🔒 Låst": "🔒 Låst",
+  "🔒 Låst – Lås op (2 ens)": "🔒 Låst – lok sælen væk (2 ens)",
+  "👑 + Hofleverandør": "👑 + Guldskovlen",
+  "Lås en tom ovn. Låses op med 2 ens ingredienskort.": "Lås en tom byggeplads. Låses op med 2 ens strandkort.",
+  "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Lås en andens tomme byggeplads. Rækken kan stadig fyldes, men sandslottet kan ikke sættes i gang. Ejeren låser op i sin egen tur med 2 ens ting fra hånd eller plade. Kortet ligger på byggepladsen, til der er betalt, og kasseres så.",
+  "Tryk på den kage, hvis ovn skal låses.": "Tryk på det sandslot, hvis byggeplads skal låses.",
+  "den kage, hvis ovn skal låses": "det sandslot, hvis byggeplads skal låses",
+  "Ingen ledige tomme ovne hos modstanderne.": "Ingen ledige, tomme byggepladser hos modstanderne.",
+  "Den låses op med 2 ens ingredienser.": "Den låses op med 2 ens ting.",
+  "Du kan låse ovnen op, når du har trukket kort i din tur.": "Du kan låse byggepladsen op, når du har trukket kort i din tur.",
+  "Du skal have 2 ens ingredienskort (på hånden og/eller spillepladen) for at låse ovnen op.": "Du skal have 2 ens strandkort (på hånden og/eller spillepladen) for at låse byggepladsen op.",
+  "🔓 Du låste ovnen til {0} op med 2 × {1}.": "🔓 Du låste byggepladsen til {0} op med 2 × {1}.",
+  "🔓 {0} låste sin ovn til {1} op.": "🔓 {0} låste sin byggeplads til {1} op.",
+  "Vælg 1 <strong>{0}</strong> mere til at låse ovnen til {1} op.": "Vælg 1 <strong>{0}</strong> mere til at låse byggepladsen til {1} op.",
+  "Vælg 2 ens ingredienser, der skal låse ovnen til {1} op.": "Vælg 2 ens ting, der skal låse byggepladsen til {1} op.",
+  "låse din ovn til <strong>{3}</strong>": "lægge en sæl på byggepladsen hos dig: <strong>{3}</strong>",
+  "Du låste {1}s ovn til <strong>{3}</strong>.": "Du lagde en sæl på byggepladsen hos {1}: <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste din ovn til <strong>{3}</strong>.": "<strong>{0}</strong> lagde en sæl på byggepladsen hos dig: <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste {1}s ovn til <strong>{3}</strong>.": "<strong>{0}</strong> lagde en sæl på byggepladsen hos {1}: <strong>{3}</strong>.",
+  "Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned.": "Opdager ingen det, sker der intet, ud over at timerne ikke blev talt ned.",
+  "Brug ovnen": "Brug byggepladsen",
+  "Tryk på en kage i din ovn.": "Tryk på et sandslot på byggepladsen.",
+  "Tryk på den kage i din ovn, der skal bages hurtigere.": "Tryk på det sandslot, der skal være hurtigere færdig.",
+  "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du bygge slottet. Rækkens kort bliver kasseret, så pladsen er fri igen.",
+  "Brikker til bagetid": "Brikker til timer",
+  "Opskriften klistrer": "Der er smeltet is på rækken",
+  "🍯 Klistret – få fri (1 ingrediens)": "🍯 Smeltet is – skyl isen væk (1 ting)",
+  "Opskriften er klistret sammen": "Rækken har smeltet is på rækken",
+  "Spær en andens opskrift. Åbnes, når ejeren kasserer 1 ingrediens, den bruger.": "Spær en andens række. Åbnes, når ejeren kasserer 1 ting, rækken bruger.",
+  "Du kan få opskriften fri, når du har trukket kort i din tur.": "Du kan skylle isen væk, når du har trukket kort i din tur.",
+  "Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.": "Du skal have 1 af disse på hånden eller pladen for at skylle isen væk: {0}.",
+  "klistre siderne sammen i din opskrift på <strong>{3}</strong>": "spilde is på rækken hos dig: <strong>{3}</strong>",
+  "Du klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "Du spildte is på rækken hos {1}: <strong>{3}</strong>.",
+  "<strong>{0}</strong> klistrede din opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> spildte is på rækken hos dig: <strong>{3}</strong>.",
+  "<strong>{0}</strong> klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> spildte is på rækken hos {1}: <strong>{3}</strong>.",
+  "Tryk på den opskrift, der skal klistres sammen.": "Tryk på det sandslot, der skal have smeltet is på rækken.",
+  "Ingen modstandere har en opskrift, der kan klistres sammen.": "Ingen modstandere har et sandslot, du kan bruge Smeltet is på.",
+  "den opskrift, der skal klistres sammen": "det sandslot, der skal have smeltet is på rækken",
+  "En opskrift kan ikke være låst og klistret på samme tid.": "En række kan ikke være låst og ramt af Smeltet is på samme tid.",
+  "Røg i køkkenet!": "Tidevandet kommer!",
+  "Røg i køkkenet hos en modstander!": "Tidevandet kommer hos en modstander!",
+  "🔥 Råb \"RØG I KØKKENET!\"": "🌊 Råb \"TIDEVANDET KOMMER!\"",
+  "💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!": "💨 {0} rakte ud efter trækbunken uden at tjekke sin byggeplads!",
+  "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🌊 TIDEVANDET KOMMER! {0} glemte at tjekke byggepladsen, og slottet blev skyllet væk: {1}!",
+  "🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!": "🌊 {0} råbte TIDEVANDET KOMMER! Slottet blev skyllet væk hos {2}: {1}!",
+  "🔥 RØG I KØKKENET! Du glemte at tjekke ovnen før korttræk – dine {0} brændte på!": "🌊 TIDEVANDET KOMMER! Du glemte at tjekke byggepladsen før korttræk, og slottet blev skyllet væk: {0}!",
+  "🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!": "🌊 DU RÅBTE TIDEVANDET KOMMER! Slottet blev skyllet væk hos {0}: {1}!",
+  "🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!": "🌊 Tidevandet kommer hos {0}! Timerne på {1} blev liggende!",
+  "Få drillekort og ingen røg i køkkenet.": "Få drillekort og intet tidevand.",
+  "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og tidevand.",
+  "Kager, der kun manglede 1 ur, brænder på og giver ingen ❤.": "Sandslotte, der kun manglede 1 time, skylles væk og giver ingen ❤.",
+  "Kagen brænder på": "Et sandslot skylles væk",
+  "den kage, der skal brænde på": "det sandslot, der skal rammes af en kæmpebølge",
+  "🍪 Du bagte {0} færdig: +{1} ❤": "🍪 Slottet er færdigt hos dig: {0}, +{1} ❤",
+  "🍪 {2} bagte {0} færdig: +{1} ❤": "🍪 Slottet er færdigt hos {2}: {0}, +{1} ❤",
+  "🍪 Du bagte {0} færdig og lagde {1} opskriftskort i din kagedåse!": "🍪 Slottet er færdigt hos dig: {0}. Du lagde {1} fotokort i din fotobog!",
+  "🍪 {2} bagte {0} færdig og lagde {1} opskriftskort i sin kagedåse!": "🍪 Slottet er færdigt hos {2}: {0}. {1} fotokort blev lagt i fotobogen!",
+  "lægge 1 ekstra bagetid på dine <strong>{3}</strong>": "bestille en regnbyge over dig: <strong>{3}</strong>",
+  "Du lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "Du bestilte en regnbyge over {1}: <strong>{3}</strong> får 1 time mere.",
+  "<strong>{0}</strong> lagde 1 ekstra bagetid på dine <strong>{3}</strong>.": "<strong>{0}</strong> bestilte en regnbyge over dig: <strong>{3}</strong> får 1 time mere.",
+  "<strong>{0}</strong> lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "<strong>{0}</strong> bestilte en regnbyge over {1}: <strong>{3}</strong> får 1 time mere.",
+  "brænde dine <strong>{3}</strong> i ovnen": "lade en kæmpebølge ramme dig: <strong>{3}</strong>",
+  "Du brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "Du lod en kæmpebølge ramme {1}: <strong>{3}</strong> er tabt.",
+  "<strong>{0}</strong> brændte dine <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> lod en kæmpebølge ramme dig: <strong>{3}</strong> er tabt.",
+  "<strong>{0}</strong> brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> lod en kæmpebølge ramme {1}: <strong>{3}</strong> er tabt.",
+  "Risengrød på loftet!": "Boomerang!",
+  "🥣 {0} spillede Risengrød på loftet mod {1}!": "🥣 {0} spillede Boomerang mod {1}!",
+  "🥣 {0} stoppede {1} med Risengrød.": "🥣 {0} stoppede {1} med Boomerang.",
+  "Hvornår bruges Døren og Risengrød?": "Hvornår bruges Voldgraven holder og Boomerang?",
+  "Kun mod Brændt på, Forvekslede plader og Sprængt sikring": "Kun mod Kæmpebølge, Forbyttede spande og Optaget byggeplads",
+  "👵 Du lagde Bedstes hjælp på {0}.": "👵 Sandkunstneren hjælper dig med {0}.",
+  "👵 {0} brugte Bedstes hjælp på {1}.": "👵 Sandkunstneren hjælper {0} med {1}.",
+  "Luk døren": "Grav en voldgrav",
+  "+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!": "+1 time. Færdig før dag 24: Sandslottet tæller dobbelt!",
+  "+1 bagetid. Færdig før 24. dec.: Tag 2 opskriftskort!": "+1 time. Færdig før dag 24: Tag 2 fotokort!",
+  "Læg 1 bagetid på en kage, der er i ovnen.": "Læg 1 time på et sandslot, der er på byggepladsen.",
+  "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens sandslot på byggepladsen, hvis det har 3+ timer.",
+  "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du starter et sandslot, højst 1 pr. sandslot. Giver 1 ekstra time, men sandslottet tæller som 2, hvis det er færdigt før dag 24. Ellers kun som 1.",
+  "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Guldskovlen', når en række på din plade er fuld!",
+  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 timer fra et af dine sandslotte, men kasser 2 kort fra din plade.",
+  "Opskrifter · {0}": "Fotokort · {0}",
+  "Den mindste opskrift": "Det mindste sandslot",
+  "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Sandkassen. Den har færre slags kort og intet tidevand, så du lærer hurtigt at bygge. Bagefter er du klar til hele Sandslotte.",
+  "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml strandting, og byg sandslotte. Hvert sandslot giver ❤, og den med flest ❤, når sandfestivalen begynder, vinder. Men pas på Krabaten!",
+  "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml strandting, og byg sandslotte. Dril de andre, til sandfestivalen. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
+  "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.": "Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Når sandfestivalen begynder, viser alle deres bestilling. Har du klaret alt på den, får du dens ❤. Ellers sker der ikke noget.",
+  "Du får 2 bestillinger, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.": "Du får 2 bestillinger, før spillet starter, og beholder 1. Klarer du alt på den, før spillet er slut, får du dens ❤.",
+  "Bag kagen": "Byg slottet",
+  "Bag dine første kager": "Dine første sandslotte",
+  "Bag": "Byg slottet",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Sandkagen kræver spand, skovl og muslinger. Tryk på de grønne felter for at lægge dine kort.",
+  "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Vindebroen skal ikke bruges til sandkagen, så kortet bliver på hånden. Vælg et andet kort.",
+  "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, så nu kan du bygge slottet. Vindebroen passer ikke her, så det kort gemmer du på hånden.",
+  "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Sandkage har ingen timer og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
+  "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Sandtårn har 1 time, så byggetiden varer til din næste tur. Rækken er fuld, så gå i gang.",
+  "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 time tilbage. Imens kan du ikke lægge nye kort på rækken.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 time fra dine sandslotte på byggepladsen. Nu er der 0 tilbage, og sandtårnet giver 4 ❤.",
+  "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Sandslotte). Når der er lavvande, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
+  "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun vandet, og det kort har Bo. Spil Krabaten.",
+  "Tryk på smørret på Bos plade.": "Tryk på vandet på Bos plade.",
+  "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
+  "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle vandet fra dig. Stop Krabaten med Voldgraven holder!",
+  "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Krabaten går tomhændet hjem, og du beholder vandet. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når sandfestivalen begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første sandslotte gav 6 ❤!",
+  "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 time tilbage. Alma fjerner den. Sandslottet er færdigt og giver {1} ❤, og rækken er fri igen.",
+  "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Skovlen passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
+  "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager vandet fra Bo. Kortet passer hos Alma og skal lægges.",
+  "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senere vil Freja stjæle vandet fra Alma. Alma spiller {0}, så Krabaten bliver stoppet. Begge kort kasseres.",
+  "Hurtige småkager": "Hurtige sandslotte",
+  "🍯 Klistret": "🍯 Smeltet is",
+  "Der er ikke noget Pakkeleg, så trin 4 springes over.": "Strandfund er ikke med, så trin 4 springes over.",
+  "Ingen gyldige rækker uden ovn/Bedste at bytte.": "Ingen rækker kan byttes lige nu.",
+  "Adventskalender": "Festivalkalender",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Sandfestivalen begynder om 24 dage, og fotobogen er tom. Sandslotte er et tema, hvor I samler strandting, bygger sandslotte og driller hinanden, til sandfestivalen begynder. Den med flest ❤ vinder.",
+  "Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.": "Byg så mange sandslotte, du kan. Jo større slot, jo flere ❤. Flest ❤, når sandfestivalen begynder, vinder.",
+  "Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.": "Om 24 dage begynder sandfestivalen. Smøg bukserne op, og byg alt fra en sandkage til et havfrueslot. Krabaten stjæler fra din plade, og der er en regnbyge på vej. Grav en voldgrav, få Sandkunstneren til at hjælpe, og håb på Strandsol. Og pas på, hvad du får i Strandfund. Når sandfestivalen begynder, vinder den med flest ❤.",
+  "Den, der sidst har bagt småkager, begynder. Turen går til venstre.": "Den, der sidst har gået med bare tæer i sand, begynder. Turen går til venstre.",
+  "Nissen er sulten. Og han har set dine småkager.": "Sandfestivalen begynder om 24 dage. Og vandet er vist lidt tættere på end i går.",
+  "Nogen ved dette bord har tænkt sig at brænde dine kager på.": "Nogen ved dette bord har tænkt sig at lade en kæmpebølge ramme dit slot.",
+  "Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.": "Solen skinner, mågerne skriger, og alle smiler lidt for venligt. Spanden forsvinder, så snart du vender ryggen til. Der ligger en sæl på byggepladsen uden forklaring. Nogen giver Krabaten skylden. Nogen har sand mellem fingrene.",
+  "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ovre fra byggepladsen lyder der et ganske svagt plask.",
+  "Hofbager": "Strandens bygmester",
+  "Årets bager": "Årets slotsbygger",
+  "Bagetid (ure)": "Byggetid (timer)",
+  "Hvilken kage samles først?": "Hvilket sandslot bygges først?"
+};
+const SAND_WORDS = [
+  ["Kun at bage små kager", "Kun at satse på små sandslotte"],
+  ["noget Pakkeleg", "Strandfund"],
+  ["et Pakkeleg", "Strandfund"],
+  ["juleaften rykker", "Når sandfestivalen begynder, rykker"],
+  ["juleaften tælles", "Når sandfestivalen begynder, tælles"],
+  ["overlever, men", "klarer sig, men"],
+  ["1 af kagens opskriftskort", "1 fotokort"],
+  ["låst ovn", "låst byggeplads"],
+  ["låste ovne", "låste byggepladser"],
+  ["ovnen ikke låst", "byggepladsen ikke låst"],
+  ["ovnen ikke er låst", "byggepladsen ikke er låst"],
+  ["🔥 Røg i køkkenet", "🌊 Tidevandet kommer"],
+  ["Røg i køkkenet", "Tidevandet kommer"],
+  ["i ovnen den 24.", "på byggepladsen på dag 24"], ...UGE_WORDS.map(([a, b]) => [a, dayText(b)]),
+  ["på adventsdage", "når der er lavvande"],
+  ["på adventssøndage", "når der er lavvande"],
+  ["adventssøndage", "lavvande"],
+  ["adventsdage", "lavvande"],
+  ["fra adventsbonus", "fra lavvande"],
+  ["adventsbonus", "fra lavvande"],
+  ["adventskort", "lavvande"],
+  ["til juleaften", "til sandfestivalen"],
+  ["inden juleaften", "inden sandfestivalen"],
+  ["juleaften", "når sandfestivalen begynder"],
+  ["inden jul", "inden sandfestivalen"],
+  ["den fulde Juleknas", "hele Sandslotte"],
+  ["Juleknas", "Sandslotte"],
+  ["Småknas", "Sandkassen"],
+  ["julekager", "sandslotte"],
+  ["Hurtige småkager", "Hurtige sandslotte"],
+  ["småkager", "sandslotte"],
+  ["Æsken og", "Spillets æske og"],
+  ["kagedåserne", "fotobøgerne"],
+  ["kagedåsen", "fotobogen"],
+  ["kagedåse", "fotobog"],
+  ["dåsen", "fotobogen"],
+  ["dåse", "fotobog"],
+  ["opskriftskortene", "fotokortene"],
+  ["opskriftskort", "fotokort"],
+  ["sætte kagen i ovnen", "bygge slottet"],
+  ["sætter {0} i ovnen", "lægger {0} på byggepladsen"],
+  ["satte {0} i ovnen", "satte i gang: {0}"],
+  ["satte {1} i ovnen", "satte i gang: {1}"],
+  ["og læg 1 bagetid på ovnen pr. ur", "og læg timerne på byggepladsen"],
+  ["sæt i ovnen", "byg slottet"],
+  ["i ovnen", "på byggepladsen"],
+  ["ovnen", "byggepladsen"],
+  ["ovne", "byggepladser"],
+  ["ovn", "byggeplads"],
+  ["Ved 0 bagetid", "Ved 0 timer"],
+  ["op til 2 bagetid", "op til 2 timer"],
+  ["Fjern 2 bagetid", "Fjern 2 timer"],
+  ["bagetiderne", "timerne"],
+  ["bagetider", "timer"],
+  ["bagetiden", "byggetiden"],
+  ["værdi og bagetid", "værdi og byggetid"],
+  ["bagetid (ure)", "byggetid (dage)"],
+  ["brikker til bagetid", "brikker til timer"],
+  ["lægger bagetid", "lægger timer"],
+  ["uden bagetid", "uden timer"],
+  ["bagetid", "time"],
+  ["urene", "timerne"],
+  ["ure", "timer"],
+  ["1 ur", "1 time"],
+  ["pr. ur", "pr. dag"],
+  ["24 dage", "24 dage"],
+  ["1 dag frem", "1 dag frem"],
+  ["ur", "timer"],
+  ["færdige kager", "færdige sandslotte"],
+  ["færdig kage", "færdig sandslot"],
+  ["kagerne", "sandslottene"],
+  ["kagernes", "sandslottenes"],
+  ["kager", "sandslotte"],
+  ["kagens", "sandslottets"],
+  ["kagen", "sandslottet"],
+  ["kage", "sandslot"],
+  ["kagesorter", "slags sandslotte"],
+  ["brænder sandslottet på", "bliver sandslottet skyllet væk"],
+  ["brænder på", "skylles væk"],
+  ["brændt inde", "ikke klar"],
+  ["bages", "klares"],
+  ["bagte", "klarede"],
+  ["bagt", "klaret"],
+  ["bager", "klarer"],
+  ["bage", "bygge slottet"],
+  ["og bag.", "og byg slottet."],
+  ["opskrifterne", "rækkerne"],
+  ["opskrifter", "rækker"],
+  ["opskriften", "rækken"],
+  ["opskrift", "række"],
+  ["ingredienspladser", "pladser"],
+  ["ingredienserne", "tingene"],
+  ["ingredienser", "ting"],
+  ["ingredienskort", "strandkort"],
+  ["ingrediens", "ting"],
+  ["Bedstes hjælp", "Sandkunstneren"],
+  ["Bedste hjælp", "Sandkunstneren"],
+  ["have Bedste", "have Sandkunstneren"],
+  ["har Bedste", "har Sandkunstneren"],
+  ["med Bedste", "med Sandkunstneren"],
+  ["byggeplads/Bedste", "byggeplads/Sandkunstneren"],
+  ["Risengrød", "Boomerang"],
+  ["Pakkeleg", "Strandfund"],
+  ["Turbo-bagning", "Hjælpende hænder"],
+  ["Varmluft", "Strandsol"],
+  ["Døren er lukket", "Voldgraven holder"],
+  ["Kgl. Hofleverandør", "Guldskovlen"],
+  ["Nissen stjæler", "Krabaten"],
+  ["Lommetyv-nissen", "Tyvagtig måge"],
+  ["Rod i rækken", "Rod i strandtasken"],
+  ["nissen", "Krabaten"],
+  ["Forvekslede plader", "Forbyttede spande"],
+  ["Klistrede sider", "Smeltet is"],
+  ["er klistret sammen", "er klistret"],
+  ["klistret eller", "ramt af Smeltet is eller"],
+  ["dine <strong>{3}</strong>", "<strong>{3}</strong> hos dig"],
+  ["{1}s <strong>{3}</strong>", "<strong>{3}</strong> hos {1}"],
+  ["fra dine {3}", "fra {3} hos dig"],
+  ["fra {1}s {3}", "fra {3} hos {1}"],
+  ["en af dine sandslotte", "et af dine sandslotte"],
+  ["én af dine sandslotte", "ét af dine sandslotte"],
+  ["hver af dine sandslotte", "hvert af dine sandslotte"],
+  ["et af dine sandslotte er færdig", "et af dine sandslotte er færdigt"],
+  ["en sandslot", "et sandslot"],
+  ["den sandslot", "det sandslot"],
+  ["hvilken sandslot", "hvilket sandslot"],
+  ["den mindste sandslot", "det mindste sandslot"],
+  ["Den mindste sandslot", "Det mindste sandslot"],
+  ["den mest værdifulde sandslot", "det mest værdifulde sandslot"],
+  ["undtagen den billigste", "undtagen det billigste"],
+  ["hver færdig sandslot", "hvert færdigt sandslot"],
+  ["færdig sandslot", "færdigt sandslot"],
+  ["sandslot er færdig", "sandslot er færdigt"],
+  ["sandslottet er færdig", "sandslottet er færdigt"],
+  ["sandslottet færdig", "sandslottet færdigt"],
+  ["hvis den har 3 eller flere timer. Den giver", "hvis det har 3 eller flere timer. Det giver"],
+  ["hvis den har 3+", "hvis det har 3+"],
+  ["kryds ud for den", "kryds ud for det"],
+  ["er den reddet", "er det reddet"],
+  ["Den tælles ned", "Det tælles ned"],
+  ["sandslot uden timer er færdig", "sandslot uden timer er færdigt"]
+];
+THEMES.sand = {
+  dir: 'sand', title: ["#ffd76a","#fff6d8"], text: SAND_TEXT, words: themeWords(SAND_WORDS), art: THEME_ART,
+  one: [[/(?<![\d.,])1 sandslotte/g, "1 sandslot"], [/(?<![\d.,])1 timer/g, "1 time"]],
+  colors: {"MEL":"#d2543f","SUKKER":"#2f79b5","SMØR":"#2793a8","MANDLER":"#c2497c","KRYDDERI":"#c08a2e","ÆG":"#85603a"}
+};
+THEME_WORDS.sand = {
+  sv: { N: "Sandslott|Sandlådan", B: "slott|slottet|slott|slotten", V: "bygga|Bygg", O: "på byggplatsen|byggplatsen|byggplats", U: "timme|timmar", R: "en slottsritning|slottsritningen|slottsritningar|fotokort", I: "strandsak|strandsaken|strandsaker", T: "fotobok|fotoboken|fotoböckerna", A: "ebb|dagar med ebb", F: "sandfestivalen|när sandfestivalen börjar", W: "dag", S: "Tidvattnet kommer", w: "Krabban", C: "Sandkonstnären|Strandsol|Hjälpande händer|Vallgraven håller|Bumerang|Strandfynd|Guldspaden|Krabban|Regnskur|Röra i strandväskan|Tjuvaktig mås|Jättevåg|Upptagen byggplats|För­växlade hinkar|Smält glass", M: "hink|spade|vatten|flagga|snäckor|vindbrygga", K: "Sandkaka|Sandtorn|Riddarborg|Sjöjungfruslott", Q: "Hela stranden|Riddarna|Sjöjungfrurna|Strand­kiosken|Livräddaren|Borg­mästaren|Bad­gästerna|Scouterna|Semester­barnen|Fiskarna", X: "Sandfestivalen börjar om 24 dagar. Och vattnet är visst lite närmare än i går.", D: "samla strandsaker, bygg sandslott", Y: "Den som senast gick barfota i sand börjar. Turen går åt vänster.", Z: "Någon vid det här bordet tänker låta en jättevåg träffa ditt slott.", L: "våt sand", H: "sand mellan fingrarna" },
+  no: { N: "Sandslott|Sandkassen", B: "slott|slottet|slott|slottene", V: "bygge|Bygg", O: "på byggeplassen|byggeplassen|byggeplass", U: "time|timer", R: "en slottstegning|slottstegningen|slottstegninger|fotokort", I: "strandting|strandtingen|strandting", T: "fotobok|fotoboken|fotobøkene", A: "fjære|dager med fjære", F: "sandfestivalen|når sandfestivalen begynner", W: "dag", S: "Tidevannet kommer", w: "Krabben", C: "Sandkunstneren|Strandsol|Hjelpende hender|Vollgraven holder|Bumerang|Strandfunn|Gullspaden|Krabben|Regnskyll|Rot i strandvesken|Tyvaktig måke|Kjempebølge|Opptatt byggeplass|Forbyttede bøtter|Smeltet is", M: "bøtte|spade|vann|flagg|skjell|vindebro", K: "Sandkake|Sandtårn|Ridderborg|Havfrueslott", Q: "Hele stranden|Ridderne|Havfruene|Strand­kiosken|Livredderen|Ordføreren|Bade­gjestene|Speiderne|Feriebarna|Fiskerne", X: "Sandfestivalen begynner om 24 dager. Og vannet er visst litt nærmere enn i går.", D: "samle strandting, bygg sandslott", Y: "Den som sist gikk barbeint i sand, begynner. Turen går til venstre.", Z: "Noen ved dette bordet har tenkt å la en kjempebølge treffe slottet ditt.", L: "våt sand", H: "sand mellom fingrene" },
+  fi: { N: "Hiekkalinnat|Hiekka­laatikko", B: "linna|linnat", V: "Rakenna", O: "rakennuspaikalla|rakennuspaikka", U: "tunti|tuntia", R: "kuvakortti|kuvakorttia", I: "rantatavara|rantatavarat", T: "valokuvakirja", A: "laskuvesi|Laskuvedet", F: "hiekkafestivaali|hiekkafestivaalin alkaessa", W: "päivä", S: "Vuorovesi nousee", w: "Rapu", C: "Hiekka­taiteilija|Ranta-aurinko|Auttavat kädet|Vallihauta pitää|Bumerangi|Rantalöydöt|Kultalapio|Rapu varastaa|Sadekuuro|Sotku rantakassissa|Varasteleva lokki|Jättiaalto|Varattu rakennus­paikka|Vaihtuneet ämpärit|Sulanut jäätelö", M: "ämpäri|lapio|vesi|lippu|simpukat|laskusilta", K: "hiekkakakku|hiekkatorni|ritarilinna|merenneidon linna", Q: "Koko ranta|Ritarit|Merenneidot|Ranta­kioski|Rantavahti|Pormestari|Uimarit|Partiolaiset|Lomalapset|Kalastajat", X: "Hiekkafestivaali alkaa 24 päivän päästä. Ja vesi taitaa olla vähän lähempänä kuin eilen.", D: "kerää rantatavaroita, rakenna linnoja", Y: "Aloittaja on se, joka on viimeksi kävellyt paljain jaloin hiekalla. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo lähettää jättiaallon linnasi kimppuun.", L: "märkä hiekka", H: "hiekkaa sormissa" },
+  en: { N: "Sandcastles|The Sandbox", B: "castle|castles", V: "build|Build", O: "on the building site|the building site|building site", U: "hour|hours", R: "castle plan|the castle plan|castle plans|photo card|photo cards", I: "beach item|beach items", T: "photo book|the photo book|photo books", A: "a low tide|Low tides", F: "the sand festival|when the sand festival begins", W: "day", S: "The tide is coming in", w: "the Crab", C: "The Sand Artist|Beach Sun|Helping Hands|The Moat Holds|Boomerang|Beach Finds|The Golden Spade|The Crab|Rain Shower|Beach Bag Mess|Thieving Gull|Giant Wave|Site Taken|Swapped Buckets|Melted Ice Cream", M: "bucket|spade|water|flag|shells|drawbridge", K: "Sand Pie|Sand Tower|Knight's Castle|Mermaid Palace", Q: "The Whole Beach|The Knights|The Mermaids|The Beach Kiosk|The Lifeguard|The Mayor|The Bathers|The Scouts|The Holiday Kids|The Fishermen", X: "The sand festival begins in 24 days. And the water seems a little closer than yesterday.", D: "collect beach items, build sandcastles", Y: "Whoever walked barefoot in sand most recently starts. Play passes to the left.", Z: "Someone at this table is planning to send a giant wave at your castle.", L: "wet sand", H: "sand between their fingers" }
+};
+// <<< tema sand: tekster
 let printing = false; // et ark bliver tegnet til print
 let themeId = '', untouched = false; // untouched: tekster, der altid er Juleknas (nyheder og testens resultater)
 try { const t = (JSON.parse(localStorage.getItem('juleknas_prefs')) || {}).theme; if (THEMES[t]) themeId = t; } catch (e) {}
@@ -11203,6 +11591,14 @@ THEME_SOFT.brand = {
   en: [["Fire ruined","A fire burns out"],["🔥 IT IS","🧯 IT IS"],["🔥 It is","🧯 It is"],["Bin Fire need fire engine, hose","The bin fire needs a fire engine, a hose"],["Ladder does not go in Bin Fire","The ladder does not go with the bin fire"],["Ladder does","The ladder does"],["Bin Fire have","The bin fire has"],["only need helmet","only need a helmet"],["Tap helmet","Tap the helmet"],["takes helmet","takes a helmet"],["that should be ruined","that gets to burn out"],["and put it out:","and put out fires:"],["hours in the fire scene","hours at the fire scene"],["in the fire scene","at the fire scene"],["were ruined for {2} and discarded","flared up again for {2}"],["were ruined and discarded","flared up again"],["were ruined","flared up again"],["then it is ruined and discarded","then it flares up again and is discarded"],["then it is ruined","then it flares up again"],["are ruined","flare up again"],["ruin your","burn out your"],["ruined your","burned out your"],["You ruined","You burned out"],["{0}</strong> ruined","{0}</strong> burned out"],["burned out your <strong>{3}</strong>","let your <strong>{3}</strong> burn out"],["burned out {1}'s <strong>{3}</strong>","let {1}'s <strong>{3}</strong> burn out"],["burn out your <strong>{3}</strong>","let your <strong>{3}</strong> burn out"],["Baking only small","Going only for small"],["with Advent cards","with extra cards"],["place, fire or","place, use a row or"],["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"],["Car Fire have","Car Fire has"],["Car Fire give you","Car Fire gives you"]]
 };
 // <<< tema brand: rettelser
+// >>> tema sand: rettelser. Lavet af assets/kilder/tema_ind.js
+THEME_SOFT.sand = {
+  sv: [["En slott förstörs","Ett slott spolas bort"],["Ett slott förstörs","Ett slott spolas bort"],["🔥 TID","🌊 TID"],["🔥 Tid","🌊 Tid"],["Vilken slott samlas","Vilket slott byggs"],["och bygga:","och bygg:"],["och det har Bo","och den har Bo"],["Sandkaka kräver","Sandkakan kräver"],["Vindbrygga passar inte i Sandkaka","Vindbryggan behövs inte till sandkakan"],["Vindbrygga passar","Vindbryggan passar"],["Sandkaka har","Sandkakan har"],["på vatten på","på vattnet på"],["den slott som ska förstöras","det slott som ska spolas bort"],["då förstörs din slott och slängs","då spolas ditt slott bort"],["saknar bara","saknar bara"],["en av dina slott","ett av dina slott"],["var och en av dina slott","vart och ett av dina slott"],["var och ett av dina slott","vart och ett av dina slott"],["Varje gång ett av dina slott är klar","Varje gång ett av dina slott är klart"],["en slott är klar","ett slott är klart"],["slottet är klar","slottet är klart"],["Slottet är klar","Slottet är klart"],["varje klar slott","varje klart slott"],["Varje klar slott","Varje klart slott"],["per klar slott","per klart slott"],["den på din hemliga lapp","det på din hemliga lapp"],["den billigaste","det billigaste"],["Bara den mest","Bara det mest"],["den slott","det slott"],["bli klar snabbare","bli klart snabbare"],["En slott utan timmar är klar","Ett slott utan timmar är klart"],["En slott","Ett slott"],["en slott","ett slott"],["om den är klar före","om det är klart före"],["om den har 3","om det har 3"],["Den ger inga ❤","Det ger inga ❤"],["slottet klar","slottet klart"],["är den räddad","är det räddat"],["Vid 0 är den klar","Vid 0 är det klart"],["förstördes hos {2} och slängdes","spolades bort hos {2}"],["{0}s {1} förstördes och slängdes","{1} spolades bort hos {0}"],["förstördes","spolades bort"],["förstörs","spolas bort"],["förstöra ","spola bort "],["förstörde ","spolade bort "],["Att bara baka små","Att bara satsa på små"],["lägga, baka eller","lägga, använda en rad eller"],["adventskort","extrakort"],["från {1}s {3}","från {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["från dina {3}","från {3} hos dig"],["– dina {0}","– {0}"],["dina <strong>{3}</strong>","<strong>{3}</strong> hos dig"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["så de är klara direkt. De ger","så den är klar direkt. Den ger"],["så de är klara direkt och ger","så den är klar direkt och ger"],["blir klara i din","blir klar i din"]],
+  no: [["En slott blir ødelagt","Et slott skylles bort"],["Et slott blir ødelagt","Et slott skylles bort"],["🔥 TID","🌊 TID"],["🔥 Tid","🌊 Tid"],["Hvilken slott samles","Hvilket slott bygges"],["Sandfestivalen telles","Når sandfestivalen begynner, telles"],["sandfestivalen begynner får","sandfestivalen begynner, får"],["sandfestivalen begynner flytter","sandfestivalen begynner, flytter"],["Sandkake krever","Sandkaken krever"],["Vindebro passer ikke i Sandkake","Vindebroen trengs ikke til sandkaken"],["Vindebro passer","Vindebroen passer"],["Sandkake har","Sandkaken har"],["på vann på","på vannet på"],["den som skal bli ødelagt","den som skal skylles bort"],["da blir det ødelagt og kastet","da skylles slottet bort"],["mangler bare","mangler bare"],["hver av dine slott","hvert av dine slott"],["én av dine slott","ett av dine slott"],["en av dine slott","ett av dine slott"],["Hver ferdig slott","Hvert ferdige slott"],["hver ferdig slott","hvert ferdige slott"],["Hver slott","Hvert slott"],["den billigste","det billigste"],["Bare den mest","Bare det mest"],["den er verdt","det er verdt"],["ved den på den hemmelige","ved det på den hemmelige"],["Er det 0 igjen, er den ferdig","Er det 0 igjen, er det ferdig"],["Den er ferdig med en gang","Det er ferdig med en gang"],["Ved 0 er den ferdig","Ved 0 er det ferdig"],["hvis den er ferdig før","hvis det er ferdig før"],["hvis den har 3","hvis det har 3"],["Den gir ingen ❤","Det gir ingen ❤"],["er den reddet","er det reddet"],["En slott","Et slott"],[" en slott"," et slott"],["den fulde Sandslott","hele Sandslott"],["den fulle Sandslott","hele Sandslott"],["begynner vinner","begynner, vinner"],["ble ødelagt hos {2} og kastet","skylt bort hos {2}"],["{0}s {1} ble ødelagt og kastet","{1} skylt bort hos {0}"],["ble ødelagt","skylt bort"],["blir ødelagt","skylles bort"],["ødelegge ","skylle bort "],["ødela ","skylte bort "],["Å bare bake små","Å bare satse på små"],["legge, bake eller","legge, bruke en rad eller"],["adventskort","ekstrakort"],["fra {1}s {3}","fra {3} hos {1}"],["sin <strong>{3}</strong>-rad","sin rad <strong>{3}</strong>"],["din <strong>{3}</strong>-rad","din rad <strong>{3}</strong>"],["{1}s <strong>{3}</strong>","<strong>{3}</strong> hos {1}"],["blir ferdige i din","blir ferdig i din"],["så de er ferdige med en gang. De gir","så den er ferdig med en gang. Den gir"],["så de er ferdige med en gang og gir","så den er ferdig med en gang og gir"]],
+  fi: [["Linna menee pilalle","Aalto vie linnan"],["🔥 VUOROVESI","🌊 VUOROVESI"],["🔥 Vuorovesi","🌊 Vuorovesi"],["Hiekkalinnat -pel","Hiekkalinnat-pel"],["lisäsi 1 tunti:","lisäsi 1 tunnin:"],["lisäsi sinulle 1 tunti:","lisäsi sinulle 1 tunnin:"],["Lisäsit 1 tunti:","Lisäsit 1 tunnin:"],["Pilalle meni","Huuhtoutui pois"],["pilalle meni","huuhtoutui pois"],["se menee pilalle","se huuhtoutuu pois"],["sinulta menee pilalle","sinulta jättiaalto vie"],["Sait ainesosan, jekkukortin","Sait tavallisen kortin, jekkukortin"],["Paketti­leikki","Rantalöydöt"],["Pakettileikki","Rantalöydöt"],["Isot leivonnaiset","Isot rivit"],["Leivonnaisten arvoiksi","Rivien arvoiksi"],["vaihdettiin ainesosiin","vaihdettiin tavallisiin kortteihin"],["Taskuvarastonttu","Varasteleva lokki"],["Pikku piparin","Hiekkalaatikko-pelin"],["Reseptit sekaisin","Sotku rantakassissa"],["Pikku piparissa","Hiekkalaatikko-pelissä"],["adventtikortit, uuni, jekkukortit","lisäkortit, jekkukortit"],["eniten leivonnaisia","eniten valmiita rivejä"],["joten ne ovat heti valmiita. Ne antavat","joten se on heti valmis. Se antaa"],["joten ne ovat heti valmiita ja antavat","joten se on heti valmis ja antaa"],["joten ne valmistuvat","joten se valmistuu"],["hiekkatorni antavat","hiekkatorni antaa"]],
+  en: [["Castle ruined","A castle washes away"],["🔥 THE TIDE","🌊 THE TIDE"],["🔥 The tide","🌊 The tide"],["and build:","and build castles:"],["Sand Pie need bucket, spade","The sand pie needs a bucket, a spade"],["Drawbridge does not go in Sand Pie","The drawbridge does not go with the sand pie"],["Drawbridge does","The drawbridge does"],["Sand Pie have","The sand pie has"],["Tap water","Tap the water"],["that should be ruined","that gets washed away"],["hours in the building site","hours on the building site"],["in the building site","on the building site"],["were ruined for {2} and discarded","washed away for {2}"],["were ruined and discarded","washed away"],["were ruined","washed away"],["then it is ruined and discarded","then it washes away and is discarded"],["then it is ruined","then it washes away"],["are ruined","wash away"],["ruin your","wash away your"],["ruined your","washed away your"],["You ruined","You washed away"],["{0}</strong> ruined","{0}</strong> washed away"],["Baking only small","Going only for small"],["with Advent cards","with extra cards"],["place, castle or","place, use a row or"],["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"],["Sand Tower have","Sand Tower has"],["Sand Tower give you","Sand Tower gives you"]]
+};
+// <<< tema sand: rettelser
 // Temaets ord på svensk, norsk, finsk og engelsk. key er den danske tekst, text den oversatte
 const themeWordsIn = {};
 function themeVocab() {
@@ -11215,7 +11611,7 @@ function themeVocab() {
   words.doog = words.do.replace(/, (?=[^,]*$)/, m => ` ${words.do.split(', ').pop()}`.includes(` ${and} `) ? m : ` ${and} `);
   if (lang === 'en') words.ab = words.a.replace(/^an? /, '');
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), map = new Map(THEME_PAIRS[lang].map(x => x.split(' = ')).map(([from, to]) => [from.toLowerCase(), to]));
-  const re = new RegExp(`(?<![a-zæøåäö{])(${[...map.keys()].sort((a, b) => b.length - a.length).map(esc).join('|')})(?![a-zæøåäö}])`, 'gi');
+  const re = new RegExp(`(?<![a-zæøåäö{])(${[...map.keys()].sort((a, b) => b.length - a.length).map(w => [...w].map(esc).join('\u00ad?')).join('|')})(?![a-zæøåäö}])`, 'gi'); // også med bløde bindestreger
   const one = [[words.B, words.b], [words.U || words.up, words.u], [words.Rk || words.rkp, words.rk]].filter(([many, x]) => many && many !== x)
     .map(([many, x]) => [new RegExp(`(?<![\\d.,])1 ${esc(many)}(?![a-zæøåäö])`, 'g'), '1 ' + x]);
   return themeWordsIn[id] = { words, map, re, one: [...one, ...ONE[lang]] };
@@ -11228,7 +11624,7 @@ function themeTextIn(key, text) {
     const fill = t => t.replace(/\{([\^!]?)([a-z]\w*)(~?)\}/gi, (m, how, w, low) => shape(words[w], how || low));
     const own = THEME_ROWS[lang][key];
     let out = own !== undefined ? fill(own) : text.replace(re, m => {
-      const to = map.get(m.toLowerCase()), how = m.length > 1 && m === m.toUpperCase() && m !== m.toLowerCase() ? '!' : /^[A-ZÆØÅÄÖ]/.test(m) ? '^' : '';
+      const to = map.get(m.toLowerCase().replace(/\u00ad/g, '')), how = m.length > 1 && m === m.toUpperCase() && m !== m.toLowerCase() ? '!' : /^[A-ZÆØÅÄÖ]/.test(m) ? '^' : '';
       return to.includes('{') ? shape(fill(to), how) : shape(words[to], how);
     });
     for (const [from, to] of (THEME_SOFT[themeId] || {})[lang] || []) out = out.replaceAll(from, to);
@@ -11318,9 +11714,9 @@ function applyLang() {
 
 const COOKIE_DEFS = [
   { id: "PEBERNØDDER",   name: "Pebernødder",   reqs: ["MEL", "SUKKER", "KRYDDERI"], clocks: 0, hearts: 2 },
-  { id: "FINSKBRØD",     name: "Finskbrød",     reqs: ["MEL", "SUKKER", "SMØR", "MANDLER"], clocks: 1, hearts: 3 },
-  { id: "VANILJEKRANSE", name: "Vaniljekranse", reqs: ["MEL", "SUKKER", "SMØR", "MANDLER", "ÆG"], clocks: 2, hearts: 5 },
-  { id: "BRUNKAGER",     name: "Brunkager",     reqs: ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "KRYDDERI"], clocks: 2, hearts: 7 }
+  { id: "FINSKBRØD",     name: "Finskbrød",     reqs: ["MEL", "SUKKER", "SMØR", "MANDLER"], clocks: 1, hearts: 4 },
+  { id: "VANILJEKRANSE", name: "Vaniljekranse", reqs: ["MEL", "SUKKER", "SMØR", "MANDLER", "ÆG"], clocks: 2, hearts: 6 },
+  { id: "BRUNKAGER",     name: "Brunkager",     reqs: ["MEL", "SUKKER", "SMØR", "MANDLER", "KRYDDERI", "KRYDDERI"], clocks: 2, hearts: 9 }
 ];
 const COOKIE_BY_ID = {};
 COOKIE_DEFS.forEach(c => { COOKIE_BY_ID[c.id] = c; langField(c, "name"); });
@@ -11512,6 +11908,9 @@ OVEN_SPACE.politi = [14,16,186,128];
 // >>> tema brand: ovn. Lavet af assets/kilder/tema_ind.js
 OVEN_SPACE.brand = [14,16,186,116];
 // <<< tema brand: ovn
+// >>> tema sand: ovn. Lavet af assets/kilder/tema_ind.js
+OVEN_SPACE.sand = [14,16,186,116];
+// <<< tema sand: ovn
 // Urene bliver så store, som der er plads til. Den sidste række står midt for
 function themeClocks(n, [x0, y0, x1, y1]) {
   const w = x1 - x0, h = y1 - y0, k = 80 / 296;
@@ -11810,8 +12209,7 @@ const PRESETS = {
     baseCounts: { ...BASE_COUNTS, PAKKELEG: 0 }, // Pakkeleg er kun med i Småknas
     expCounts: { ...NO_COUNTS, MEL: 6, SUKKER: 6, SMØR: 5, MANDLER: 5, KRYDDERI: 6, ÆG: 2,
       RISENGRØD: 2, HOFLEVERANDØR: 1, BRÆNDT_PÅ: 1, SPRÆNGT_SIKRING: 1, FORVEKSLEDE: 1 },
-    recipeCounts: RECIPE_COUNTS,
-    recipeHearts: { PEBERNØDDER: 2, FINSKBRØD: 4, VANILJEKRANSE: 6, BRUNKAGER: 9 }
+    recipeCounts: RECIPE_COUNTS
   },
   generous_base: {
     name: "Småknas",
@@ -11956,7 +12354,7 @@ function setRecipe(kind, id, val) {
   keepInPlace(recipesChanged);
 }
 function resetRecipes() {
-  state.recipeHearts = { ...(PRESETS[currentPreset()].recipeHearts || DEFAULT_HEARTS) };
+  state.recipeHearts = { ...DEFAULT_HEARTS };
   state.recipeClocks = { ...DEFAULT_CLOCKS };
   recipesChanged();
 }
@@ -11971,7 +12369,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
 const sameMap = (a, b) => Object.keys(b).every(k => a[k] === b[k]);
 function presetDeck(key) {
   const p = PRESETS[key];
-  return clone({ baseCounts: p.baseCounts, expCounts: p.expCounts, recipeCounts: p.recipeCounts, recipeHearts: p.recipeHearts || DEFAULT_HEARTS, recipeClocks: DEFAULT_CLOCKS });
+  return clone({ baseCounts: p.baseCounts, expCounts: p.expCounts, recipeCounts: p.recipeCounts, recipeHearts: DEFAULT_HEARTS, recipeClocks: DEFAULT_CLOCKS });
 }
 // Kort og kageværdier for en udgave. Egne ændringer i de udgaver, der ikke er valgt, ligger i state.editions
 function editionDeck(key) {
@@ -12351,7 +12749,7 @@ function updateSummaryPills() {
 }
 
 function saveToStorage() {
-  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 13 })); } catch (e) {}
+  try { localStorage.setItem('juleknas_playtest_v2', JSON.stringify({ ...state, v: 14 })); } catch (e) {}
 }
 
 // Standardkort før v10, i de tidligere udgaver Simpel, Juleknas og Ekstra. Har man ikke ændret i dem, følger man med til de nye
@@ -12361,13 +12759,12 @@ const OLD_EXP = [
   { ...NO_COUNTS, MEL: 3, SUKKER: 3, SMØR: 1, MANDLER: 1, KRYDDERI: 2, ÆG: 1, VARMLUFT: 1, NISSEN_STJÆLER: 1, NISSEN_OVN: 2, TURBO: 2, RISENGRØD: 3, HOFLEVERANDØR: 2, ROD_OPSKRIFT: 2, LOMMETYV: 3, SPRÆNGT_SIKRING: 2, KLISTRET: 2, FORVEKSLEDE: 2 }
 ];
 OLD_EXP.push({ ...OLD_EXP[0], KRYDDERI: 4, TURBO: 0, BRÆNDT_PÅ: 2 }, { ...OLD_EXP[1], HOFLEVERANDØR: 3, BRÆNDT_PÅ: 2 });
-const OLD_HEARTS = [DEFAULT_HEARTS, { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 }];
+const OLD_HEARTS = [{ PEBERNØDDER: 2, FINSKBRØD: 3, VANILJEKRANSE: 5, BRUNKAGER: 7 }, { PEBERNØDDER: 1, FINSKBRØD: 3, VANILJEKRANSE: 6, BRUNKAGER: 10 }];
 function upgradeDeck(deck) {
   const p = PRESETS.optimized;
   if (sameMap(deck.baseCounts, OLD_BASE)) deck.baseCounts = clone(BASE_COUNTS);
-  if (sumObj(deck.expCounts) === 0) return; // Småknas har stadig de samme ❤
+  if (sumObj(deck.expCounts) === 0) return;
   if (OLD_EXP.some(x => sameMap(deck.expCounts, x))) deck.expCounts = clone(p.expCounts);
-  if (OLD_HEARTS.some(x => sameMap(deck.recipeHearts, x))) deck.recipeHearts = clone(p.recipeHearts);
 }
 // Udfyld manglende felter, så gamle eller ufuldstændige indstillinger ikke vælter siden
 function normalizeState(p) {
@@ -12430,6 +12827,7 @@ function normalizeState(p) {
   if (!(p.v >= 11) && sameMap(d.baseRules.advent, { 2: 2, 9: 3, 16: 4, 23: 5 })) d.baseRules.advent = clone(BASE_RULES.advent); // samme kalender i begge udgaver
   if (!(p.v >= 10)) [d, ...Object.values(d.editions)].forEach(upgradeDeck); // to udgaver i stedet for tre
   if (!(p.v >= 12)) [d, ...Object.values(d.editions)].forEach(x => { if (sumObj(x.expCounts) > 0 && x.baseCounts.PAKKELEG === 2) x.baseCounts.PAKKELEG = 0; }); // standard i Juleknas blev ændret fra 2 til 0
+  if (!(p.v >= 14)) [d, ...Object.values(d.editions)].forEach(x => { if (OLD_HEARTS.some(y => sameMap(x.recipeHearts, y))) x.recipeHearts = clone(DEFAULT_HEARTS); }); // kagerne fik de samme ❤ i begge udgaver
   const oldRisen = !(p.v >= 12) && !p.risenDoor && !p.risenChain; // før v12 var begge slået fra som standard
   d.risenDoor = oldRisen || p.risenDoor === true;
   d.risenChain = oldRisen || p.risenChain === true;
@@ -12451,7 +12849,7 @@ function loadFromStorage() {
 }
 
 function exportSettingsJSON() {
-  const blob = new Blob([JSON.stringify({ ...state, v: 13 }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ ...state, v: 14 }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'juleknas_indstillinger.json';
@@ -12613,6 +13011,15 @@ function renderRecipeCardHTML(cookieDef, bw) {
 
 // Navn skrevet som titlerne på bannerne: store bogstaver, og det første i hvert ord er lidt større (<i>)
 const bannerCaps = name => hasArt('BANNER') ? name.toUpperCase().split(' ').map(w => `<i>${w[0]}</i>${w.slice(1)}`).join(' ') : name;
+// Lange navne får mindre skrift på bestillingerne, så de bliver inden for rammen. 42 pt = pladsen til højre for billedet
+function orderNameSize(name, four) {
+  if (!hasArt('BANNER')) return '';
+  bannerCtx = bannerCtx || document.createElement('canvas').getContext('2d');
+  bannerCtx.font = '700 100px Juleknas, sans-serif';
+  const width = t => bannerCtx.measureText(t).width / 100, words = name.toUpperCase().replace(/\u00ad/g, '').split(' ').filter(Boolean);
+  const fit = 42 / words.reduce((sum, w) => sum + width(w[0]) * 1.25 + width(w.slice(1)), width(' ') * (words.length - 1));
+  return fit < (name.length > 13 ? 5.1 : four ? 5.4 : 6) ? ` style="font-size:${fit.toFixed(2)}pt"` : '';
+}
 function renderOrderCardHTML(o, bw) {
   const items = orderItems(o);
   return `<div class="p-card order-card">
@@ -12623,7 +13030,7 @@ function renderOrderCardHTML(o, bw) {
         <span class="corner-orn">♥</span>
       </div>
       ${cardTitleHTML(o.name, o.name.length >= 13, bw)}
-      <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<p><b>${x.n} ×</b><span class="${COOKIE_BY_ID[x.cid].name.length > 13 ? 'long' : ''}">${bannerCaps(COOKIE_BY_ID[x.cid].name)}</span></p></div>`).join('')}</div>
+      <div class="order-art ${items.length > 2 ? 'four' : ''}">${items.map(x => `<div>${getCardSVG(x.cid, bw)}<p><b>${x.n} ×</b><span class="${COOKIE_BY_ID[x.cid].name.length > 13 ? 'long' : ''}"${orderNameSize(COOKIE_BY_ID[x.cid].name, items.length > 2)}>${bannerCaps(COOKIE_BY_ID[x.cid].name)}</span></p></div>`).join('')}</div>
       <div class="order-hearts"><b>${o.hearts}</b>${theme() ? '<span>❤</span>' : `<svg viewBox="0 0 20 18" role="img" aria-label="❤"><path d="M10 18C4 13 0 9.6 0 5.4C0 2.3 2.3 0 5.2 0C7.2 0 9 1.1 10 2.9C11 1.1 12.8 0 14.8 0C17.7 0 20 2.3 20 5.4C20 9.6 16 13 10 18Z"/></svg>`}</div>
       <div class="p-card-bot">
         <span class="corner-orn">♥</span>
@@ -12948,7 +13355,8 @@ function fullRuleParts(bw, all, twoSets) {
   const ordersBlock = orders && `<h2>${L("Hemmelige bestillinger")}</h2>
         <p>${L("Giv hver spiller 2 bestillinger, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres bestilling. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.")}${has("HOFLEVERANDØR") ? ' ' + L("En kage med Kgl. Hofleverandør tæller som 2.") : ''}</p>
         <div class="order-list">${ORDER_CARDS.map(o => `<div><p><strong>${o.name}</strong><br>${orderText(o).replace(/ × /g, '\u00a0×\u00a0')}</p><span class="order-pics">${orderItems(o).map(x => pic(x.cid)).join('')}</span><b>${o.hearts} ❤</b></div>`).join('')}</div>`;
-  const cakes = `<h2>${L("Kagernes værdi og bagetid")}</h2>${cakeRow()}`;
+  // Kagerne står i del 1 og gentages kun, hvis værdi eller bagetid er ændret i den ene udgave
+  const cakes = !["recipeHearts", "recipeClocks"].every(k => sameMap(light[k], full[k])) && `<h2>${L("Kagernes værdi og bagetid")}</h2>${cakeRow()}`;
   return [[intro, cakes, cols(table, setup), swap, smokeBox, cards, ordersBlock]];
 }
 
@@ -14639,13 +15047,14 @@ function renderSimResults() {
    Faste tal, målt med runMonteCarlo på standardreglerne i version 2.37.0: 285.000 partier fra 1. december med åbne point.
    seats: alle Balanceret, 10.000 partier pr. linje. strats: alle 15 hold med 4 af de 6 strategier, 2.000 partier pr. hold.
    whatIf: samme 15 hold i Juleknas, 600 partier pr. hold (første linje er fra strats). 
+   Småknas er målt igen i version 2.79.0, da kagerne fik de samme ❤ i begge udgaver.
    orders: klaret i %, som ORDER_CARDS: 100.000 ekstra partier med 2-4 spillere, tilfældig bestilling og 17 ❤ for dem alle, uden Hurtige småkager */
 const STUDY = {
   seats: [ // udgave, spillere, ❤, kager, døde ture i %, vinder pr. plads i %
-    ["generous_base", 2, 45.8, 9.4, 2.9, [51, 49]], ["generous_base", 3, 44.7, 9.1, 2.7, [34, 33, 33]], ["generous_base", 4, 44.0, 8.9, 2.5, [25, 25, 24, 26]],
+    ["generous_base", 2, 57.3, 9.3, 2.8, [50, 50]], ["generous_base", 3, 56.0, 9.0, 2.7, [33, 34, 33]], ["generous_base", 4, 55.0, 8.8, 2.5, [25, 24, 25, 25]],
     ["optimized", 2, 91.8, 13.9, 1.2, [53, 47]], ["optimized", 3, 89.7, 13.6, 1.2, [33, 33, 34]], ["optimized", 4, 87.9, 13.4, 1.1, [23, 25, 25, 26]]
   ],
-  strats: { balanced: [38.2, 34.7], big: [27.9, 30.9], hofbager: [27.8, 27.9], saboteur: [34.9, 35.9], peaceful: [21.1, 20.4], fast: [0.1, 0.2] }, // vinder i %: Småknas, Juleknas
+  strats: { balanced: [39.1, 34.7], big: [31.4, 30.9], hofbager: [26.5, 27.9], saboteur: [33.1, 35.9], peaceful: [19.8, 20.4], fast: [0, 0.2] }, // vinder i %: Småknas, Juleknas
   whatIf: [ // ❤, døde ture i %, bedste strategi i %
     ["Standardreglerne", 83.7, 1.5, 35.9], ["Uden hemmelige bestillinger", 74.5, 1.7, 35.3], ["Uden at kunne kassere 2 ens", 82.3, 3.0, 34.6],
     ["Uden drillekort", 98.3, 1.5, 35.2], ["2 kort pr. tur i stedet for 3", 54.4, 5.0, 47.3], ["4 kort pr. tur i stedet for 3", 109.1, 0.5, 35.4]
@@ -14693,7 +15102,7 @@ function drawStudy() {
     <h3>${L("Er der én bedste måde at spille på?")}</h3>
     <p>${L("Her mødes 4 forskellige strategier. Alle 15 mulige hold er prøvet med 2.000 partier hver i begge udgaver. Tallet viser, hvor ofte strategien vinder. 25 % er helt lige.")}</p>
     ${table(["Strategi", "Småknas", "Juleknas"], strats.map(([id, w]) => [`<strong>${getStrat(id).name}</strong>`, ...w.map(x => pc(num(x)))]))}
-    <p>${L("De fire bedste ligger mellem 28 og 36 % i Juleknas og mellem 28 og 38 % i Småknas. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.")}</p>
+    <p>${L("De fire bedste ligger mellem 28 og 36 % i Juleknas og mellem 27 og 39 % i Småknas. Fredelig bruger aldrig drillekort og vinder sjældnere, så det betaler sig at drille. Hurtige småkager vinder næsten aldrig.")}</p>
 
     <h3>${L("Hvad gør de enkelte regler?")}</h3>
     <p>${L("Her er én regel ændret ad gangen i Juleknas med 4 spillere og de samme 15 hold. Jo lavere tallet for den bedste strategi er, jo mere lige er spillet. Hver ændring er prøvet med 9.000 partier.")}</p>
@@ -16188,6 +16597,9 @@ THEME_NAMES.politi = "Politi";
 // >>> tema brand: navn. Lavet af assets/kilder/tema_ind.js
 THEME_NAMES.brand = "Brandmand";
 // <<< tema brand: navn
+// >>> tema sand: navn. Lavet af assets/kilder/tema_ind.js
+THEME_NAMES.sand = "Sandslotte";
+// <<< tema sand: navn
 // Temaets navn på det valgte sprog
 function themeName(id) {
   return !id ? plain(() => L("Juleknas")) : lang === 'da' ? THEME_NAMES[id] : THEME_WORDS[id][lang].N.split('|')[0];
@@ -16376,7 +16788,7 @@ const TUT_STEPS = [
       + tutPart(L("Din hånd"), ['SUKKER', 'ÆG', 'MEL', 'KRYDDERI'].filter(id => !tut.laid.includes(id)).map(id => tutCard(id, tut.n ? {} : { go: `tutPick('${id}')`, plain: true, cls: tut.pick === id ? 'picked' : '' })).join('')) },
   { title: "Bag kagen", text: ["Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.", "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet."],
     stage: n => n ? tutTin(tutCake('PEBERNØDDER', 'tut-new')) : tutPart(COOKIE_BY_ID.PEBERNØDDER.name, PEB.map(id => tutCard(id)).join('')) + tutBtn(L("Bag kagen")) },
-  { title: "Brug ovnen", text: ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 3 ❤."],
+  { title: "Brug ovnen", text: ["Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.", "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.", "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤."],
     stage: n => n === 0 ? tutPart(COOKIE_BY_ID.FINSKBRØD.name, FINSK.map(id => tutCard(id)).join('')) + tutBtn(L("Bag kagen"))
       : n === 1 ? `<div class="tut-label">${L("Ovnen")}: ${COOKIE_BY_ID.FINSKBRØD.name}</div><div class="tut-oven tut-new">${theme() ? getCardSVG('OVN_1', false) : tutImg('OVN') + tutImg('UR', 'clock')}</div>${tutBtn(L("Din næste tur"))}`
       : tutTin(tutCake('PEBERNØDDER'), tutCake('FINSKBRØD', 'tut-new')) },
@@ -16390,7 +16802,7 @@ const TUT_STEPS = [
       + tutPart(L("Din hånd"), (n < 2 ? tutCard('NISSEN_STJÆLER', { cls: 'small', go: n ? '' : 'tutDo()' }) : '') + tutCard('DØREN_LUKKET', { cls: 'small' })) },
   { title: "Forsvar dig", text: ["Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!", "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig."],
     stage: n => `<div class="tut-row tut-mid">${tutImg(n ? 'DØREN_LUKKET' : 'NISSEN_STJÆLER', 'tut-big tut-new')}</div>` + tutPart(L(n ? "Din plade" : "Din hånd"), n ? FINSK.map(id => tutCard(id, { cls: 'small' })).join('') : tutCard('DØREN_LUKKET', { go: 'tutDo()' })) },
-  { title: "Juleaften", text: ["Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 5 ❤!"],
+  { title: "Juleaften", text: ["Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!"],
     stage: () => tutTin(tutCake('PEBERNØDDER'), tutCake('FINSKBRØD')) + `<p class="tut-tip">${L("<strong>Godt at vide:</strong> Hold et kort nede, eller højreklik på det, for at se, hvad det gør. Du finder altid øvelsen igen under <strong>Lær spillet</strong> nederst på siden.")}</p>` }
 ];
 function openTutorial(from = '') {
