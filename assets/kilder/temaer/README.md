@@ -16,7 +16,7 @@ Alt om et tema står i fire filer. Resten sætter værktøjerne ind selv.
 3. **Tegninger.** `node assets/kilder/<id>.js && python3 assets/kilder/tema.py <id>`. Ansigter, krone, stjerner og andet, der går igen, hentes i `tema.js`.
 4. **Ikoner.** `python3 assets/kilder/<id>_ikoner.py`
 5. **Sæt ind.** `node assets/kilder/tema_ind.js <id> && node assets/kilder/deling.js`. Det retter også antallet af temaer, nyhederne og README. Kør det igen, hver gang ordene er rettet.
-6. **Kontrol.** `node assets/kilder/kontrol.js <id>`. Læs listen "Se på", og se billederne igennem. Læs også `tekst-<sprog>.txt`, for værktøjet kan ikke høre, om en sætning lyder rigtigt.
+6. **Kontrol.** `node assets/kilder/kontrol.js <id>`. Læs listen "Se på", og se billederne igennem. Læs også `tekst-<sprog>.txt`, for værktøjet kan ikke høre, om en sætning lyder rigtigt. Kør også `node assets/kilder/kongruens.js <id>`. Den ser efter, at navne, ❤, tid og ingredienser er ens i regler, øvelse, spil og print i begge udgaver på alle sprog. Uden id prøver den alle temaer. Det gør man, når reglerne eller standardværdierne er ændret.
 
 De ældre temaer står direkte i `index.html` og har ingen fil her.
 
