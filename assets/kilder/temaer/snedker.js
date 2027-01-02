@@ -41,7 +41,7 @@ module.exports = {
     roeg: { datid: 'møblet faldt fra hinanden', nutid: 'falder fra hinanden', ramt: 'faldet fra hinanden' },
     tekst: {
       ...Object.fromEntries(EGNE.map((k, i) => [k, egne[i]])),
-      "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og møbler, der vakler.",
+      "5 nye slags kort, hemmelige missioner og røg i køkkenet.": "5 nye slags kort, hemmelige missioner og møbler, der vakler.",
       "Få drillekort og ingen røg i køkkenet.": "Få drillekort og ingen møbler, der vakler.",
       "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Lærling. Det har færre slags kort og ingen møbler, der vakler, så du lærer hurtigt at bygge. Bagefter er du klar til hele Snedker.",
       "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Optag en andens tomme høvlebænk. Rækken kan stadig fyldes, men møblet kan ikke bygges. Ejeren rydder høvlebænken i sin egen tur med 2 ens ting fra hånd eller plade. Kortet ligger på høvlebænken, til der er betalt, og kasseres så."

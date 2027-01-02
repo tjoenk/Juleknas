@@ -37,7 +37,7 @@ module.exports = {
       "Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.": "Der dufter af tjære og røget fisk, sejlene er hejst, og alle smiler lidt for venligt. Skjoldet forsvinder, så snart du vender ryggen til. Ankeret sidder fast uden forklaring. Nogen giver Loke skylden. Nogen har tang på fingrene.",
       "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ude i fjorden bevæger noget meget langt sig under vandet.",
       "Få drillekort og ingen røg i køkkenet.": "Få drillekort og ingen skibe, der driver.",
-      "5 nye slags kort, hemmelige bestillinger og røg i køkkenet.": "5 nye slags kort, hemmelige bestillinger og skibe, der driver.",
+      "5 nye slags kort, hemmelige missioner og røg i køkkenet.": "5 nye slags kort, hemmelige missioner og skibe, der driver.",
       "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Småtogt. Det har færre slags kort og ingen skibe, der driver, så du lærer hurtigt at tage på togt. Bagefter er du klar til hele Vikingetogt.",
       "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Lås en andens tomme langskib. Rækken kan stadig fyldes, men skibet kan ikke sejle. Ejeren låser op i sin egen tur med 2 ens ting fra hånd eller plade. Kortet ligger på langskibet, til der er betalt, og kasseres så."
     }

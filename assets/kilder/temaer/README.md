@@ -11,7 +11,7 @@ Alt om et tema står i fire filer. Resten sætter værktøjerne ind selv.
 
 ## Trin
 
-1. **Kortliste.** Navne, roller, skurk og tegninger godkendes, før noget bliver tegnet. Der skal bruges 4 rækker, 6 ting, 15 kort, 10 bestillinger og et ord for tid, sted og slutning.
+1. **Kortliste.** Navne, roller, skurk og tegninger godkendes, før noget bliver tegnet. Der skal bruges 4 rækker, 6 ting, 15 kort, 10 missioner og et ord for tid, sted og slutning.
 2. **Ord.** Udfyld `temaer/<id>.js`. `skabelon.js` har sætningerne, og `tema_ind.js` siger til, hvis et ord mangler. Nederst i `skabelon.js` står de sætninger, som hvert tema skriver selv.
 3. **Tegninger.** `node assets/kilder/<id>.js && python3 assets/kilder/tema.py <id>`. Ansigter, krone, stjerner og andet, der går igen, hentes i `tema.js`.
 4. **Ikoner.** `python3 assets/kilder/<id>_ikoner.py`

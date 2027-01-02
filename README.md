@@ -21,12 +21,12 @@ The site opens in Danish. Tap a flag at the top to switch to English, Swedish, N
 | For | Ages 7+ and first games | When you know the game |
 | Playing cards | 72 | 106 |
 | Cards per turn | 2 | 3 |
-| Special | Few mischief cards, and Pass the Parcel | 5 new kinds of cards, secret orders and smoke in the kitchen |
+| Special | Few mischief cards, and Pass the Parcel | 5 new kinds of cards, secret missions and smoke in the kitchen |
 
 ## Print the game
 
 1. Open [the site](https://tjoenk.github.io/Juleknas/) and choose an edition.
-2. Print the portrait sheets: rules, cards and orders.
+2. Print the portrait sheets: rules, cards and missions.
 3. Switch to **Landscape A4** and print the player boards, the Advent calendar and the scoreboard.
 4. Cut out the cards. They measure 3.0 × 4.5 cm.
 

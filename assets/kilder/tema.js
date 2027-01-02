@@ -125,7 +125,7 @@ async function render({ dir, art, view = {}, load, day, back, scene, emblem, fra
   shot('print/spilleplade', 1100, 1210, '-22 -25 420 462', scene());
   shot('print/spilleplade-hjerte', 600, 600, '-10 -10 220 220', emblem());
   shot('print/adventslys', 312, 864, '-2 -2 104 288', load());
-  // Opskrifter og bestillinger har samme mønster i en anden farve og deres eget motiv i midten
+  // Opskrifter og missioner har samme mønster i en anden farve og deres eget motiv i midten
   const medal = (tint, motif) => back() + `<rect width="284" height="470" fill="${tint}" style="mix-blend-mode:color"/>` + E(142, 235, 96, 96, GOLD, 4) + E(142, 235, 87, 87, CREAM, 3) + G('translate(70 163) scale(.72)', motif());
   shot('print/kort-bagside', 852, 1410, '0 0 284 470', back());
   shot('print/opskrift-bagside', 852, 1410, '0 0 284 470', medal('#a5473d', art.vaniljekranse));
