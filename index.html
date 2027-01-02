@@ -52,6 +52,7 @@
     --cream: #fcf8f0;
     --pick: 95, 143, 112; /* støvet mellemgrøn: felter og plader, der kan vælges */
     --pick-bg: #e6f0e8;
+    --pick-fill: #c9e3cf; /* grøn bund på felter, du kan lægge på */
   }
   /* Temaet Murermester. Dets ikoner ligger i en lille skrift, der bruges før den fælles */
   @font-face { font-family: Murerikoner; src: url(assets/murer/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+1F0CF, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F3E0, U+1F475, U+1F525, U+1F963, U+1F96B; }
@@ -1572,14 +1573,13 @@
   .slot-art svg { display: block; width: 36px; height: 36px; margin: 0 auto; }
   .ui-slot.icon { padding: 3px 6px; }
   .ui-slot:not(.filled) .slot-art { opacity: .38; }
-  .ui-slot.hint-slot .slot-art { opacity: .65; }
-  .ui-slot.clickable-slot .slot-art { opacity: 1; }
+  .ui-slot:is(.hint-slot, .clickable-slot):not(.ui-oven) .slot-art { opacity: .6; } /* gråt motiv på grøn bund, ligesom på den printede plade */
   .ui-slot.filled .slot-art { background: rgba(255,255,255,.88); border-radius: 4px; }
   /* Ovnen sidst i rækken, som på den printede plade */
   .ui-slot.ui-oven, .mini-ing.mini-oven { position: relative; border: 1.5px solid #6e4726; background: #fbf6ec; }
   .ui-slot.ui-oven { align-self: stretch; display: flex; align-items: center; justify-content: center; }
   .ui-slot.ui-oven .slot-art, .mini-ing.mini-oven svg { opacity: 1; }
-  .ui-slot.ui-oven.hint-slot, .ui-slot.ui-oven.tgt { border-color: rgb(var(--pick)); background: var(--pick-bg); }
+  .ui-slot.ui-oven.hint-slot, .ui-slot.ui-oven.tgt { border-color: rgb(var(--pick)); background: var(--pick-fill); }
   .ui-oven.locked svg, .mini-ing.mini-oven.locked svg { opacity: .35; }
   .mini-hof { color: #c92a2a; font-size: 10.5px; }
   .oven-left { position: absolute; right: 2px; bottom: 2px; display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #fff4d2; border-radius: 13px; background: #b3282b; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
@@ -1619,7 +1619,7 @@
   .table-on .game-layout { padding: 14px; border-radius: 14px; background: #7d5534 repeating-linear-gradient(91deg, rgba(40,20,6,.16) 0 2px, transparent 2px 26px, rgba(255,220,170,.06) 26px 29px, transparent 29px 61px); box-shadow: inset 0 0 50px rgba(30,12,0,.45); }
   .table-on .opponents-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   .table-on .opp-panel { padding: 7px; font-size: 13px; background: #fdf8ec; }
-  .table-on button.opp-panel.tgt { background: #c9e3cf; }
+  .table-on button.opp-panel.tgt { background: var(--pick-fill); }
   .table-on .opp-panel .t-sheet { margin-top: 6px; }
   .table-on .player-board-ui { padding: 8px 10px 10px; background: #fdf8ec; }
   .t-sheet { position: relative; width: 100%; aspect-ratio: 297 / 209.5; overflow: hidden; border-radius: 4px; background: #fff; box-shadow: 0 2px 7px rgba(30,12,0,.4); }
@@ -1647,7 +1647,7 @@
   .table-on .t-row.tgt, .table-on .t-cell.tgt, .t-cell.hint { --ring: 1.3mm; border-radius: 1.5mm; }
   .t-cell.hint { box-shadow: 0 0 0 1.2mm rgb(var(--pick)); }
   /* Tomme felter, der kan lægges på: gråt motiv på grøn bund, så kun lagte kort har farver */
-  .t-cell:is(.hint, .tgt) .board-slot-gray { background: #c9e3cf; }
+  .t-cell:is(.hint, .tgt) .board-slot-gray { background: var(--pick-fill); }
   .t-cell:is(.hint, .tgt) .board-slot-gray .p-card { opacity: .6; border-color: transparent; background: none; }
   .t-cell:is(.hint, .tgt) .board-slot-gray .p-card-frame { background: none; }
   /* Mål for et angreb: lagte kort og hele rækker får samme grønne bund. Farverne kan stadig ses igennem */
@@ -2070,8 +2070,7 @@
   .seg button:focus-visible { outline: 3px solid var(--gold); }
   .seg button:disabled { opacity: .45; cursor: default; }
   button.ui-slot { font-family: inherit; line-height: inherit; cursor: pointer; }
-  .ui-slot.clickable-slot { background: var(--pick-bg); color: var(--ink); border: 1px solid rgb(var(--pick)); }
-  .ui-slot.hint-slot { border: 1px solid rgb(var(--pick)); color: var(--ink); }
+  .ui-slot:is(.hint-slot, .clickable-slot) { border: 1px solid rgb(var(--pick)); background: var(--pick-fill); color: var(--ink); }
   .hand-card-btn.selected { outline: 4px solid var(--gold) !important; background: #fff3c9; }
   .place-msg { font-size: 14px; }
   .hand-cards {
@@ -3027,6 +3026,7 @@ const I18N_ROWS = [
 // >>> tema cocktail: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema madpakke: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema bryggeri: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["De felter, du kan lægge kort på, er nu grønne i alle visninger, også når spillet ligner et skærmspil.", "Rutorna du kan lägga kort på är nu gröna i alla visningar, även när spelet ser ut som ett skärmspel.", "Feltene du kan legge kort på, er nå grønne i alle visninger, også når spillet ser ut som et skjermspill.", "Ruudut, joihin voit asettaa kortin, ovat nyt vihreitä kaikissa näkymissä, myös kun peli näyttää näyttöpeliltä.", "The spaces where you can place cards are now green in all views, also when the game looks like a screen game."],
 // >>> tema spejder: nyhed. Lavet af assets/kilder/tema_ind.js
   ["Nyt tema: Spejderturen. Pak rygsækken, og tag på alt fra et hike til en bjergekspedition, før sommerlejren åbner. Pas på Ræven og blæsten. Vælg det med knappen Tema.","Nytt tema: Scoututflykten. Packa ryggsäcken och ge dig ut på allt från en hajk till en bergsexpedition innan sommarlägret öppnar. Se upp för Räven och blåsten. Välj det med knappen Tema.","Nytt tema: Speiderturen. Pakk sekken, og dra på alt fra en haik til en fjellekspedisjon før sommerleiren åpner. Pass på Reven og vinden. Velg det med knappen Tema.","Uusi teema: Partioretki. Pakkaa reppu ja lähde retkille päivävaelluksesta vuorivaellukseen ennen kesäleiriä. Varo Kettua ja tuulta. Valitse se Teema-painikkeella.","New theme: Scout Trip. Pack your backpack and go on everything from a hike to a mountain trek before the summer camp opens. Watch out for the Fox and the wind. Choose it with the Theme button."],
 // <<< tema spejder: nyhed
@@ -4000,6 +4000,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.74.1", items: ["De felter, du kan lægge kort på, er nu grønne i alle visninger, også når spillet ligner et skærmspil."] },
 // >>> tema spejder: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.74.0", items: ["Nyt tema: Spejderturen. Pak rygsækken, og tag på alt fra et hike til en bjergekspedition, før sommerlejren åbner. Pas på Ræven og blæsten. Vælg det med knappen Tema."] },
 // <<< tema spejder: version
@@ -9267,7 +9268,7 @@ const SPEJDER_TEXT = {
   "KRYDDERI": "PROVIANT",
   "ÆG": "KORT OG KOMPAS",
   "Mel": "Rygsæk",
-  "Sukker": "Vandrestøvler",
+  "Sukker": "Vandre­støvler",
   "Smør": "Telt",
   "Mandler": "Rafter & Reb",
   "Krydderi": "Proviant",
@@ -9853,7 +9854,10 @@ const CARD_DEFS = [
 ];
 const CARD_BY_ID = {};
 CARD_DEFS.forEach(c => { CARD_BY_ID[c.id] = c; ["title", "cat", "text"].forEach(f => langField(c, f)); const own = c.color; Object.defineProperty(c, "color", { enumerable: true, get: () => theme()?.colors[c.id] || own }); });
-function slotName(id) { return id === "MORMOR" ? L("BEDSTE") : CARD_BY_ID[id].title; }
+function slotName(id) {
+  const title = id === "MORMOR" ? L("BEDSTE") : CARD_BY_ID[id].title, short = (SHORT_NAME[id] || '').toUpperCase();
+  return short.replace(/\u00ad/g, '') === title ? short : title; // det korte navn kan deles, så lange ord ikke bliver klippet
+}
 // Tekst uden de kort, der ikke er med i den valgte kortfordeling
 const inDeck = id => (state.baseCounts[id] || 0) + (state.expCounts[id] || 0) > 0;
 function cardText(id) { if (id === "MORMOR" && !inDeck("ROD_OPSKRIFT")) return L("Valgfri ingrediens. Beskytter opskriften mod tyveri og bytte."); return id === "HOFLEVERANDØR" && usesSheet() ? L("+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!") : CARD_BY_ID[id].text; }
@@ -15132,7 +15136,7 @@ function updateBox() {
 function slotHTML(id, cls, style, onclick, label) {
   const tag = onclick ? 'button' : 'div';
   const icon = prefs.board !== 'text', text = prefs.board !== 'icons';
-  return `<${tag} data-card="${id}" class="ui-slot ${icon ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : text ? '' : 'role="img"'} ${onclick || !text ? `aria-label="${label}"` : ''} title="${label}">${icon ? `<span class="slot-art">${/hint-slot|clickable-slot|filled/.test(cls) ? getCardSVG(id, false) : drawGray(() => getCardSVG(id, false))}</span>` : ''}${text ? `<span class="slot-text">${slotName(id)}</span>` : ''}</${tag}>`;
+  return `<${tag} data-card="${id}" class="ui-slot ${icon ? 'icon' : ''} ${cls || ''}" ${style} ${onclick ? `type="button" onclick="${onclick}"` : text ? '' : 'role="img"'} ${onclick || !text ? `aria-label="${label}"` : ''} title="${label}">${icon ? `<span class="slot-art">${/filled/.test(cls) ? getCardSVG(id, false) : drawGray(() => getCardSVG(id, false))}</span>` : ''}${text ? `<span class="slot-text">${slotName(id)}</span>` : ''}</${tag}>`;
 }
 function filledSlotHTML(val, cls, onclick) {
   const col = CARD_BY_ID[val].color;
