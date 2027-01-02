@@ -31,7 +31,7 @@ module.exports = {
     N: 'Spejderturen|Spirerne', B: 'en spejdertur|spejderturen|spejderture|spejderturene', V: 'tage på spejdertur|tag på spejdertur|gennemført', O: 'en lejrplads|lejrpladsen|lejrpladser|på lejrpladsen', U: 'en overnatning|overnatningen|overnatninger|overnatningerne', tid: 'lejrtid|lejrtiden',
     D: 'saml udstyr, og tag på spejdertur', T: 'logbog|logbogen|logbøger|logbøgerne', rk: 'turkort', I: 'udstyr|udstyrskort', A: 'pakke hjemmefra|når der er pakke hjemmefra', F: 'sommerlejren åbner|når sommerlejren åbner|sommerlejren åbner', W: 'dag|dage|på dag', S: 'bålet går ud', ikon: '💨',
     C: 'Spejderlederen|Genvejen|Natløb|Teltet er lynet|Bumerang|Byttemarked|Guldmærket|Ræven|Regnvejr|Rod i rygsækken|Sulten kammerat|Teltet blæser væk|Oversvømmet lejrplads|Forbyttede rygsække|Støvler i mudderet',
-    M: 'rygsæk|vandrestøvler|telt|Rafter & Reb|proviant|kort og kompas', Md: 'rygsækken|vandrestøvlerne|teltet|rafterne og rebet|provianten|kortet og kompasset', K: 'Hike|Weekendtur|Ødemarkstur|Bjergekspedition', Kd: 'hiket|weekendturen',
+    M: 'rygsæk|vandre­støvler|telt|Rafter & Reb|proviant|kort og kompas', Md: 'rygsækken|vandrestøvlerne|teltet|rafterne og rebet|provianten|kortet og kompasset', K: 'Hike|Weekendtur|Ødemarkstur|Bjergekspedition', Kd: 'hiket|weekendturen',
     Q: 'Hele spejdergruppen|Patruljen|Ulveungerne|Roverne|Familiespejderne|Stifinderne|Bjergbestigerne|Natur­vejlederen|Forældrene|Gruppelederen',
     stop: 'lyn teltet', saet: 'slå lejr', igang: 'på lejrpladsen', faerdig: 'hjemme igen',
     braendt: { kort: 'teltet blæser væk', felt: 'hvor teltet skal blæse væk', inf: 'blæse teltet væk hos', datid: 'blæste teltet væk hos', saa: 'må begynde forfra' },
