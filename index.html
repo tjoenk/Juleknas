@@ -12,17 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="Knas">
 <title>Knas – kortspil til print og computer</title>
 <!-- Linkvisning på fx Facebook. Billedet tegnes af assets/kilder/deling.js. Ingen og:url, for så kan links til et onlinerum miste rummet -->
-<meta name="description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 29 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta name="description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 30 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knas">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Knas – kortspil til print og computer">
-<meta property="og:description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 29 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
-<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg?v=20">
+<meta property="og:description" content="Saml, byg, og dril hinanden. Et kortspil for 2–4 spillere med 30 temaer: julekager, pizzaer, hotrods og meget mere. Spil det i browseren, eller print det selv. Gratis til privat brug.">
+<meta property="og:image" content="https://tjoenk.github.io/Juleknas/assets/deling.jpg?v=21">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Knas: Niogtyve temaer, samme spil. Saml, byg, og dril hinanden.">
+<meta property="og:image:alt" content="Knas: Tredive temaer, samme spil. Saml, byg, og dril hinanden.">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   // Rapporten til producenter har sin egen adresse, producent/, som sender videre til ?producent. Siden linker ikke til den
@@ -219,6 +219,13 @@
   [data-theme="cirkus"] .app-header { background: linear-gradient(135deg, #a3222b 0%, #5f1118 100%); }
   [data-theme="cirkus"] .lang-bar { background: #5f1118; }
 /* <<< tema cirkus: farver */
+/* >>> tema gaard: farver. Lavet af assets/kilder/tema_ind.js */
+  @font-face { font-family: Gaardikoner; src: url(assets/gaard/ikoner.woff2) format('woff2'); font-display: swap; unicode-range: U+2764, U+FE0F, U+1F36A, U+1F36F, U+1F384, U+1F385, U+1F389, U+1F404, U+1F475, U+1F525, U+1F963, U+1F96B; }
+  [data-theme="gaard"] { --accent: #39722f; --accent-dark: #21501c; --green: #3a7030; --green-dark: #234c1d; --sel-bg: #e9f3dd; }
+  [data-theme="gaard"] :is(body, button, input, select, textarea) { font-family: Gaardikoner, Juleikoner, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  [data-theme="gaard"] .app-header { background: linear-gradient(135deg, #3c7333 0%, #1f431b 100%); }
+  [data-theme="gaard"] .lang-bar { background: #1f431b; }
+/* <<< tema gaard: farver */
   .app-header #play-status-badges .adv { color: var(--ink); }
   .art-note { grid-column: 1 / -1; color: var(--muted); }
   .town { flex: 1; min-width: 0; height: 24px; margin: 0 8px; display: flex; justify-content: flex-end; overflow: hidden; }
@@ -3074,6 +3081,9 @@
    ========================================================================= */
 const LANGS = [["da", "🇩🇰", "Dansk"], ["sv", "🇸🇪", "Svenska"], ["no", "🇳🇴", "Norsk"], ["fi", "🇫🇮", "Suomi"], ["en", "🇬🇧", "English"]];
 const I18N_ROWS = [
+// >>> tema gaard: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["Nyt tema: Landmand. Dyrk jorden med traktor, plov og mejetærsker, og høst alt fra radiser til en hel solsikkemark, før høstfesten begynder. Pas på Ræven, og hold øje med køerne. Vælg det med knappen Tema.","Nytt tema: Bonden. Bruka jorden med traktor, plog och skördetröska och skörda allt från rädisor till ett helt solrosfält innan skördefesten börjar. Se upp för Räven och håll ett öga på korna. Välj det med knappen Tema.","Nytt tema: Bonden. Dyrk jorda med traktor, plog og skurtresker, og høst alt fra reddiker til en hel solsikkeåker før høstfesten begynner. Pass på Reven, og hold øye med kyrne. Velg det med knappen Tema.","Uusi teema: Maatila. Viljele maata traktorilla, auralla ja leikkuupuimurilla ja korjaa kaikkea retiiseistä kokonaiseen auringonkukkapeltoon ennen sadonkorjuujuhlaa. Varo Kettua ja pidä lehmiä silmällä. Valitse se Teema-painikkeella.","New theme: Farmer. Work the land with a tractor, plough and combine harvester, and grow everything from radishes to a whole sunflower field before the harvest festival. Watch out for the Fox, and keep an eye on the cows. Choose it with the Theme button."],
+// <<< tema gaard: nyhed
 // >>> tema cirkus: nyhed. Lavet af assets/kilder/tema_ind.js
   ["Nyt tema: Cirkus. Saml artister og rekvisitter, og øv alt fra jonglering til den store finale, før cirkusfestivalen begynder. Pas på Vaskebjørnen, og hold øje med teltet. Vælg det med knappen Tema.","Nytt tema: Cirkus. Samla artister och rekvisita och öva allt från jonglering till den stora finalen innan cirkusfestivalen börjar. Se upp för Tvättbjörnen och håll ett öga på tältet. Välj det med knappen Tema.","Nytt tema: Sirkus. Samle artister og rekvisitter, og øv på alt fra sjonglering til den store finalen før sirkusfestivalen begynner. Pass på Vaskebjørnen, og hold øye med teltet. Velg det med knappen Tema.","Uusi teema: Sirkus. Kerää esiintyjiä ja tarvikkeita ja harjoittele kaikkea jongleerauksesta suureen finaaliin ennen sirkusfestivaalia. Varo Pesukarhua ja pidä silmällä telttaa. Valitse se Teema-painikkeella.","New theme: Circus. Collect performers and props, and rehearse everything from juggling to the grand finale before the circus festival. Watch out for the Raccoon, and keep an eye on the tent. Choose it with the Theme button."],
 // <<< tema cirkus: nyhed
@@ -4080,6 +4090,9 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+// >>> tema gaard: version. Lavet af assets/kilder/tema_ind.js
+  { v: "2.85.0", items: ["Nyt tema: Landmand. Dyrk jorden med traktor, plov og mejetærsker, og høst alt fra radiser til en hel solsikkemark, før høstfesten begynder. Pas på Ræven, og hold øje med køerne. Vælg det med knappen Tema."] },
+// <<< tema gaard: version
 // >>> tema cirkus: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.84.0", items: ["Nyt tema: Cirkus. Saml artister og rekvisitter, og øv alt fra jonglering til den store finale, før cirkusfestivalen begynder. Pas på Vaskebjørnen, og hold øje med teltet. Vælg det med knappen Tema."] },
 // <<< tema cirkus: version
@@ -11873,6 +11886,355 @@ THEME_WORDS.cirkus = {
   en: { N: "Circus|Little Circus", B: "act|acts", V: "rehearse|Rehearse", O: "in the ring|the ring|ring", U: "rehearsal day|rehearsal days", R: "act plan|the act plan|act plans|act card|act cards", I: "prop|props", T: "touring trunk|the touring trunk|touring trunks", A: "a dress rehearsal|Dress rehearsals", F: "the circus festival|when the circus festival begins", W: "day", S: "The tent is falling down", w: "the Raccoon", C: "The Ringmaster|Standing Ovation|Extra Rehearsal|Lion on Guard|Pie Right Back|Balls in the Air|The Golden Hat|The Raccoon|Stage Fright|Wardrobe Mess|The Magician|Flop|Elephant in the Ring|Swapped Costumes|Candy­floss", M: "performer|costume|spot­light|drum|juggling clubs|cannon", K: "Juggling|Tightrope|Human Cannon­ball|Grand Finale", Q: "The Whole Circus|The Circus Family|The Young Families|The Press|The Critic|The Mayor|The Grand­parents|The School Class|The Neighbours|The Festival Jury", X: "The circus festival begins in 24 days. And someone has already been at the popcorn.", D: "collect performers and props, rehearse acts", Y: "Whoever is best at standing on one leg starts. Play passes to the left.", Z: "Someone at this table is planning to turn your act into a flop.", L: "popcorn", H: "sawdust on their shoes" }
 };
 // <<< tema cirkus: tekster
+// >>> tema gaard: tekster. Lavet af assets/kilder/tema_ind.js
+const GAARD_TEXT = {
+  ...Object.fromEntries(Object.entries(UGE_TEXT).map(([k, v]) => [k, dayText(v)])),
+  "Juleknas": "Landmand",
+  "Småknas": "Køkken­haven",
+  "MEL": "TRAKTOR",
+  "SUKKER": "FRØ",
+  "SMØR": "PLOV",
+  "MANDLER": "VAND",
+  "KRYDDERI": "GØDNING",
+  "ÆG": "MEJETÆRSKER",
+  "Mel": "Traktor",
+  "Sukker": "Frø",
+  "Smør": "Plov",
+  "Mandler": "Vand",
+  "Krydderi": "Gødning",
+  "Æg": "Meje­tærsker",
+  "Pebernødder": "Radiser",
+  "Finskbrød": "Majs",
+  "Vaniljekranse": "Hvede",
+  "Brunkager": "Solsikke­mark",
+  "Ingredienser": "Forsyninger",
+  "Ingrediens": "Forsyninger",
+  "BEDSTE": "BEDSTEFAR PÅ GÅRDEN",
+  "BEDSTES HJÆLP": "BEDSTEFAR PÅ GÅRDEN",
+  "Bedstes hjælp": "Bedste­far på gården",
+  "VARMLUFT": "SOLSKIN",
+  "Varmluft": "Solskin",
+  "TURBO-BAGNING": "DRIVHUS",
+  "Turbo": "Drivhus",
+  "DØREN ER LUKKET!": "HYRDEHUNDEN VOGTER!",
+  "Døren er lukket": "Hyrde­hunden vogter",
+  "RISENGRØD PÅ LOFTET": "MØG RETUR",
+  "Risengrød": "Møg retur",
+  "PAKKELEG": "BYTTEMARKED",
+  "Pakkeleg": "Bytte­marked",
+  "KGL. HOFLEVERANDØR": "GULDTRAKTOREN",
+  "Kgl. Hoflev.": "Guld­traktoren",
+  "NISSEN STJÆLER": "RÆVEN",
+  "Nissen stjæler": "Ræven",
+  "NISSEN ÅBNER OVNEN": "HAGL",
+  "Nissen åbner": "Hagl",
+  "ROD I OPSKRIFTEN": "ROD I LADEN",
+  "Rod i opskr.": "Rod i laden",
+  "LOMMETYV-NISSEN": "TYVAGTIG KRAGE",
+  "Lommetyv": "Tyvagtig krage",
+  "BRÆNDT PÅ!": "GRÆSHOPPER!",
+  "Brændt på": "Græs­hopper",
+  "SPRÆNGT SIKRING": "TYREN PÅ MARKEN",
+  "Sprængt sikring": "Tyren på marken",
+  "KLISTREDE SIDER": "MUDDER",
+  "Klistrede sider": "Mudder",
+  "FORVEKSLEDE PLADER": "FORBYTTEDE FRØ",
+  "Forveksl. plader": "Forbyttede frø",
+  "Valgfri ingrediens. Beskytter opskriften mod tyveri, rod og bytte.": "Valgfri ting. Beskytter rækken og dens kort mod tyveri, rod og bytte.",
+  "Valgfri ingrediens. Beskytter opskriften mod tyveri og bytte.": "Valgfri ting. Beskytter rækken og dens kort mod tyveri og bytte.",
+  "Lægges på en tom plads og tæller som den ingrediens, der mangler. Opskriften kan ikke bestjæles eller byttes. Bliver liggende, til rækken bages, og kan ikke bruges som betaling.": "Lægges på en tom plads og tæller som det, der mangler. Beskytter hele rækken: Ingen kan stjæle eller bytte dens kort. Bliver liggende, til rækken er brugt, og kan ikke bruges som betaling.",
+  "Bedstes kagefad": "Hele gården",
+  "Slottet": "Bonde­familien",
+  "Julefrokosten": "Mølleren",
+  "Borgmesteren": "Bageren",
+  "Nissens natmad": "Gård­butikken",
+  "Kirkebasaren": "Borgmesteren",
+  "Luciaoptoget": "Bedste­forældrene",
+  "Naboens kaffebord": "Skole­klassen",
+  "Farfars favorit": "Naboerne",
+  "Skoleklassen": "Høstfestens jury",
+  "JULEAFTEN": "HØSTFESTEN BEGYNDER!",
+  "ADVENT": "MARKEDSDAG",
+  "(Advent +{0} kort)": "(Markedsdag +{0} kort)",
+  "🎅 Det er 24. december! Alle får én sidste tur.": "🎅 Høstfesten! Alle får én sidste tur.",
+  "Adventssøndage & Juleaften (24. dec.)": "Markedsdag & høstfesten begynder (dag 24)",
+  "Adventsdag": "Markedsdag",
+  "Adventsdage": "Markedsdag",
+  "Adventsbonus (+kort):": "Markedsdag (+kort):",
+  "Alle trækker ekstra kort i den runde, hvor brikken står på en adventsdag.": "Markedsdag: Alle trækker ekstra kort i den runde, hvor brikken står på et felt med markedsdag.",
+  "Juleaften: sådan slutter spillet": "Høstfesten: sådan slutter spillet",
+  "Juleaften": "Høstfesten",
+  "🏆 JULEAFTEN SLUT! Vinder: {0} med {1} ❤ ({2} kager)!": "🏆 SPILLET ER SLUT! Vinder: {0} med {1} ❤ ({2} afgrøder)!",
+  "🎄 Pointene afsløres – Juleaften!": "🎄 Pointene afsløres: Høstfesten!",
+  "🎄 Kagedåserne åbnes – Juleaften!": "🎄 Høstkasserne åbnes: Høstfesten!",
+  "Ovnen": "Marken",
+  "Ovnen er låst": "Marken er låst",
+  "Din ovn låses": "Din mark låses",
+  "Ovn: {0} ur": "{0} groedage",
+  "Ovn ({0} ur)": "Mark ({0} groedage)",
+  "Færdig straks": "Færdig straks",
+  "🔥 I ovnen: {0} ur": "🔥 På marken: {0} groedage",
+  "🔥 I ovnen: {0} ur – vælg": "🔥 På marken: {0} groedage – vælg",
+  "🔥 Sæt i ovn ({0} ur)": "🔥 Dyrk ({0} groedage)",
+  "🍪 Bag færdig nu": "🍪 Dyrk afgrøden nu",
+  "🔒 Låst": "🔒 Låst",
+  "🔒 Låst – Lås op (2 ens)": "🔒 Låst – lok tyren væk (2 ens)",
+  "👑 + Hofleverandør": "👑 + Guldtraktoren",
+  "Lås en tom ovn. Låses op med 2 ens ingredienskort.": "Lås en tom mark. Låses op med 2 ens forsyningskort.",
+  "Lås en andens tomme ovn. Rækken kan stadig fyldes, men ikke bages. Ejeren låser op i sin egen tur med 2 ens ingredienser fra hånd eller plade. Kortet ligger på ovnen, til der er betalt, og kasseres så.": "Lås en andens tomme mark. Rækken kan stadig fyldes, men afgrøden kan ikke sættes i gang. Ejeren låser op i sin egen tur med 2 ens ting fra hånd eller plade. Kortet ligger på marken, til der er betalt, og kasseres så.",
+  "Tryk på den kage, hvis ovn skal låses.": "Tryk på den afgrøde, hvis mark skal låses.",
+  "den kage, hvis ovn skal låses": "den afgrøde, hvis mark skal låses",
+  "Ingen ledige tomme ovne hos modstanderne.": "Ingen ledige, tomme marker hos modstanderne.",
+  "Den låses op med 2 ens ingredienser.": "Den låses op med 2 ens ting.",
+  "Du kan låse ovnen op, når du har trukket kort i din tur.": "Du kan låse marken op, når du har trukket kort i din tur.",
+  "Du skal have 2 ens ingredienskort (på hånden og/eller spillepladen) for at låse ovnen op.": "Du skal have 2 ens forsyningskort (på hånden og/eller spillepladen) for at låse marken op.",
+  "🔓 Du låste ovnen til {0} op med 2 × {1}.": "🔓 Du låste marken til {0} op med 2 × {1}.",
+  "🔓 {0} låste sin ovn til {1} op.": "🔓 {0} låste sin mark til {1} op.",
+  "Vælg 1 <strong>{0}</strong> mere til at låse ovnen til {1} op.": "Vælg 1 <strong>{0}</strong> mere til at låse marken til {1} op.",
+  "Vælg 2 ens ingredienser, der skal låse ovnen til {1} op.": "Vælg 2 ens ting, der skal låse marken til {1} op.",
+  "låse din ovn til <strong>{3}</strong>": "sætte en tyr ud på marken hos dig: <strong>{3}</strong>",
+  "Du låste {1}s ovn til <strong>{3}</strong>.": "Du satte en tyr ud på marken hos {1}: <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste din ovn til <strong>{3}</strong>.": "<strong>{0}</strong> satte en tyr ud på marken hos dig: <strong>{3}</strong>.",
+  "<strong>{0}</strong> låste {1}s ovn til <strong>{3}</strong>.": "<strong>{0}</strong> satte en tyr ud på marken hos {1}: <strong>{3}</strong>.",
+  "Opdager ingen det, sker der intet, ud over at urene ikke blev talt ned.": "Opdager ingen det, sker der intet, ud over at groedagene ikke blev talt ned.",
+  "Brug ovnen": "Brug marken",
+  "Tryk på en kage i din ovn.": "Tryk på en afgrøde på marken.",
+  "Tryk på den kage i din ovn, der skal bages hurtigere.": "Tryk på den afgrøde, der skal være hurtigere færdig.",
+  "Når en række er fuld, må du bage. Rækkens kort bliver kasseret, så pladsen er fri igen.": "Når en række er fuld, må du dyrke afgrøden. Rækkens kort bliver kasseret, så pladsen er fri igen.",
+  "Brikker til bagetid": "Brikker til groedage",
+  "Opskriften klistrer": "Der er mudder på rækken",
+  "🍯 Klistret – få fri (1 ingrediens)": "🍯 Mudder – vask mudderet af (1 ting)",
+  "Opskriften er klistret sammen": "Rækken har mudder på rækken",
+  "Spær en andens opskrift. Åbnes, når ejeren kasserer 1 ingrediens, den bruger.": "Spær en andens række. Åbnes, når ejeren kasserer 1 ting, rækken bruger.",
+  "Du kan få opskriften fri, når du har trukket kort i din tur.": "Du kan vaske mudderet af, når du har trukket kort i din tur.",
+  "Du skal have 1 af disse på hånden eller pladen for at få opskriften fri: {0}.": "Du skal have 1 af disse på hånden eller pladen for at vaske mudderet af: {0}.",
+  "klistre siderne sammen i din opskrift på <strong>{3}</strong>": "smøre mudder på rækken hos dig: <strong>{3}</strong>",
+  "Du klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "Du smurte mudder på rækken hos {1}: <strong>{3}</strong>.",
+  "<strong>{0}</strong> klistrede din opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> smurte mudder på rækken hos dig: <strong>{3}</strong>.",
+  "<strong>{0}</strong> klistrede {1}s opskrift på <strong>{3}</strong> sammen.": "<strong>{0}</strong> smurte mudder på rækken hos {1}: <strong>{3}</strong>.",
+  "Tryk på den opskrift, der skal klistres sammen.": "Tryk på den afgrøde, der skal have mudder på rækken.",
+  "Ingen modstandere har en opskrift, der kan klistres sammen.": "Ingen modstandere har en afgrøde, du kan bruge Mudder på.",
+  "den opskrift, der skal klistres sammen": "den afgrøde, der skal have mudder på rækken",
+  "En opskrift kan ikke være låst og klistret på samme tid.": "En række kan ikke være låst og ramt af Mudder på samme tid.",
+  "Røg i køkkenet!": "Køerne er løs!",
+  "Røg i køkkenet hos en modstander!": "Køerne er løs hos en modstander!",
+  "🔥 Råb \"RØG I KØKKENET!\"": "🐄 Råb \"KØERNE ER LØS!\"",
+  "💨 {0} rakte ud efter trækbunken uden at tjekke sin ovn!": "💨 {0} rakte ud efter trækbunken uden at tjekke sin mark!",
+  "🔥 RØG I KØKKENET! {0} glemte at tjekke ovnen, og {1} brændte på!": "🐄 KØERNE ER LØS! {0} glemte at tjekke marken, og afgrøden blev trampet ned: {1}!",
+  "🔥 {0} råbte RØG I KØKKENET! {1} brændte på hos {2} og blev kasseret!": "🐄 {0} råbte KØERNE ER LØS! Afgrøden blev trampet ned hos {2}: {1}!",
+  "🔥 RØG I KØKKENET! Du glemte at tjekke ovnen før korttræk – dine {0} brændte på!": "🐄 KØERNE ER LØS! Du glemte at tjekke marken før korttræk, og afgrøden blev trampet ned: {0}!",
+  "🔥 DU RÅBTE RØG I KØKKENET! {0}s {1} brændte på og blev kasseret!": "🐄 DU RÅBTE KØERNE ER LØS! Afgrøden blev trampet ned hos {0}: {1}!",
+  "🔥 Røg i køkkenet hos {0}! Bagetiderne på {1} blev liggende!": "🐄 Køerne er løs hos {0}! Groedagene på {1} blev liggende!",
+  "Få drillekort og ingen røg i køkkenet.": "Få drillekort, og køerne bliver bag hegnet.",
+  "5 nye slags kort, hemmelige missioner og røg i køkkenet.": "5 nye slags kort, hemmelige missioner og køer, der kan slippe løs.",
+  "Kager, der kun manglede 1 ur, brænder på og giver ingen ❤.": "Afgrøder, der kun manglede 1 groedag, bliver trampet ned og giver ingen ❤.",
+  "Kagen brænder på": "En afgrøde bliver ædt",
+  "den kage, der skal brænde på": "den afgrøde, der skal ædes af græshopper",
+  "🍪 Du bagte {0} færdig: +{1} ❤": "🍪 Afgrøden er klar hos dig: {0}, +{1} ❤",
+  "🍪 {2} bagte {0} færdig: +{1} ❤": "🍪 Afgrøden er klar hos {2}: {0}, +{1} ❤",
+  "🍪 Du bagte {0} færdig og lagde {1} opskriftskort i din kagedåse!": "🍪 Afgrøden er klar hos dig: {0}. Du lagde {1} høstkort i din høstkasse!",
+  "🍪 {2} bagte {0} færdig og lagde {1} opskriftskort i sin kagedåse!": "🍪 Afgrøden er klar hos {2}: {0}. {1} høstkort blev lagt i høstkassen!",
+  "lægge 1 ekstra bagetid på dine <strong>{3}</strong>": "sende hagl over dig: <strong>{3}</strong>",
+  "Du lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "Du sendte hagl over {1}: <strong>{3}</strong> får 1 groedag mere.",
+  "<strong>{0}</strong> lagde 1 ekstra bagetid på dine <strong>{3}</strong>.": "<strong>{0}</strong> sendte hagl over dig: <strong>{3}</strong> får 1 groedag mere.",
+  "<strong>{0}</strong> lagde 1 ekstra bagetid på {1}s <strong>{3}</strong>.": "<strong>{0}</strong> sendte hagl over {1}: <strong>{3}</strong> får 1 groedag mere.",
+  "brænde dine <strong>{3}</strong> i ovnen": "ødelægge dig: <strong>{3}</strong>",
+  "Du brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "Du ødelagde {1}: <strong>{3}</strong> er tabt.",
+  "<strong>{0}</strong> brændte dine <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> ødelagde dig: <strong>{3}</strong> er tabt.",
+  "<strong>{0}</strong> brændte {1}s <strong>{3}</strong>, så kagen røg i skraldespanden.": "<strong>{0}</strong> ødelagde {1}: <strong>{3}</strong> er tabt.",
+  "Risengrød på loftet!": "Møg retur!",
+  "🥣 {0} spillede Risengrød på loftet mod {1}!": "🥣 {0} spillede Møg retur mod {1}!",
+  "🥣 {0} stoppede {1} med Risengrød.": "🥣 {0} stoppede {1} med Møg retur.",
+  "Hvornår bruges Døren og Risengrød?": "Hvornår bruges Hyrdehunden vogter og Møg retur?",
+  "Kun mod Brændt på, Forvekslede plader og Sprængt sikring": "Kun mod Græshopper, Forbyttede frø og Tyren på marken",
+  "👵 Du lagde Bedstes hjælp på {0}.": "👵 Bedstefar på gården hjælper dig med {0}.",
+  "👵 {0} brugte Bedstes hjælp på {1}.": "👵 Bedstefar på gården hjælper {0} med {1}.",
+  "Luk døren": "Lad hyrdehunden vogte",
+  "+1 bagetid. Færdig før 24. dec.: Kagen tæller dobbelt!": "+1 groedag. Færdig før dag 24: Afgrøden tæller dobbelt!",
+  "+1 bagetid. Færdig før 24. dec.: Tag 2 opskriftskort!": "+1 groedag. Færdig før dag 24: Tag 2 høstkort!",
+  "Læg 1 bagetid på en kage, der er i ovnen.": "Læg 1 groedag på en afgrøde, der er på marken.",
+  "Fjern en andens kage i ovnen, hvis den har 3+ bagetider.": "Fjern en andens afgrøde på marken, hvis den har 3+ groedage.",
+  "Spilles, når du sætter en kage i ovnen, højst 1 pr. kage. Giver 1 ekstra bagetid, men kagen tæller som 2, hvis den er færdig før den 24. Ellers kun som 1.": "Spilles, når du starter en afgrøde, højst 1 pr. afgrøde. Giver 1 ekstra groedag, men afgrøden tæller som 2, hvis den er færdig før dag 24. Ellers kun som 1.",
+  "Vælges på knappen '+ Hofleverandør', når en række på din plade er fuld!": "Vælges på knappen '+ Guldtraktoren', når en række på din plade er fuld!",
+  "Fjern 2 bagetider i ovnen, men kasser 2 kort fra din plade.": "Fjern 2 groedage fra en af dine afgrøder, men kasser 2 kort fra din plade.",
+  "Opskrifter · {0}": "Høstkort · {0}",
+  "Den mindste opskrift": "Den mindste afgrøde",
+  "<strong>Første gang?</strong> Start med Småknas. Det har færre slags kort og ingen røg i køkkenet, så du lærer hurtigt at bage. Bagefter er du klar til det fulde Juleknas.": "<strong>Første gang?</strong> Start med Køkkenhaven. Den har færre slags kort, og køerne bliver bag hegnet, så du lærer hurtigt at dyrke jorden. Bagefter er du klar til hele Landmand.",
+  "Saml ingredienser, og bag julekager. Hver kage giver ❤, og den med flest ❤ juleaften vinder. Men pas på: Nissen er sulten.": "Saml frø, vand og maskiner, og dyrk jorden. Hver afgrøde giver ❤, og den med flest ❤, når høstfesten begynder, vinder. Men pas på Ræven!",
+  "Saml ingredienser, bag julekager, og dril de andre frem til juleaften. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.": "Saml frø, vand og maskiner, og dyrk jorden. Dril de andre, til høstfesten. Den med flest ❤ vinder. Skriv dit navn, og tryk på Deltag.",
+  "Giv hver spiller 2 missioner, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Juleaften viser alle deres mission. Har du bagt alle kagerne på den, får du dens ❤. Ellers sker der ikke noget.": "Giv hver spiller 2 missioner, før I begynder. Behold 1 hemmeligt, og læg den anden tilbage uden at vise den. Når høstfesten begynder, viser alle deres mission. Har du klaret alt på den, får du dens ❤. Ellers sker der ikke noget.",
+  "Du får 2 missioner, før spillet starter, og beholder 1. Bager du alle kagerne på den inden jul, får du dens ❤.": "Du får 2 missioner, før spillet starter, og beholder 1. Klarer du alt på den, før spillet er slut, får du dens ❤.",
+  "Bag kagen": "Dyrk afgrøden",
+  "Bag dine første kager": "Dine første afgrøder",
+  "Bag": "Dyrk afgrøden",
+  "Pebernødder kræver mel, sukker og krydderi. Tryk på de grønne felter for at lægge dine kort.": "Radiserne kræver traktor, frø og gødning. Tryk på de grønne felter for at lægge dine kort.",
+  "Ægget passer ikke i Pebernødder, så det bliver på hånden. Vælg et andet kort.": "Mejetærskeren skal ikke bruges til radiserne, så kortet bliver på hånden. Vælg et andet kort.",
+  "Rækken er fuld, og kagen kan bages. Ægget passer ikke her, så det gemmer du på hånden.": "Rækken er fuld, så nu kan du dyrke afgrøden. Mejetærskeren passer ikke her, så det kort gemmer du på hånden.",
+  "Pebernødder har ingen ure, så de er færdige med det samme. De giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.": "Radiser har ingen groedage og er klar med det samme. Rækken giver 2 ❤, og din brik rykker 2 felter frem på scoreboardet.",
+  "Finskbrød har 1 ur og skal bages i ovnen, til din næste tur. Rækken er fuld, så sæt dem ind.": "Majs har 1 groedag, så groetiden varer til din næste tur. Rækken er fuld, så gå i gang.",
+  "Uret viser, at kagen mangler 1 tur. Imens kan du ikke lægge nye kort på rækken.": "Uret viser, at der er 1 groedag tilbage. Imens kan du ikke lægge nye kort på rækken.",
+  "Hver tur begynder med, at du fjerner 1 ur fra dine kager i ovnen. Nu er der 0 tilbage, og Finskbrød giver 4 ❤.": "Hver tur begynder med, at du fjerner 1 groedag fra dine afgrøder på marken. Nu er der 0 tilbage, og majsen giver 4 ❤.",
+  "I hver tur trækker du 2 kort (3 i Juleknas). På adventsdage får alle ekstra kort. I dag er det 2. december, som giver 1 mere. Tryk på bunken.": "I hver tur trækker du 2 kort (3 i Landmand). Når der er markedsdag, får alle ekstra kort. Nu er det dag 2, som giver 1 mere. Tryk på bunken.",
+  "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun ploven, og det kort har Bo. Spil Ræven.",
+  "Tryk på smørret på Bos plade.": "Tryk på ploven på Bos plade.",
+  "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
+  "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle ploven fra dig. Stop Ræven med Hyrdehunden vogter!",
+  "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Ræven går tomhændet hjem, og du beholder ploven. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
+  "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når høstfesten begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første afgrøder gav 6 ❤!",
+  "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 groedag tilbage. Alma fjerner den. Afgrøden er færdig og giver {1} ❤, og rækken er fri igen.",
+  "Sukker passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.": "Frøene passer to steder, så Alma vælger selv. Nu er rækken med {0} fuld.",
+  "Alma spiller {0} og tager smør fra Bo. Smørret passer hos Alma og skal lægges.": "Alma spiller {0} og tager ploven fra Bo. Kortet passer hos Alma og skal lægges.",
+  "Senere vil Freja stjæle Almas smør. Alma spiller {0}, så nissen bliver stoppet. Begge kort kasseres.": "Senere vil Freja stjæle ploven fra Alma. Alma spiller {0}, så Ræven bliver stoppet. Begge kort kasseres.",
+  "Hurtige småkager": "Hurtige afgrøder",
+  "🍯 Klistret": "🍯 Mudder",
+  "Der er ikke noget Pakkeleg, så trin 4 springes over.": "Byttemarked er ikke med, så trin 4 springes over.",
+  "Ingen gyldige rækker uden ovn/Bedste at bytte.": "Ingen rækker kan byttes lige nu.",
+  "Adventskalender": "Høstkalender",
+  "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Høstfesten begynder om 24 dage, og markerne er tomme. Landmand er et tema, hvor I samler frø, vand og maskiner, dyrker jorden og driller hinanden, til høstfesten begynder. Den med flest ❤ vinder.",
+  "Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.": "Få den bedste høst, du kan. Jo større afgrøde, jo flere ❤. Flest ❤, når høstfesten begynder, vinder.",
+  "Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.": "Om 24 dage begynder høstfesten. Start traktoren, og dyrk alt fra radiser til en hel solsikkemark. Ræven stjæler fra din plade, og haglen trommer på taget. Få hyrdehunden til at vogte, Bedstefar på gården til at hjælpe, og håb på Solskin. Og pas på, hvad du får på Byttemarkedet. Når høstfesten begynder, vinder den med flest ❤.",
+  "Den, der sidst har bagt småkager, begynder. Turen går til venstre.": "Den, der sidst har spist en gulerod, begynder. Turen går til venstre.",
+  "Nissen er sulten. Og han har set dine småkager.": "Høstfesten begynder om 24 dage. Og der er allerede hul i hegnet.",
+  "Nogen ved dette bord har tænkt sig at brænde dine kager på.": "Nogen ved dette bord har tænkt sig at slippe græshopperne løs på din mark.",
+  "Der dufter af brunkager, lysene er tændt, og alle smiler lidt for venligt. Smørret forsvinder, så snart du vender ryggen til. Ovnen går ud uden forklaring. Nogen giver nissen skylden. Nogen har mel på fingrene.": "Hanen galer, det dufter af nyslået hø, og alle smiler lidt for venligt. Frøene forsvinder, så snart du vender ryggen til. Der står en tyr på marken uden forklaring. Nogen giver Ræven skylden. Nogen har jord under neglene.",
+  "Og ude fra køkkenet lugter det ganske svagt af brændt.": "Og ovre fra marken lyder der et ganske svagt muh.",
+  "Hofbager": "Gårdens mester",
+  "Årets bager": "Årets landmand",
+  "Bagetid (ure)": "Groetid (groedage)"
+};
+const GAARD_WORDS = [
+  ["Kun at bage små kager", "Kun at satse på små afgrøder"],
+  ["noget Pakkeleg", "Byttemarked"],
+  ["et Pakkeleg", "Byttemarked"],
+  ["juleaften rykker", "Når høstfesten begynder, rykker"],
+  ["juleaften tælles", "Når høstfesten begynder, tælles"],
+  ["overlever, men", "klarer sig, men"],
+  ["1 af kagens opskriftskort", "1 høstkort"],
+  ["låst ovn", "låst mark"],
+  ["låste ovne", "låste marker"],
+  ["ovnen ikke låst", "marken ikke låst"],
+  ["ovnen ikke er låst", "marken ikke er låst"],
+  ["🔥 Røg i køkkenet", "🐄 Køerne er løs"],
+  ["Røg i køkkenet", "Køerne er løs"],
+  ["i ovnen den 24.", "på marken på dag 24"], ...UGE_WORDS.map(([a, b]) => [a, dayText(b)]),
+  ["på adventsdage", "når der er markedsdag"],
+  ["på adventssøndage", "når der er markedsdag"],
+  ["adventssøndage", "markedsdag"],
+  ["adventsdage", "markedsdag"],
+  ["fra adventsbonus", "fra markedsdag"],
+  ["adventsbonus", "fra markedsdag"],
+  ["adventskort", "markedsdag"],
+  ["til juleaften", "til høstfesten"],
+  ["inden juleaften", "inden høstfesten"],
+  ["juleaften", "når høstfesten begynder"],
+  ["inden jul", "inden høstfesten"],
+  ["den fulde Juleknas", "hele Landmand"],
+  ["Juleknas", "Landmand"],
+  ["Småknas", "Køkkenhaven"],
+  ["julekager", "afgrøder"],
+  ["Hurtige småkager", "Hurtige afgrøder"],
+  ["småkager", "afgrøder"],
+  ["Æsken og", "Spillets æske og"],
+  ["kagedåserne", "høstkasserne"],
+  ["kagedåsen", "høstkassen"],
+  ["kagedåse", "høstkasse"],
+  ["dåsen", "høstkassen"],
+  ["dåse", "høstkasse"],
+  ["opskriftskortene", "høstkortene"],
+  ["opskriftskort", "høstkort"],
+  ["sætte kagen i ovnen", "dyrke afgrøden"],
+  ["sætter {0} i ovnen", "lægger {0} på marken"],
+  ["satte {0} i ovnen", "satte i gang: {0}"],
+  ["satte {1} i ovnen", "satte i gang: {1}"],
+  ["og læg 1 bagetid på ovnen pr. ur", "og læg groedagene på marken"],
+  ["sæt i ovnen", "dyrk afgrøden"],
+  ["i ovnen", "på marken"],
+  ["ovnen", "marken"],
+  ["ovne", "marker"],
+  ["ovn", "mark"],
+  ["Ved 0 bagetid", "Ved 0 groedage"],
+  ["op til 2 bagetid", "op til 2 groedage"],
+  ["Fjern 2 bagetid", "Fjern 2 groedage"],
+  ["bagetiderne", "groedagene"],
+  ["bagetider", "groedage"],
+  ["bagetiden", "groetiden"],
+  ["værdi og bagetid", "værdi og groetid"],
+  ["bagetid (ure)", "groetid (dage)"],
+  ["brikker til bagetid", "brikker til groedage"],
+  ["lægger bagetid", "lægger groedage"],
+  ["uden bagetid", "uden groedage"],
+  ["bagetid", "groedag"],
+  ["urene", "groedagene"],
+  ["ure", "groedage"],
+  ["1 ur", "1 groedag"],
+  ["pr. ur", "pr. dag"],
+  ["24 dage", "24 dage"],
+  ["1 dag frem", "1 dag frem"],
+  ["ur", "groedage"],
+  ["færdige kager", "færdige afgrøder"],
+  ["færdig kage", "færdig afgrøde"],
+  ["kagerne", "afgrøderne"],
+  ["kagernes", "afgrødernes"],
+  ["kager", "afgrøder"],
+  ["kagens", "afgrødens"],
+  ["kagen", "afgrøden"],
+  ["kage", "afgrøde"],
+  ["kagesorter", "slags afgrøder"],
+  ["brænder afgrøden på", "bliver afgrøden trampet ned"],
+  ["brænder på", "bliver trampet ned"],
+  ["brændt inde", "ikke klar"],
+  ["bages", "klares"],
+  ["bagte", "klarede"],
+  ["bagt", "klaret"],
+  ["bager", "klarer"],
+  ["bage", "dyrke afgrøden"],
+  ["og bag.", "og dyrk afgrøden."],
+  ["opskrifterne", "rækkerne"],
+  ["opskrifter", "rækker"],
+  ["opskriften", "rækken"],
+  ["opskrift", "række"],
+  ["ingredienspladser", "pladser"],
+  ["ingredienserne", "tingene"],
+  ["ingredienser", "ting"],
+  ["ingredienskort", "forsyningskort"],
+  ["ingrediens", "ting"],
+  ["Bedstes hjælp", "Bedstefar på gården"],
+  ["Bedste hjælp", "Bedstefar på gården"],
+  ["have Bedste", "have Bedstefar på gården"],
+  ["har Bedste", "har Bedstefar på gården"],
+  ["med Bedste", "med Bedstefar på gården"],
+  ["mark/Bedste", "mark/Bedstefar på gården"],
+  ["Risengrød", "Møg retur"],
+  ["Pakkeleg", "Byttemarked"],
+  ["Turbo-bagning", "Drivhus"],
+  ["Varmluft", "Solskin"],
+  ["Døren er lukket", "Hyrdehunden vogter"],
+  ["Kgl. Hofleverandør", "Guldtraktoren"],
+  ["Nissen stjæler", "Ræven"],
+  ["Lommetyv-nissen", "Tyvagtig krage"],
+  ["Rod i rækken", "Rod i laden"],
+  ["nissen", "Ræven"],
+  ["Forvekslede plader", "Forbyttede frø"],
+  ["Klistrede sider", "Mudder"],
+  ["er klistret sammen", "er klistret"],
+  ["klistret eller", "ramt af Mudder eller"],
+  ["dine <strong>{3}</strong>", "<strong>{3}</strong> hos dig"],
+  ["{1}s <strong>{3}</strong>", "<strong>{3}</strong> hos {1}"],
+  ["fra dine {3}", "fra {3} hos dig"],
+  ["fra {1}s {3}", "fra {3} hos {1}"]
+];
+THEMES.gaard = {
+  dir: 'gaard', title: ["#ffd84f","#fff6d2"], text: GAARD_TEXT, words: themeWords(GAARD_WORDS), art: THEME_ART,
+  one: [[/(?<![\d.,])1 afgrøder/g, "1 afgrøde"], [/(?<![\d.,])1 groedage/g, "1 groedag"]],
+  colors: {"MEL":"#c0392f","SUKKER":"#8f6a2c","SMØR":"#4f6b86","MANDLER":"#2f83b8","KRYDDERI":"#4f8a35","ÆG":"#c98a1e"}
+};
+THEME_WORDS.gaard = {
+  sv: { N: "Bonden|Köks­trädgården", B: "gröda|grödan|grödor|grödorna", V: "odla|Odla", O: "på åkern|åkern|åker", U: "växtdag|växtdagar", R: "en odlingsplan|odlingsplanen|odlingsplaner|skördekort", I: "sak|saken|saker", T: "skördelåda|skördelådan|skördelådorna", A: "marknadsdag|marknadsdagar", F: "skördefesten|när skördefesten börjar", W: "dag", S: "Korna är lösa", w: "Räven", C: "Farfar på gården|Solsken|Växthus|Vall­hunden vaktar|Gödsel i retur|Byt­marknad|Guld­traktorn|Räven|Hagel|Röra i ladan|Tjuvaktig kråka|Gräs­hoppor|Tjuren på åkern|För­växlade frön|Lera", M: "traktor|frön|plog|vatten|gödsel|skörde­tröska", K: "Rädisor|Majs|Vete|Solros­fält", Q: "Hela gården|Bonde­familjen|Mjölnaren|Bagaren|Gårds­butiken|Borg­mästaren|Far- och morföräldrar|Skolklassen|Grannarna|Skördefestens jury", X: "Skördefesten börjar om 24 dagar. Och det är redan hål i staketet.", D: "samla frön, vatten och maskiner, odla grödor", Y: "Den som senast åt en morot börjar. Turen går åt vänster.", Z: "Någon vid det här bordet tänker släppa lös gräshopporna på din åker.", L: "nyslaget hö", H: "jord under naglarna" },
+  no: { N: "Bonden|Kjøkken­hagen", B: "avling|avlingen|avlinger|avlingene", V: "dyrke|Dyrk", O: "på åkeren|åkeren|åker", U: "vekstdag|vekstdager", R: "en dyrkingsplan|dyrkingsplanen|dyrkingsplaner|avlingskort", I: "ting|tingen|ting", T: "høstkasse|høstkassen|høstkassene", A: "markedsdag|markedsdager", F: "høstfesten|når høstfesten begynner", W: "dag", S: "Kyrne er løse", w: "Reven", C: "Bestefar på gården|Solskinn|Drivhus|Gjeter­hunden vokter|Møkk i retur|Bytte­marked|Gull­traktoren|Reven|Hagl|Rot på låven|Tyvaktig kråke|Gress­hopper|Oksen på åkeren|Forbyttede frø|Gjørme", M: "traktor|frø|plog|vann|gjødsel|skur­tresker", K: "Reddiker|Mais|Hvete|Solsikke­åker", Q: "Hele gården|Bonde­familien|Mølleren|Bakeren|Gårds­butikken|Ordføreren|Beste­foreldrene|Skole­klassen|Naboene|Høstfestens jury", X: "Høstfesten begynner om 24 dager. Og det er allerede hull i gjerdet.", D: "samle frø, vann og maskiner, dyrk avlinger", Y: "Den som sist spiste en gulrot, begynner. Turen går til venstre.", Z: "Noen ved dette bordet har tenkt å slippe gresshoppene løs på åkeren din.", L: "nyslått høy", H: "jord under neglene" },
+  fi: { N: "Maatila|Kasvimaa", B: "sato|sadot", V: "Viljele", O: "pellolla|pelto", U: "kasvupäivä|kasvupäivää", R: "satokortti|satokorttia", I: "tarvike|tarvikkeet", T: "satolaatikko", A: "markkinapäivä|Markkinapäivät", F: "sadonkorjuujuhla|sadonkorjuujuhlan alkaessa", W: "päivä", S: "Lehmät karkasivat", w: "Kettu", C: "Ukki auttaa tilalla|Aurinko paistaa|Kasvi­huone|Paimen­koira vahtii|Lanta takaisin|Vaihto­markkinat|Kulta­traktori|Kettu varastaa|Rae­kuuro|Sotku ladossa|Varas­varis|Heinä­sirkat|Sonni pellolla|Vaihtuneet siemenet|Muta", M: "traktori|siemenet|aura|vesi|lannoite|leikkuu­puimuri", K: "retiisit|maissi|vehnä|auringon­kukat", Q: "Koko maatila|Maatilan perhe|Mylläri|Leipuri|Tila­puoti|Pormestari|Iso­vanhemmat|Koululuokka|Naapurit|Juhlan raati", X: "Sadonkorjuujuhla alkaa 24 päivän päästä. Ja aidassa on jo reikä.", D: "kerää tarvikkeita, viljele satoa", Y: "Aloittaja on se, joka on viimeksi syönyt porkkanan. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo päästää heinäsirkat pellollesi.", L: "vastaniitetty heinä", H: "multaa kynsien alla" },
+  en: { N: "Farmer|Kitchen Garden", B: "crop|crops", V: "grow|Grow", O: "in the field|the field|field", U: "growing day|growing days", R: "field plan|the field plan|field plans|harvest card|harvest cards", I: "supply|supplies", T: "harvest crate|the harvest crate|harvest crates", A: "a market day|Market days", F: "the harvest festival|when the harvest festival begins", W: "day", S: "The cows are out", w: "the Fox", C: "Grandpa on the Farm|Sunshine|Greenhouse|Sheepdog on Guard|Muck Right Back|Swap Market|The Golden Tractor|The Fox|Hailstorm|Messy Barn|Thieving Crow|Locusts|Bull in the Field|Mixed-up Seeds|Mud", M: "tractor|seeds|plough|water|ferti­liser|combine", K: "Radishes|Sweet­corn|Wheat|Sun­flowers", Q: "The Whole Farm|The Farm Family|The Miller|The Baker|The Farm Shop|The Mayor|The Grand­parents|The School Class|The Neighbours|The Festival Jury", X: "The harvest festival begins in 24 days. And there is already a hole in the fence.", D: "collect seeds, water and machines, grow crops", Y: "Whoever ate a carrot most recently starts. Play passes to the left.", Z: "Someone at this table is planning to let the locusts loose on your field.", L: "fresh hay", H: "soil under their nails" }
+};
+// <<< tema gaard: tekster
 let printing = false; // et ark bliver tegnet til print
 let themeId = '', untouched = false; // untouched: tekster, der altid er Juleknas (nyheder og testens resultater)
 try { const t = (JSON.parse(localStorage.getItem('juleknas_prefs')) || {}).theme; if (THEMES[t]) themeId = t; } catch (e) {}
@@ -12012,6 +12374,14 @@ THEME_SOFT.cirkus = {
   en: [["Act ruined","An act is cancelled"],["🔥 THE TENT","🎪 THE TENT"],["🔥 The tent","🎪 The tent"],["Juggling need performer, costume","Juggling needs a performer, a costume"],["Cannon does not go in Juggling","The cannon does not go with juggling"],["Cannon does","The cannon does"],["Juggling have","Juggling has"],["Tap spot­light","Tap the spotlight"],["Tap spotlight","Tap the spotlight"],["takes spotlight","takes the spotlight"],["only need spotlight","only need a spotlight"],["that should be ruined","that should flop"],["were ruined for {2} and discarded","was cancelled for {2}"],["were ruined and discarded","was cancelled"],["were ruined","was cancelled"],["then it is ruined and discarded","then it is cancelled and is discarded"],["then it is ruined","then it is cancelled"],["are ruined","are cancelled"],["ruin your","cancel your"],["ruined your","cancelled your"],["You ruined","You cancelled"],["{0}</strong> ruined","{0}</strong> cancelled"],["Baking only small","Going only for small"],["with Advent cards","with extra cards"],["place, act or","place, use a row or"],["so they are done at once. They are worth","so it is done at once. It is worth"],["– your {0}","– {0}"],["Tightrope have","Tightrope has"],["Tightrope give you","Tightrope gives you"]]
 };
 // <<< tema cirkus: rettelser
+// >>> tema gaard: rettelser. Lavet af assets/kilder/tema_ind.js
+THEME_SOFT.gaard = {
+  sv: [["En gröda förstörs","En gröda äts upp"],["🔥 KORNA","🐄 KORNA"],["🔥 Korna","🐄 Korna"],["Skördetröska passar inte i Rädisor","Skördetröskan behövs inte till rädisor"],["Skörde­tröska passar","Skördetröskan passar"],["🔥 {0} ropade","🐄 {0} ropade"],["förstördes hos {2} och slängdes","trampades ned hos {2}"],["{0}s {1} förstördes och slängdes","{1} trampades ned hos {0}"],["förstördes","trampades ned"],["förstörs","trampas ned"],["förstöra ","trampa ned "],["förstörde ","trampade ned "],["Att bara baka små","Att bara satsa på små"],["lägga, baka eller","lägga, använda en rad eller"],["adventskort","extrakort"]],
+  no: [["En avling blir ødelagt","En avling blir spist opp"],["🔥 KYRNE","🐄 KYRNE"],["🔥 Kyrne","🐄 Kyrne"],["Høstfesten telles","Når høstfesten begynner, telles"],["høstfesten begynner får","høstfesten begynner, får"],["høstfesten begynner flytter","høstfesten begynner, flytter"],["begynner vinner","begynner, vinner"],["ble ødelagt hos {2} og kastet","tråkket ned hos {2}"],["{0}s {1} ble ødelagt og kastet","{1} tråkket ned hos {0}"],["ble ødelagt","tråkket ned"],["blir ødelagt","blir tråkket ned"],["ødelegge ","tråkke ned "],["ødela ","tråkket ned "],["og {1} tråkket ned!","og {1} ble tråkket ned!"],["– {0} tråkket ned!","– {0} ble tråkket ned!"],["{1} tråkket ned hos","{1} ble tråkket ned hos"],["🔥 {0} ropte","🐄 {0} ropte"],["Å bare bake små","Å bare satse på små"],["legge, bake eller","legge, bruke en rad eller"],["adventskort","ekstrakort"]],
+  fi: [["Sato menee pilalle","Sato syödään"],["🔥 LEHMÄT","🐄 LEHMÄT"],["🔥 Lehmät","🐄 Lehmät"],["lisäsi 1 kasvupäivä:","lisäsi 1 kasvupäivän:"],["lisäsi sinulle 1 kasvupäivä:","lisäsi sinulle 1 kasvupäivän:"],["Lisäsit 1 kasvupäivä:","Lisäsit 1 kasvupäivän:"],["joten ne valmistuvat seuraavalla","joten se valmistuu seuraavalla"],["maissi antavat","maissi antaa"],["Pilalle meni","Tallautui"],["pilalle meni","tallautui"],["se menee pilalle","se tallautuu"],["sinulta menee pilalle","sinulta heinäsirkkaparvi syö"],["Sait ainesosan, jekkukortin","Sait tavallisen kortin, jekkukortin"],["Paketti­leikki","Vaihtomarkkinat"],["Pakettileikki","Vaihtomarkkinat"],["Isot leivonnaiset","Isot rivit"],["Leivonnaisten arvoiksi","Rivien arvoiksi"],["vaihdettiin ainesosiin","vaihdettiin tavallisiin kortteihin"],["Taskuvarastonttu","Varasvaris"],["Pikku piparin","Kasvimaa-pelin"],["Reseptit sekaisin","Sotku ladossa"],["Pikku piparissa","Kasvimaa-pelissä"],["adventtikortit, uuni, jekkukortit","lisäkortit, jekkukortit"],["eniten leivonnaisia","eniten valmiita rivejä"]],
+  en: [["Crop ruined","A crop is eaten"],["🔥 THE COWS","🐄 THE COWS"],["🔥 The cows","🐄 The cows"],["that should be ruined","that should be eaten"],["Radishes need tractor","Radishes need a tractor"],["Combine does not go in Radishes","The combine is not needed for radishes"],["Combine does not","The combine does not"],["Sweet­corn have","Sweet­corn has"],["Sweet­corn give ","Sweet­corn gives "],["only need plough","only need a plough"],["Tap plough","Tap the plough"],["takes plough","takes the plough"],["were ruined for {2} and discarded","was trampled for {2}"],["were ruined and discarded","was trampled"],["were ruined","was trampled"],["then it is ruined and discarded","then it is trampled and is discarded"],["then it is ruined","then it is trampled"],["are ruined","are trampled"],["ruin your","trample your"],["ruined your","trampled your"],["You ruined","You trampled"],["{0}</strong> ruined","{0}</strong> trampled"],["Baking only small","Going only for small"],["with Advent cards","with extra cards"],["place, crop or","place, use a row or"]]
+};
+// <<< tema gaard: rettelser
 // Temaets ord på svensk, norsk, finsk og engelsk. key er den danske tekst, text den oversatte
 const themeWordsIn = {};
 function themeVocab() {
@@ -12341,6 +12711,9 @@ OVEN_SPACE.sand = [14,16,186,116];
 // >>> tema cirkus: ovn. Lavet af assets/kilder/tema_ind.js
 OVEN_SPACE.cirkus = [14,16,186,116];
 // <<< tema cirkus: ovn
+// >>> tema gaard: ovn. Lavet af assets/kilder/tema_ind.js
+OVEN_SPACE.gaard = [14,16,186,116];
+// <<< tema gaard: ovn
 // Urene bliver så store, som der er plads til. Den sidste række står midt for
 function themeClocks(n, [x0, y0, x1, y1]) {
   const w = x1 - x0, h = y1 - y0, k = 80 / 296;
@@ -17033,6 +17406,9 @@ THEME_NAMES.sand = "Sandslotte";
 // >>> tema cirkus: navn. Lavet af assets/kilder/tema_ind.js
 THEME_NAMES.cirkus = "Cirkus";
 // <<< tema cirkus: navn
+// >>> tema gaard: navn. Lavet af assets/kilder/tema_ind.js
+THEME_NAMES.gaard = "Landmand";
+// <<< tema gaard: navn
 // Temaets navn på det valgte sprog
 function themeName(id) {
   return !id ? plain(() => L("Juleknas")) : lang === 'da' ? THEME_NAMES[id] : THEME_WORDS[id][lang].N.split('|')[0];
