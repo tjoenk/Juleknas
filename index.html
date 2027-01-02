@@ -2134,7 +2134,8 @@
   }
   .hand-card-btn:hover { box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
   .hand-art svg { display: block; width: 46px; height: 46px; }
-  .hand-name { margin-top: auto; margin-bottom: auto; font-size: 11.5px; font-weight: 700; line-height: 1.05; text-align: center; }
+  .hand-name { display: block; width: 100%; container-type: inline-size; margin-top: auto; margin-bottom: auto; font-size: 11.5px; font-weight: 700; line-height: 1.05; text-align: center; }
+  .hand-name > span { font-size: min(1em, 100cqw / var(--em)); }
   .hand-count {
     position: absolute; top: -5px; right: -4px; min-width: 21px; height: 21px; padding: 0 5px;
     border-radius: 11px; background: var(--c, #444); color: #fff; border: 1.5px solid #fff;
@@ -2467,6 +2468,7 @@
     .hand-card-btn { width: 51px; height: 60px; padding: 2px 0 1px; border-width: 1.5px; border-radius: 6px; }
     .hand-art svg { width: 31px; height: 31px; }
     .hand-name { font-size: 9.5px; letter-spacing: -.15px; line-height: 1; }
+    .hand-name.three { font-size: 8.3px; }
     .hand-count { top: -5px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; font-size: 11.5px; line-height: 15px; }
     .hand-card-btn.must { outline-width: 2px; }
     .hand-card-btn.selected { outline-width: 3px !important; }
@@ -3089,6 +3091,8 @@ const I18N_ROWS = [
 // >>> tema viking: nyhed. Lavet af assets/kilder/tema_ind.js
   ["Nyt tema: Vikingetogt. Sejl på fisketur, og tag helt til Vinland, før jarlen holder gilde. Pas på Loke og Midgårdsormen. Vælg det med knappen Tema.","Nytt tema: Vikingafärd. Segla på fisketur och ända till Vinland innan jarlens gille. Se upp för Loke och Midgårdsormen. Välj det med knappen Tema.","Nytt tema: Vikingferd. Seil på fisketur og helt til Vinland før jarlen holder gilde. Pass på Loke og Midgardsormen. Velg det med knappen Tema.","Uusi teema: Viikinkiretki. Purjehdi kalaan ja aina Vinlandiin asti ennen jaarlin pitoja. Varo Lokia ja Midgårdin käärmettä. Valitse se Teema-painikkeella.","New theme: Viking Voyage. Sail on a fishing trip and all the way to Vinland before the jarl’s feast. Watch out for Loki and the Midgard Serpent. Choose it with the Theme button."],
 // <<< tema viking: nyhed
+  ["Brandmand: Vandflyveren er blevet til en Brandhelikopter, og Brandspjældet er lukket hedder nu Brandspjæld.", "Brandkåren: Vattenflygplanet har blivit en Brandhelikopter, och Brandspjället är stängt heter nu Brandspjäll.", "Brannvesenet: Vannflyet er blitt et Brannhelikopter, og Brannspjeldet er lukket heter nå Brannspjeld.", "Palokunta: Sammutuslentokone on nyt Sammutushelikopteri, ja Palopelti kiinni on nyt Palopelti.", "Firefighters: the Water Bomber is now a Fire Helicopter, and Fire Damper Closed is now Fire Damper."],
+  ["Lange kortnavne stikker ikke længere ud over de små kort på skærmen.", "Långa kortnamn sticker inte längre ut över de små korten på skärmen.", "Lange kortnavn stikker ikke lenger ut over de små kortene på skjermen.", "Pitkät korttien nimet eivät enää ylitä pienten korttien reunoja näytöllä.", "Long card names no longer stick out over the small cards on screen."],
   ["Hemmelige bestillinger hedder nu hemmelige missioner. Reglerne er de samme, og kort, du har printet, kan stadig bruges.", "Hemliga beställningar heter nu hemliga uppdrag. Reglerna är desamma, och kort du har skrivit ut går fortfarande att använda.", "Hemmelige bestillinger heter nå hemmelige oppdrag. Reglene er de samme, og kort du har skrevet ut, kan fortsatt brukes.", "Salaiset tilaukset ovat nyt salaisia tehtäviä. Säännöt ovat samat, ja jo tulostetut kortit käyvät edelleen.", "Secret orders are now called secret missions. The rules are the same, and cards you have already printed still work."],
   ["Kagerne giver nu de samme ❤ i begge udgaver: 2, 4, 6 og 9. Før gav de 2, 3, 5 og 7 i Småknas, og derfor passede reglerne og øvelsen ikke med spillepladen i Juleknas.", "Kakorna ger nu samma ❤ i båda versionerna: 2, 4, 6 och 9. Förut gav de 2, 3, 5 och 7 i Småknas, och därför stämde reglerna och övningen inte med spelplanen i Julknas.", "Kakene gir nå de samme ❤ i begge utgavene: 2, 4, 6 og 9. Før ga de 2, 3, 5 og 7 i Småknas, og derfor stemte ikke reglene og øvelsen med spillebrettet i Juleknas.", "Leivonnaiset antavat nyt samat ❤ molemmissa versioissa: 2, 4, 6 ja 9. Ennen ne antoivat Pikku piparissa 2, 3, 5 ja 7, joten säännöt ja harjoitus eivät vastanneet pelilautaa.", "The cookies now give the same ❤ in both editions: 2, 4, 6 and 9. They used to give 2, 3, 5 and 7 in the small edition, so the rules and the tutorial did not match the board."],
   ["Kortene har nu temaets egne navne på hånden på finsk og engelsk. Før stod der Kiertoilma, Pakettileikki og Pickpocket i alle temaer.", "Korten har nu temats egna namn på handen på finska och engelska. Förut stod det Kiertoilma, Pakettileikki och Pickpocket i alla teman.", "Kortene har nå temaets egne navn på hånden på finsk og engelsk. Før sto det Kiertoilma, Pakettileikki og Pickpocket i alle temaer.", "Korteilla on nyt kädessä teeman omat nimet suomeksi ja englanniksi. Ennen kaikissa teemoissa luki Kiertoilma, Pakettileikki ja Pickpocket.", "Cards in hand now use the theme's own names in Finnish and English. They used to say Kiertoilma, Pakettileikki and Pickpocket in every theme."],
@@ -4054,6 +4058,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.82.0", items: ["Brandmand: Vandflyveren er blevet til en Brandhelikopter, og Brandspjældet er lukket hedder nu Brandspjæld.", "Lange kortnavne stikker ikke længere ud over de små kort på skærmen."] },
   { v: "2.81.0", items: ["Hemmelige bestillinger hedder nu hemmelige missioner. Reglerne er de samme, og kort, du har printet, kan stadig bruges."] },
 // >>> tema sand: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.80.0", items: ["Nyt tema: Sandslotte. Byg alt fra en sandkage til et havfrueslot, før sandfestivalen begynder. Pas på Krabaten, og hold øje med tidevandet. Vælg det med knappen Tema."] },
@@ -10772,12 +10777,12 @@ const BRAND_TEXT = {
   "BEDSTE": "BRANDCHEFEN",
   "BEDSTES HJÆLP": "BRANDCHEFEN",
   "Bedstes hjælp": "Brandchefen",
-  "VARMLUFT": "VANDFLYVER",
-  "Varmluft": "Vandflyver",
+  "VARMLUFT": "BRANDHELIKOPTER",
+  "Varmluft": "Brand­helikopter",
   "TURBO-BAGNING": "SKUMSLUKKER",
   "Turbo": "Skum­slukker",
-  "DØREN ER LUKKET!": "BRANDSPJÆLDET ER LUKKET!",
-  "Døren er lukket": "Brandspjældet er lukket",
+  "DØREN ER LUKKET!": "BRANDSPJÆLD!",
+  "Døren er lukket": "Brand­spjæld",
   "RISENGRØD PÅ LOFTET": "VINDEN VENDER",
   "Risengrød": "Vinden vender",
   "PAKKELEG": "SPANDEKÆDEN",
@@ -10905,7 +10910,7 @@ const BRAND_TEXT = {
   "Risengrød på loftet!": "Vinden vender!",
   "🥣 {0} spillede Risengrød på loftet mod {1}!": "🥣 {0} spillede Vinden vender mod {1}!",
   "🥣 {0} stoppede {1} med Risengrød.": "🥣 {0} stoppede {1} med Vinden vender.",
-  "Hvornår bruges Døren og Risengrød?": "Hvornår bruges Brandspjældet er lukket og Vinden vender?",
+  "Hvornår bruges Døren og Risengrød?": "Hvornår bruges Brandspjæld og Vinden vender?",
   "Kun mod Brændt på, Forvekslede plader og Sprængt sikring": "Kun mod Totalt udbrændt, Forbyttede adresser og Vejen er spærret",
   "👵 Du lagde Bedstes hjælp på {0}.": "👵 Brandchefen hjælper dig med {0}.",
   "👵 {0} brugte Bedstes hjælp på {1}.": "👵 Brandchefen hjælper {0} med {1}.",
@@ -10938,7 +10943,7 @@ const BRAND_TEXT = {
   "Du mangler kun smør, og Bo har noget. Spil Nissen stjæler.": "Du mangler kun hjelmen, og det kort har Bo. Spil Gnisten.",
   "Tryk på smørret på Bos plade.": "Tryk på hjelmen på Bos plade.",
   "Smørret er dit! Det passer på din plade, så det bliver lagt med det samme.": "Kortet er dit! Det passer på din plade, så det bliver lagt med det samme.",
-  "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle hjelmen fra dig. Stop Gnisten med Brandspjældet er lukket!",
+  "Nu er det Frejas tur, og hun vil stjæle dit smør. Smæk døren i for næsen af nissen!": "Nu er det Frejas tur, og hun vil stjæle hjelmen fra dig. Stop Gnisten med Brandspjæld!",
   "Nissen gik tomhændet hjem, og du beholder dit smør. Reaktionskort må du spille uden for din tur, når nogen driller dig.": "Gnisten går tomhændet hjem, og du beholder hjelmen. Reaktionskort må du spille uden for din tur, når nogen driller dig.",
   "Den 24. december får alle én sidste tur. Så vinder den, der har flest ❤. Dine første kager gav 6 ❤!": "Når åbent hus begynder, får alle én sidste tur. Så vinder den, der har flest ❤. Dine første brande gav 6 ❤!",
   "{0} har 1 ur tilbage. Alma fjerner det. Kagen er færdig og giver {1} ❤, og rækken er fri igen.": "{0} har 1 time tilbage. Alma fjerner den. Branden er færdig og giver {1} ❤, og rækken er fri igen.",
@@ -10952,7 +10957,7 @@ const BRAND_TEXT = {
   "Adventskalender": "Brandkalender",
   "Nissen er sulten, og han har set dine småkager. Juleknas er et tema, hvor I samler ingredienser, bager julekager og driller hinanden frem til juleaften. Den med flest ❤ vinder.": "Der er åbent hus på brandstationen om 24 dage, og logbogen er tom. Brandmand er et tema, hvor I samler udstyr, slukker brande og driller hinanden, til åbent hus begynder. Den med flest ❤ vinder.",
   "Bag så mange gode julekager, du kan. Hver færdig kage giver ❤. Flest ❤ juleaften vinder.": "Sluk så mange brande, du kan. Jo større brand, jo flere ❤. Flest ❤, når åbent hus begynder, vinder.",
-  "Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.": "Om 24 dage er der åbent hus på brandstationen. Spring i støvlerne, og sluk alt fra en skraldespand til en skovbrand. Gnisten stjæler fra din plade, og der er kraftig blæst på vej. Luk brandspjældet, få Brandchefen til at hjælpe, og send en Vandflyver af sted. Og pas på, hvad du får i Spandekæden. Når åbent hus begynder, vinder den med flest ❤.",
+  "Saml ingredienser, bag julekager, og få dem i dåsen inden juleaften. Nissen stjæler fra din plade og åbner din ovn. Smæk døren i for næsen af ham, få Bedste til at hjælpe, og skru op for varmluften. Og pas på, hvad du får i Pakkeleg. Juleaften vinder den med flest ❤.": "Om 24 dage er der åbent hus på brandstationen. Spring i støvlerne, og sluk alt fra en skraldespand til en skovbrand. Gnisten stjæler fra din plade, og der er kraftig blæst på vej. Luk brandspjældet, få Brandchefen til at hjælpe, og send en Brandhelikopter af sted. Og pas på, hvad du får i Spandekæden. Når åbent hus begynder, vinder den med flest ❤.",
   "Den, der sidst har bagt småkager, begynder. Turen går til venstre.": "Den, der sidst har pustet et lys ud, begynder. Turen går til venstre.",
   "Nissen er sulten. Og han har set dine småkager.": "Der er åbent hus på brandstationen om 24 dage. Og der lugter en lille smule brændt.",
   "Nogen ved dette bord har tænkt sig at brænde dine kager på.": "Nogen ved dette bord har tænkt sig at lade det brænde helt ud hos dig.",
@@ -11068,8 +11073,8 @@ const BRAND_WORDS = [
   ["Risengrød", "Vinden vender"],
   ["Pakkeleg", "Spandekæden"],
   ["Turbo-bagning", "Skumslukker"],
-  ["Varmluft", "Vandflyver"],
-  ["Døren er lukket", "Brandspjældet er lukket"],
+  ["Varmluft", "Brandhelikopter"],
+  ["Døren er lukket", "Brandspjæld"],
   ["Kgl. Hofleverandør", "Guldhjelmen"],
   ["Nissen stjæler", "Gnisten"],
   ["Lommetyv-nissen", "Nysgerrig nabo"],
@@ -11092,10 +11097,10 @@ THEMES.brand = {
   colors: {"MEL":"#bd382e","SUKKER":"#c9851f","SMØR":"#8a6a1c","MANDLER":"#4b6672","KRYDDERI":"#2d7fb8","ÆG":"#77539c"}
 };
 THEME_WORDS.brand = {
-  sv: { N: "Brandkåren|Juniorbrandkår", B: "brand|branden|bränder|bränderna", V: "släcka|Släck", O: "på brandplatsen|brandplatsen|brandplats", U: "timme|timmar", R: "en insatsplan|insatsplanen|insatsplaner|brandkort", I: "sak|saken|saker", T: "loggbok|loggboken|loggböckerna", A: "tankbil|dagar med tankbil", F: "öppet hus|när öppet hus börjar", W: "dag", S: "Det glöder fortfarande", w: "Gnistan", C: "Brandchefen|Vattenflygplan|Skumsläckare|Brandspjället är stängt|Vinden vänder|Hinkkedjan|Guldhjälmen|Gnistan|Kraftig blåst|Röra i brandbilen|Nyfiken granne|Totalt utbränt|Vägen är spärrad|För­växlade adresser|Knut på slangen", M: "brandbil|slang|hjälm|syrgas­mask|vatten|stege", K: "Papperskorg|Bilbrand|Husbrand|Skogsbrand", Q: "Hela kommunen|Skogvaktaren|Husägarna|Camping­platsen|Motorvägen|Borg­mästaren|Skolan|Scouterna|Bilklubben|Sommar­stugorna", X: "Brandstationen har öppet hus om 24 dagar. Och det luktar lite bränt.", D: "samla utrustning, släck bränder", Y: "Den som senast blåste ut ett ljus börjar. Turen går åt vänster.", Z: "Någon vid det här bordet tänker låta det brinna ut hos dig.", L: "våt sand", H: "sot på fingrarna" },
-  no: { N: "Brannvesenet|Juniorbrannvesen", B: "brann|brannen|branner|brannene", V: "slukke|Slukk", O: "på brannstedet|brannstedet|brannsted", U: "time|timer", R: "en innsatsplan|innsatsplanen|innsatsplaner|brannkort", I: "ting|tingen|ting", T: "loggbok|loggboken|loggbøkene", A: "tankbil|dager med tankbil", F: "åpent hus|når åpent hus begynner", W: "dag", S: "Det gløder ennå", w: "Gnisten", C: "Brannsjefen|Vannfly|Skumslukker|Brannspjeldet er lukket|Vinden snur|Bøttekjeden|Gullhjelmen|Gnisten|Kraftig vind|Rot i brannbilen|Nysgjerrig nabo|Totalt utbrent|Veien er sperret|Forbyttede adresser|Knute på slangen", M: "brannbil|slange|hjelm|oksygen­maske|vann|stige", K: "Søppelbøtte|Bilbrann|Husbrann|Skogbrann", Q: "Hele kommunen|Skogvokteren|Huseierne|Camping­plassen|Motorveien|Ordføreren|Skolen|Speiderne|Bilklubben|Hyttene", X: "Brannstasjonen har åpent hus om 24 dager. Og det lukter litt brent.", D: "samle utstyr, slukk branner", Y: "Den som sist blåste ut et lys, begynner. Turen går til venstre.", Z: "Noen ved dette bordet har tenkt å la det brenne ut hos deg.", L: "våt sand", H: "sot på fingrene" },
-  fi: { N: "Palokunta|Nuoriso­palokunta", B: "palo|palot", V: "Sammuta", O: "palopaikalla|palopaikka", U: "tunti|tuntia", R: "palokortti|palokorttia", I: "varuste|varusteet", T: "lokikirja", A: "säiliöauto|Säiliöautot", F: "avoimet ovet|avointen ovien alkaessa", W: "päivä", S: "Se kytee yhä", w: "Kipinä", C: "Palo­päällikkö|Sammutus­lentokone|Vaahto­sammutin|Palopelti kiinni|Tuuli kääntyy|Ämpäriketju|Kultakypärä|Kipinä|Kova tuuli|Sotku paloautossa|Utelias naapuri|Täysin palanut|Tie poikki|Vaihtuneet osoitteet|Solmu letkussa", M: "paloauto|letku|kypärä|happi­naamari|vesi|tikkaat", K: "roskis|autopalo|talopalo|metsäpalo", Q: "Koko kunta|Metsän­vartija|Talon­omistajat|Leirintä­alue|Moottoritie|Pormestari|Koulu|Partiolaiset|Autokerho|Kesämökit", X: "Paloasemalla on avoimet ovet 24 päivän päästä. Ja jokin haisee vähän palaneelta.", D: "kerää varusteita, sammuta paloja", Y: "Aloittaja on se, joka on viimeksi puhaltanut kynttilän sammuksiin. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo antaa palosi palaa loppuun.", L: "märkä hiekka", H: "nokea sormissa" },
-  en: { N: "Firefighter|Junior Crew", B: "fire|fires", V: "put it out|Put it out", O: "at the fire scene|the fire scene|fire scene", U: "hour|hours", R: "response plan|the response plan|response plans|fire card|fire cards", I: "item|items", T: "logbook|the logbook|logbooks", A: "a water tanker|Water tankers", F: "the open day|when the open day begins", W: "day", S: "It is still glowing", w: "the Spark", C: "The Fire Chief|Water Bomber|Foam Extinguisher|Fire Damper Closed|The Wind Turns|Bucket Chain|The Golden Helmet|The Spark|Strong Wind|Fire Engine Mess|Nosy Neighbour|Burnt to the Ground|Road Blocked|Swapped Addresses|Knot in the Hose", M: "fire engine|hose|helmet|oxygen mask|water|ladder", K: "Bin Fire|Car Fire|House Fire|Forest Fire", Q: "The Whole Town|The Forester|The Homeowners|The Campsite|The Motorway|The Mayor|The School|The Scouts|The Car Club|The Holiday Cottages", X: "The fire station holds an open day in 24 days. And something smells a little burnt.", D: "collect gear, put out fires", Y: "Whoever blew out a candle most recently starts. Play passes to the left.", Z: "Someone at this table is planning to let your fires burn out.", L: "wet sand", H: "soot on their fingers" }
+  sv: { N: "Brandkåren|Juniorbrandkår", B: "brand|branden|bränder|bränderna", V: "släcka|Släck", O: "på brandplatsen|brandplatsen|brandplats", U: "timme|timmar", R: "en insatsplan|insatsplanen|insatsplaner|brandkort", I: "sak|saken|saker", T: "loggbok|loggboken|loggböckerna", A: "tankbil|dagar med tankbil", F: "öppet hus|när öppet hus börjar", W: "dag", S: "Det glöder fortfarande", w: "Gnistan", C: "Brandchefen|Brand­helikopter|Skumsläckare|Brand­spjäll|Vinden vänder|Hinkkedjan|Guldhjälmen|Gnistan|Kraftig blåst|Röra i brandbilen|Nyfiken granne|Totalt utbränt|Vägen är spärrad|För­växlade adresser|Knut på slangen", M: "brandbil|slang|hjälm|syrgas­mask|vatten|stege", K: "Papperskorg|Bilbrand|Husbrand|Skogsbrand", Q: "Hela kommunen|Skogvaktaren|Husägarna|Camping­platsen|Motorvägen|Borg­mästaren|Skolan|Scouterna|Bilklubben|Sommar­stugorna", X: "Brandstationen har öppet hus om 24 dagar. Och det luktar lite bränt.", D: "samla utrustning, släck bränder", Y: "Den som senast blåste ut ett ljus börjar. Turen går åt vänster.", Z: "Någon vid det här bordet tänker låta det brinna ut hos dig.", L: "våt sand", H: "sot på fingrarna" },
+  no: { N: "Brannvesenet|Juniorbrannvesen", B: "brann|brannen|branner|brannene", V: "slukke|Slukk", O: "på brannstedet|brannstedet|brannsted", U: "time|timer", R: "en innsatsplan|innsatsplanen|innsatsplaner|brannkort", I: "ting|tingen|ting", T: "loggbok|loggboken|loggbøkene", A: "tankbil|dager med tankbil", F: "åpent hus|når åpent hus begynner", W: "dag", S: "Det gløder ennå", w: "Gnisten", C: "Brannsjefen|Brann­helikopter|Skumslukker|Brann­spjeld|Vinden snur|Bøttekjeden|Gullhjelmen|Gnisten|Kraftig vind|Rot i brannbilen|Nysgjerrig nabo|Totalt utbrent|Veien er sperret|Forbyttede adresser|Knute på slangen", M: "brannbil|slange|hjelm|oksygen­maske|vann|stige", K: "Søppelbøtte|Bilbrann|Husbrann|Skogbrann", Q: "Hele kommunen|Skogvokteren|Huseierne|Camping­plassen|Motorveien|Ordføreren|Skolen|Speiderne|Bilklubben|Hyttene", X: "Brannstasjonen har åpent hus om 24 dager. Og det lukter litt brent.", D: "samle utstyr, slukk branner", Y: "Den som sist blåste ut et lys, begynner. Turen går til venstre.", Z: "Noen ved dette bordet har tenkt å la det brenne ut hos deg.", L: "våt sand", H: "sot på fingrene" },
+  fi: { N: "Palokunta|Nuoriso­palokunta", B: "palo|palot", V: "Sammuta", O: "palopaikalla|palopaikka", U: "tunti|tuntia", R: "palokortti|palokorttia", I: "varuste|varusteet", T: "lokikirja", A: "säiliöauto|Säiliöautot", F: "avoimet ovet|avointen ovien alkaessa", W: "päivä", S: "Se kytee yhä", w: "Kipinä", C: "Palo­päällikkö|Sammutus­helikopteri|Vaahto­sammutin|Palopelti|Tuuli kääntyy|Ämpäriketju|Kultakypärä|Kipinä|Kova tuuli|Sotku paloautossa|Utelias naapuri|Täysin palanut|Tie poikki|Vaihtuneet osoitteet|Solmu letkussa", M: "paloauto|letku|kypärä|happi­naamari|vesi|tikkaat", K: "roskis|autopalo|talopalo|metsäpalo", Q: "Koko kunta|Metsän­vartija|Talon­omistajat|Leirintä­alue|Moottoritie|Pormestari|Koulu|Partiolaiset|Autokerho|Kesämökit", X: "Paloasemalla on avoimet ovet 24 päivän päästä. Ja jokin haisee vähän palaneelta.", D: "kerää varusteita, sammuta paloja", Y: "Aloittaja on se, joka on viimeksi puhaltanut kynttilän sammuksiin. Vuoro siirtyy vasemmalle.", Z: "Joku tässä pöydässä aikoo antaa palosi palaa loppuun.", L: "märkä hiekka", H: "nokea sormissa" },
+  en: { N: "Firefighter|Junior Crew", B: "fire|fires", V: "put it out|Put it out", O: "at the fire scene|the fire scene|fire scene", U: "hour|hours", R: "response plan|the response plan|response plans|fire card|fire cards", I: "item|items", T: "logbook|the logbook|logbooks", A: "a water tanker|Water tankers", F: "the open day|when the open day begins", W: "day", S: "It is still glowing", w: "the Spark", C: "The Fire Chief|Fire Helicopter|Foam Extinguisher|Fire Damper|The Wind Turns|Bucket Chain|The Golden Helmet|The Spark|Strong Wind|Fire Engine Mess|Nosy Neighbour|Burnt to the Ground|Road Blocked|Swapped Addresses|Knot in the Hose", M: "fire engine|hose|helmet|oxygen mask|water|ladder", K: "Bin Fire|Car Fire|House Fire|Forest Fire", Q: "The Whole Town|The Forester|The Homeowners|The Campsite|The Motorway|The Mayor|The School|The Scouts|The Car Club|The Holiday Cottages", X: "The fire station holds an open day in 24 days. And something smells a little burnt.", D: "collect gear, put out fires", Y: "Whoever blew out a candle most recently starts. Play passes to the left.", Z: "Someone at this table is planning to let your fires burn out.", L: "wet sand", H: "soot on their fingers" }
 };
 // <<< tema brand: tekster
 // >>> tema sand: tekster. Lavet af assets/kilder/tema_ind.js
@@ -11778,6 +11783,20 @@ const SHORT_NAME = {
   LOMMETYV: "Lommetyv", BRÆNDT_PÅ: "Brændt på", SPRÆNGT_SIKRING: "Sprængt sikring", KLISTRET: "Klistrede sider", FORVEKSLEDE: "Forveksl. plader"
 };
 Object.keys(SHORT_NAME).forEach(k => langField(SHORT_NAME, k));
+// Lange navne på de små kort på skærmen: her må ordene deles, og passer de stadig ikke, bliver skriften mindre (--em = det længste stykke målt i skriftstørrelser)
+const HYPHENS = new Map(`Stiklinge|bytte Første|præmie Muld|varpen Edder|kopper Tomat|sauce Smags|prøver Guld|forbinding Gennem|træk Sokke|tyven Profes|soren Fund|kassen Grav|røveren Ørken|ræven Guld|saksen Salon|hunden Tygge|gummi Bar|tenderen Turbo|blender Citron|sprøjt Guld|shakeren Lever|postej Smørre|brøds Bryg|mesteren Spejder|lederen Bytte|marked Guld|mærket Over|svømmet Stjerne|skud Guld|raketten Rum|væsenet Start|rampen Guld|hammeren Høvle|bænken Mester|tyven celle|gangen Celle|nøglen sags|mapper Brand|chefen Spande|kæden Guld|hjelmen strand|tasken Kæmpe|bølge Bytte|handel
+Sukker|sjokk Ramp|ungen god|kjenning Smitte|kjede Strøm|brudd Gjennom|trekk Støv|monsteret koste|skapet Grave|maskinen for|bannelse Funn|kassen Turbo|tørker Salong|sladder Salong|hunden Kull|syrevann Gull|shakeren Lever|postei Smaks|prøver Rakett|motor Stjerne|skudd Gull|raketten Rom|vesenet Gull|hammeren Høvel|benken Celle|nøkkelen saks|mapper Brann|sjefen Skum|slukker Bøtte|kjeden Gull|hjelmen strand|vesken Kjempe|bølge
+Kylmä|laukku Tukkeu|tunut Aavikko|kettu Juoksu|hiekka Turbo|kuivain Kampaa|mon kam|paukset Voitelu|kone jää|kaapissa leikkuu|lauta Yö|suunnistus Kulta|merkki Madon|reikä Tähden|lento Avaruus|olio Meteori|sade Laukaisu|alusta Avaruus|lima Kuulo|suojaimet Kulta|vasara Pitkä|kyntinen Höylä|penkki piirus|tukset Yhdys|kunta virka|merkki Mestari|varas selli|käytävä Ämpäri|ketju Kulta|kypärä palo|autossa Ranta|löydöt
+bevak|ningen Socker|chock Vind|bryggan Ström|avbrott Över|läkaren Damm|sugare Guld|kvasten Damm|monstret Strump|tjuven Gräv|maskinen för|bannelse Grav|plundraren Bytes|handel Guld|shakern Guld|sejdeln Bytes|marknad rygg|säcken Över|svämmad Guld|raketen Start|rampen Skruv|tvingar Hörsel|skydd Lång|fingrad Hyvel|bänken Mäster|tjuven Skum|släckare Guld|hjälmen Guld|spaden strand|väskan
+Break|through Rune|stones Brew|master Profes|sional Profesjo|nelt Profes|sionel Professio|nell Extin|guisher`.split(/\s+/).map(w => [w.replace('|', '').toLowerCase(), w.indexOf('|')]));
+let handCtx;
+function handName(id) {
+  const name = SHORT_NAME[id].replace(/\p{L}+/gu, w => { const i = HYPHENS.get(w.toLowerCase()); return i ? w.slice(0, i) + '\u00ad' + w.slice(i) : w; });
+  handCtx = handCtx || document.createElement('canvas').getContext('2d');
+  handCtx.font = `700 100px ${getComputedStyle(document.body).fontFamily}`;
+  const parts = name.split(/(?<=\u00ad)|(?<=-)|\s/), width = t => handCtx.measureText(t.replace(/\u00ad/g, '-')).width / 100, em = Math.max(...parts.map(width));
+  return `<span class="hand-name ${parts.length > 2 && width(name) > 8 ? 'three' : ''}"><span style="--em:${(em * 1.03).toFixed(2)}">${name}</span></span>`;
+}
 
 /* Tegninger som billedfiler. Hvert motiv har én fil, assets/<navn>.webp, som bruges på kort, plader, regler og i spillet.
    Vises, når Tegninger står på Ny grafik (prefs.art).
@@ -16557,7 +16576,7 @@ function cardPickHTML(a, onclick) {
   const label = esc(stripTags(L(a.label)));
   if (prefs.menu === 'text') return `<button type="button" class="btn" data-card="${a.card}" ${onclick ? `onclick="${onclick}"` : ''}>${label}</button>`;
   if (tableLook()) return `<button type="button" class="card-pick real" data-card="${a.card}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${tableCard(a.card)}${a.count > 1 ? `<span class="hand-count" style="--c:${CARD_BY_ID[a.card].color}">${a.count}</span>` : ''}</button>`;
-  return `<button type="button" class="card-pick ${prefs.menu === 'both' ? 'both' : ''}" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${prefs.menu === 'both' ? `<span class="hand-name">${SHORT_NAME[a.card]}</span>` : ''}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
+  return `<button type="button" class="card-pick ${prefs.menu === 'both' ? 'both' : ''}" data-card="${a.card}" style="--c:${CARD_BY_ID[a.card].color}" title="${label}" aria-label="${label}" ${onclick ? `onclick="${onclick}"` : ''}>${getCardSVG(a.card, false)}${prefs.menu === 'both' ? `${handName(a.card)}` : ''}${a.count > 1 ? `<span class="hand-count">${a.count}</span>` : ''}</button>`;
 }
 
 /* ---- Velkomst og regler på skærmen ---- */
@@ -17045,7 +17064,7 @@ function closeModal() {
 let box = ''; // 'turn', 'notes', 'other' (spørgsmål, resultat m.m.) eller '' = lukket
 let boxSig = '';
 const newNotes = () => !G || G.phase === "GAME_OVER" ? [] : (me().notes || []).filter(n => n.id > (G.noteSeen || 0));
-const swapFaceHTML = id => `<span class="hand-peek" data-card="${id}" style="--c:${CARD_BY_ID[id].color}" role="img" aria-label="${CARD_BY_ID[id].title}">${tableLook() ? tableCard(id) : `${getCardSVG(id, false)}<span class="hand-name">${SHORT_NAME[id]}</span>`}</span>`;
+const swapFaceHTML = id => `<span class="hand-peek" data-card="${id}" style="--c:${CARD_BY_ID[id].color}" role="img" aria-label="${CARD_BY_ID[id].title}">${tableLook() ? tableCard(id) : `${getCardSVG(id, false)}${handName(id)}`}</span>`;
 const swapNoteHTML = n => `<li class="swap-note"><strong>${L(n.title)}</strong><div class="swap-cards">${swapFaceHTML(n.gave).repeat(2)}<b aria-hidden="true">→</b>${swapFaceHTML(n.card)}</div><div>${n.text.map(t => L(t)).join(' ')}</div></li>`;
 function renderNotes() {
   const el = document.getElementById('modal-notes'), list = newNotes(), hits = list.filter(n => !n.title).length;
@@ -17059,7 +17078,7 @@ function renderNotes() {
 function orderBoxHTML(p) {
   const table = tableLook(), count = id => p.hand.filter(c => c === id).length;
   const hand = CARD_DEFS.filter(c => count(c.id)).map(c => `<span class="hand-peek" data-card="${c.id}" style="--c:${c.color}" role="img" aria-label="${c.title}, ${L("{0} kort", count(c.id))}">
-    ${table ? tableCard(c.id) : `${getCardSVG(c.id, false)}<span class="hand-name">${SHORT_NAME[c.id]}</span>`}${count(c.id) > 1 ? `<span class="hand-count">${count(c.id)}</span>` : ''}</span>`).join('');
+    ${table ? tableCard(c.id) : `${getCardSVG(c.id, false)}${handName(c.id)}`}${count(c.id) > 1 ? `<span class="hand-count">${count(c.id)}</span>` : ''}</span>`).join('');
   return `<div class="order-picks">${p.offer.map(i => `<button type="button" class="${table ? '' : 'btn'} order-pick ${table ? 'real' : ''}" ${table ? `aria-label="${ORDER_CARDS[i].name} · ${G.orders[i]} ❤, ${orderText(ORDER_CARDS[i])}"` : ''} onclick="pickOrder(${i})">${table ? orderFace(i) : `<strong>${ORDER_CARDS[i].name}</strong><small>${orderText(ORDER_CARDS[i]).replaceAll(' + ', '<br>')}</small><strong class="order-value">${G.orders[i]} ❤</strong>`}</button>`).join('')}</div><p class="peek-title">${L("Din hånd ({0} kort)", p.hand.length)}</p><div class="hand-peeks">${hand}</div>`;
 }
 function updateBox() {
@@ -17598,7 +17617,7 @@ function renderGameUI() {
     return `${flow ? '<span class="flow-slot">' : ''}<button type="button" class="hand-card-btn ${cls}" data-card="${cid}" style="--c:${def.color}" title="${def.title}${def.text ? ': ' + def.text : ''}"
       aria-label="${def.title}, ${L("{0} kort", counts[cid])}" onclick="humanClickHandCard(${h.hand.indexOf(cid)})">
       ${table ? tableCard(cid) : `<span class="hand-art">${getCardSVG(cid, false)}</span>
-      <span class="hand-name">${SHORT_NAME[cid]}</span>`}
+      ${handName(cid)}`}
       ${counts[cid] > 1 ? `<span class="hand-count">${counts[cid]}</span>` : ''}
     </button>${flow ? '</span>' : ''}`;
   }).join('');
