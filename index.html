@@ -3032,6 +3032,7 @@ const I18N_ROWS = [
 // >>> tema frisor: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema cocktail: nyhed. Lavet af assets/kilder/tema_ind.js
 // >>> tema madpakke: nyhed. Lavet af assets/kilder/tema_ind.js
+  ["Spillepladen beholder sin opstilling, når du zoomer med to fingre på iPad.", "Spelplanen behåller sin uppställning när du zoomar med två fingrar på iPad.", "Spillebrettet beholder oppsettet når du zoomer med to fingre på iPad.", "Pelilauta säilyttää asettelunsa, kun zoomaat kahdella sormella iPadilla.", "The game board keeps its layout when you pinch to zoom on an iPad."],
 // >>> tema bryggeri: nyhed. Lavet af assets/kilder/tema_ind.js
   ["De felter, du kan lægge kort på, er nu grønne i alle visninger, også når spillet ligner et skærmspil.", "Rutorna du kan lägga kort på är nu gröna i alla visningar, även när spelet ser ut som ett skärmspel.", "Feltene du kan legge kort på, er nå grønne i alle visninger, også når spillet ser ut som et skjermspill.", "Ruudut, joihin voit asettaa kortin, ovat nyt vihreitä kaikissa näkymissä, myös kun peli näyttää näyttöpeliltä.", "The spaces where you can place cards are now green in all views, also when the game looks like a screen game."],
 // >>> tema spejder: nyhed. Lavet af assets/kilder/tema_ind.js
@@ -4010,6 +4011,7 @@ const I18N_ROWS = [
 // Versioner, nyeste først. Ved en opdatering: tilføj en ny linje øverst, og oversæt teksterne i I18N_ROWS.
 // Den øverste er sidens versionsnummer, og nye versioner vises én gang i dialogen Nyheder
 const CHANGELOG = [
+  { v: "2.75.1", items: ["Spillepladen beholder sin opstilling, når du zoomer med to fingre på iPad."] },
 // >>> tema rum: version. Lavet af assets/kilder/tema_ind.js
   { v: "2.75.0", items: ["Nyt tema: Rummet. Tank rumskibet, og tag på alt fra en tur til månen til et galaksecruise, før der er fest på rumstationen. Pas på Rumvæsenet og meteorregnen. Vælg det med knappen Tema."] },
 // <<< tema rum: version
@@ -10690,11 +10692,22 @@ function showMessage(lines, cardId) {
   if (!el.open) el.showModal();
 }
 
+// Skærmens mål uden zoom. Safari på iPad og iPhone melder et mindre vindue, når man zoomer med to fingre, og så må bordet ikke regnes om
+let unzoomed = null;
+function viewSize() {
+  const d = document.documentElement, w = d.clientWidth, h = d.clientHeight, zoom = window.visualViewport ? window.visualViewport.scale : 1;
+  if (Math.abs(zoom - 1) < .01) unzoomed = { w, h, vw: window.innerWidth, vh: window.innerHeight };
+  else if (!unzoomed || unzoomed.w !== w || unzoomed.h !== h) return { vw: w, vh: h }; // skærmen er drejet, mens der er zoomet
+  return unzoomed;
+}
+// Afstanden fra sidens top, også når der er zoomet
+const pageTop = el => el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top;
+
 // Tilpas A4-arkenes visning til skærmbredden (printmålene er uændrede)
 function fitPreview() {
   const w = document.getElementById('print-preview-stage').clientWidth;
   if (!w) return;
-  const avail = w - (window.innerWidth <= 700 ? 20 : 40);
+  const avail = w - (mobileMQ.matches ? 20 : 40);
   const mm = 96 / 25.4;
   const root = document.documentElement.style;
   [['portrait', 210 * mm], ['landscape', 297 * mm], ['a3', 420 * mm], ['a5', 148 * mm]].forEach(([k, width]) => {
@@ -14324,7 +14337,7 @@ function togglePlacing(handIdx) {
   const dock = mobileMQ.matches || tableLook() ? document.getElementById('game-dock').offsetHeight : 0;
   const hidden = [...document.querySelectorAll('#human-board-area .clickable-slot')].some(el => {
     const b = el.getBoundingClientRect();
-    return b.top < top || b.bottom > window.innerHeight - dock;
+    return b.top < top || b.bottom > viewSize().vh - dock;
   });
   if (hidden) {
     const y = document.getElementById('human-board-area').getBoundingClientRect().top + window.scrollY - top - 6;
@@ -14392,7 +14405,7 @@ function focusTarget() {
   const area = G.target.own ? document.getElementById('human-board-area') : first.closest('.opp-panel') || document.getElementById('opponents-area');
   const box = area.getBoundingClientRect();
   const dock = mobileMQ.matches || tableLook() ? document.getElementById('game-dock').offsetHeight : 0;
-  if (box.top < top || box.bottom > window.innerHeight - dock) {
+  if (box.top < top || box.bottom > viewSize().vh - dock) {
     window.scrollTo({ top: box.top + window.scrollY - top - 6 });
   }
 }
@@ -15648,7 +15661,7 @@ function handRoom(tab) {
 const FIT_CLASSES = ['aligned', 'tight', 'no-hand', 'no-piles', 'no-log', 'sheets-row', 'mid-wide'];
 function fitApp(on) {
   const tab = document.getElementById('tab-play'), bar = document.querySelector('.game-top-bar'), header = document.querySelector('.app-header');
-  const layout = tab.querySelector('.game-layout'), track = document.getElementById('score-track'), vw = window.innerWidth, vh = window.innerHeight;
+  const layout = tab.querySelector('.game-layout'), track = document.getElementById('score-track'), { vw, vh } = viewSize();
   const tall = vw < Math.max(vh * 1.1, 960), aim = on && !!G.target && !G.target.own;
   const show = mode => {
     fitMode = mode && 'app';
@@ -15666,7 +15679,7 @@ function fitApp(on) {
   tab.classList.remove('t-fit', 'fit-wide', 'fit-side', 'fit-tall', 'fit-aim', ...FIT_CLASSES); // rester fra det printede spil
   show(tall ? 'tall' : 'wide');
   const css = (k, v) => tab.style.setProperty(k, Math.floor(v) + 'px'), n = G.players.length - 1, gap = 10;
-  const W = layout.clientWidth, H = vh - (layout.getBoundingClientRect().top + window.scrollY) - 10;
+  const W = layout.clientWidth, H = vh - pageTop(layout) - 10;
   const opp = Math.max(262, Math.min(370, W * .26)), side = Math.max(230, Math.min(330, W * .22)), cap = Math.max(.8, Math.min(1.3, H / 640));
   const dockH = Math.ceil(92 * cap + 56), rows = Math.ceil((n + 1) / 2), top = tall && !track.hidden ? 62 + gap : 0;
   const text = prefs.board !== 'icons';
@@ -15708,7 +15721,7 @@ function fitLayout() {
   fitApp(play && !tableLook());
   if (play && !tableLook()) return;
   const tab = document.getElementById('tab-play'), bar = document.querySelector('.game-top-bar'), header = document.querySelector('.app-header');
-  const vw = window.innerWidth, vh = window.innerHeight, on = !!G && tableLook() && tab.classList.contains('active') && !mobileMQ.matches;
+  const { vw, vh } = viewSize(), on = !!G && tableLook() && tab.classList.contains('active') && !mobileMQ.matches;
   const css = (k, v) => tab.style.setProperty(k, typeof v === 'number' && k !== '--opps' && k !== '--hand-k' ? Math.floor(v) + 'px' : v);
   const show = mode => {
     fitMode = mode;
@@ -15724,7 +15737,7 @@ function fitLayout() {
   if (!on) { if (fitMode || bar.parentElement !== tab) show(''); return; }
   const tall = vw < vh * 1.1, layout = tab.querySelector('.game-layout'), n = G.players.length - 1, gap = 10, pad = 20;
   show(tall ? 'tall' : 'wide');
-  const W = layout.clientWidth - pad, H = vh - (layout.getBoundingClientRect().top + window.scrollY) - 10 - pad;
+  const W = layout.clientWidth - pad, H = vh - pageTop(layout) - 10 - pad;
   // Alt det omkring selve arket i din egen og i modstandernes rammer
   const meTop = G.orders ? 72 : 48, oppTop = 38, CARD_W = 30 * 96 / 25.4, CARD_H = CARD_W * 1.5;
   const dock = k => Math.ceil(CARD_H * k + 58);
